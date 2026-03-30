@@ -90,6 +90,110 @@ def cmd_report(args: argparse.Namespace) -> None:
               f"gen={b.get('generation', '?')} mutations={b.get('mutation_history', [])}")
 
 
+def cmd_dashboard(args: argparse.Namespace) -> None:
+    """Launch interactive terminal dashboard."""
+    from seedcode.ui.dashboard import run_dashboard
+    run_dashboard(lineage_path=args.path, db_path=args.db)
+
+
+def cmd_dag(args: argparse.Namespace) -> None:
+    """View or export lineage DAG."""
+    from seedcode.lineage.dag_viewer import render_ascii_dag, export_html_dag
+    path = Path(args.path)
+    if not path.exists():
+        print(f"Lineage file not found: {path}")
+        sys.exit(1)
+    tracker = LineageTracker.load_json(path)
+    if args.html:
+        out = export_html_dag(tracker, args.html)
+        print(f"HTML DAG exported to {out}")
+    else:
+        print(render_ascii_dag(tracker))
+
+
+def cmd_pareto(args: argparse.Namespace) -> None:
+    """Show Pareto frontier from lineage data."""
+    from seedcode.evolution.pareto import compute_pareto_front, render_pareto_ascii
+    from seedcode.evolution.individual import Individual
+    path = Path(args.path)
+    if not path.exists():
+        print(f"Lineage file not found: {path}")
+        sys.exit(1)
+    tracker = LineageTracker.load_json(path)
+    individuals = _reconstruct_individuals(tracker)
+    objectives = args.objectives.split(",") if args.objectives else ["fitness", "param_count"]
+    directions = args.directions.split(",") if args.directions else ["max", "min"]
+    front = compute_pareto_front(individuals, objectives, directions)
+    print(render_pareto_ascii(individuals, front, obj_x=objectives[-1], obj_y=objectives[0]))
+    print(f"\nPareto front: {len(front)} / {len(individuals)} individuals")
+    for ind in front:
+        print(f"  {ind.id[:10]}: fitness={ind.fitness_score:.4f}")
+
+
+def cmd_landscape(args: argparse.Namespace) -> None:
+    """Show fitness landscape from lineage data."""
+    from seedcode.evolution.landscape import map_landscape, render_landscape_ascii
+    path = Path(args.path)
+    if not path.exists():
+        print(f"Lineage file not found: {path}")
+        sys.exit(1)
+    tracker = LineageTracker.load_json(path)
+    individuals = _reconstruct_individuals(tracker)
+    landscape = map_landscape(individuals)
+    print(render_landscape_ascii(landscape))
+
+
+def cmd_distill(args: argparse.Namespace) -> None:
+    """Distill a teacher model into a smaller student."""
+    from seedcode.training.distillation import DistillationTrainer
+    from seedcode.models.transformer import TinyCodeModel
+    from seedcode.datasets.code_dataset import build_dataloaders
+
+    config = ExperimentConfig.from_yaml(args.config)
+    teacher = TinyCodeModel.load(args.teacher)
+
+    dcfg = config.distillation
+    student_cfg = config.model
+    student_cfg.hidden_size = dcfg.student_hidden_size
+    student_cfg.num_layers = dcfg.student_num_layers
+    student_cfg.num_heads = dcfg.student_num_heads
+    student_cfg.vocab_size = teacher.config.vocab_size
+    student_cfg.context_length = teacher.config.context_length
+    student = TinyCodeModel(student_cfg)
+
+    train_loader, val_loader, _, _ = build_dataloaders(config.data)
+    trainer = DistillationTrainer(
+        teacher=teacher, student=student,
+        train_loader=train_loader, val_loader=val_loader,
+        train_config=config.training,
+        temperature=dcfg.temperature, alpha=dcfg.alpha,
+        output_dir=args.output,
+    )
+    result = trainer.distill()
+    print(f"Distillation complete: {result['compression_ratio']:.1f}x compression, "
+          f"student_val_loss={result['student_val_loss']:.4f}")
+
+
+def _reconstruct_individuals(tracker: LineageTracker) -> list:
+    """Reconstruct Individual objects from lineage tracker records."""
+    from seedcode.evolution.individual import Individual
+    individuals = []
+    for record in tracker.records.values():
+        ind = Individual(
+            id=record["id"],
+            generation=record.get("generation", 0),
+            fitness_score=record.get("fitness_score", 0),
+            eval_metrics=record.get("eval_metrics", {}),
+        )
+        if "config" in record:
+            try:
+                ind.config = ExperimentConfig._from_dict(record["config"])
+            except Exception:
+                pass
+        individuals.append(ind)
+    return individuals
+
+
 def main() -> None:
     """SeedCode CLI entry point."""
     parser = argparse.ArgumentParser(
@@ -128,6 +232,32 @@ def main() -> None:
     p_report = sub.add_parser("report", help="Generate report")
     p_report.add_argument("--path", type=str, required=True)
 
+    # dashboard
+    p_dash = sub.add_parser("dashboard", help="Interactive terminal dashboard")
+    p_dash.add_argument("--path", type=str, default=None, help="Lineage JSON path")
+    p_dash.add_argument("--db", type=str, default=None, help="SQLite registry path")
+
+    # dag
+    p_dag = sub.add_parser("dag", help="View lineage DAG")
+    p_dag.add_argument("--path", type=str, required=True, help="Lineage JSON path")
+    p_dag.add_argument("--html", type=str, default=None, help="Export HTML to this path")
+
+    # pareto
+    p_pareto = sub.add_parser("pareto", help="Show Pareto frontier")
+    p_pareto.add_argument("--path", type=str, required=True, help="Lineage JSON path")
+    p_pareto.add_argument("--objectives", type=str, default=None, help="Comma-separated objectives")
+    p_pareto.add_argument("--directions", type=str, default=None, help="Comma-separated max/min")
+
+    # landscape
+    p_land = sub.add_parser("landscape", help="Show fitness landscape")
+    p_land.add_argument("--path", type=str, required=True, help="Lineage JSON path")
+
+    # distill
+    p_distill = sub.add_parser("distill", help="Distill best model into smaller student")
+    p_distill.add_argument("--config", type=str, required=True)
+    p_distill.add_argument("--teacher", type=str, required=True, help="Path to teacher checkpoint")
+    p_distill.add_argument("--output", type=str, default="outputs/distill")
+
     args = parser.parse_args()
     setup_logging()
 
@@ -138,6 +268,11 @@ def main() -> None:
         "evolve": cmd_evolve,
         "lineage": cmd_lineage,
         "report": cmd_report,
+        "dashboard": cmd_dashboard,
+        "dag": cmd_dag,
+        "pareto": cmd_pareto,
+        "landscape": cmd_landscape,
+        "distill": cmd_distill,
     }
 
     if args.command in commands:

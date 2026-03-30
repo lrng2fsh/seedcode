@@ -8,6 +8,7 @@ from dataclasses import asdict
 
 from seedcode.core.config import ExperimentConfig
 from seedcode.models.transformer import TinyCodeModel
+from seedcode.models.adapter import inject_adapters
 from seedcode.datasets.tokenizer import CharTokenizer
 from seedcode.datasets.code_dataset import build_dataloaders, load_code_files
 from seedcode.training.trainer import Trainer, set_seed, get_device, TrainMetrics
@@ -49,6 +50,10 @@ class ExperimentManager:
         model = TinyCodeModel(model_cfg)
         logger.info(f"Model: {model.param_count():,} params, {model.footprint_mb():.2f} MB")
 
+        # Inject adapters if enabled
+        if cfg.adapter.enabled:
+            model = inject_adapters(model, model_cfg, cfg.adapter)
+
         # Train
         trainer = Trainer(
             model=model,
@@ -56,6 +61,7 @@ class ExperimentManager:
             train_loader=train_loader,
             val_loader=val_loader,
             output_dir=self.run_dir / "checkpoints",
+            early_stop_config=cfg.early_stop,
         )
         train_metrics = trainer.train()
 

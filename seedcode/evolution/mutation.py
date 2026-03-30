@@ -77,5 +77,25 @@ def mutate(config: ExperimentConfig, evo_cfg: EvolutionConfig) -> tuple[Experime
         if cfg.training.optimizer != old:
             mutations.append(f"optimizer: {old} -> {cfg.training.optimizer}")
 
+    # Adapter mutations (if adapter evolution enabled)
+    if cfg.adapter.enabled and random.random() < evo_cfg.mutation_rate:
+        old = cfg.adapter.adapter_size
+        cfg.adapter.adapter_size = random.choice([8, 16, 32, 64])
+        if cfg.adapter.adapter_size != old:
+            mutations.append(f"adapter_size: {old} -> {cfg.adapter.adapter_size}")
+
+    if cfg.adapter.enabled and random.random() < evo_cfg.mutation_rate:
+        old = cfg.adapter.adapter_dropout
+        cfg.adapter.adapter_dropout = max(0.0, min(0.3, old + random.uniform(-0.02, 0.02)))
+        mutations.append(f"adapter_dropout: {old:.3f} -> {cfg.adapter.adapter_dropout:.3f}")
+
+    # Prompt mutations (if prompt evolution enabled)
+    if cfg.prompt.enabled and random.random() < evo_cfg.mutation_rate:
+        if cfg.prompt.prompt_pool:
+            old = cfg.prompt.task_template
+            cfg.prompt.task_template = random.choice(cfg.prompt.prompt_pool)
+            if cfg.prompt.task_template != old:
+                mutations.append(f"prompt_template mutated")
+
     logger.info(f"Mutations applied: {mutations or ['none']}")
     return cfg, mutations

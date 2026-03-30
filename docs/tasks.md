@@ -40,13 +40,23 @@
 - [x] `seedcode lineage`
 - [x] `seedcode report`
 
-## Nice-to-have
-- [ ] SQLite experiment registry
-- [ ] Lineage DAG viewer
-- [ ] Simple dashboard
-- [ ] Adapter evolution
-- [ ] Prompt evolution
-- [ ] Pareto frontier view
-- [ ] Early stopping for unpromising individuals
-- [ ] Async population evaluation
-- [ ] Multi-objective optimization
+## Nice-to-have ✅
+- [x] SQLite experiment registry
+- [x] Lineage DAG viewer (ASCII + HTML export)
+- [x] Simple dashboard (interactive terminal UI)
+- [x] Adapter evolution
+- [x] Prompt evolution
+- [x] Pareto frontier view (ASCII scatter + multi-objective)
+- [x] Early stopping for unpromising individuals
+- [x] Async population evaluation
+- [x] Multi-objective optimization
+
+## Advanced Features ✅
+- [x] Species / niching (config distance, auto-speciation, stagnation tracking)
+- [x] Live evolution visualization (local web server with auto-refresh)
+- [x] Island model (multiple populations, periodic migration)
+- [x] Curriculum evolution (easy-first, hard-first, mixed, random strategies)
+- [x] Head-to-head tournaments (model vs model comparison)
+- [x] Model distillation pipeline (teacher→student compression)
+- [x] Genetic memory / weight inheritance (Lamarckian evolution)
+- [x] Fitness landscape mapping (PCA projection, peak detection, ASCII heatmap)

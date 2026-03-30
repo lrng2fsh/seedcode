@@ -12,8 +12,9 @@ import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
 
-from seedcode.core.config import TrainingConfig, ModelConfig
+from seedcode.core.config import TrainingConfig, ModelConfig, EarlyStopConfig
 from seedcode.models.transformer import TinyCodeModel
+from seedcode.training.early_stop import EarlyStopChecker
 
 logger = logging.getLogger(__name__)
 
@@ -28,6 +29,7 @@ class TrainMetrics:
     total_tokens: int = 0
     elapsed_seconds: float = 0.0
     tokens_per_sec: float = 0.0
+    early_stopped: bool = False
 
 
 def set_seed(seed: int) -> None:
@@ -55,6 +57,7 @@ class Trainer:
         train_loader: DataLoader,
         val_loader: DataLoader,
         output_dir: str | Path = "outputs",
+        early_stop_config: Optional[EarlyStopConfig] = None,
     ):
         self.model = model
         self.config = train_config
@@ -65,6 +68,7 @@ class Trainer:
         self.device = get_device()
         self.model.to(self.device)
         self.metrics = TrainMetrics()
+        self.early_stopper = EarlyStopChecker(early_stop_config) if early_stop_config else None
 
         # Optimizer
         self.optimizer = self._build_optimizer()
@@ -156,6 +160,12 @@ class Trainer:
                     )
                     self.metrics.train_losses.append(loss.item())
 
+                    # Early stopping check
+                    if self.early_stopper and self.early_stopper.should_stop(step, loss.item()):
+                        logger.info(f"Early stopping triggered at step {step}")
+                        self.metrics.early_stopped = True
+                        break
+
                 if step % cfg.checkpoint_every == 0:
                     val_loss = self.evaluate()
                     self.metrics.val_losses.append(val_loss)
@@ -165,6 +175,8 @@ class Trainer:
                         self.model.save(self.output_dir / "best_model.pt")
 
             if cfg.max_steps and step >= cfg.max_steps:
+                break
+            if self.metrics.early_stopped:
                 break
 
         # Final eval

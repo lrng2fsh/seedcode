@@ -75,6 +75,108 @@ class FitnessConfig:
 
 
 @dataclass
+class AdapterConfig:
+    """Lightweight adapter config for adapter evolution."""
+    enabled: bool = False
+    adapter_size: int = 16  # bottleneck dimension
+    adapter_layers: list[int] = field(default_factory=list)  # which layers get adapters; empty = all
+    adapter_dropout: float = 0.05
+
+
+@dataclass
+class PromptConfig:
+    """Prompt evolution config."""
+    enabled: bool = False
+    system_prompt: str = ""
+    task_template: str = "Complete the following code:\n{prefix}"
+    prompt_pool: list[str] = field(default_factory=lambda: [
+        "Complete the following code:\n{prefix}",
+        "Write the next lines of this program:\n{prefix}",
+        "Continue this Python function:\n{prefix}",
+        "Finish implementing:\n{prefix}",
+        "Fill in the rest:\n{prefix}",
+    ])
+
+
+@dataclass
+class EarlyStopConfig:
+    """Early stopping config for unpromising individuals."""
+    enabled: bool = False
+    min_steps_before_check: int = 20
+    loss_threshold: float = 8.0  # kill if loss above this after min_steps
+    patience: int = 3  # kill if no improvement for this many checks
+
+
+@dataclass
+class MultiObjectiveConfig:
+    """Multi-objective optimization config."""
+    enabled: bool = False
+    objectives: list[str] = field(default_factory=lambda: ["fitness", "param_count"])
+    # "fitness" is maximized, "param_count" is minimized
+    directions: list[str] = field(default_factory=lambda: ["max", "min"])
+
+
+@dataclass
+class SpeciesConfig:
+    """Species / niching config."""
+    enabled: bool = False
+    distance_threshold: float = 0.3
+    max_stagnation: int = 5  # remove species stagnant for this many gens
+
+
+@dataclass
+class IslandConfig:
+    """Island model config."""
+    enabled: bool = False
+    num_islands: int = 3
+    migration_rate: float = 0.1
+    migration_interval: int = 2
+
+
+@dataclass
+class CurriculumConfig:
+    """Curriculum evolution config."""
+    enabled: bool = False
+    strategy: str = "easy_first"
+    difficulty_metric: str = "length"
+    warmup_fraction: float = 0.3
+    strategy_pool: list[str] = field(default_factory=lambda: [
+        "easy_first", "hard_first", "random", "mixed",
+    ])
+
+
+@dataclass
+class DistillationConfig:
+    """Knowledge distillation config."""
+    enabled: bool = False
+    student_hidden_size: int = 32
+    student_num_layers: int = 1
+    student_num_heads: int = 2
+    temperature: float = 3.0
+    alpha: float = 0.5  # weight for soft loss vs hard loss
+
+
+@dataclass
+class WeightInheritConfig:
+    """Genetic memory / weight inheritance config."""
+    enabled: bool = False
+
+
+@dataclass
+class LandscapeConfig:
+    """Fitness landscape mapping config."""
+    enabled: bool = False
+    render_every: int = 1  # render landscape every N generations
+
+
+@dataclass
+class LiveServerConfig:
+    """Live visualization server config."""
+    enabled: bool = False
+    port: int = 8042
+
+
+@dataclass
 class EvolutionConfig:
     """Genetic evolution config."""
     population_size: int = 8
@@ -84,6 +186,7 @@ class EvolutionConfig:
     tournament_size: int = 3
     mutation_rate: float = 0.3
     crossover_rate: float = 0.5
+    async_eval: bool = False  # enable async population evaluation
     # Mutation bounds
     hidden_size_range: tuple[int, int] = (32, 256)
     num_layers_range: tuple[int, int] = (1, 6)
@@ -104,6 +207,17 @@ class ExperimentConfig:
     evaluation: EvalConfig = field(default_factory=EvalConfig)
     fitness: FitnessConfig = field(default_factory=FitnessConfig)
     evolution: EvolutionConfig = field(default_factory=EvolutionConfig)
+    adapter: AdapterConfig = field(default_factory=AdapterConfig)
+    prompt: PromptConfig = field(default_factory=PromptConfig)
+    early_stop: EarlyStopConfig = field(default_factory=EarlyStopConfig)
+    multi_objective: MultiObjectiveConfig = field(default_factory=MultiObjectiveConfig)
+    species: SpeciesConfig = field(default_factory=SpeciesConfig)
+    island: IslandConfig = field(default_factory=IslandConfig)
+    curriculum: CurriculumConfig = field(default_factory=CurriculumConfig)
+    distillation: DistillationConfig = field(default_factory=DistillationConfig)
+    weight_inherit: WeightInheritConfig = field(default_factory=WeightInheritConfig)
+    landscape: LandscapeConfig = field(default_factory=LandscapeConfig)
+    live_server: LiveServerConfig = field(default_factory=LiveServerConfig)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -147,6 +261,17 @@ class ExperimentConfig:
                 k: tuple(v) if k.endswith("_range") and isinstance(v, list) else v
                 for k, v in data.get("evolution", {}).items()
             }),
+            adapter=AdapterConfig(**data.get("adapter", {})),
+            prompt=PromptConfig(**data.get("prompt", {})),
+            early_stop=EarlyStopConfig(**data.get("early_stop", {})),
+            multi_objective=MultiObjectiveConfig(**data.get("multi_objective", {})),
+            species=SpeciesConfig(**data.get("species", {})),
+            island=IslandConfig(**data.get("island", {})),
+            curriculum=CurriculumConfig(**data.get("curriculum", {})),
+            distillation=DistillationConfig(**data.get("distillation", {})),
+            weight_inherit=WeightInheritConfig(**data.get("weight_inherit", {})),
+            landscape=LandscapeConfig(**data.get("landscape", {})),
+            live_server=LiveServerConfig(**data.get("live_server", {})),
         )
 
     def clone(self) -> "ExperimentConfig":
