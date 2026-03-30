@@ -1,0 +1,73 @@
+# SeedCode
+
+An evolutionary lab for tiny code models. SeedCode uses genetic algorithms to evolve small transformer-based code models over generations, tracking lineage, fitness, and architectural traits.
+
+## Quick Start
+
+```bash
+# Install
+pip install -e ".[dev]"
+
+# Smoke test (single train+eval)
+python scripts/smoke_test.py
+
+# Run evolution
+python scripts/run_evolution.py
+
+# Or use the CLI
+seedcode init --name my_experiment
+seedcode train --config configs/default.yaml
+seedcode evolve --config configs/default.yaml --generations 3
+seedcode lineage --path outputs/evolution/lineage.json
+seedcode report --path outputs/evolution/lineage.json
+```
+
+## Architecture
+
+```
+seedcode/
+├── core/          Config, experiment manager
+├── models/        Tiny decoder-only transformer
+├── datasets/      Tokenizer, data pipeline
+├── training/      Training loop, checkpointing
+├── evaluation/    Loss, perplexity, syntax, fitness
+├── evolution/     Mutation, crossover, selection, engine
+├── lineage/       Genealogy tracking, DAG export
+├── api/           CLI interface
+└── utils/         Logging, helpers
+```
+
+## How It Works
+
+1. A population of tiny code models is initialized with random config variations
+2. Each individual is trained and evaluated on code tasks
+3. Fitness is computed from multiple metrics (loss, perplexity, syntax validity, etc.)
+4. Top individuals are selected as parents
+5. Crossover and mutation create the next generation
+6. Repeat, tracking full lineage
+
+## Fitness Formula
+
+```
+fitness = w1*(1/loss) + w2*(1/ppl) + w3*syntax_rate + w4*completion
+          - w5*size_penalty - w6*time_penalty
+```
+
+All weights configurable in YAML.
+
+## Key Questions SeedCode Answers
+
+- Which generation improved and why?
+- What traits were inherited vs mutated?
+- What mutations helped or hurt?
+- What is the smallest model that performs best?
+
+## Config
+
+See `configs/default.yaml` for the full config schema. Everything is config-driven: model architecture, training recipe, evaluation metrics, fitness weights, and evolution parameters.
+
+## Docs
+
+- `docs/architecture.md` — system design
+- `docs/tasks.md` — implementation tracker
+- `docs/progress.md` — progress log
