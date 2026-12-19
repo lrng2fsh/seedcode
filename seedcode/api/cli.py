@@ -59,6 +59,36 @@ def cmd_exam_report(args: argparse.Namespace) -> None:
         print(json.dumps(rows, indent=2))
 
 
+def cmd_research_init(args):
+    from seedcode.research.controller import initialize
+    print(json.dumps(initialize(ExperimentConfig.from_yaml(args.config), args.workspace), indent=2))
+
+
+def cmd_research_run(args):
+    from seedcode.research.controller import run_research
+    proposals = json.loads(Path(args.proposals).read_text()) if args.proposals else None
+    if isinstance(proposals, dict):
+        proposals = [proposals]
+    print(json.dumps(run_research(ExperimentConfig.from_yaml(args.config), args.workspace,
+        args.rounds, args.generations, args.episodes, args.queries, args.seed, proposals), indent=2))
+
+
+def cmd_research_status(args):
+    from seedcode.research.controller import status
+    print(json.dumps(status(args.workspace, args.context), indent=2))
+
+
+def cmd_research_rollback(args):
+    from seedcode.research.controller import rollback
+    print(json.dumps(rollback(args.workspace, args.version), indent=2))
+
+
+def cmd_research_apply(args):
+    from seedcode.research.controller import apply_research
+    print(json.dumps(apply_research(ExperimentConfig.from_yaml(args.config), args.workspace,
+        args.meta_workspace, args.generations, args.seed), indent=2))
+
+
 def cmd_meta_init(args):
     from seedcode.meta.controller import initialize
     print(json.dumps(initialize(ExperimentConfig.from_yaml(args.config), args.workspace), indent=2))
@@ -307,6 +337,32 @@ def main() -> None:
     p_exam_report.add_argument("--path", default="outputs")
     p_exam_report.add_argument("--html", help="Export standalone examination dashboard")
 
+    # recursive research
+    p_ri = sub.add_parser("research-init", help="Initialize a research workspace")
+    p_ri.add_argument("--config", required=True)
+    p_ri.add_argument("--workspace", required=True)
+    p_rr = sub.add_parser("research-run", help="Compare and evolve bounded research programs")
+    p_rr.add_argument("--config", required=True)
+    p_rr.add_argument("--workspace", required=True)
+    p_rr.add_argument("--rounds", type=int, default=1)
+    p_rr.add_argument("--generations", type=int, default=3)
+    p_rr.add_argument("--episodes", type=int, default=3)
+    p_rr.add_argument("--queries", type=int, default=2)
+    p_rr.add_argument("--seed", type=int, default=42)
+    p_rr.add_argument("--proposals", help="JSON source proposal or list")
+    p_rs = sub.add_parser("research-status", help="Inspect research evidence and versions")
+    p_rs.add_argument("--workspace", required=True)
+    p_rs.add_argument("--context", action="store_true", help="Export aggregate model context")
+    p_rb = sub.add_parser("research-rollback", help="Restore a research strategy version")
+    p_rb.add_argument("--workspace", required=True)
+    p_rb.add_argument("--version", required=True)
+    p_ra = sub.add_parser("research-apply", help="Use active research strategy in meta-evolution")
+    p_ra.add_argument("--config", required=True)
+    p_ra.add_argument("--workspace", required=True)
+    p_ra.add_argument("--meta-workspace", required=True)
+    p_ra.add_argument("--generations", type=int, default=3)
+    p_ra.add_argument("--seed", type=int, default=42)
+
     # outer-loop evolution
     p_mi = sub.add_parser("meta-init", help="Initialize a policy workspace without training")
     p_mi.add_argument("--config", required=True)
@@ -381,6 +437,11 @@ def main() -> None:
         "examine": cmd_examine,
         "exam-report": cmd_exam_report,
         "evolve": cmd_evolve,
+        "research-init": cmd_research_init,
+        "research-run": cmd_research_run,
+        "research-status": cmd_research_status,
+        "research-rollback": cmd_research_rollback,
+        "research-apply": cmd_research_apply,
         "meta-init": cmd_meta_init,
         "meta-run": cmd_meta_run,
         "meta-status": cmd_meta_status,

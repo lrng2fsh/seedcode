@@ -1,0 +1,4 @@
+{
+  "hypothesis": "Prefer underexplored families, but retain evidence of successful discoveries.",
+  "source": "def score(features):\n    return 5 * features[1] + 10 * features[3] - features[0] + features[2] // 10\n"
+}

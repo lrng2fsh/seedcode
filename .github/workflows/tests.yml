@@ -21,7 +21,13 @@ jobs:
       - run: python -m pip install --upgrade pip
       - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: python -m pip install -e ".[dev]"
-      - run: python -m pytest tests/ -q
+      - run: mkdir -p outputs
+      - run: python -m pytest tests/ -q --basetemp=outputs/pytest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-query-evidence
+          path: outputs/pytest/test_real_research_query0/query/evidence.json
+          if-no-files-found: error
       - run: python scripts/smoke_test.py
       - run: python scripts/run_evolution.py
       - name: Train and examine a sample model
