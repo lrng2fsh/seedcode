@@ -12,7 +12,7 @@ from seedcode.meta.policy import policy_from_config
 from seedcode.evaluation.examination import write_report
 from seedcode.research.strategy import catalog, choose
 
-ARMS = ("incumbent", "challenger", "random")
+ARMS = ("incumbent", "challenger", "random", "fixed")
 
 
 def budget(cfg, generations, episodes, queries):
@@ -21,8 +21,8 @@ def budget(cfg, generations, episodes, queries):
         raise ValueError("Use 3–5 episodes, 2–4 queries and 3–5 generations")
     if cfg.evolution.population_size > 4 or cfg.training.max_steps > 100:
         raise ValueError("Research v1 limits population to 4 and max_steps to 100")
-    # Worst case: all three strategies query distinct policies, plus fixed reference.
-    return episodes * 3 * (1 + 3*queries) * generations * cfg.evolution.population_size
+    # Worst case: all four strategies query distinct policies, plus fixed reference.
+    return episodes * 3 * (1 + min(len(ARMS)*queries, 6)) * generations * cfg.evolution.population_size
 
 
 def work(arm):
@@ -91,7 +91,7 @@ def episode(cfg, sources, memory, generations, queries, seed, path):
 
 
 def promotion(episodes, queries):
-    """A research algorithm must beat the incumbent AND random search."""
+    """A research algorithm must beat the incumbent, fixed strategy AND random search."""
     if len(episodes) < 3:
         raise ValueError("At least three independent research episodes required")
     reasons = []
@@ -111,7 +111,7 @@ def promotion(episodes, queries):
                for name in ARMS}
     c = summary["challenger"]
     wins = {}
-    for name in ("incumbent", "random"):
+    for name in ("incumbent", "random", "fixed"):
         b = summary[name]
         wins[name] = sum(e["arms"]["challenger"]["efficiency"] >
                          e["arms"][name]["efficiency"] + 1e-12 for e in episodes)

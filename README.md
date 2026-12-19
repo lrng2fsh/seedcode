@@ -85,3 +85,7 @@ See [Model examination](docs/model-examination.md) for opt-in functional exams, 
 ## Meta-evolution
 
 See [Meta-evolution](docs/meta-evolution.md) for the opt-in outer loop that proposes, tests, versions and rolls back learning policies using independent functional progress measurements.
+
+## Recursive research (experimental)
+
+See [Recursive Research Engine](docs/recursive-research.md) for bounded source experiments, scientific memory, matched-query baselines and evidence-gated research strategy evolution. RSI has not been demonstrated.

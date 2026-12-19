@@ -57,7 +57,7 @@ def catalog(active, population):
 
 def features(action, memory, local, step):
     prior = [r for r in memory if r["family"] == action["family"]]
-    gains = [r["gain"] for r in prior]
+    gains = [r["gain"] if r["qualified"] else min(0., r["gain"]) for r in prior]
     avg = sum(gains)/len(gains) if gains else 0
     return [min(len(prior), 10000), min(sum(r["qualified"] for r in prior), 10000),
             int(max(-10000, min(10000, avg*1000))), int(not prior),

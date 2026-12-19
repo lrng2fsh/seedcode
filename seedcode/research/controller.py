@@ -77,7 +77,12 @@ def status(root, context=False):
     rows = history(root)
     if context:
         return {"active_source": record["source"], "features": list(FEATURES),
-                "families": list(FAMILIES), "observations": scientific_memory(root)[-100:],
+                "families": list(FAMILIES),
+                "feature_notes": "attempts/successes are historical family counts; mean_gain_milli "
+                                 "is qualified gain times 1000 (failed positive gains count as zero); "
+                                 "novelty is 1 if untested; family is zero-based; episode fields "
+                                 "summarize current queries; step is zero-based.",
+                "observations": scientific_memory(root)[-100:],
                 "recent_research": [{k: r.get(k) for k in ("hypothesis", "status", "decision")}
                                     for r in rows[-10:]],
                 "contract": "Return JSON with hypothesis and source. Source must define "
@@ -150,7 +155,7 @@ def run_research(cfg, root, rounds=1, generations=3, episodes=3, queries=2,
             try:
                 trials = []
                 sources = {"incumbent": current["source"], "challenger": proposal["source"],
-                           "random": None}
+                           "random": None, "fixed": INITIAL}
                 # Freeze prior memory for every arm and episode in this round.
                 for j, episode_seed in enumerate(rng.sample(range(1, 2**31-1), episodes)):
                     trial = episode(cfg, sources, memory, generations, queries,
@@ -184,6 +189,7 @@ def apply_research(cfg, root, meta_root, generations=3, seed=42):
     root, meta_root = Path(root).resolve(), Path(meta_root).resolve()
     if root == meta_root or root in meta_root.parents or meta_root in root.parents:
         raise ValueError("Research and meta workspaces must be separate")
+    budget(cfg, generations, 3, 2)
     with lock(root):
         init(root, cfg)
         source = status(root)["active"]["source"]
