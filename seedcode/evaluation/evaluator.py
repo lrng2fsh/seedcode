@@ -25,6 +25,7 @@ class EvalMetrics:
     syntax_valid_rate: float = 0.0
     completion_score: float = 0.0
     num_samples: int = 0
+    functional_score: float | None = None
 
 
 class Evaluator:
@@ -43,6 +44,7 @@ class Evaluator:
         self.device = device or torch.device("cpu")
         self.model.to(self.device)
         self.model.eval()
+        self.examination = None
 
     @torch.no_grad()
     def compute_loss_and_perplexity(self, loader: DataLoader) -> tuple[float, float]:
@@ -53,7 +55,9 @@ class Evaluator:
             _, loss = self.model(x, y)
             total_loss += loss.item() * x.size(0)
             count += x.size(0)
-        avg_loss = total_loss / max(count, 1)
+        if not count:
+            raise ValueError("Cannot evaluate an empty validation dataset")
+        avg_loss = total_loss / count
         perplexity = math.exp(min(avg_loss, 20))  # cap to avoid overflow
         return avg_loss, perplexity
 
@@ -120,6 +124,7 @@ class Evaluator:
         self,
         val_loader: DataLoader,
         snippets: Optional[list[str]] = None,
+        parent_exam: Optional[dict] = None,
     ) -> EvalMetrics:
         """Run full evaluation suite."""
         val_loss, perplexity = self.compute_loss_and_perplexity(val_loader)
@@ -141,6 +146,17 @@ class Evaluator:
             completion_score=completion,
             num_samples=len(val_loader.dataset),
         )
+        self.examination = None
+        if self.config.execution_enabled:
+            from seedcode.evaluation.examination import examine, model_generator
+            ec = self.config
+            self.examination = examine(
+                model_generator(self.model, self.tokenizer, ec.exam_max_tokens),
+                seed=ec.exam_seed, variants=ec.exam_variants, threshold=ec.exam_threshold,
+                max_regression=ec.exam_max_regression, parent=parent_exam,
+                protocol=f"greedy-v1:{ec.exam_max_tokens}",
+            )
+            metrics.functional_score = self.examination["pass_at_1"]
         logger.info(
             f"Eval: loss={val_loss:.4f} ppl={perplexity:.2f} "
             f"syntax={syntax_rate:.2%} completion={completion:.4f}"

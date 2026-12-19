@@ -5,7 +5,7 @@ import json
 import random
 import logging
 from pathlib import Path
-from dataclasses import asdict
+from dataclasses import asdict, replace
 
 from seedcode.core.config import ExperimentConfig, EvolutionConfig
 from seedcode.core.experiment import ExperimentManager
@@ -37,6 +37,8 @@ class EvolutionEngine:
 
         # Initialize island model if enabled
         if base_config.island.enabled:
+            if not 1 <= base_config.island.num_islands <= self.evo_cfg.population_size:
+                raise ValueError("Island count must be between 1 and population size")
             self.island_mgr = IslandManager(
                 num_islands=base_config.island.num_islands,
                 migration_rate=base_config.island.migration_rate,
@@ -64,7 +66,7 @@ class EvolutionEngine:
         """Train and evaluate a single individual."""
         assert ind.config is not None
         ind.config.output_dir = str(self.output_dir)
-        manager = ExperimentManager(ind.config)
+        manager = ExperimentManager(ind.config, parent_checkpoint=ind.parent_checkpoint)
         try:
             results = manager.run()
             ind.fitness_score = results["fitness"]["total_score"]
@@ -83,47 +85,65 @@ class EvolutionEngine:
             population = evaluate_population_async(population, str(self.output_dir))
         else:
             for ind in population:
-                self.evaluate_individual(ind)
+                rng_state = random.getstate()
+                try:
+                    self.evaluate_individual(ind)
+                finally:
+                    random.setstate(rng_state)
         self.all_individuals.extend(population)
         return population
 
     def create_next_generation(
-        self, population: list[Individual], gen_num: int
+        self, population: list[Individual], gen_num: int,
+        size: int | None = None, selection_method: str | None = None,
+        mutation_modifier: float = 1.0, offset: int = 0,
     ) -> list[Individual]:
         """Create next generation via selection, crossover, mutation."""
+        population = [ind for ind in population if "error" not in ind.eval_metrics]
+        if not population:
+            raise RuntimeError("All individuals failed; cannot select parents")
+        mo = self.base_config.multi_objective
+        if mo.enabled:
+            population = compute_pareto_front(population, mo.objectives, mo.directions)
+        size = self.evo_cfg.population_size if size is None else size
+        evo = replace(self.evo_cfg, selection_method=selection_method or self.evo_cfg.selection_method,
+                      mutation_rate=min(1.0, self.evo_cfg.mutation_rate * mutation_modifier))
         next_gen: list[Individual] = []
 
         # Elitism
-        elites = topk_select(population, self.evo_cfg.elitism_count)
+        elites = topk_select(population, min(size, evo.elitism_count))
         for elite in elites:
             child = Individual(
                 generation=gen_num,
                 parent_ids=[elite.id],
                 config=elite.config.clone() if elite.config else None,
                 mutation_history=["elite_copy"],
+                parent_checkpoint=self._parent_checkpoint(elite),
             )
             if child.config:
-                child.config.name = f"gen{gen_num}_ind{len(next_gen)}"
+                child.config.name = f"gen{gen_num}_ind{offset + len(next_gen)}"
             next_gen.append(child)
 
         # Fill remaining slots
-        while len(next_gen) < self.evo_cfg.population_size:
+        while len(next_gen) < size:
             parent_a = select_parent(
-                population, self.evo_cfg.selection_method, self.evo_cfg.tournament_size
+                population, evo.selection_method, evo.tournament_size
             )
-            if random.random() < self.evo_cfg.crossover_rate:
+            if random.random() < evo.crossover_rate:
                 parent_b = select_parent(
-                    population, self.evo_cfg.selection_method, self.evo_cfg.tournament_size
+                    population, evo.selection_method, evo.tournament_size
                 )
                 child_cfg, cross_hist = crossover(parent_a.config, parent_b.config)
                 parent_ids = [parent_a.id, parent_b.id]
+                weight_parent = max((parent_a, parent_b), key=lambda ind: ind.fitness_score)
             else:
                 child_cfg = parent_a.config.clone()
                 cross_hist = []
                 parent_ids = [parent_a.id]
+                weight_parent = parent_a
 
-            child_cfg, mut_hist = mutate(child_cfg, self.evo_cfg)
-            child_cfg.name = f"gen{gen_num}_ind{len(next_gen)}"
+            child_cfg, mut_hist = mutate(child_cfg, evo)
+            child_cfg.name = f"gen{gen_num}_ind{offset + len(next_gen)}"
 
             child = Individual(
                 generation=gen_num,
@@ -131,31 +151,58 @@ class EvolutionEngine:
                 config=child_cfg,
                 mutation_history=mut_hist,
                 crossover_history=cross_hist,
+                parent_checkpoint=self._parent_checkpoint(weight_parent),
             )
             next_gen.append(child)
 
         logger.info(f"Generation {gen_num}: {len(next_gen)} individuals created")
         return next_gen
 
+    @staticmethod
+    def _parent_checkpoint(parent: Individual) -> str | None:
+        if parent.config is None or not parent.config.weight_inherit.enabled or not parent.artifact_path:
+            return None
+        # Fitness is evaluated on the final model, so inherit that exact checkpoint.
+        path = Path(parent.artifact_path) / "checkpoints" / "final_model.pt"
+        if not path.is_file():
+            raise FileNotFoundError(f"Missing evaluated parent checkpoint: {path}")
+        return str(path)
+
     def run(self, num_generations: int | None = None) -> list[Individual]:
         """Run the full evolutionary loop."""
         num_gens = num_generations or self.evo_cfg.num_generations
         logger.info(f"=== Evolution: {num_gens} generations, pop={self.evo_cfg.population_size} ===")
 
+        random.seed(self.base_config.training.seed)
         # Gen 0
         population = self.initialize_population()
         population = self.evaluate_population(population)
+        if self.island_mgr:
+            self.island_mgr.distribute(population)
         self._post_generation(population, 0)
 
         for gen in range(1, num_gens):
-            # Island migration
             if self.island_mgr:
-                self.island_mgr.distribute(population)
                 self.island_mgr.migrate(gen)
-                population = self.island_mgr.gather()
-
-            population = self.create_next_generation(population, gen)
-            population = self.evaluate_population(population)
+                children = []
+                sizes = []
+                for island in self.island_mgr.islands:
+                    size = len(island.population)
+                    sizes.append(size)
+                    children.extend(self.create_next_generation(
+                        island.population, gen, size=size,
+                        selection_method=island.selection_method,
+                        mutation_modifier=island.mutation_rate_modifier,
+                        offset=len(children),
+                    ))
+                population = self.evaluate_population(children)
+                offset = 0
+                for island, size in zip(self.island_mgr.islands, sizes):
+                    island.population = population[offset:offset + size]
+                    offset += size
+            else:
+                population = self.create_next_generation(population, gen)
+                population = self.evaluate_population(population)
 
             # Species assignment
             if self.base_config.species.enabled:
@@ -250,9 +297,7 @@ class EvolutionEngine:
             logger.warning("No artifact path for best individual, skipping distillation")
             return
 
-        teacher_path = Path(best.artifact_path) / "checkpoints" / "best_model.pt"
-        if not teacher_path.exists():
-            teacher_path = Path(best.artifact_path) / "checkpoints" / "final_model.pt"
+        teacher_path = Path(best.artifact_path) / "checkpoints" / "final_model.pt"
         if not teacher_path.exists():
             logger.warning(f"No teacher checkpoint found at {teacher_path}")
             return
@@ -261,7 +306,7 @@ class EvolutionEngine:
         teacher = TinyCodeModel.load(teacher_path)
 
         dcfg = self.base_config.distillation
-        student_cfg = self.base_config.model
+        student_cfg = self.base_config.clone().model
         student_cfg.hidden_size = dcfg.student_hidden_size
         student_cfg.num_layers = dcfg.student_num_layers
         student_cfg.num_heads = dcfg.student_num_heads

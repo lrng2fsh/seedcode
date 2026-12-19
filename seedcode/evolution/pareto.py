@@ -49,6 +49,9 @@ def compute_pareto_front(
             if obj == "fitness":
                 vals.append(ind.fitness_score)
             elif obj == "param_count":
+                if "param_count" in ind.eval_metrics:
+                    vals.append(float(ind.eval_metrics["param_count"]))
+                    continue
                 config = ind.config
                 if config:
                     # Estimate from config

@@ -24,7 +24,7 @@ def test_island_migration():
     migrations = mgr.migrate(generation=1)
     after = sum(len(isl.population) for isl in mgr.islands)
     assert migrations > 0
-    assert after > before  # migrants are added, not moved
+    assert after == before  # fixed population capacity
 
 
 def test_island_gather():
@@ -41,3 +41,17 @@ def test_island_summary():
     summary = mgr.summary()
     assert len(summary) == 2
     assert "id" in summary[0]
+
+
+def test_redistribution_does_not_accumulate():
+    mgr = IslandManager(num_islands=2)
+    pop = [Individual(id=str(i)) for i in range(6)]
+    mgr.distribute(pop)
+    mgr.distribute(pop)
+    assert len(mgr.gather()) == 6
+
+
+def test_zero_migration_rate():
+    mgr = IslandManager(num_islands=2, migration_rate=0, migration_interval=1)
+    mgr.distribute([Individual() for _ in range(4)])
+    assert mgr.migrate(1) == 0

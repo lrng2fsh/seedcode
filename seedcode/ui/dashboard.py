@@ -133,6 +133,30 @@ def render_fitness_trend(tracker: LineageTracker) -> str:
     return "\n".join(lines) + "\n"
 
 
+def render_exam_trend(tracker: LineageTracker) -> str:
+    """Development examination trend, grouped by comparable suite and protocol."""
+    groups = {}
+    for r in tracker.records.values():
+        m = r.get("eval_metrics") or {}
+        if m.get("functional_score") is None:
+            continue
+        key = (m.get("exam_suite_id"), m.get("exam_protocol"))
+        if not all(key):
+            continue
+        groups.setdefault(key, {}).setdefault(r.get("generation", 0), []).append(m)
+    if not groups:
+        return ""
+    lines = ["  Functional examination trend (development)"]
+    for (suite, protocol), generations in sorted(groups.items()):
+        lines.append(f"  Suite {suite[:12]} / {protocol}")
+        for gen, members in sorted(generations.items()):
+            scores = [m["functional_score"] for m in members]
+            qualified = sum(m.get("exam_qualified") is True for m in members)
+            lines.append(f"  Gen {gen:>3}: best {max(scores):.1%}, "
+                         f"avg {sum(scores)/len(scores):.1%}, qualified {qualified}/{len(scores)}")
+    return "\n".join(lines) + "\n"
+
+
 def run_dashboard(lineage_path: Optional[str] = None, db_path: Optional[str] = None) -> None:
     """Run the interactive terminal dashboard."""
     tracker = LineageTracker()
@@ -154,6 +178,7 @@ def run_dashboard(lineage_path: Optional[str] = None, db_path: Optional[str] = N
         print(render_header())
         print(render_summary(tracker))
         print(render_fitness_trend(tracker))
+        print(render_exam_trend(tracker))
         print(render_top_individuals(tracker))
 
         print(colored("\n  Commands:", "bold"))

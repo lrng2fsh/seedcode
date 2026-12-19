@@ -56,8 +56,8 @@ It is NOT a foundation model trainer — it is an evolutionary lab for tiny code
 
 ### 2. Dataset Layer (`seedcode/datasets/`)
 - Local code snippet datasets (Python, JS, C, Go, Rust, etc.)
-- Character-level tokenizer with corpus-based vocab building
-- Train/val/test splits with deterministic seeding
+- Character-level tokenizer fitted on training documents only
+- Disjoint file splits before tokenization/windowing; contiguous smoke-test fallback for fewer than three files
 - Metadata tracking, save/load tokenizer
 
 ### 3. Training Layer (`seedcode/training/`)
@@ -74,7 +74,7 @@ It is NOT a foundation model trainer — it is an evolutionary lab for tiny code
 - Perplexity / held-out loss
 - Code completion accuracy (character-level overlap scoring)
 - Syntax validity checks (Python `ast.parse`)
-- Sandboxed execution hooks (disabled by default)
+- Functional execution is not yet implemented; enabling it fails closed
 - Multi-metric weighted fitness score
 - Head-to-head tournaments — two models compete on the same prompts, scored on length/syntax/diversity
 
@@ -85,7 +85,7 @@ It is NOT a foundation model trainer — it is an evolutionary lab for tiny code
 - Selection: tournament, top-k elitism, roulette wheel
 - Species / niching — group similar individuals by config distance, prevent premature convergence, stagnation tracking
 - Island model — multiple populations with different selection pressures, periodic migration of top individuals between islands
-- Weight inheritance (Lamarckian) — copy compatible trained weights from parent checkpoints to children
+- Weight inheritance (Lamarckian) — optional compatible parameter transfer from evaluated parent checkpoints; tokenizer mappings must match
 - Fitness landscape mapping — PCA projection of search space, peak detection, ASCII heatmap rendering
 - Pareto frontier — multi-objective dominance, size vs performance tradeoff visualization
 - Async population evaluation — ProcessPoolExecutor-based parallel training
@@ -126,7 +126,7 @@ It is NOT a foundation model trainer — it is an evolutionary lab for tiny code
 ## Fitness Formula
 
 ```
-fitness = w1 * (1 / val_loss) + w2 * (1 / perplexity) + w3 * syntax_rate
+fitness = w1 * (1 / (1 + val_loss)) + w2 * (1 / perplexity) + w3 * syntax_rate
           + w4 * completion_score
           - w5 * size_penalty - w6 * time_penalty
 ```
@@ -174,3 +174,11 @@ ExperimentConfig
 - Fitness landscape mapping reveals whether the search space has one peak or many
 - Head-to-head tournaments create dynamic fitness pressure beyond static benchmarks
 - Live server provides real-time visibility without blocking the evolution loop
+
+## Scientific validation requirements
+
+- Reported unit tests are software checks, not proof of capability growth.
+- Use deduplicated repository-level held-out data and hidden functional tasks; never select on the final test set.
+- Compare fixed architecture, random search, config-only evolution, and inherited evolution under matched training tokens and measured compute, across multiple seeds.
+- Run generated code only in an independently isolated, resource-limited runner. Do not execute it in the training process.
+- Continual learning requires replay and retention benchmarks; weight transfer alone does not establish it.

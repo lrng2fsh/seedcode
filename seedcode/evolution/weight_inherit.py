@@ -40,7 +40,10 @@ def inherit_weights(
     inherited: list[str] = []
     skipped: list[str] = []
 
+    parameter_names = {name for name, _ in child_model.named_parameters(remove_duplicate=False)}
     for key in child_state:
+        if key not in parameter_names:
+            continue  # do not count or inherit fixed attention masks
         if key in parent_state:
             if child_state[key].shape == parent_state[key].shape:
                 child_state[key] = parent_state[key].clone()

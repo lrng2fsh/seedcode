@@ -41,11 +41,14 @@ evaluation:
   max_generation_length: 64
 
 fitness:
-  val_loss_weight: 0.3
-  perplexity_weight: 0.2
+  val_loss_weight: 0.5
+  perplexity_weight: 0.0
   syntax_rate_weight: 0.2
   completion_weight: 0.1
   size_penalty_weight: 0.1
   time_penalty_weight: 0.1
   max_params: 5000000
   max_train_seconds: 3600.0
+
+weight_inherit:
+  enabled: true
