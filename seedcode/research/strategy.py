@@ -1,12 +1,13 @@
 """Research programs are bounded scoring functions, not imported Python modules."""
 from __future__ import annotations
 
+import ast
 import random
 from seedcode.evaluation.restricted_python import parse_function, run_function
 from seedcode.meta.policy import candidate_policy, digest
 
 FEATURES = ("attempts", "successes", "mean_gain_milli", "novelty",
-            "family", "episode_attempts", "episode_successes", "step")
+            "family", "episode_attempts", "episode_successes", "step", "episode_best_gain_milli")
 INITIAL = "def score(features):\n    return -features[0]\n"
 FAMILIES = ("functional", "selection", "mutation", "crossover", "retention", "shaping")
 
@@ -56,13 +57,13 @@ def catalog(active, population):
 
 def features(action, memory, local, step):
     prior = [r for r in memory if r["family"] == action["family"]]
-    recent = [r for r in local if r["family"] == action["family"]]
     gains = [r["gain"] for r in prior]
     avg = sum(gains)/len(gains) if gains else 0
     return [min(len(prior), 10000), min(sum(r["qualified"] for r in prior), 10000),
             int(max(-10000, min(10000, avg*1000))), int(not prior),
-            FAMILIES.index(action["family"]), len(recent),
-            sum(r["qualified"] for r in recent), step]
+            FAMILIES.index(action["family"]), len(local),
+            sum(r["qualified"] for r in local), step,
+            int(max(0, min(10000, max([0.] + [r["gain"] for r in local if r["qualified"]])*1000)))]
 
 
 def choose(source, actions, memory, local, rng, step):
@@ -79,8 +80,26 @@ def choose(source, actions, memory, local, rng, step):
     return max(ranked, key=lambda row: (row[0], row[1]))[2]
 
 
-def curiosity(memory, rng, previous_sources=()):
+def curiosity(memory, rng, previous_sources=(), parent_source=None):
     """Generate a new research algorithm from observed uncertainty and successes."""
+    # Mutate a parent's integer constants without executing or importing its code.
+    # Avoid mutating feature indices (subscripts); only direct arithmetic operands.
+    if parent_source and rng.random() < .5:
+        tree = ast.parse(parent_source)
+        constants = [child for node in ast.walk(tree) if isinstance(node, ast.BinOp)
+                     for child in (node.left, node.right)
+                     if isinstance(child, ast.Constant) and type(child.value) is int
+                     and 1 <= child.value <= 100]
+        if constants:
+            node = rng.choice(constants)
+            old = node.value
+            node.value = max(1, min(100, old + rng.choice([-3, -1, 1, 3])))
+            source = ast.unparse(tree) + "\n"
+            if node.value != old and source not in previous_sources:
+                compile_strategy(source)
+                return {"hypothesis": "Mutate an inherited research coefficient to test "
+                        "whether the parent strategy can discover improvements more efficiently.",
+                        "source": source}
     # The program is generated from a finite grammar; external source can also be supplied.
     counts = [sum(r["family"] == f for r in memory) for f in FAMILIES]
     successes = [sum(r["family"] == f and r["qualified"] for r in memory) for f in FAMILIES]
