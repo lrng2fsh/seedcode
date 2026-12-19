@@ -41,10 +41,14 @@ def set_seed(seed: int) -> None:
         torch.cuda.manual_seed_all(seed)
 
 
-def get_device() -> torch.device:
-    if torch.cuda.is_available():
-        return torch.device("cuda")
-    return torch.device("cpu")
+def get_device(requested: str = "auto") -> torch.device:
+    if requested == "auto":
+        return torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if requested not in ("cpu", "cuda"):
+        raise ValueError("device must be auto, cpu or cuda")
+    if requested == "cuda" and not torch.cuda.is_available():
+        raise RuntimeError("CUDA requested but unavailable; install a CUDA-enabled PyTorch build")
+    return torch.device(requested)
 
 
 class Trainer:
@@ -65,7 +69,7 @@ class Trainer:
         self.val_loader = val_loader
         self.output_dir = Path(output_dir)
         self.output_dir.mkdir(parents=True, exist_ok=True)
-        self.device = get_device()
+        self.device = get_device(train_config.device)
         self.model.to(self.device)
         self.metrics = TrainMetrics()
         self.early_stopper = EarlyStopChecker(early_stop_config) if early_stop_config else None
