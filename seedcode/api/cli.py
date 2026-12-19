@@ -29,6 +29,9 @@ def cmd_examine(args: argparse.Namespace) -> None:
     model = TinyCodeModel(data["config"])
     if config_path.is_file():
         config = ExperimentConfig.from_yaml(config_path)
+        if (args.purpose == "audit" and config.evaluation.execution_enabled
+                and args.seed == config.evaluation.exam_seed):
+            raise ValueError("Audit seed must differ from the development exam seed")
         model = inject_adapters(model, model.config, config.adapter)
     elif args.config:
         raise FileNotFoundError(config_path)

@@ -81,22 +81,17 @@ class ExperimentManager:
         device = get_device()
         evaluator = Evaluator(model, tokenizer, cfg.evaluation, device)
         snippets = self._load_snippets()
-        eval_metrics = evaluator.evaluate(val_loader, snippets)
+        parent_report = None
+        if cfg.evaluation.execution_enabled and self.parent_checkpoint:
+            report_path = Path(self.parent_checkpoint).parent.parent / "examination.json"
+            if report_path.is_file():
+                parent_report = json.loads(report_path.read_text(encoding="utf-8"))
+        eval_metrics = evaluator.evaluate(val_loader, snippets, parent_exam=parent_report)
 
-        # Development examination: independent generated cases, no candidate exec.
-        exam = None
-        if cfg.evaluation.execution_enabled:
-            from seedcode.evaluation.examination import examine, model_generator, write_report
-            parent_report = None
-            if self.parent_checkpoint:
-                report_path = Path(self.parent_checkpoint).parent.parent / "examination.json"
-                if report_path.is_file():
-                    parent_report = json.loads(report_path.read_text(encoding="utf-8"))
-            ec = cfg.evaluation
-            exam = examine(model_generator(model, tokenizer, ec.exam_max_tokens),
-                           seed=ec.exam_seed, variants=ec.exam_variants,
-                           threshold=ec.exam_threshold, max_regression=ec.exam_max_regression,
-                           parent=parent_report, protocol=f"greedy-v1:{ec.exam_max_tokens}")
+        # Persist the development examination, if enabled.
+        exam = evaluator.examination
+        if exam is not None:
+            from seedcode.evaluation.examination import write_report
             exam.update(model=cfg.name, params=model.param_count(),
                         train_steps=train_metrics.total_steps,
                         train_tokens=train_metrics.total_tokens,
@@ -104,7 +99,6 @@ class ExperimentManager:
                         checkpoint=str(self.run_dir / "checkpoints" / "final_model.pt"),
                         parent_checkpoint=self.parent_checkpoint)
             write_report(exam, self.run_dir / "examination.json")
-            eval_metrics.functional_score = exam["pass_at_1"]
 
         # Fitness
         fitness = compute_fitness(

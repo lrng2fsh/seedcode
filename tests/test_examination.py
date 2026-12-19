@@ -17,7 +17,7 @@ def oracle(prompt):
     if "otherwise" in prompt:
         k = re.search(r">= (\d+)", prompt)[1]
         return f"    return x if x >= {k} else -x\n"
-    if "sum of" in prompt:
+    if "sum of the list" in prompt:
         return "    return sum(xs)\n"
     if "length" in prompt:
         return "    return len(xs)\n"
