@@ -1,0 +1,921 @@
+[
+  {
+    "seed": 42,
+    "arm": "v3-fixed",
+    "checkpoint": "functional",
+    "suite": "audit",
+    "record": {
+      "raw": "@sumwhere;@a0;@gt;@item;@n0;@c1;",
+      "stop": "eos",
+      "body": "    _sc_total = 0\n    for _sc_item in xs:\n        if (_sc_item > 14):\n            _sc_total = _sc_total + 1\n    return _sc_total\n",
+      "status": "pass",
+      "copy_slots": {
+        "arguments": [
+          "xs"
+        ],
+        "numbers": [
+          14
+        ]
+      },
+      "resolved_ir": "sumwhere(xs, gt(item, 14), 1)",
+      "prefix_ir": "sumwhere(arg(0),gt(item,num(0)),1)",
+      "tokens": 7,
+      "prompt": "# Return the count of values greater than 14.\ndef solve(xs):\n",
+      "decode_status": "compiled",
+      "id": "algorithms-0",
+      "skill": "algorithms",
+      "passed": true,
+      "syntax_valid": true,
+      "cases_passed": 13,
+      "cases_total": 13
+    }
+  },
+  {
+    "seed": 42,
+    "arm": "v3-mixed",
+    "checkpoint": "loss",
+    "suite": "audit",
+    "record": {
+      "raw": "@sumwhere;@a0;@lt;@item;@n0;@c1;",
+      "stop": "eos",
+      "body": "    _sc_total = 0\n    for _sc_item in xs:\n        if (_sc_item < 8):\n            _sc_total = _sc_total + 1\n    return _sc_total\n",
+      "status": "pass",
+      "copy_slots": {
+        "arguments": [
+          "xs"
+        ],
+        "numbers": [
+          8
+        ]
+      },
+      "resolved_ir": "sumwhere(xs, lt(item, 8), 1)",
+      "prefix_ir": "sumwhere(arg(0),lt(item,num(0)),1)",
+      "tokens": 7,
+      "prompt": "# Return the count of values less than 8.\ndef solve(xs):\n",
+      "decode_status": "compiled",
+      "id": "algorithms-1",
+      "skill": "algorithms",
+      "passed": true,
+      "syntax_valid": true,
+      "cases_passed": 13,
+      "cases_total": 13
+    }
+  },
+  {
+    "seed": 42,
+    "arm": "v3-mixed",
+    "checkpoint": "functional",
+    "suite": "audit",
+    "record": {
+      "raw": "@sumwhere;@a0;@gt;@item;@n0;@c1;",
+      "stop": "eos",
+      "body": "    _sc_total = 0\n    for _sc_item in xs:\n        if (_sc_item > 14):\n            _sc_total = _sc_total + 1\n    return _sc_total\n",
+      "status": "pass",
+      "copy_slots": {
+        "arguments": [
+          "xs"
+        ],
+        "numbers": [
+          14
+        ]
+      },
+      "resolved_ir": "sumwhere(xs, gt(item, 14), 1)",
+      "prefix_ir": "sumwhere(arg(0),gt(item,num(0)),1)",
+      "tokens": 7,
+      "prompt": "# Return the count of values greater than 14.\ndef solve(xs):\n",
+      "decode_status": "compiled",
+      "id": "algorithms-0",
+      "skill": "algorithms",
+      "passed": true,
+      "syntax_valid": true,
+      "cases_passed": 13,
+      "cases_total": 13
+    }
+  },
+  {
+    "seed": 42,
+    "arm": "plan",
+    "checkpoint": "loss",
+    "suite": "audit",
+    "record": {
+      "raw": "@tree;@sumwhere;@a0;@lt;@item;@n0;@c1;",
+      "stop": "eos",
+      "body": "    _sc_total = 0\n    for _sc_item in xs:\n        if (_sc_item < 8):\n            _sc_total = _sc_total + 1\n    return _sc_total\n",
+      "status": "pass",
+      "copy_slots": {
+        "arguments": [
+          "xs"
+        ],
+        "numbers": [
+          8
+        ]
+      },
+      "resolved_ir": "sumwhere(xs, lt(item, 8), 1)",
+      "prefix_ir": "sumwhere(arg(0),lt(item,num(0)),1)",
+      "mode": "tree",
+      "trace": [],
+      "tokens": 8,
+      "prompt": "# Return the count of values less than 8.\ndef solve(xs):\n",
+      "decode_status": "compiled",
+      "id": "algorithms-1",
+      "skill": "algorithms",
+      "passed": true,
+      "syntax_valid": true,
+      "cases_passed": 13,
+      "cases_total": 13
+    }
+  },
+  {
+    "seed": 42,
+    "arm": "plan-feedback",
+    "checkpoint": "functional",
+    "suite": "audit",
+    "record": {
+      "raw": "@plan;@a0;@n0;@ge;@a0;@a0;@neg;@choose;",
+      "stop": "eos",
+      "body": "    return (x if (x >= 14) else (-x))\n",
+      "status": "pass",
+      "copy_slots": {
+        "arguments": [
+          "x"
+        ],
+        "numbers": [
+          14
+        ]
+      },
+      "resolved_ir": "choose(ge(x, 14), x, neg(x))",
+      "mode": "plan",
+      "trace": [
+        {
+          "skill": "ge",
+          "expression": "ge(arg(0),num(0))"
+        },
+        {
+          "skill": "neg",
+          "expression": "neg(arg(0))"
+        },
+        {
+          "skill": "choose",
+          "expression": "choose(ge(arg(0),num(0)),arg(0),neg(arg(0)))"
+        }
+      ],
+      "plan_ir": "choose(ge(arg(0),num(0)),arg(0),neg(arg(0)))",
+      "tokens": 9,
+      "prompt": "# Return x if x >= 14, otherwise -x.\ndef solve(x):\n",
+      "decode_status": "compiled",
+      "id": "conditionals-0",
+      "skill": "conditionals",
+      "passed": true,
+      "syntax_valid": true,
+      "cases_passed": 13,
+      "cases_total": 13
+    }
+  },
+  {
+    "seed": 42,
+    "arm": "plan-feedback",
+    "checkpoint": "functional",
+    "suite": "audit",
+    "record": {
+      "raw": "@plan;@a0;@n0;@mul;@a1;@add;",
+      "stop": "eos",
+      "body": "    return ((a * 8) + b)\n",
+      "status": "pass",
+      "copy_slots": {
+        "arguments": [
+          "a",
+          "b"
+        ],
+        "numbers": [
+          8
+        ]
+      },
+      "resolved_ir": "add(mul(a, 8), b)",
+      "mode": "plan",
+      "trace": [
+        {
+          "skill": "mul",
+          "expression": "mul(arg(0),num(0))"
+        },
+        {
+          "skill": "add",
+          "expression": "add(mul(arg(0),num(0)),arg(1))"
+        }
+      ],
+      "plan_ir": "add(mul(arg(0),num(0)),arg(1))",
+      "tokens": 7,
+      "prompt": "# Return a * 8 + b.\ndef solve(a, b):\n",
+      "decode_status": "compiled",
+      "id": "arithmetic-1",
+      "skill": "arithmetic",
+      "passed": true,
+      "syntax_valid": true,
+      "cases_passed": 15,
+      "cases_total": 15
+    }
+  },
+  {
+    "seed": 42,
+    "arm": "plan-feedback",
+    "checkpoint": "functional",
+    "suite": "audit",
+    "record": {
+      "raw": "@plan;@a0;@n0;@ge;@a0;@a0;@neg;@choose;",
+      "stop": "eos",
+      "body": "    return (x if (x >= 14) else (-x))\n",
+      "status": "pass",
+      "copy_slots": {
+        "arguments": [
+          "x"
+        ],
+        "numbers": [
+          14
+        ]
+      },
+      "resolved_ir": "choose(ge(x, 14), x, neg(x))",
+      "mode": "plan",
+      "trace": [
+        {
+          "skill": "ge",
+          "expression": "ge(arg(0),num(0))"
+        },
+        {
+          "skill": "neg",
+          "expression": "neg(arg(0))"
+        },
+        {
+          "skill": "choose",
+          "expression": "choose(ge(arg(0),num(0)),arg(0),neg(arg(0)))"
+        }
+      ],
+      "plan_ir": "choose(ge(arg(0),num(0)),arg(0),neg(arg(0)))",
+      "tokens": 9,
+      "prompt": "# Return x if x >= 14, otherwise -x.\ndef solve(x):\n",
+      "decode_status": "compiled",
+      "id": "conditionals-2",
+      "skill": "conditionals",
+      "passed": true,
+      "syntax_valid": true,
+      "cases_passed": 13,
+      "cases_total": 13
+    }
+  },
+  {
+    "seed": 42,
+    "arm": "plan-feedback",
+    "checkpoint": "functional",
+    "suite": "audit",
+    "record": {
+      "raw": "@plan;@a0;@n0;@mul;@a1;@add;",
+      "stop": "eos",
+      "body": "    return ((a * 7) + b)\n",
+      "status": "pass",
+      "copy_slots": {
+        "arguments": [
+          "a",
+          "b"
+        ],
+        "numbers": [
+          7
+        ]
+      },
+      "resolved_ir": "add(mul(a, 7), b)",
+      "mode": "plan",
+      "trace": [
+        {
+          "skill": "mul",
+          "expression": "mul(arg(0),num(0))"
+        },
+        {
+          "skill": "add",
+          "expression": "add(mul(arg(0),num(0)),arg(1))"
+        }
+      ],
+      "plan_ir": "add(mul(arg(0),num(0)),arg(1))",
+      "tokens": 7,
+      "prompt": "# Return a * 7 + b.\ndef solve(a, b):\n",
+      "decode_status": "compiled",
+      "id": "arithmetic-3",
+      "skill": "arithmetic",
+      "passed": true,
+      "syntax_valid": true,
+      "cases_passed": 15,
+      "cases_total": 15
+    }
+  },
+  {
+    "seed": 43,
+    "arm": "v3-fixed",
+    "checkpoint": "loss",
+    "suite": "audit",
+    "record": {
+      "raw": "@sumwhere;@a0;@gt;@item;@n0;@c1;",
+      "stop": "eos",
+      "body": "    _sc_total = 0\n    for _sc_item in xs:\n        if (_sc_item > 14):\n            _sc_total = _sc_total + 1\n    return _sc_total\n",
+      "status": "pass",
+      "copy_slots": {
+        "arguments": [
+          "xs"
+        ],
+        "numbers": [
+          14
+        ]
+      },
+      "resolved_ir": "sumwhere(xs, gt(item, 14), 1)",
+      "prefix_ir": "sumwhere(arg(0),gt(item,num(0)),1)",
+      "tokens": 7,
+      "prompt": "# Return the count of values greater than 14.\ndef solve(xs):\n",
+      "decode_status": "compiled",
+      "id": "algorithms-0",
+      "skill": "algorithms",
+      "passed": true,
+      "syntax_valid": true,
+      "cases_passed": 13,
+      "cases_total": 13
+    }
+  },
+  {
+    "seed": 43,
+    "arm": "v3-fixed",
+    "checkpoint": "loss",
+    "suite": "audit",
+    "record": {
+      "raw": "@add;@mul;@a0;@n0;@a1;",
+      "stop": "eos",
+      "body": "    return ((a * 8) + b)\n",
+      "status": "pass",
+      "copy_slots": {
+        "arguments": [
+          "a",
+          "b"
+        ],
+        "numbers": [
+          8
+        ]
+      },
+      "resolved_ir": "add(mul(a, 8), b)",
+      "prefix_ir": "add(mul(arg(0),num(0)),arg(1))",
+      "tokens": 6,
+      "prompt": "# Return a * 8 + b.\ndef solve(a, b):\n",
+      "decode_status": "compiled",
+      "id": "arithmetic-1",
+      "skill": "arithmetic",
+      "passed": true,
+      "syntax_valid": true,
+      "cases_passed": 15,
+      "cases_total": 15
+    }
+  },
+  {
+    "seed": 43,
+    "arm": "v3-fixed",
+    "checkpoint": "loss",
+    "suite": "audit",
+    "record": {
+      "raw": "@add;@mul;@a0;@n0;@a1;",
+      "stop": "eos",
+      "body": "    return ((a * 7) + b)\n",
+      "status": "pass",
+      "copy_slots": {
+        "arguments": [
+          "a",
+          "b"
+        ],
+        "numbers": [
+          7
+        ]
+      },
+      "resolved_ir": "add(mul(a, 7), b)",
+      "prefix_ir": "add(mul(arg(0),num(0)),arg(1))",
+      "tokens": 6,
+      "prompt": "# Return a * 7 + b.\ndef solve(a, b):\n",
+      "decode_status": "compiled",
+      "id": "arithmetic-3",
+      "skill": "arithmetic",
+      "passed": true,
+      "syntax_valid": true,
+      "cases_passed": 15,
+      "cases_total": 15
+    }
+  },
+  {
+    "seed": 43,
+    "arm": "v3-fixed",
+    "checkpoint": "functional",
+    "suite": "audit",
+    "record": {
+      "raw": "@sumwhere;@a0;@gt;@item;@n0;@c1;",
+      "stop": "eos",
+      "body": "    _sc_total = 0\n    for _sc_item in xs:\n        if (_sc_item > 14):\n            _sc_total = _sc_total + 1\n    return _sc_total\n",
+      "status": "pass",
+      "copy_slots": {
+        "arguments": [
+          "xs"
+        ],
+        "numbers": [
+          14
+        ]
+      },
+      "resolved_ir": "sumwhere(xs, gt(item, 14), 1)",
+      "prefix_ir": "sumwhere(arg(0),gt(item,num(0)),1)",
+      "tokens": 7,
+      "prompt": "# Return the count of values greater than 14.\ndef solve(xs):\n",
+      "decode_status": "compiled",
+      "id": "algorithms-0",
+      "skill": "algorithms",
+      "passed": true,
+      "syntax_valid": true,
+      "cases_passed": 13,
+      "cases_total": 13
+    }
+  },
+  {
+    "seed": 43,
+    "arm": "v3-fixed",
+    "checkpoint": "functional",
+    "suite": "audit",
+    "record": {
+      "raw": "@add;@mul;@a0;@n0;@a1;",
+      "stop": "eos",
+      "body": "    return ((a * 8) + b)\n",
+      "status": "pass",
+      "copy_slots": {
+        "arguments": [
+          "a",
+          "b"
+        ],
+        "numbers": [
+          8
+        ]
+      },
+      "resolved_ir": "add(mul(a, 8), b)",
+      "prefix_ir": "add(mul(arg(0),num(0)),arg(1))",
+      "tokens": 6,
+      "prompt": "# Return a * 8 + b.\ndef solve(a, b):\n",
+      "decode_status": "compiled",
+      "id": "arithmetic-1",
+      "skill": "arithmetic",
+      "passed": true,
+      "syntax_valid": true,
+      "cases_passed": 15,
+      "cases_total": 15
+    }
+  },
+  {
+    "seed": 43,
+    "arm": "v3-fixed",
+    "checkpoint": "functional",
+    "suite": "audit",
+    "record": {
+      "raw": "@add;@mul;@a0;@n0;@a1;",
+      "stop": "eos",
+      "body": "    return ((a * 7) + b)\n",
+      "status": "pass",
+      "copy_slots": {
+        "arguments": [
+          "a",
+          "b"
+        ],
+        "numbers": [
+          7
+        ]
+      },
+      "resolved_ir": "add(mul(a, 7), b)",
+      "prefix_ir": "add(mul(arg(0),num(0)),arg(1))",
+      "tokens": 6,
+      "prompt": "# Return a * 7 + b.\ndef solve(a, b):\n",
+      "decode_status": "compiled",
+      "id": "arithmetic-3",
+      "skill": "arithmetic",
+      "passed": true,
+      "syntax_valid": true,
+      "cases_passed": 15,
+      "cases_total": 15
+    }
+  },
+  {
+    "seed": 44,
+    "arm": "v3-fixed",
+    "checkpoint": "loss",
+    "suite": "audit",
+    "record": {
+      "raw": "@sumwhere;@a0;@lt;@item;@n0;@c1;",
+      "stop": "eos",
+      "body": "    _sc_total = 0\n    for _sc_item in xs:\n        if (_sc_item < 8):\n            _sc_total = _sc_total + 1\n    return _sc_total\n",
+      "status": "pass",
+      "copy_slots": {
+        "arguments": [
+          "xs"
+        ],
+        "numbers": [
+          8
+        ]
+      },
+      "resolved_ir": "sumwhere(xs, lt(item, 8), 1)",
+      "prefix_ir": "sumwhere(arg(0),lt(item,num(0)),1)",
+      "tokens": 7,
+      "prompt": "# Return the count of values less than 8.\ndef solve(xs):\n",
+      "decode_status": "compiled",
+      "id": "algorithms-1",
+      "skill": "algorithms",
+      "passed": true,
+      "syntax_valid": true,
+      "cases_passed": 13,
+      "cases_total": 13
+    }
+  },
+  {
+    "seed": 44,
+    "arm": "v3-fixed",
+    "checkpoint": "functional",
+    "suite": "audit",
+    "record": {
+      "raw": "@add;@mul;@a0;@n0;@a1;",
+      "stop": "eos",
+      "body": "    return ((a * 14) + b)\n",
+      "status": "pass",
+      "copy_slots": {
+        "arguments": [
+          "a",
+          "b"
+        ],
+        "numbers": [
+          14
+        ]
+      },
+      "resolved_ir": "add(mul(a, 14), b)",
+      "prefix_ir": "add(mul(arg(0),num(0)),arg(1))",
+      "tokens": 6,
+      "prompt": "# Return a * 14 + b.\ndef solve(a, b):\n",
+      "decode_status": "compiled",
+      "id": "arithmetic-0",
+      "skill": "arithmetic",
+      "passed": true,
+      "syntax_valid": true,
+      "cases_passed": 15,
+      "cases_total": 15
+    }
+  },
+  {
+    "seed": 44,
+    "arm": "v3-fixed",
+    "checkpoint": "functional",
+    "suite": "audit",
+    "record": {
+      "raw": "@add;@mul;@a0;@n0;@a1;",
+      "stop": "eos",
+      "body": "    return ((a * 14) + b)\n",
+      "status": "pass",
+      "copy_slots": {
+        "arguments": [
+          "a",
+          "b"
+        ],
+        "numbers": [
+          14
+        ]
+      },
+      "resolved_ir": "add(mul(a, 14), b)",
+      "prefix_ir": "add(mul(arg(0),num(0)),arg(1))",
+      "tokens": 6,
+      "prompt": "# Return a * 14 + b.\ndef solve(a, b):\n",
+      "decode_status": "compiled",
+      "id": "arithmetic-2",
+      "skill": "arithmetic",
+      "passed": true,
+      "syntax_valid": true,
+      "cases_passed": 15,
+      "cases_total": 15
+    }
+  },
+  {
+    "seed": 44,
+    "arm": "v3-mixed",
+    "checkpoint": "loss",
+    "suite": "audit",
+    "record": {
+      "raw": "@add;@mul;@a0;@n0;@a1;",
+      "stop": "eos",
+      "body": "    return ((a * 8) + b)\n",
+      "status": "pass",
+      "copy_slots": {
+        "arguments": [
+          "a",
+          "b"
+        ],
+        "numbers": [
+          8
+        ]
+      },
+      "resolved_ir": "add(mul(a, 8), b)",
+      "prefix_ir": "add(mul(arg(0),num(0)),arg(1))",
+      "tokens": 6,
+      "prompt": "# Return a * 8 + b.\ndef solve(a, b):\n",
+      "decode_status": "compiled",
+      "id": "arithmetic-1",
+      "skill": "arithmetic",
+      "passed": true,
+      "syntax_valid": true,
+      "cases_passed": 15,
+      "cases_total": 15
+    }
+  },
+  {
+    "seed": 44,
+    "arm": "v3-mixed",
+    "checkpoint": "loss",
+    "suite": "audit",
+    "record": {
+      "raw": "@sumwhere;@a0;@lt;@item;@n0;@c1;",
+      "stop": "eos",
+      "body": "    _sc_total = 0\n    for _sc_item in xs:\n        if (_sc_item < 8):\n            _sc_total = _sc_total + 1\n    return _sc_total\n",
+      "status": "pass",
+      "copy_slots": {
+        "arguments": [
+          "xs"
+        ],
+        "numbers": [
+          8
+        ]
+      },
+      "resolved_ir": "sumwhere(xs, lt(item, 8), 1)",
+      "prefix_ir": "sumwhere(arg(0),lt(item,num(0)),1)",
+      "tokens": 7,
+      "prompt": "# Return the count of values less than 8.\ndef solve(xs):\n",
+      "decode_status": "compiled",
+      "id": "algorithms-1",
+      "skill": "algorithms",
+      "passed": true,
+      "syntax_valid": true,
+      "cases_passed": 13,
+      "cases_total": 13
+    }
+  },
+  {
+    "seed": 44,
+    "arm": "v3-mixed",
+    "checkpoint": "loss",
+    "suite": "audit",
+    "record": {
+      "raw": "@add;@mul;@a0;@n0;@a1;",
+      "stop": "eos",
+      "body": "    return ((a * 7) + b)\n",
+      "status": "pass",
+      "copy_slots": {
+        "arguments": [
+          "a",
+          "b"
+        ],
+        "numbers": [
+          7
+        ]
+      },
+      "resolved_ir": "add(mul(a, 7), b)",
+      "prefix_ir": "add(mul(arg(0),num(0)),arg(1))",
+      "tokens": 6,
+      "prompt": "# Return a * 7 + b.\ndef solve(a, b):\n",
+      "decode_status": "compiled",
+      "id": "arithmetic-3",
+      "skill": "arithmetic",
+      "passed": true,
+      "syntax_valid": true,
+      "cases_passed": 15,
+      "cases_total": 15
+    }
+  },
+  {
+    "seed": 44,
+    "arm": "v3-mixed",
+    "checkpoint": "functional",
+    "suite": "audit",
+    "record": {
+      "raw": "@add;@mul;@a0;@n0;@a1;",
+      "stop": "eos",
+      "body": "    return ((a * 8) + b)\n",
+      "status": "pass",
+      "copy_slots": {
+        "arguments": [
+          "a",
+          "b"
+        ],
+        "numbers": [
+          8
+        ]
+      },
+      "resolved_ir": "add(mul(a, 8), b)",
+      "prefix_ir": "add(mul(arg(0),num(0)),arg(1))",
+      "tokens": 6,
+      "prompt": "# Return a * 8 + b.\ndef solve(a, b):\n",
+      "decode_status": "compiled",
+      "id": "arithmetic-1",
+      "skill": "arithmetic",
+      "passed": true,
+      "syntax_valid": true,
+      "cases_passed": 15,
+      "cases_total": 15
+    }
+  },
+  {
+    "seed": 44,
+    "arm": "v3-mixed",
+    "checkpoint": "functional",
+    "suite": "audit",
+    "record": {
+      "raw": "@sumwhere;@a0;@lt;@item;@n0;@c1;",
+      "stop": "eos",
+      "body": "    _sc_total = 0\n    for _sc_item in xs:\n        if (_sc_item < 8):\n            _sc_total = _sc_total + 1\n    return _sc_total\n",
+      "status": "pass",
+      "copy_slots": {
+        "arguments": [
+          "xs"
+        ],
+        "numbers": [
+          8
+        ]
+      },
+      "resolved_ir": "sumwhere(xs, lt(item, 8), 1)",
+      "prefix_ir": "sumwhere(arg(0),lt(item,num(0)),1)",
+      "tokens": 7,
+      "prompt": "# Return the count of values less than 8.\ndef solve(xs):\n",
+      "decode_status": "compiled",
+      "id": "algorithms-1",
+      "skill": "algorithms",
+      "passed": true,
+      "syntax_valid": true,
+      "cases_passed": 13,
+      "cases_total": 13
+    }
+  },
+  {
+    "seed": 44,
+    "arm": "v3-mixed",
+    "checkpoint": "functional",
+    "suite": "audit",
+    "record": {
+      "raw": "@add;@mul;@a0;@n0;@a1;",
+      "stop": "eos",
+      "body": "    return ((a * 7) + b)\n",
+      "status": "pass",
+      "copy_slots": {
+        "arguments": [
+          "a",
+          "b"
+        ],
+        "numbers": [
+          7
+        ]
+      },
+      "resolved_ir": "add(mul(a, 7), b)",
+      "prefix_ir": "add(mul(arg(0),num(0)),arg(1))",
+      "tokens": 6,
+      "prompt": "# Return a * 7 + b.\ndef solve(a, b):\n",
+      "decode_status": "compiled",
+      "id": "arithmetic-3",
+      "skill": "arithmetic",
+      "passed": true,
+      "syntax_valid": true,
+      "cases_passed": 15,
+      "cases_total": 15
+    }
+  },
+  {
+    "seed": 44,
+    "arm": "plan-feedback",
+    "checkpoint": "functional",
+    "suite": "composition",
+    "record": {
+      "raw": "@plan;@a0;@n0;@add;@n1;@mul;",
+      "stop": "eos",
+      "body": "    return ((x + 175) * 142)\n",
+      "status": "pass",
+      "copy_slots": {
+        "arguments": [
+          "x"
+        ],
+        "numbers": [
+          175,
+          142
+        ]
+      },
+      "resolved_ir": "mul(add(x, 175), 142)",
+      "mode": "plan",
+      "trace": [
+        {
+          "skill": "add",
+          "expression": "add(arg(0),num(0))"
+        },
+        {
+          "skill": "mul",
+          "expression": "mul(add(arg(0),num(0)),num(1))"
+        }
+      ],
+      "plan_ir": "mul(add(arg(0),num(0)),num(1))",
+      "tokens": 7,
+      "prompt": "# Return the product of (the sum of x and 175) and 142.\ndef solve(x):\n",
+      "decode_status": "compiled",
+      "id": "audit-1",
+      "skill": "composition",
+      "passed": true,
+      "syntax_valid": true,
+      "cases_passed": 12,
+      "cases_total": 12
+    },
+    "pair": [
+      "mul",
+      "add"
+    ]
+  },
+  {
+    "seed": 44,
+    "arm": "plan-feedback",
+    "checkpoint": "functional",
+    "suite": "composition",
+    "record": {
+      "raw": "@plan;@a0;@n0;@add;@n1;@mul;",
+      "stop": "eos",
+      "body": "    return ((x + 187) * 181)\n",
+      "status": "pass",
+      "copy_slots": {
+        "arguments": [
+          "x"
+        ],
+        "numbers": [
+          187,
+          181
+        ]
+      },
+      "resolved_ir": "mul(add(x, 187), 181)",
+      "mode": "plan",
+      "trace": [
+        {
+          "skill": "add",
+          "expression": "add(arg(0),num(0))"
+        },
+        {
+          "skill": "mul",
+          "expression": "mul(add(arg(0),num(0)),num(1))"
+        }
+      ],
+      "plan_ir": "mul(add(arg(0),num(0)),num(1))",
+      "tokens": 7,
+      "prompt": "# Return the product of (the sum of x and 187) and 181.\ndef solve(x):\n",
+      "decode_status": "compiled",
+      "id": "audit-13",
+      "skill": "composition",
+      "passed": true,
+      "syntax_valid": true,
+      "cases_passed": 12,
+      "cases_total": 12
+    },
+    "pair": [
+      "mul",
+      "add"
+    ]
+  },
+  {
+    "seed": 44,
+    "arm": "plan-feedback",
+    "checkpoint": "functional",
+    "suite": "composition",
+    "record": {
+      "raw": "@plan;@a0;@neg;@n0;@add;",
+      "stop": "eos",
+      "body": "    return ((-amount) + 132)\n",
+      "status": "pass",
+      "copy_slots": {
+        "arguments": [
+          "amount"
+        ],
+        "numbers": [
+          132
+        ]
+      },
+      "resolved_ir": "add(neg(amount), 132)",
+      "mode": "plan",
+      "trace": [
+        {
+          "skill": "neg",
+          "expression": "neg(arg(0))"
+        },
+        {
+          "skill": "add",
+          "expression": "add(neg(arg(0)),num(0))"
+        }
+      ],
+      "plan_ir": "add(neg(arg(0)),num(0))",
+      "tokens": 6,
+      "prompt": "# Return the sum of (the negative of amount) and 132.\ndef solve(amount):\n",
+      "decode_status": "compiled",
+      "id": "audit-20",
+      "skill": "composition",
+      "passed": true,
+      "syntax_valid": true,
+      "cases_passed": 12,
+      "cases_total": 12
+    },
+    "pair": [
+      "add",
+      "neg"
+    ]
+  }
+]

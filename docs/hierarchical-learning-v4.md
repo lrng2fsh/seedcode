@@ -41,3 +41,18 @@ python -m seedcode.api.cli hierarchy --output outputs/v4-gpu --steps 400 --seeds
 
 Use a fresh output folder; upload hierarchy.json for analysis. Per-arm task-level audit, composition, deep reports, weights and training-only skill memory remain in the output directory. `--audit-seed` is for replay, not tuning. `--require-qualified` exits 2 if no arm qualifies after writing evidence.
 
+
+## Local CPU evidence (2026-12-19)
+
+[Full aggregate report](evidence/hierarchical-v4/local-cpu.json) and [successful generations](evidence/hierarchical-v4/successes.json). Three paired seeds 42–44, CPU PyTorch 2.16.0+cpu, 123,456 parameters per model, 400 updates, hidden 64, two layers/heads, context 160, batch 8, generation cap 64. Post-freeze audit seed 1655390178. Primary functional-best results:
+
+| Arm | Original audit | Withheld depth-two | Withheld depth-three |
+|---|---:|---:|---:|
+| V3 fixed-style | 6/48 | 0/72 | 0/72 |
+| V3 mixed-style | 4/48 | 0/72 | 0/72 |
+| Plan | 0/48 | 0/72 | 0/72 |
+| Plan + trace feedback | 4/48 | 3/72 | 0/72 |
+
+All initial models solved zero tasks on all three suites. Loss-best results on original audit: 4/48, 4/48, 1/48, 0/48 respectively; all loss-best checkpoints solved zero depth-two/depth-three tasks. All three successful held-out compositions were from seed 44's functional-best plan-feedback model (3/24), covering two reserved ordered pairs. E.g. for the product of the sum of x and 175 and 142, it predicted the action sequence argument 0, number 0, add, number 1, multiply, yielding `(x + 175) * 142` and passing 12/12 cases. The other two successes used the same multiply-add pair with new numbers and the add-negate pair with a renamed variable. This is a narrow held-out transfer signal, not robust generalization: two seeds solved none, no depth-three task was solved, and primary original-audit performance did not improve over matched V3-fixed. No candidate qualified or was promoted. The observed cross-arm difference is exploratory, not statistically established. Do not tune against these audited prompts; repeat on fresh seeds and tasks.
+
+Local regression suite: 175 passed (one third-party pytest deprecation warning). GPU validation pending. The V4 registry and observations are fixed primitives plus scientific evidence, not an autonomous learned skill retrieval or discovery system.
