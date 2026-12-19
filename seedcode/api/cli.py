@@ -59,6 +59,11 @@ def cmd_exam_report(args: argparse.Namespace) -> None:
         print(json.dumps(rows, indent=2))
 
 
+def cmd_meta_init(args):
+    from seedcode.meta.controller import initialize
+    print(json.dumps(initialize(ExperimentConfig.from_yaml(args.config), args.workspace), indent=2))
+
+
 def cmd_meta_run(args):
     from seedcode.meta.controller import run_meta
     cfg = ExperimentConfig.from_yaml(args.config)
@@ -303,6 +308,9 @@ def main() -> None:
     p_exam_report.add_argument("--html", help="Export standalone examination dashboard")
 
     # outer-loop evolution
+    p_mi = sub.add_parser("meta-init", help="Initialize a policy workspace without training")
+    p_mi.add_argument("--config", required=True)
+    p_mi.add_argument("--workspace", required=True)
     p_meta = sub.add_parser("meta-run", help="Test and retain improved learning policies")
     p_meta.add_argument("--config", required=True)
     p_meta.add_argument("--workspace", required=True)
@@ -373,6 +381,7 @@ def main() -> None:
         "examine": cmd_examine,
         "exam-report": cmd_exam_report,
         "evolve": cmd_evolve,
+        "meta-init": cmd_meta_init,
         "meta-run": cmd_meta_run,
         "meta-status": cmd_meta_status,
         "meta-rollback": cmd_meta_rollback,

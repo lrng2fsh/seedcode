@@ -84,6 +84,14 @@ def init_workspace(root, cfg):
     write_report(expected, manifest)
 
 
+def initialize(cfg, root):
+    root = Path(root).resolve()
+    validate_budget(cfg, 3, [1, 2, 3])
+    with lock(root):
+        init_workspace(root, cfg)
+        return status(root)
+
+
 def status(root):
     root = Path(root)
     active = read_json(root / "active.json")

@@ -16,8 +16,9 @@ The sample run trains 72 candidates (2 arms × 3 seeds × 3 generations × 4
 individuals), plus checkpoint examinations. This can take time; there is no
 hard wall-clock timeout. Start with one round. No GPU is required.
 
-To use your own model or meta-agent:
+To use your own model or meta-agent (initialize without training if needed):
 
+    seedcode meta-init --config configs/meta.yaml --workspace outputs/meta
     seedcode meta-status --workspace outputs/meta --context > meta-context.json
 
 Give that context to your model and ask it to return a single JSON proposal
