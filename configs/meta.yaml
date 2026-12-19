@@ -1,0 +1,69 @@
+name: meta_experiment
+output_dir: outputs
+
+model:
+  vocab_size: 256
+  context_length: 128
+  hidden_size: 32
+  num_layers: 2
+  num_heads: 2
+  dropout: 0.1
+  activation: gelu
+
+data:
+  dataset_path: data/sample
+  tokenizer_type: ascii
+  max_seq_length: 128
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+
+training:
+  optimizer: adamw
+  learning_rate: 0.001
+  weight_decay: 0.01
+  batch_size: 16
+  epochs: 2
+  max_steps: 30
+  gradient_accumulation_steps: 1
+  warmup_steps: 2
+  scheduler: cosine
+  mixed_precision: false
+  seed: 42
+  checkpoint_every: 100
+  log_every: 20
+
+evaluation:
+  eval_batch_size: 32
+  syntax_check_enabled: true
+  execution_enabled: true
+  exam_seed: 1001
+  exam_variants: 4
+  exam_max_tokens: 64
+  exam_threshold: 0.75
+  exam_max_regression: 0.1
+  completion_samples: 4
+  max_generation_length: 64
+
+fitness:
+  val_loss_weight: 0.5
+  perplexity_weight: 0.0
+  syntax_rate_weight: 0.2
+  completion_weight: 0.1
+  functional_weight: 0.0
+  size_penalty_weight: 0.1
+  time_penalty_weight: 0.1
+  max_params: 5000000
+  max_train_seconds: 3600.0
+
+weight_inherit:
+  enabled: true
+
+evolution:
+  population_size: 4
+  num_generations: 3
+  elitism_count: 1
+  tournament_size: 2
+  hidden_size_range: [16, 64]
+  num_layers_range: [1, 3]
+  batch_size_options: [8, 16]
