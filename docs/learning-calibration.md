@@ -37,3 +37,22 @@ Do not start additional RSI experiments until a baseline meets the gate and a se
 
 ## Next decision
 If training loss drops but audit pass@1 remains zero, inspect generated code and held-out transfer failures; consider richer paraphrase diversity and a separately reviewed fresh task suite. Do not lower the gate after seeing results. If an arm passes, replicate with new audit seeds and untouched task families, then design a separately reviewed integration into meta-evolution with matched baselines.
+
+## Local execution evidence (2026-12-19)
+
+The previous [second research run](https://github.com/lrng2fsh/seedcode/actions/runs/50514529964) completed successfully as a process, but all four strategies recorded zero qualified discoveries and zero efficiency; challenger rejected after 554.526 seconds of research time. The calibration experiment therefore retains the existing research guardrails.
+
+Executed on CPU, PyTorch 2.16.0+cpu, single-thread environment, seeds 42–44; CUDA hardware was not available. All 123 regression tests passed (one dependency deprecation warning).
+
+| Steps/arm/seed | Context / generation cap | Arm | Mean initial validation loss | Mean final validation loss | Mean audit syntax | Mean audit pass@1 |
+|---|---|---|---:|---:|---:|---:|
+| 180 | 96 / 64 | Uniform | 4.533 | 1.569 | 8.3% | 0% |
+| 180 | 96 / 64 | Progressive | 4.533 | 1.658 | 20.8% | 0% |
+| 500 | 128 / 128 | Uniform | 4.542 | 1.700 | 2.1% | 0% |
+| 500 | 128 / 128 | Progressive | 4.542 | 1.687 | 12.5% | 0% |
+
+Each arm used 112,576 parameters and 138,240 input positions per seed at 180 steps; 114,624 parameters and 512,000 positions per seed at 500 steps. Target-token counts differed because the curriculum prioritizes short examples. Both configurations ended with zero solved tasks (16 per seed/arm; 96 audited task outcomes per configuration). The 180-step configuration was replayed with the same audit seed after adding development diagnostics and provenance; it reproduced the loss and audit scores and returned exit status 2 via `--require-qualified`. It is a reproducibility check, not independent evidence. The 500-step exploratory run uses a different context, generation cap, and audit seed, so cross-configuration differences cannot be attributed solely to step count.
+
+Raw aggregate reports (including per-seed loss curves, costs and gate reasons): [180-step initial](evidence/calibration-180-initial.json), [500-step initial](evidence/calibration-500-initial.json), [180-step replay](evidence/calibration-180-replay.json). The initial two runs preceded only the addition of development generation diagnostics and extra provenance fields; the training and audit procedures were unchanged. [Held-out development generation samples](evidence/calibration-development-samples.json) from the replay are included for diagnosis. All six replay models had zero exact body matches on the bounded validation generation samples.
+
+**Decision: not qualified.** The loss reduction shows the supervised objective is being fitted, not robust code generation. Lower training losses did not translate into functional competence. No evidence supports curriculum superiority in functional skill, learning-policy improvement, or RSI. Do not increase research-loop compute yet.
