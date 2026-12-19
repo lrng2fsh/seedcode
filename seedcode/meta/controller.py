@@ -12,7 +12,7 @@ from seedcode.core.config import ExperimentConfig
 from seedcode.datasets.code_dataset import split_documents
 from seedcode.evaluation.examination import write_report
 from seedcode.meta.policy import (apply_policy, candidate_policy, digest, heuristic_proposal,
-                                  policy_from_config, validate_policy, TRAITS, WEIGHTS, OPERATORS)
+                                  policy_from_config, validate_policy, TRAITS, FITNESS_FIELDS, SCORE_TERMS, OPERATORS)
 from seedcode.meta.experiment import validate_budget, initial_genomes, run_arm, decide
 
 
@@ -110,7 +110,7 @@ def proposal_context(root):
             "instructions": "Propose one bounded JSON policy change to improve future functional "
                             "progress per training compute proxy. Do not modify the exam, data, "
                             "resource limits, promotion criteria, or filesystem. Return JSON only.",
-            "allowed_evolution_fields": OPERATORS, "allowed_fitness_fields": WEIGHTS,
+            "allowed_evolution_fields": OPERATORS, "allowed_fitness_fields": FITNESS_FIELDS, "fitness_score_terms": SCORE_TERMS,
             "mutation_traits": TRAITS,
             "example": {"kind": "policy", "hypothesis": "Favor functional correctness",
                         "changes": {"fitness": {"functional_weight": .3}}}}

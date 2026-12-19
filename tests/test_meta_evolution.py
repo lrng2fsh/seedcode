@@ -182,3 +182,23 @@ def test_real_paired_trial(tmp_path):
     assert a["points"][0]["passed_tasks"] == b["points"][0]["passed_tasks"]
     assert a["points"][-1]["work"] > a["points"][0]["work"]
     assert (tmp_path / "candidate/audit_gen2.json").is_file()
+
+
+def test_nonlinear_fitness_shaping():
+    from seedcode.evaluation.fitness import compute_fitness
+    from seedcode.evaluation.evaluator import EvalMetrics
+    cfg = ExperimentConfig()
+    active = policy_from_config(cfg)
+    p = candidate_policy(active, proposal(functional_weight=1., score_powers={"functional": .5}), 8)
+    candidate = apply_policy(cfg, p)
+    metrics = EvalMetrics()
+    metrics.val_loss = 1.
+    metrics.perplexity = 2.
+    metrics.functional_score = .25
+    linear = cfg.clone()
+    linear.fitness.functional_weight = 1.
+    assert compute_fitness(metrics, candidate.fitness).total_score == pytest.approx(
+        compute_fitness(metrics, linear.fitness).total_score + .25)
+    for powers in ({"functional": 0}, {"functional": 5}, {"exam": 1}):
+        with pytest.raises(ValueError):
+            candidate_policy(active, proposal(score_powers=powers), 8)

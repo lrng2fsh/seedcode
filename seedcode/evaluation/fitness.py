@@ -47,14 +47,21 @@ def compute_fitness(
 
     if config.functional_weight and eval_metrics.functional_score is None:
         raise ValueError("Functional fitness requires execution_enabled")
+    def shape(metric: str, value: float) -> float:
+        # Default exponent 1 preserves the original fitness formula.
+        power = config.score_powers.get(metric, 1.0)
+        if not 0.25 <= power <= 4.0:
+            raise ValueError("Fitness exponent must be between 0.25 and 4")
+        return value if power == 1.0 else max(0.0, min(1.0, value)) ** power
+
     total = (
-        config.functional_weight * (eval_metrics.functional_score or 0.0)
-        + config.val_loss_weight * val_loss_score
-        + config.perplexity_weight * perplexity_score
-        + config.syntax_rate_weight * syntax_score
-        + config.completion_weight * completion_score
-        - config.size_penalty_weight * size_penalty
-        - config.time_penalty_weight * time_penalty
+        config.functional_weight * shape("functional", (eval_metrics.functional_score or 0.0))
+        + config.val_loss_weight * shape("val_loss", val_loss_score)
+        + config.perplexity_weight * shape("perplexity", perplexity_score)
+        + config.syntax_rate_weight * shape("syntax", syntax_score)
+        + config.completion_weight * shape("completion", completion_score)
+        - config.size_penalty_weight * shape("size", size_penalty)
+        - config.time_penalty_weight * shape("time", time_penalty)
     )
 
     result = FitnessResult(

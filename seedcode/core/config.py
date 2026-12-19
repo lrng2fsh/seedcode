@@ -73,6 +73,7 @@ class FitnessConfig:
     syntax_rate_weight: float = 0.2
     completion_weight: float = 0.1
     functional_weight: float = 0.0  # development exam only; opt in
+    score_powers: dict[str, float] = field(default_factory=dict)  # nonlinear reward/penalty shaping
     size_penalty_weight: float = 0.1
     time_penalty_weight: float = 0.1
     # Normalization references

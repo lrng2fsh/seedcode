@@ -11,7 +11,7 @@ and retains a policy only when it accelerates measured functional progress.
 
 The default proposer is a bounded heuristic, not a trained LLM. It explores
 selection, mutation rate, per-trait mutation multipliers, crossover bias, elite
-count and fitness weights. Each subsequent round starts from the active winner.
+count, fitness weights and nonlinear score shaping. Each subsequent round starts from the active winner.
 The sample run trains 72 candidates (2 arms × 3 seeds × 3 generations × 4
 individuals), plus checkpoint examinations. This can take time; there is no
 hard wall-clock timeout. Start with one round. No GPU is required.
@@ -35,7 +35,9 @@ application code. No provider credentials or external API are required.
 A proposal can change only the allowlisted operator and fitness parameters.
 Mutation multipliers replace the entire multiplier map if supplied; omitted
 traits retain the original default probability. Crossover bias is the
-probability of taking a trait from parent B. The exam, data, compute limits,
+probability of taking a trait from parent B. Fitness score_powers can change
+individual reward/penalty terms from linear to bounded power curves (0.25–4);
+for example {"functional": 0.5} uses a square-root reward. The exam, data, compute limits,
 promotion criteria and outer controller are not proposal targets.
 
 ## How the outer loop measures progress

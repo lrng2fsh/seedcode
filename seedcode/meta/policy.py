@@ -12,6 +12,8 @@ TRAITS = ("hidden_size", "num_layers", "num_heads", "learning_rate", "dropout",
           "batch_size", "optimizer", "adapter_size", "adapter_dropout", "prompt")
 WEIGHTS = ("val_loss_weight", "perplexity_weight", "syntax_rate_weight",
            "completion_weight", "functional_weight", "size_penalty_weight", "time_penalty_weight")
+FITNESS_FIELDS = (*WEIGHTS, "score_powers")
+SCORE_TERMS = ("val_loss", "perplexity", "syntax", "completion", "functional", "size", "time")
 OPERATORS = ("mutation_rate", "crossover_rate", "crossover_bias", "selection_method",
              "tournament_size", "elitism_count", "mutation_multipliers")
 CODE_PATHS = frozenset(("seedcode/evolution/mutation.py", "seedcode/evolution/crossover.py",
@@ -24,21 +26,21 @@ def digest(value):
 
 
 def number(value, lo, hi):
-    if type(value) not in (int, float) or not math.isfinite(value) or not lo <= value <= hi:
+    if type(value) not in (int, float) or not lo <= value <= hi or not math.isfinite(value):
         raise ValueError(f"Expected finite number in [{lo}, {hi}]")
     return float(value)
 
 
 def policy_from_config(cfg):
     return {"evolution": {k: copy.deepcopy(getattr(cfg.evolution, k)) for k in OPERATORS},
-            "fitness": {k: getattr(cfg.fitness, k) for k in WEIGHTS}}
+            "fitness": {k: copy.deepcopy(getattr(cfg.fitness, k)) for k in FITNESS_FIELDS}}
 
 
 def validate_policy(policy, population):
     if set(policy) != {"evolution", "fitness"}:
         raise ValueError("Invalid policy sections")
     evo, fit = policy["evolution"], policy["fitness"]
-    if set(evo) != set(OPERATORS) or set(fit) != set(WEIGHTS):
+    if set(evo) != set(OPERATORS) or set(fit) != set(FITNESS_FIELDS):
         raise ValueError("Unknown or missing policy fields")
     for key in ("mutation_rate", "crossover_rate", "crossover_bias"):
         number(evo[key], 0, 1)
@@ -52,8 +54,13 @@ def validate_policy(policy, population):
         raise ValueError("Unknown mutation trait")
     for v in multipliers.values():
         number(v, 0, 3)
-    for v in fit.values():
-        number(v, 0, 2)
+    for k in WEIGHTS:
+        number(fit[k], 0, 2)
+    powers = fit["score_powers"]
+    if not isinstance(powers, dict) or set(powers) - set(SCORE_TERMS):
+        raise ValueError("Unknown fitness score term")
+    for v in powers.values():
+        number(v, .25, 4)
     if sum(fit[k] for k in WEIGHTS[:5]) <= 0:
         raise ValueError("At least one positive fitness reward is required")
     return policy
@@ -95,6 +102,10 @@ def heuristic_proposal(active, population, rng: random.Random, history=()):
     options = [
         ("Increase functional reward to favor executable solutions.",
          {"fitness": {"functional_weight": min(2., fit["functional_weight"] + .2)}}),
+        ("Try nonlinear functional reward shaping.",
+         {"fitness": {"score_powers": {**fit["score_powers"], "functional":
+                      .5 if fit["score_powers"].get("functional", 1.) >= 1 else 2.},
+                      "functional_weight": max(.2, fit["functional_weight"])}}),
         ("Explore alternative selection pressure.",
          {"evolution": {"selection_method": rng.choice([s for s in
              ("tournament", "topk", "roulette") if s != evo["selection_method"]])}}),
