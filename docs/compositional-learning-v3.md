@@ -39,3 +39,17 @@ python -m seedcode.api.cli compose --output outputs/v3-gpu --steps 400 --seeds 4
 
 Choose a new output directory for every run. Use `--require-qualified` to exit 2 if no arm passes. The default run draws a fresh audit seed. Submit `outputs/v3-gpu/composition.json` plus per-arm task reports if diagnosis is needed.
 
+## Local CPU evidence (2026-12-19)
+
+[Complete aggregate report](evidence/compositional-v3/local-cpu.json) and [successful audit generations](evidence/compositional-v3/successes.json). PyTorch 2.16.0+cpu, 123,328 parameters per model, 400 updates, seeds 42–44, hidden 64, 2 layers/heads, context 160, batch 8, generation cap 64. Audit seed 1151773750 was drawn after training. Same tasks across seeds and arms; totals are model-task outcomes, not independent task samples.
+
+| Arm | Initial original audit | Loss-best original audit | Functional-best original audit | Unmasked functional-best original audit | Primary withheld composition |
+|---|---:|---:|---:|---:|---:|
+| V2.5-style | 0/48 | 0/48 | 0/48 | N/A | 0/72 |
+| Fixed prefix | 0/48 | 14/48 | 16/48 | 6/48 | 0/72 |
+| Procedural prefix | 0/48 | 0/48 | 8/48 | 4/48 | 0/72 |
+| Adaptive prefix | 0/48 | 5/48 | 2/48 | 0/48 | 0/72 |
+
+Fixed prefix functional-best solved 5, 7, and 4 of 16 tasks per seed; all 48 predictions compiled with the grammar, versus 26/48 for the same unmasked checkpoints. Masking improved original-audit performance in this run, but does not establish semantic reasoning; no reserved composition was fully solved by any arm or checkpoint. Procedural and adaptive training improved some development composition scores but did not transfer to the withheld pairs and underperformed fixed prefix on the original audit. The V2.5-style comparison changes representation within one matched protocol; it is not a causal comparison to the user's earlier GPU run. No arm qualified, no promotion, and no RSI. Preserve the fixed prefix arm as the best observed original-audit baseline rather than automatically choosing adaptive sampling.
+
+Regression suite: 162 passed locally (one third-party pytest deprecation warning). GPU validation on the target GTX 1060 is pending.
