@@ -129,6 +129,18 @@ def cmd_init(args: argparse.Namespace) -> None:
     print(f"Config created: {out}")
 
 
+def cmd_compose(args):
+    from seedcode.training.composition import run_composition
+    settings = vars(args).copy()
+    for key in ("command", "require_qualified"):
+        settings.pop(key, None)
+    report = run_composition(**settings)
+    print(json.dumps({"qualified": report["qualified"], "arms": report["arm_qualified"],
+                      "report": str(Path(args.output) / "composition.json")}, indent=2))
+    if args.require_qualified and not report["qualified"]:
+        raise SystemExit(2)
+
+
 def cmd_structure(args):
     from seedcode.training.structured import run_structured
     report = run_structured(args.output, steps=args.steps, seeds=args.seeds,
@@ -397,6 +409,24 @@ def main() -> None:
     p_rec.add_argument("--require-qualified", action="store_true")
     p_rec.add_argument("--require-memorized", action="store_true", help="Exit 2 unless all memory examples match and stop")
 
+    p_compose = sub.add_parser("compose", help="V3 compositional learning")
+    p_compose.add_argument("--output", required=True)
+    p_compose.add_argument("--steps", type=int, default=400)
+    p_compose.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44])
+    p_compose.add_argument("--hidden", type=int, default=64)
+    p_compose.add_argument("--layers", type=int, default=2)
+    p_compose.add_argument("--heads", type=int, default=2)
+    p_compose.add_argument("--context", type=int, default=192)
+    p_compose.add_argument("--batch-size", type=int, default=8)
+    p_compose.add_argument("--max-tokens", type=int, default=128)
+    p_compose.add_argument("--variants", type=int, default=4)
+    p_compose.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
+    p_compose.add_argument("--learning-rate", type=float, default=.001)
+    p_compose.add_argument("--log-every", type=int, default=100)
+    p_compose.add_argument("--audit-seed", type=int, help="Replay an existing audit, otherwise fresh")
+    p_compose.add_argument("--require-qualified", action="store_true")
+    p_compose.add_argument("--procedural-count", type=int, default=1200)
+
     p_structure = sub.add_parser("structure", help="V2.5 matched neural-symbolic experiment")
     p_structure.add_argument("--output", required=True)
     p_structure.add_argument("--steps", type=int, default=300)
@@ -534,6 +564,7 @@ def main() -> None:
         "calibrate": cmd_calibrate,
         "recover": cmd_recover,
         "structure": cmd_structure,
+        "compose": cmd_compose,
         "eval": cmd_eval,
         "examine": cmd_examine,
         "exam-report": cmd_exam_report,
