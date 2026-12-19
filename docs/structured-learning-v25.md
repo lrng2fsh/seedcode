@@ -36,3 +36,27 @@ Output: `structured.json`, manifest, tokenizer, initial/best/last weights, per-a
 ## Limitations
 
 The task families are public and bounded, not a hidden external coding benchmark. The IR expresses a narrow subset; generic reductions are only supported at the root. The copy resolver is a domain-independent lexical aid for this prompt format, not conceptual number understanding. Successful transfer to a new value does not establish novel-composition ability. Any qualified arm requires new untouched families, repeated independent experiments, and review before integrating into the original research engine. Main remains unchanged.
+
+## Initial local results (2026-12-19)
+
+Three paired seeds 42–44, CPU PyTorch 2.16.0+cpu, 400 updates, hidden 64, two layers/two heads, batch 8, context 160, max 128 generated tokens. The original Python-piece tokenizer configuration used 118,208 parameters per arm. Aggregate evidence: [initial configuration](evidence/structured-v25/python-pieces.json). All models failed qualification. Independent audit: direct Python 1/48 solved, literal IR 0/48, copy IR 0/48. The initial IR formats often misspelled operations, motivating optional atomic opcode tokens. Development probes (18 outcomes per factor except multi-slot 12):
+
+| Arm | Recall | New number | New variable | Paraphrase | New composition | Multi-slot |
+|---|---:|---:|---:|---:|---:|---:|
+| Direct Python | 1/18 | 0/18 | 0/18 | 0/18 | 0/18 | 0/12 |
+| Literal IR | 0/18 | 0/18 | 0/18 | 0/18 | 0/18 | 0/12 |
+| Copy IR | 9/18 | 1/18 | 2/18 | 6/18 | 0/18 | 0/12 |
+
+[Successful initial copy development generations](evidence/structured-v25/initial-copy-development-successes.json) include increasing x by unseen 131 and counting values in a renamed parameter. These are targeted development transfer, not an independent audit win or compositional generalization. The initial report's implementation hashes precede the optional opcode tokenizer and per-row decode-status reporting addition. It remains reproducible in method with `--tokenizer python`, the same settings and its recorded audit seed; the protocol label now identifies the tokenizer.
+
+## Atomic opcode follow-up
+
+Same three paired seeds and training settings, with shared atomic opcode tokens and 119,232 parameters per arm. A new audit seed was frozen before training. [Raw report](evidence/structured-v25/opcode-pieces.json).
+
+| Arm | Independent audit solved | Audit IR compiled | Recall | New number | New variable | Paraphrase | New composition | Multi-slot |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Direct Python | 0/48 | N/A | 0/18 | 0/18 | 0/18 | 0/18 | 0/18 | 0/12 |
+| Literal IR | 0/48 | 27/48 | 0/18 | 0/18 | 0/18 | 0/18 | 0/18 | 0/12 |
+| Copy IR | 2/48 | 12/48 | 12/18 | 4/18 | 4/18 | 4/18 | 0/18 | 0/12 |
+
+Copy IR independently solved one task on seed 42, one on seed 43, and none on seed 44. No arm qualified; no candidate or research policy was promoted. Compilation alone is not functional correctness. The two tokenizer experiments use different audit seeds and slightly different vocabulary/model sizes, so their results cannot isolate a causal opcode effect. The copy arm's narrow advantage within the matched follow-up is exploratory, not statistically established. New composition and multi-slot probes remain unsolved. Local regression suite: 148 passed. CUDA execution of V2.5 remains to be verified on the target GPU.
