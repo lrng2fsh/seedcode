@@ -129,6 +129,18 @@ def cmd_init(args: argparse.Namespace) -> None:
     print(f"Config created: {out}")
 
 
+def cmd_hierarchy(args):
+    from seedcode.training.hierarchy import run_hierarchy
+    settings = vars(args).copy()
+    for key in ("command", "require_qualified"):
+        settings.pop(key, None)
+    report = run_hierarchy(**settings)
+    print(json.dumps({"qualified": report["qualified"], "arms": report["arm_qualified"],
+                      "report": str(Path(args.output) / "hierarchy.json")}, indent=2))
+    if args.require_qualified and not report["qualified"]:
+        raise SystemExit(2)
+
+
 def cmd_compose(args):
     from seedcode.training.composition import run_composition
     settings = vars(args).copy()
@@ -409,6 +421,24 @@ def main() -> None:
     p_rec.add_argument("--require-qualified", action="store_true")
     p_rec.add_argument("--require-memorized", action="store_true", help="Exit 2 unless all memory examples match and stop")
 
+    p_hierarchy = sub.add_parser("hierarchy", help="V4 hierarchical skill learning")
+    p_hierarchy.add_argument("--output", required=True)
+    p_hierarchy.add_argument("--steps", type=int, default=400)
+    p_hierarchy.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44])
+    p_hierarchy.add_argument("--hidden", type=int, default=64)
+    p_hierarchy.add_argument("--layers", type=int, default=2)
+    p_hierarchy.add_argument("--heads", type=int, default=2)
+    p_hierarchy.add_argument("--context", type=int, default=192)
+    p_hierarchy.add_argument("--batch-size", type=int, default=8)
+    p_hierarchy.add_argument("--max-tokens", type=int, default=128)
+    p_hierarchy.add_argument("--variants", type=int, default=4)
+    p_hierarchy.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
+    p_hierarchy.add_argument("--learning-rate", type=float, default=.001)
+    p_hierarchy.add_argument("--log-every", type=int, default=100)
+    p_hierarchy.add_argument("--audit-seed", type=int, help="Replay an existing audit, otherwise fresh")
+    p_hierarchy.add_argument("--require-qualified", action="store_true")
+    p_hierarchy.add_argument("--procedural-count", type=int, default=1200)
+
     p_compose = sub.add_parser("compose", help="V3 compositional learning")
     p_compose.add_argument("--output", required=True)
     p_compose.add_argument("--steps", type=int, default=400)
@@ -565,6 +595,7 @@ def main() -> None:
         "recover": cmd_recover,
         "structure": cmd_structure,
         "compose": cmd_compose,
+        "hierarchy": cmd_hierarchy,
         "eval": cmd_eval,
         "examine": cmd_examine,
         "exam-report": cmd_exam_report,
