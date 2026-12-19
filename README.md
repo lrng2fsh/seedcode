@@ -93,3 +93,7 @@ See [Recursive Research Engine](docs/recursive-research.md) for bounded source e
 ### Learning calibration
 
 Before running expensive recursive research trials, compare single-model uniform and progressive training on the new calibration harness. See [learning calibration](docs/learning-calibration.md) for commands, independent audit protocol, diagnostics, and the learning qualification gate. This is not a demonstration of recursive self-improvement.
+
+### Learning recovery V2
+
+Experimental learning recovery adds explicit sequence boundaries, a memorization sanity check, a reversible code-piece tokenizer, a verified synthetic curriculum, validation-based checkpoint selection and controlled ablations. See [V2 recovery](docs/learning-recovery-v2.md). No recursive self-improvement claim.
