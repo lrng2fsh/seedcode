@@ -101,3 +101,6 @@ Experimental learning recovery adds explicit sequence boundaries, a memorization
 ### Structured learning V2.5
 
 A separate matched experiment compares direct Python generation, a bounded compositional IR, and IR with model-selected lexical copy slots. See [structured learning](docs/structured-learning-v25.md) for commands, diagnostic splits, and evidence. The compiler never infers a solution from the instruction.
+
+### V3 compositional learning (experimental)
+Matched V2.5-style, prefix, procedural, and execution-informed curriculum arms with withheld operator-pair audits and functional checkpoint selection. See [protocol and GPU commands](docs/compositional-learning-v3.md). This experiment does not promote policies or demonstrate RSI.
