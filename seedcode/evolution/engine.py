@@ -64,7 +64,7 @@ class EvolutionEngine:
         """Train and evaluate a single individual."""
         assert ind.config is not None
         ind.config.output_dir = str(self.output_dir)
-        manager = ExperimentManager(ind.config)
+        manager = ExperimentManager(ind.config, parent_checkpoint=ind.parent_checkpoint)
         try:
             results = manager.run()
             ind.fitness_score = results["fitness"]["total_score"]
@@ -83,7 +83,11 @@ class EvolutionEngine:
             population = evaluate_population_async(population, str(self.output_dir))
         else:
             for ind in population:
-                self.evaluate_individual(ind)
+                rng_state = random.getstate()
+                try:
+                    self.evaluate_individual(ind)
+                finally:
+                    random.setstate(rng_state)
         self.all_individuals.extend(population)
         return population
 
@@ -91,6 +95,12 @@ class EvolutionEngine:
         self, population: list[Individual], gen_num: int
     ) -> list[Individual]:
         """Create next generation via selection, crossover, mutation."""
+        population = [ind for ind in population if "error" not in ind.eval_metrics]
+        if not population:
+            raise RuntimeError("All individuals failed; cannot select parents")
+        mo = self.base_config.multi_objective
+        if mo.enabled:
+            population = compute_pareto_front(population, mo.objectives, mo.directions)
         next_gen: list[Individual] = []
 
         # Elitism
@@ -101,6 +111,7 @@ class EvolutionEngine:
                 parent_ids=[elite.id],
                 config=elite.config.clone() if elite.config else None,
                 mutation_history=["elite_copy"],
+                parent_checkpoint=self._parent_checkpoint(elite),
             )
             if child.config:
                 child.config.name = f"gen{gen_num}_ind{len(next_gen)}"
@@ -117,10 +128,12 @@ class EvolutionEngine:
                 )
                 child_cfg, cross_hist = crossover(parent_a.config, parent_b.config)
                 parent_ids = [parent_a.id, parent_b.id]
+                weight_parent = max((parent_a, parent_b), key=lambda ind: ind.fitness_score)
             else:
                 child_cfg = parent_a.config.clone()
                 cross_hist = []
                 parent_ids = [parent_a.id]
+                weight_parent = parent_a
 
             child_cfg, mut_hist = mutate(child_cfg, self.evo_cfg)
             child_cfg.name = f"gen{gen_num}_ind{len(next_gen)}"
@@ -131,17 +144,29 @@ class EvolutionEngine:
                 config=child_cfg,
                 mutation_history=mut_hist,
                 crossover_history=cross_hist,
+                parent_checkpoint=self._parent_checkpoint(weight_parent),
             )
             next_gen.append(child)
 
         logger.info(f"Generation {gen_num}: {len(next_gen)} individuals created")
         return next_gen
 
+    @staticmethod
+    def _parent_checkpoint(parent: Individual) -> str | None:
+        if parent.config is None or not parent.config.weight_inherit.enabled or not parent.artifact_path:
+            return None
+        # Fitness is evaluated on the final model, so inherit that exact checkpoint.
+        path = Path(parent.artifact_path) / "checkpoints" / "final_model.pt"
+        if not path.is_file():
+            raise FileNotFoundError(f"Missing evaluated parent checkpoint: {path}")
+        return str(path)
+
     def run(self, num_generations: int | None = None) -> list[Individual]:
         """Run the full evolutionary loop."""
         num_gens = num_generations or self.evo_cfg.num_generations
         logger.info(f"=== Evolution: {num_gens} generations, pop={self.evo_cfg.population_size} ===")
 
+        random.seed(self.base_config.training.seed)
         # Gen 0
         population = self.initialize_population()
         population = self.evaluate_population(population)
@@ -250,9 +275,7 @@ class EvolutionEngine:
             logger.warning("No artifact path for best individual, skipping distillation")
             return
 
-        teacher_path = Path(best.artifact_path) / "checkpoints" / "best_model.pt"
-        if not teacher_path.exists():
-            teacher_path = Path(best.artifact_path) / "checkpoints" / "final_model.pt"
+        teacher_path = Path(best.artifact_path) / "checkpoints" / "final_model.pt"
         if not teacher_path.exists():
             logger.warning(f"No teacher checkpoint found at {teacher_path}")
             return
@@ -261,7 +284,7 @@ class EvolutionEngine:
         teacher = TinyCodeModel.load(teacher_path)
 
         dcfg = self.base_config.distillation
-        student_cfg = self.base_config.model
+        student_cfg = self.base_config.clone().model
         student_cfg.hidden_size = dcfg.student_hidden_size
         student_cfg.num_layers = dcfg.student_num_layers
         student_cfg.num_heads = dcfg.student_num_heads

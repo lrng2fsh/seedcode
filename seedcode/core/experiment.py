@@ -10,7 +10,7 @@ from seedcode.core.config import ExperimentConfig
 from seedcode.models.transformer import TinyCodeModel
 from seedcode.models.adapter import inject_adapters
 from seedcode.datasets.tokenizer import CharTokenizer
-from seedcode.datasets.code_dataset import build_dataloaders, load_code_files
+from seedcode.datasets.code_dataset import build_dataloaders, split_documents
 from seedcode.training.trainer import Trainer, set_seed, get_device, TrainMetrics
 from seedcode.evaluation.evaluator import Evaluator, EvalMetrics
 from seedcode.evaluation.fitness import compute_fitness, FitnessResult
@@ -22,8 +22,9 @@ logger = logging.getLogger(__name__)
 class ExperimentManager:
     """Run a single model train+eval cycle from config."""
 
-    def __init__(self, config: ExperimentConfig):
+    def __init__(self, config: ExperimentConfig, parent_checkpoint: str | None = None):
         self.config = config
+        self.parent_checkpoint = parent_checkpoint
         self.run_dir = Path(config.output_dir) / config.name
         self.run_dir.mkdir(parents=True, exist_ok=True)
         setup_logging(log_file=self.run_dir / "experiment.log")
@@ -38,7 +39,10 @@ class ExperimentManager:
         cfg.save_yaml(self.run_dir / "config.yaml")
 
         # Data
-        train_loader, val_loader, test_loader, tokenizer = build_dataloaders(cfg.data)
+        train_loader, val_loader, test_loader, tokenizer = build_dataloaders(
+            cfg.data, train_batch_size=cfg.training.batch_size,
+            eval_batch_size=cfg.evaluation.eval_batch_size,
+        )
         tokenizer.save(self.run_dir / "tokenizer.json")
 
         # Adjust vocab size to match tokenizer
@@ -53,6 +57,14 @@ class ExperimentManager:
         # Inject adapters if enabled
         if cfg.adapter.enabled:
             model = inject_adapters(model, model_cfg, cfg.adapter)
+
+        inherited = []
+        if cfg.weight_inherit.enabled and self.parent_checkpoint:
+            from seedcode.evolution.weight_inherit import inherit_weights
+            parent_tokenizer = Path(self.parent_checkpoint).parent.parent / "tokenizer.json"
+            if not parent_tokenizer.is_file() or CharTokenizer.load(parent_tokenizer).char2idx != tokenizer.char2idx:
+                raise ValueError("Parent and child tokenizer mappings must match")
+            model, inherited = inherit_weights(model, self.parent_checkpoint)
 
         # Train
         trainer = Trainer(
@@ -90,7 +102,11 @@ class ExperimentManager:
                 "elapsed_seconds": train_metrics.elapsed_seconds,
                 "tokens_per_sec": train_metrics.tokens_per_sec,
             },
-            "eval": asdict(eval_metrics),
+            "eval": {**asdict(eval_metrics), "param_count": model.param_count(),
+                     "elapsed_seconds": train_metrics.elapsed_seconds,
+                     "inherited_tensors": len(inherited)},
+            "inherited_weights": inherited,
+            "parent_checkpoint": self.parent_checkpoint,
             "fitness": asdict(fitness),
         }
         with open(self.run_dir / "results.json", "w") as f:
@@ -101,7 +117,8 @@ class ExperimentManager:
 
     def _load_snippets(self) -> list[str]:
         """Load code snippets for completion evaluation."""
-        text = load_code_files(self.config.data.dataset_path)
+        _, validation, _ = split_documents(self.config.data)
+        text = "\n\n".join(validation)
         # Split into function-level snippets
         snippets = []
         current: list[str] = []

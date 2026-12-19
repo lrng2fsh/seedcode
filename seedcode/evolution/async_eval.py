@@ -22,7 +22,7 @@ def _evaluate_one(ind_dict: dict, output_dir: str) -> dict:
 
     config = ExperimentConfig._from_dict(ind_dict["config"])
     config.output_dir = output_dir
-    manager = ExperimentManager(config)
+    manager = ExperimentManager(config, parent_checkpoint=ind_dict.get("parent_checkpoint"))
     try:
         results = manager.run()
         return {

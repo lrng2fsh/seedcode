@@ -53,7 +53,9 @@ class Evaluator:
             _, loss = self.model(x, y)
             total_loss += loss.item() * x.size(0)
             count += x.size(0)
-        avg_loss = total_loss / max(count, 1)
+        if not count:
+            raise ValueError("Cannot evaluate an empty validation dataset")
+        avg_loss = total_loss / count
         perplexity = math.exp(min(avg_loss, 20))  # cap to avoid overflow
         return avg_loss, perplexity
 

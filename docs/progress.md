@@ -50,3 +50,12 @@ python scripts/run_evolution.py
 - New CLI commands: `landscape`, `distill`
 - New config sections: SpeciesConfig, IslandConfig, CurriculumConfig, DistillationConfig, WeightInheritConfig, LandscapeConfig, LiveServerConfig
 - 78 tests all passing (26 new tests for advanced features)
+
+## Entry 5: Research integrity corrections
+- Split raw documents before windowing and fit vocabulary only on training data.
+- Completion scoring now uses validation snippets only; batch size configuration is honored.
+- Wire compatible parent checkpoints into both sequential and async evaluation, recording inherited tensor counts and checkpoint paths.
+- Use Pareto front as the parent pool when enabled; use measured parameter count and elapsed time.
+- Bound loss contribution and disable redundant perplexity weight by default.
+- Fix setuptools build backend. Add regression tests.
+- These changes require test execution and controlled benchmarks before scientific claims. Functional correctness sandbox, continual learning, and compute-matched experiments remain research work.

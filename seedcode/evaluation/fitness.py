@@ -33,7 +33,7 @@ def compute_fitness(
     Higher is better. Penalties are subtracted.
     """
     # Invert loss/perplexity so lower loss = higher score
-    val_loss_score = 1.0 / max(eval_metrics.val_loss, 0.01)
+    val_loss_score = 1.0 / (1.0 + max(eval_metrics.val_loss, 0.0))
     perplexity_score = 1.0 / max(eval_metrics.perplexity, 1.0)
 
     # Direct scores (already 0-1 range)

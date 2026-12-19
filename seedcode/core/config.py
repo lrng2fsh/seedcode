@@ -63,8 +63,8 @@ class EvalConfig:
 @dataclass
 class FitnessConfig:
     """Fitness scoring weights."""
-    val_loss_weight: float = 0.3
-    perplexity_weight: float = 0.2
+    val_loss_weight: float = 0.5
+    perplexity_weight: float = 0.0  # derived from loss; avoid double-counting
     syntax_rate_weight: float = 0.2
     completion_weight: float = 0.1
     size_penalty_weight: float = 0.1

@@ -21,6 +21,7 @@ class Individual:
     mutation_history: list[str] = field(default_factory=list)
     crossover_history: list[str] = field(default_factory=list)
     artifact_path: Optional[str] = None
+    parent_checkpoint: Optional[str] = None
     created_at: str = field(default_factory=lambda: time.strftime("%Y-%m-%dT%H:%M:%S"))
 
     def to_dict(self) -> dict[str, Any]:
@@ -33,6 +34,7 @@ class Individual:
             "mutation_history": self.mutation_history,
             "crossover_history": self.crossover_history,
             "artifact_path": self.artifact_path,
+            "parent_checkpoint": self.parent_checkpoint,
             "created_at": self.created_at,
         }
         if self.config:

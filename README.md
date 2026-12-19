@@ -49,7 +49,7 @@ seedcode/
 ## Fitness Formula
 
 ```
-fitness = w1*(1/loss) + w2*(1/ppl) + w3*syntax_rate + w4*completion
+fitness = w1*(1/(1+loss)) + w2*(1/ppl) + w3*syntax_rate + w4*completion
           - w5*size_penalty - w6*time_penalty
 ```
 
@@ -71,3 +71,7 @@ See `configs/default.yaml` for the full config schema. Everything is config-driv
 - `docs/architecture.md` — system design
 - `docs/tasks.md` — implementation tracker
 - `docs/progress.md` — progress log
+
+## Research integrity
+
+The default YAML enables compatible parent-weight inheritance. Children inherit the final checkpoint of their selected weight parent; tokenizer mappings must match. This is a warm start, not evidence of continual learning. The data pipeline partitions raw files before creating windows (contiguous disjoint ranges for the two-file smoke corpus), and fits the tokenizer on training data only. Use a separate deduplicated repository-level test corpus for meaningful research. Validation fitness is used for selection; do not use it as an independent final benchmark. Perplexity is reported but its fitness weight defaults to zero because it is derived from loss.

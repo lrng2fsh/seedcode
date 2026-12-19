@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Optional
 
 import torch
-from torch.utils.data import Dataset, DataLoader, random_split
+from torch.utils.data import Dataset, DataLoader, ConcatDataset
 
 from seedcode.datasets.tokenizer import CharTokenizer
 from seedcode.core.config import DataConfig
@@ -31,50 +31,68 @@ class CodeDataset(Dataset):
         return x, y
 
 
-def load_code_files(path: str | Path) -> str:
-    """Load all code files from a directory into one string."""
+def load_documents(path: str | Path) -> list[str]:
+    """Read documents in stable path order."""
     path = Path(path)
-    texts = []
     extensions = {".py", ".js", ".ts", ".c", ".cpp", ".java", ".go", ".rs", ".txt"}
-    if path.is_file():
-        return path.read_text(encoding="utf-8", errors="replace")
-    for f in sorted(path.rglob("*")):
-        if f.is_file() and f.suffix in extensions:
-            texts.append(f.read_text(encoding="utf-8", errors="replace"))
-    combined = "\n\n".join(texts)
-    logger.info(f"Loaded {len(texts)} files, {len(combined)} chars from {path}")
-    return combined
+    paths = [path] if path.is_file() else [
+        f for f in sorted(path.rglob("*")) if f.is_file() and f.suffix in extensions
+    ]
+    return [text for f in paths if (text := f.read_text(encoding="utf-8", errors="replace")).strip()]
+
+
+def load_code_files(path: str | Path) -> str:
+    return "\n\n".join(load_documents(path))
+
+
+def split_documents(config: DataConfig) -> tuple[list[str], list[str], list[str]]:
+    """Partition raw documents before tokenization/windowing.
+
+    Use disjoint files when possible. For the tiny bundled smoke corpus,
+    use disjoint contiguous character ranges instead (not a research benchmark).
+    """
+    docs = load_documents(config.dataset_path)
+    if not docs:
+        raise ValueError(f"No data found at {config.dataset_path}")
+    fractions = (config.train_split, config.val_split, config.test_split)
+    if any(f <= 0 for f in fractions) or abs(sum(fractions) - 1) > 1e-6:
+        raise ValueError("Train/validation/test fractions must be positive and sum to one")
+    if len(docs) >= 3:
+        n = len(docs)
+        a = max(1, min(n - 2, int(n * fractions[0])))
+        b = max(a + 1, min(n - 1, int(n * (fractions[0] + fractions[1]))))
+        splits = (docs[:a], docs[a:b], docs[b:])
+    else:
+        logger.warning("Fewer than three files: using contiguous smoke-test splits")
+        text = "\n\n".join(docs)
+        a = int(len(text) * fractions[0])
+        b = int(len(text) * (fractions[0] + fractions[1]))
+        splits = ([text[:a]], [text[a:b]], [text[b:]])
+    if any(not any(len(doc) > config.max_seq_length for doc in split) for split in splits):
+        raise ValueError("Each split needs at least one document longer than max_seq_length")
+    return splits
 
 
 def build_dataloaders(
     config: DataConfig,
     tokenizer: Optional[CharTokenizer] = None,
+    train_batch_size: int = 16,
+    eval_batch_size: int = 32,
 ) -> tuple[DataLoader, DataLoader, DataLoader, CharTokenizer]:
-    """Build train/val/test dataloaders from config."""
-    text = load_code_files(config.dataset_path)
-    if not text.strip():
-        raise ValueError(f"No data found at {config.dataset_path}")
-
+    """Fit tokenizer on training data only; never share windows across splits."""
+    train, val, test = split_documents(config)
     if tokenizer is None:
-        tokenizer = CharTokenizer.from_text(text)
+        tokenizer = CharTokenizer.from_text("\n\n".join(train))
 
-    tokens = tokenizer.encode(text)
-    logger.info(f"Tokenized: {len(tokens)} tokens, vocab size: {tokenizer.vocab_size}")
+    def dataset(docs):
+        return ConcatDataset([
+            CodeDataset(tokenizer.encode(doc), config.max_seq_length)
+            for doc in docs if len(doc) > config.max_seq_length
+        ])
 
-    full_ds = CodeDataset(tokens, config.max_seq_length)
-    n = len(full_ds)
-    n_train = int(n * config.train_split)
-    n_val = int(n * config.val_split)
-    n_test = n - n_train - n_val
-
-    train_ds, val_ds, test_ds = random_split(
-        full_ds, [n_train, n_val, n_test],
-        generator=torch.Generator().manual_seed(42),
+    return (
+        DataLoader(dataset(train), batch_size=train_batch_size, shuffle=True),
+        DataLoader(dataset(val), batch_size=eval_batch_size, shuffle=False),
+        DataLoader(dataset(test), batch_size=eval_batch_size, shuffle=False),
+        tokenizer,
     )
-
-    train_loader = DataLoader(train_ds, batch_size=16, shuffle=True, drop_last=True)
-    val_loader = DataLoader(val_ds, batch_size=32, shuffle=False)
-    test_loader = DataLoader(test_ds, batch_size=32, shuffle=False)
-
-    logger.info(f"Splits: train={n_train}, val={n_val}, test={n_test}")
-    return train_loader, val_loader, test_loader, tokenizer
