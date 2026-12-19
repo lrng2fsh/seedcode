@@ -59,6 +59,38 @@ def cmd_exam_report(args: argparse.Namespace) -> None:
         print(json.dumps(rows, indent=2))
 
 
+def cmd_meta_init(args):
+    from seedcode.meta.controller import initialize
+    print(json.dumps(initialize(ExperimentConfig.from_yaml(args.config), args.workspace), indent=2))
+
+
+def cmd_meta_run(args):
+    from seedcode.meta.controller import run_meta
+    cfg = ExperimentConfig.from_yaml(args.config)
+    proposals = json.loads(Path(args.proposals).read_text()) if args.proposals else None
+    if isinstance(proposals, dict):
+        proposals = [proposals]
+    print(json.dumps(run_meta(cfg, args.workspace, args.rounds, args.generations,
+                              args.seed, proposals), indent=2))
+
+
+def cmd_meta_status(args):
+    from seedcode.meta.controller import status, proposal_context
+    print(json.dumps(proposal_context(args.workspace) if args.context else
+                     status(args.workspace), indent=2))
+
+
+def cmd_meta_rollback(args):
+    from seedcode.meta.controller import rollback
+    print(json.dumps(rollback(args.workspace, args.version), indent=2))
+
+
+def cmd_meta_stage_code(args):
+    from seedcode.meta.policy import stage_code
+    proposal = json.loads(Path(args.proposal).read_text())
+    print(stage_code(proposal, args.repo, Path(args.workspace) / "code-proposals"))
+
+
 def cmd_init(args: argparse.Namespace) -> None:
     """Initialize a new experiment config."""
     config = ExperimentConfig(name=args.name or "new_experiment")
@@ -275,6 +307,28 @@ def main() -> None:
     p_exam_report.add_argument("--path", default="outputs")
     p_exam_report.add_argument("--html", help="Export standalone examination dashboard")
 
+    # outer-loop evolution
+    p_mi = sub.add_parser("meta-init", help="Initialize a policy workspace without training")
+    p_mi.add_argument("--config", required=True)
+    p_mi.add_argument("--workspace", required=True)
+    p_meta = sub.add_parser("meta-run", help="Test and retain improved learning policies")
+    p_meta.add_argument("--config", required=True)
+    p_meta.add_argument("--workspace", required=True)
+    p_meta.add_argument("--rounds", type=int, default=1)
+    p_meta.add_argument("--generations", type=int, default=3)
+    p_meta.add_argument("--seed", type=int, default=42)
+    p_meta.add_argument("--proposals", help="JSON proposal or one proposal per round")
+    p_ms = sub.add_parser("meta-status", help="Show active policy and trial history")
+    p_ms.add_argument("--workspace", required=True)
+    p_ms.add_argument("--context", action="store_true", help="JSON context for a meta-agent")
+    p_mr = sub.add_parser("meta-rollback", help="Restore a previously accepted policy")
+    p_mr.add_argument("--workspace", required=True)
+    p_mr.add_argument("--version", required=True)
+    p_mc = sub.add_parser("meta-stage-code", help="Archive a source proposal for review; never execute")
+    p_mc.add_argument("--workspace", required=True)
+    p_mc.add_argument("--repo", required=True)
+    p_mc.add_argument("--proposal", required=True)
+
     # evolve
     p_evolve = sub.add_parser("evolve", help="Run evolution")
     p_evolve.add_argument("--config", type=str, required=True)
@@ -327,6 +381,11 @@ def main() -> None:
         "examine": cmd_examine,
         "exam-report": cmd_exam_report,
         "evolve": cmd_evolve,
+        "meta-init": cmd_meta_init,
+        "meta-run": cmd_meta_run,
+        "meta-status": cmd_meta_status,
+        "meta-rollback": cmd_meta_rollback,
+        "meta-stage-code": cmd_meta_stage_code,
         "lineage": cmd_lineage,
         "report": cmd_report,
         "dashboard": cmd_dashboard,

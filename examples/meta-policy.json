@@ -1,0 +1,15 @@
+{
+  "kind": "policy",
+  "hypothesis": "Favor functional correctness and focus mutation on learning rate.",
+  "changes": {
+    "fitness": {
+      "functional_weight": 0.3
+    },
+    "evolution": {
+      "mutation_multipliers": {
+        "learning_rate": 2,
+        "hidden_size": 0.25
+      }
+    }
+  }
+}

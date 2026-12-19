@@ -74,7 +74,7 @@ It is NOT a foundation model trainer — it is an evolutionary lab for tiny code
 - Perplexity / held-out loss
 - Code completion accuracy (character-level overlap scoring)
 - Syntax validity checks (Python `ast.parse`)
-- Functional execution is not yet implemented; enabling it fails closed
+- Opt-in functional examinations use a bounded Python-subset interpreter; arbitrary code execution is not supported
 - Multi-metric weighted fitness score
 - Head-to-head tournaments — two models compete on the same prompts, scored on length/syntax/diversity
 

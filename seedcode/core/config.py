@@ -73,6 +73,7 @@ class FitnessConfig:
     syntax_rate_weight: float = 0.2
     completion_weight: float = 0.1
     functional_weight: float = 0.0  # development exam only; opt in
+    score_powers: dict[str, float] = field(default_factory=dict)  # nonlinear reward/penalty shaping
     size_penalty_weight: float = 0.1
     time_penalty_weight: float = 0.1
     # Normalization references
@@ -192,6 +193,8 @@ class EvolutionConfig:
     tournament_size: int = 3
     mutation_rate: float = 0.3
     crossover_rate: float = 0.5
+    crossover_bias: float = 0.5  # probability of taking a trait from parent B
+    mutation_multipliers: dict[str, float] = field(default_factory=dict)
     async_eval: bool = False  # enable async population evaluation
     # Mutation bounds
     hidden_size_range: tuple[int, int] = (32, 256)

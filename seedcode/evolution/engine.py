@@ -133,7 +133,7 @@ class EvolutionEngine:
                 parent_b = select_parent(
                     population, evo.selection_method, evo.tournament_size
                 )
-                child_cfg, cross_hist = crossover(parent_a.config, parent_b.config)
+                child_cfg, cross_hist = crossover(parent_a.config, parent_b.config, bias=evo.crossover_bias)
                 parent_ids = [parent_a.id, parent_b.id]
                 weight_parent = max((parent_a, parent_b), key=lambda ind: ind.fitness_score)
             else:

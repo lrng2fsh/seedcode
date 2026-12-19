@@ -76,8 +76,12 @@ See `configs/default.yaml` for the full config schema. Everything is config-driv
 
 The default YAML enables compatible parent-weight inheritance. Children inherit the final checkpoint of their selected weight parent; tokenizer mappings must match. This is a warm start, not evidence of continual learning. The data pipeline partitions raw files before creating windows (contiguous disjoint ranges for the two-file smoke corpus), and fits the tokenizer on training data only. Use a separate deduplicated repository-level test corpus for meaningful research. Validation fitness is used for selection; do not use it as an independent final benchmark. Perplexity is reported but its fitness weight defaults to zero because it is derived from loss.
 
-Island mode now evolves separate fixed-size populations with their own selection/mutation pressure; migration replaces members rather than growing the population. Functional execution remains unimplemented and fails closed when enabled. See [research roadmap](docs/research-roadmap.md).
+Island mode now evolves separate fixed-size populations with their own selection/mutation pressure; migration replaces members rather than growing the population. Functional examinations use a bounded Python-subset interpreter; arbitrary code execution is not supported. See [research roadmap](docs/research-roadmap.md).
 
 ## Functional model examinations
 
 See [Model examination](docs/model-examination.md) for opt-in functional exams, checkpoint-only audit commands, qualification reports and the model leaderboard.
+
+## Meta-evolution
+
+See [Meta-evolution](docs/meta-evolution.md) for the opt-in outer loop that proposes, tests, versions and rolls back learning policies using independent functional progress measurements.
