@@ -104,3 +104,6 @@ A separate matched experiment compares direct Python generation, a bounded compo
 
 ### V3 compositional learning (experimental)
 Matched V2.5-style, prefix, procedural, and execution-informed curriculum arms with withheld operator-pair audits and functional checkpoint selection. See [protocol and GPU commands](docs/compositional-learning-v3.md). This experiment does not promote policies or demonstrate RSI.
+
+### V4 hierarchical skill-plan learning (experimental)
+Learned mode and postfix operation selection, persistent training-only skill evidence, trace-informed supervision and paired V3 controls with fresh two- and three-operation audits. See [V4 protocol and GPU commands](docs/hierarchical-learning-v4.md). No automatic promotion or RSI claim.
