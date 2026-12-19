@@ -129,6 +129,22 @@ def cmd_init(args: argparse.Namespace) -> None:
     print(f"Config created: {out}")
 
 
+def cmd_recover(args):
+    from seedcode.training.recovery import run_recovery
+    report = run_recovery(args.output, experiment=args.experiment, steps=args.steps,
+        seeds=args.seeds, hidden=args.hidden, layers=args.layers, heads=args.heads,
+        context=args.context, batch_size=args.batch_size, max_tokens=args.max_tokens,
+        variants=args.variants, device=args.device, learning_rate=args.learning_rate,
+        log_every=args.log_every, patience=args.patience, audit_seed=args.audit_seed)
+    print(json.dumps({"qualified": report["qualified"], "memorized": report.get("memorized"),
+                      "arms": report.get("arm_qualified"),
+                      "report": str(Path(args.output) / "recovery.json")}, indent=2))
+    if args.require_qualified and not report["qualified"]:
+        raise SystemExit(2)
+    if args.require_memorized and not report.get("memorized", False):
+        raise SystemExit(2)
+
+
 def cmd_calibrate(args):
     from seedcode.training.calibration import run_calibration
     report = run_calibration(args.output, steps=args.steps, seeds=args.seeds,
@@ -347,6 +363,27 @@ def main() -> None:
     p_cal.add_argument("--log-every", type=int, default=100)
     p_cal.add_argument("--require-qualified", action="store_true", help="Exit 2 if learning gate fails")
 
+    p_rec = sub.add_parser("recover", help="V2 learning recovery and controlled ablations")
+    p_rec.add_argument("--output", required=True)
+    p_rec.add_argument("--experiment", choices=["memorize", "termination", "tokenizer", "data",
+                                              "regularization", "selection"], default="memorize")
+    p_rec.add_argument("--steps", type=int, default=300)
+    p_rec.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44])
+    p_rec.add_argument("--hidden", type=int, default=64)
+    p_rec.add_argument("--layers", type=int, default=2)
+    p_rec.add_argument("--heads", type=int, default=2)
+    p_rec.add_argument("--context", type=int, default=192)
+    p_rec.add_argument("--batch-size", type=int, default=8)
+    p_rec.add_argument("--max-tokens", type=int, default=128)
+    p_rec.add_argument("--variants", type=int, default=4)
+    p_rec.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
+    p_rec.add_argument("--learning-rate", type=float, default=.001)
+    p_rec.add_argument("--log-every", type=int, default=50)
+    p_rec.add_argument("--patience", type=int, default=0, help="Validation checks without improvement; 0 uses full budget")
+    p_rec.add_argument("--audit-seed", type=int, help="Reproduce a previous audit; otherwise fresh")
+    p_rec.add_argument("--require-qualified", action="store_true")
+    p_rec.add_argument("--require-memorized", action="store_true", help="Exit 2 unless all memory examples match and stop")
+
     # eval
     p_eval = sub.add_parser("eval", help="Evaluate a model")
     p_eval.add_argument("--config", type=str, required=True)
@@ -464,6 +501,7 @@ def main() -> None:
         "init": cmd_init,
         "train": cmd_train,
         "calibrate": cmd_calibrate,
+        "recover": cmd_recover,
         "eval": cmd_eval,
         "examine": cmd_examine,
         "exam-report": cmd_exam_report,
