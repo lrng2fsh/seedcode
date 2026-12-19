@@ -133,7 +133,8 @@ configuration in a new research workspace.
 ## Evidence and next milestones
 
 Regression tests cover the restricted language, query budget, real three-seed
-policy evaluation, memory, version integrity, promotion and rollback. Synthetic
+policy evaluation, memory, version integrity, promotion and rollback. CI uploads the real query's paired evidence as the
+research-query-evidence artifact. Synthetic
 promotion fixtures are tests of logic, not measured research gains. Run full
 research rounds and examine actual reports before drawing conclusions.
 Next milestones: larger diverse functional exams, independent confirmation

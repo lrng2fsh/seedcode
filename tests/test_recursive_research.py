@@ -147,3 +147,15 @@ def test_real_research_query(tmp_path):
     assert result["work"] > 0
     assert len(result["decision"]["pairs"]) == 3
     assert (tmp_path / "query/evidence.json").is_file()
+
+
+def test_tampered_version_cannot_be_activated(tmp_path):
+    cfg = config(tmp_path)
+    root = tmp_path / "research"
+    version = controller.initialize(cfg, root)["active"]["version"]
+    path = root / "versions" / version / "version.json"
+    record = json.loads(path.read_text())
+    record["source"] = CHALLENGER
+    path.write_text(json.dumps(record))
+    with pytest.raises(ValueError, match="integrity"):
+        controller.rollback(root, version)
