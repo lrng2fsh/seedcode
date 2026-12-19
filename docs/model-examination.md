@@ -84,3 +84,8 @@ training seeds, fixed architectures, random search and inherited evolution
 with matched training tokens/FLOPs and wall time. The registry records training tokens and other
 cost metrics but does not run or enforce compute-matched baseline experiments.
 No real model performance is implied by the oracle regression tests.
+
+CI also trains and examines a sample model using the exam configuration and
+publishes the JSON report and HTML dashboard as the `sample-model-examination`
+workflow artifact. A low score is expected for some tiny models and is not a
+CI failure; CI verifies the examination pipeline, not model intelligence.

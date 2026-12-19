@@ -24,3 +24,15 @@ jobs:
       - run: python -m pytest tests/ -q
       - run: python scripts/smoke_test.py
       - run: python scripts/run_evolution.py
+      - name: Train and examine a sample model
+        run: |
+          seedcode train --config configs/examination.yaml
+          seedcode exam-report --path outputs/exam_experiment --html outputs/exam-dashboard.html
+          python -c "import json; r=json.load(open('outputs/exam_experiment/examination.json')); print('Sample pass@1:', r['pass_at_1'], 'Qualified:', r['qualified'], 'Skills:', r['skills'])"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sample-model-examination
+          path: |
+            outputs/exam_experiment/examination.json
+            outputs/exam-dashboard.html
+          if-no-files-found: error
