@@ -99,6 +99,7 @@ class ExperimentManager:
                            parent=parent_report, protocol=f"greedy-v1:{ec.exam_max_tokens}")
             exam.update(model=cfg.name, params=model.param_count(),
                         train_steps=train_metrics.total_steps,
+                        train_tokens=train_metrics.total_tokens,
                         train_seconds=train_metrics.elapsed_seconds,
                         checkpoint=str(self.run_dir / "checkpoints" / "final_model.pt"),
                         parent_checkpoint=self.parent_checkpoint)
@@ -121,6 +122,7 @@ class ExperimentManager:
             "train": {
                 "best_val_loss": train_metrics.best_val_loss,
                 "total_steps": train_metrics.total_steps,
+                "total_tokens": train_metrics.total_tokens,
                 "elapsed_seconds": train_metrics.elapsed_seconds,
                 "tokens_per_sec": train_metrics.tokens_per_sec,
             },
@@ -129,7 +131,10 @@ class ExperimentManager:
                      "inherited_tensors": len(inherited),
                      "exam_qualified": exam["qualified"] if exam else None,
                      "exam_skills": exam["skills"] if exam else None,
-                     "exam_parent_delta": exam["parent_delta"] if exam else None},
+                     "exam_parent_delta": exam["parent_delta"] if exam else None,
+                     "exam_suite_id": exam["suite_id"] if exam else None,
+                     "exam_protocol": exam["protocol"] if exam else None,
+                     "exam_parent_retention": exam["parent_task_retention"] if exam else None},
             "examination": exam,
             "inherited_weights": inherited,
             "parent_checkpoint": self.parent_checkpoint,

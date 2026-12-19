@@ -45,15 +45,29 @@ def make_suite(seed: int, variants: int = 4) -> list[Task]:
         lists = [[], [0], [-k, k, -k], [k, k], list(reversed(xs[:5]))]
         lists += [[rng.randint(-30, 30) for _ in range(rng.randint(0, 12))]
                   for _ in range(8)]
+        sequence_ops = [
+            ("Return the sum of the list, or 0 if empty.", sum),
+            ("Return the length of the list.", len),
+            ("Return the smallest value, or 0 if empty.", lambda x: min(x) if x else 0),
+            ("Return the largest value, or 0 if empty.", lambda x: max(x) if x else 0),
+        ]
+        algorithm_ops = [
+            (f"Return the count of values greater than {k}.", lambda x: sum(v > k for v in x)),
+            (f"Return the count of values less than {k}.", lambda x: sum(v < k for v in x)),
+            ("Return the sum of positive values.", lambda x: sum(v for v in x if v > 0)),
+            ("Return the count of even values.", lambda x: sum(v % 2 == 0 for v in x)),
+        ]
+        seq_instruction, seq_answer = sequence_ops[i % len(sequence_ops)]
+        alg_instruction, alg_answer = algorithm_ops[i % len(algorithm_ops)]
         specs = [
             ("arithmetic", ("a", "b"), f"Return a * {k} + b.",
              tuple(((a, b), a*k+b) for a, b in pairs)),
             ("conditionals", ("x",), f"Return x if x >= {k}, otherwise -x.",
              tuple(((x,), x if x >= k else -x) for x in xs)),
-            ("sequences", ("xs",), "Return the sum of the list, or 0 if empty.",
-             tuple(((x,), sum(x)) for x in lists)),
-            ("algorithms", ("xs",), f"Return the count of values greater than {k}.",
-             tuple(((x,), sum(v > k for v in x)) for x in lists)),
+            ("sequences", ("xs",), seq_instruction,
+             tuple(((x,), seq_answer(x)) for x in lists)),
+            ("algorithms", ("xs",), alg_instruction,
+             tuple(((x,), alg_answer(x)) for x in lists)),
         ]
         for skill, params, instruction, cases in specs:
             tasks.append(Task(f"{skill}-{i}", skill, params, instruction, cases))
@@ -200,6 +214,6 @@ def leaderboard(root):
         rows.append({k: report.get(k) for k in (
             "model", "params", "suite_id", "purpose", "protocol", "pass_at_1",
             "skills", "qualified", "parent_delta", "parent_task_retention",
-            "train_steps", "train_seconds") } | {"report": str(path)})
+            "train_steps", "train_tokens", "train_seconds") } | {"report": str(path)})
     return sorted(rows, key=lambda r: (r["suite_id"], r["protocol"], r["purpose"],
                                        -r["pass_at_1"], r["params"] or 0))

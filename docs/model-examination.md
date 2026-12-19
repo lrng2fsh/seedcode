@@ -23,6 +23,15 @@ every training/evolution candidate, set these fields in your experiment YAML:
     fitness:
       functional_weight: 0.0
 
+A ready-to-run configuration is provided:
+
+    seedcode train --config configs/examination.yaml
+    seedcode evolve --config configs/examination.yaml --generations 3 --output outputs/exam-evolution
+
+This configuration uses a fixed ASCII tokenizer (no data leakage and stable
+prompt character coverage). Existing train-only vocabularies may not support
+all prompt characters. Do not change a tokenizer mid-lineage.
+
 The examination is opt-in. To use development functional performance in
 evolutionary selection, explicitly set functional_weight above zero. A failed
 exam is not a hard reproduction gate: early models may all score zero and need
@@ -40,10 +49,12 @@ development exams are validation, not independent evidence of generalization.
 Changing seeds varies cases and constants, not all underlying problem families.
 
     seedcode exam-report --path outputs
+    seedcode exam-report --path outputs --html outputs/exam-dashboard.html
+    seedcode dashboard --path outputs/exam-evolution/lineage.json
 
 Reports contain suite fingerprint, protocol, pass@1, case pass rate, syntax
 rate, prompt coverage, skill scores, qualification reasons, model parameters,
-training cost (when available) and parent comparison if a comparable parent
+training tokens, steps and wall time (when available) and parent comparison if a comparable parent
 report exists. The registry view scans examination.json files; use unique run
 directories to retain history. Compare only matching suite, purpose and
 protocol. Use --parent for standalone retention comparisons.
@@ -70,6 +81,6 @@ These exams establish only the measured narrow coding skills. The initial
 suite is small and template-based; use separate held-out task families and
 external benchmarks before claiming broad intelligence. Compare multiple
 training seeds, fixed architectures, random search and inherited evolution
-with matched training tokens/FLOPs and wall time. The registry records some
+with matched training tokens/FLOPs and wall time. The registry records training tokens and other
 cost metrics but does not run or enforce compute-matched baseline experiments.
 No real model performance is implied by the oracle regression tests.

@@ -21,7 +21,18 @@ def cmd_examine(args: argparse.Namespace) -> None:
     from seedcode.models.transformer import TinyCodeModel
     from seedcode.datasets.tokenizer import CharTokenizer
     from seedcode.evaluation.examination import examine, model_generator, write_report
-    model = TinyCodeModel.load(args.checkpoint)
+    # Reconstruct optional adapters from the original experiment config.
+    import torch
+    from seedcode.models.adapter import inject_adapters
+    config_path = Path(args.config) if args.config else Path(args.checkpoint).parent.parent / "config.yaml"
+    data = torch.load(args.checkpoint, map_location="cpu", weights_only=False)
+    model = TinyCodeModel(data["config"])
+    if config_path.is_file():
+        config = ExperimentConfig.from_yaml(config_path)
+        model = inject_adapters(model, model.config, config.adapter)
+    elif args.config:
+        raise FileNotFoundError(config_path)
+    model.load_state_dict(data["state_dict"])
     tokenizer = CharTokenizer.load(args.tokenizer)
     if model.config.vocab_size != tokenizer.vocab_size:
         raise ValueError("Checkpoint and tokenizer vocabulary sizes differ")
@@ -37,7 +48,12 @@ def cmd_examine(args: argparse.Namespace) -> None:
 
 def cmd_exam_report(args: argparse.Namespace) -> None:
     from seedcode.evaluation.examination import leaderboard
-    print(json.dumps(leaderboard(args.path), indent=2))
+    rows = leaderboard(args.path)
+    if args.html:
+        from seedcode.ui.exam_dashboard import export_dashboard
+        print(export_dashboard(rows, args.html))
+    else:
+        print(json.dumps(rows, indent=2))
 
 
 def cmd_init(args: argparse.Namespace) -> None:
@@ -244,6 +260,7 @@ def main() -> None:
     p_exam = sub.add_parser("examine", help="Functionally examine a trusted checkpoint")
     p_exam.add_argument("--checkpoint", required=True)
     p_exam.add_argument("--tokenizer", required=True)
+    p_exam.add_argument("--config", help="Original experiment config for adapter checkpoints")
     p_exam.add_argument("--seed", type=int, required=True)
     p_exam.add_argument("--variants", type=int, default=4)
     p_exam.add_argument("--max-tokens", type=int, default=128)
@@ -253,6 +270,7 @@ def main() -> None:
     p_exam.add_argument("--output", required=True)
     p_exam_report = sub.add_parser("exam-report", help="List persisted model examination reports")
     p_exam_report.add_argument("--path", default="outputs")
+    p_exam_report.add_argument("--html", help="Export standalone examination dashboard")
 
     # evolve
     p_evolve = sub.add_parser("evolve", help="Run evolution")

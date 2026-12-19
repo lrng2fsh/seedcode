@@ -1,0 +1,60 @@
+name: exam_experiment
+output_dir: outputs
+
+model:
+  vocab_size: 256
+  context_length: 128
+  hidden_size: 64
+  num_layers: 2
+  num_heads: 2
+  dropout: 0.1
+  activation: gelu
+
+data:
+  dataset_path: data/sample
+  tokenizer_type: ascii
+  max_seq_length: 128
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+
+training:
+  optimizer: adamw
+  learning_rate: 0.001
+  weight_decay: 0.01
+  batch_size: 16
+  epochs: 3
+  max_steps: 200
+  gradient_accumulation_steps: 1
+  warmup_steps: 20
+  scheduler: cosine
+  mixed_precision: false
+  seed: 42
+  checkpoint_every: 100
+  log_every: 20
+
+evaluation:
+  eval_batch_size: 32
+  syntax_check_enabled: true
+  execution_enabled: true
+  exam_seed: 1001
+  exam_variants: 4
+  exam_max_tokens: 128
+  exam_threshold: 0.75
+  exam_max_regression: 0.1
+  completion_samples: 10
+  max_generation_length: 64
+
+fitness:
+  val_loss_weight: 0.5
+  perplexity_weight: 0.0
+  syntax_rate_weight: 0.2
+  completion_weight: 0.1
+  functional_weight: 0.0
+  size_penalty_weight: 0.1
+  time_penalty_weight: 0.1
+  max_params: 5000000
+  max_train_seconds: 3600.0
+
+weight_inherit:
+  enabled: true

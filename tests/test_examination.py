@@ -19,8 +19,20 @@ def oracle(prompt):
         return f"    return x if x >= {k} else -x\n"
     if "sum of" in prompt:
         return "    return sum(xs)\n"
-    k = re.search(r"greater than (\d+)", prompt)[1]
-    return f"    n = 0\n    for x in xs:\n        if x > {k}:\n            n = n + 1\n    return n\n"
+    if "length" in prompt:
+        return "    return len(xs)\n"
+    if "smallest" in prompt:
+        return "    return min(xs) if xs else 0\n"
+    if "largest" in prompt:
+        return "    return max(xs) if xs else 0\n"
+    if "positive" in prompt:
+        cond, increment = "x > 0", "x"
+    elif "even" in prompt:
+        cond, increment = "x % 2 == 0", "1"
+    else:
+        k = re.search(r"(?:greater|less) than (\d+)", prompt)[1]
+        cond, increment = f"x {'>' if 'greater' in prompt else '<'} {k}", "1"
+    return f"    n = 0\n    for x in xs:\n        if {cond}:\n            n = n + {increment}\n    return n\n"
 
 
 def test_suite_and_oracle():
@@ -86,3 +98,57 @@ def test_real_model_adapter():
     gen = model_generator(model, tok, max_tokens=4)
     assert gen("def solve(x):\n") == gen("def solve(x):\n")
     assert gen("x"*129) is None
+
+
+def test_dashboard_escapes_model_name(tmp_path):
+    from seedcode.ui.exam_dashboard import export_dashboard
+    report = examine(oracle) | {"model": "<script>alert(1)</script>", "params": 100}
+    write_report(report, tmp_path / "examination.json")
+    page = export_dashboard(leaderboard(tmp_path), tmp_path / "dashboard.html").read_text()
+    assert "&lt;script&gt;" in page and "<script>" not in page
+    assert "100.0%" in page
+
+
+def test_training_and_checkpoint_exam(tmp_path, monkeypatch):
+    import sys
+    import torch
+    from seedcode.core.config import ExperimentConfig
+    from seedcode.core.experiment import ExperimentManager
+    from seedcode.api.cli import main
+    data = tmp_path / "data"
+    data.mkdir()
+    for name in ("a.py", "b.py", "c.py"):
+        (data / name).write_text("def add(a, b):\n    return a + b\n" * 5)
+    cfg = ExperimentConfig(name="exam", output_dir=str(tmp_path / "runs"))
+    cfg.data.dataset_path = str(data)
+    cfg.data.tokenizer_type = "ascii"
+    cfg.data.max_seq_length = 96
+    cfg.model.hidden_size = 8
+    cfg.model.num_heads = 1
+    cfg.model.num_layers = 1
+    cfg.training.max_steps = 1
+    cfg.training.epochs = 1
+    cfg.training.batch_size = 2
+    cfg.training.warmup_steps = 0
+    cfg.evaluation.syntax_check_enabled = False
+    cfg.evaluation.completion_samples = 0
+    cfg.evaluation.execution_enabled = True
+    cfg.evaluation.exam_variants = 1
+    cfg.evaluation.exam_max_tokens = 4
+    cfg.fitness.functional_weight = .2
+    run = ExperimentManager(cfg)
+    result = run.run()
+    report = result["examination"]
+    assert report["prompt_coverage"] == 1
+    assert report["train_tokens"] > 0
+    assert report["pass_at_1"] == result["eval"]["functional_score"]
+    assert (run.run_dir / "examination.json").exists()
+    output = tmp_path / "audit" / "examination.json"
+    monkeypatch.setattr(sys, "argv", ["seedcode", "examine",
+        "--checkpoint", str(run.run_dir / "checkpoints" / "final_model.pt"),
+        "--tokenizer", str(run.run_dir / "tokenizer.json"),
+        "--seed", "123", "--variants", "1", "--max-tokens", "4", "--output", str(output)])
+    main()
+    audit = json.loads(output.read_text())
+    assert audit["purpose"] == "audit"
+    assert audit["suite_id"] != report["suite_id"]

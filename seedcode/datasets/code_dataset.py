@@ -82,7 +82,8 @@ def build_dataloaders(
     """Fit tokenizer on training data only; never share windows across splits."""
     train, val, test = split_documents(config)
     if tokenizer is None:
-        tokenizer = CharTokenizer.from_text("\n\n".join(train))
+        tokenizer = (CharTokenizer() if config.tokenizer_type == "ascii"
+                     else CharTokenizer.from_text("\n\n".join(train)))
 
     def dataset(docs):
         return ConcatDataset([
