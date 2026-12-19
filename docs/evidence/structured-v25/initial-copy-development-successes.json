@@ -1,0 +1,236 @@
+[
+  {
+    "seed": 42,
+    "raw": "add(arg(0), num(0))\n",
+    "stop": "eos",
+    "body": "    return (x + 25)\n",
+    "status": "pass",
+    "copy_slots": {
+      "arguments": [
+        "x"
+      ],
+      "numbers": [
+        25
+      ]
+    },
+    "resolved_ir": "add(x, 25)",
+    "prompt": "# Advance x by 25 units.\ndef solve(x):\n",
+    "tokens": 21,
+    "python_compile_valid": true,
+    "factor": "paraphrase",
+    "id": "paraphrase-9",
+    "skill": "paraphrase",
+    "passed": true,
+    "syntax_valid": true,
+    "cases_passed": 12,
+    "cases_total": 12
+  },
+  {
+    "seed": 42,
+    "raw": "add(arg(0), num(0))\n",
+    "stop": "eos",
+    "body": "    return (x + 55)\n",
+    "status": "pass",
+    "copy_slots": {
+      "arguments": [
+        "x"
+      ],
+      "numbers": [
+        55
+      ]
+    },
+    "resolved_ir": "add(x, 55)",
+    "prompt": "# Advance x by 55 units.\ndef solve(x):\n",
+    "tokens": 21,
+    "python_compile_valid": true,
+    "factor": "paraphrase",
+    "id": "paraphrase-26",
+    "skill": "paraphrase",
+    "passed": true,
+    "syntax_valid": true,
+    "cases_passed": 12,
+    "cases_total": 12
+  },
+  {
+    "seed": 43,
+    "raw": "add(arg(0), num(0))\n",
+    "stop": "eos",
+    "body": "    return (x + 25)\n",
+    "status": "pass",
+    "copy_slots": {
+      "arguments": [
+        "x"
+      ],
+      "numbers": [
+        25
+      ]
+    },
+    "resolved_ir": "add(x, 25)",
+    "prompt": "# Advance x by 25 units.\ndef solve(x):\n",
+    "tokens": 21,
+    "python_compile_valid": true,
+    "factor": "paraphrase",
+    "id": "paraphrase-9",
+    "skill": "paraphrase",
+    "passed": true,
+    "syntax_valid": true,
+    "cases_passed": 12,
+    "cases_total": 12
+  },
+  {
+    "seed": 43,
+    "raw": "add(arg(0), num(0))\n",
+    "stop": "eos",
+    "body": "    return (x + 131)\n",
+    "status": "pass",
+    "copy_slots": {
+      "arguments": [
+        "x"
+      ],
+      "numbers": [
+        131
+      ]
+    },
+    "resolved_ir": "add(x, 131)",
+    "prompt": "# Increase x by 131.\ndef solve(x):\n",
+    "tokens": 21,
+    "python_compile_valid": true,
+    "factor": "number",
+    "id": "number-20",
+    "skill": "number",
+    "passed": true,
+    "syntax_valid": true,
+    "cases_passed": 12,
+    "cases_total": 12
+  },
+  {
+    "seed": 43,
+    "raw": "add(arg(0), num(0))\n",
+    "stop": "eos",
+    "body": "    return (x + 55)\n",
+    "status": "pass",
+    "copy_slots": {
+      "arguments": [
+        "x"
+      ],
+      "numbers": [
+        55
+      ]
+    },
+    "resolved_ir": "add(x, 55)",
+    "prompt": "# Advance x by 55 units.\ndef solve(x):\n",
+    "tokens": 21,
+    "python_compile_valid": true,
+    "factor": "paraphrase",
+    "id": "paraphrase-26",
+    "skill": "paraphrase",
+    "passed": true,
+    "syntax_valid": true,
+    "cases_passed": 12,
+    "cases_total": 12
+  },
+  {
+    "seed": 44,
+    "raw": "sumwhere(arg(0), gt(item, num(0)), 1)\n",
+    "stop": "eos",
+    "body": "    _sc_total = 0\n    for _sc_item in values:\n        if (_sc_item > 25):\n            _sc_total = _sc_total + 1\n    return _sc_total\n",
+    "status": "pass",
+    "copy_slots": {
+      "arguments": [
+        "values"
+      ],
+      "numbers": [
+        25
+      ]
+    },
+    "resolved_ir": "sumwhere(values, gt(item, 25), 1)",
+    "prompt": "# Count items above 25.\ndef solve(values):\n",
+    "tokens": 39,
+    "python_compile_valid": true,
+    "factor": "variable",
+    "id": "variable-8",
+    "skill": "variable",
+    "passed": true,
+    "syntax_valid": true,
+    "cases_passed": 9,
+    "cases_total": 9
+  },
+  {
+    "seed": 44,
+    "raw": "add(arg(0), num(0))\n",
+    "stop": "eos",
+    "body": "    return (x + 25)\n",
+    "status": "pass",
+    "copy_slots": {
+      "arguments": [
+        "x"
+      ],
+      "numbers": [
+        25
+      ]
+    },
+    "resolved_ir": "add(x, 25)",
+    "prompt": "# Advance x by 25 units.\ndef solve(x):\n",
+    "tokens": 21,
+    "python_compile_valid": true,
+    "factor": "paraphrase",
+    "id": "paraphrase-9",
+    "skill": "paraphrase",
+    "passed": true,
+    "syntax_valid": true,
+    "cases_passed": 12,
+    "cases_total": 12
+  },
+  {
+    "seed": 44,
+    "raw": "sumwhere(arg(0), gt(item, num(0)), 1)\n",
+    "stop": "eos",
+    "body": "    _sc_total = 0\n    for _sc_item in values:\n        if (_sc_item > 55):\n            _sc_total = _sc_total + 1\n    return _sc_total\n",
+    "status": "pass",
+    "copy_slots": {
+      "arguments": [
+        "values"
+      ],
+      "numbers": [
+        55
+      ]
+    },
+    "resolved_ir": "sumwhere(values, gt(item, 55), 1)",
+    "prompt": "# Count items above 55.\ndef solve(values):\n",
+    "tokens": 39,
+    "python_compile_valid": true,
+    "factor": "variable",
+    "id": "variable-25",
+    "skill": "variable",
+    "passed": true,
+    "syntax_valid": true,
+    "cases_passed": 9,
+    "cases_total": 9
+  },
+  {
+    "seed": 44,
+    "raw": "add(arg(0), num(0))\n",
+    "stop": "eos",
+    "body": "    return (x + 55)\n",
+    "status": "pass",
+    "copy_slots": {
+      "arguments": [
+        "x"
+      ],
+      "numbers": [
+        55
+      ]
+    },
+    "resolved_ir": "add(x, 55)",
+    "prompt": "# Advance x by 55 units.\ndef solve(x):\n",
+    "tokens": 21,
+    "python_compile_valid": true,
+    "factor": "paraphrase",
+    "id": "paraphrase-26",
+    "skill": "paraphrase",
+    "passed": true,
+    "syntax_valid": true,
+    "cases_passed": 12,
+    "cases_total": 12
+  }
+]

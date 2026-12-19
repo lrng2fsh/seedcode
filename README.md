@@ -97,3 +97,7 @@ Before running expensive recursive research trials, compare single-model uniform
 ### Learning recovery V2
 
 Experimental learning recovery adds explicit sequence boundaries, a memorization sanity check, a reversible code-piece tokenizer, a verified synthetic curriculum, validation-based checkpoint selection and controlled ablations. See [V2 recovery](docs/learning-recovery-v2.md). No recursive self-improvement claim.
+
+### Structured learning V2.5
+
+A separate matched experiment compares direct Python generation, a bounded compositional IR, and IR with model-selected lexical copy slots. See [structured learning](docs/structured-learning-v25.md) for commands, diagnostic splits, and evidence. The compiler never infers a solution from the instruction.

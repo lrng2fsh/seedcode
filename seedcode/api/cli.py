@@ -129,6 +129,19 @@ def cmd_init(args: argparse.Namespace) -> None:
     print(f"Config created: {out}")
 
 
+def cmd_structure(args):
+    from seedcode.training.structured import run_structured
+    report = run_structured(args.output, steps=args.steps, seeds=args.seeds,
+        hidden=args.hidden, layers=args.layers, heads=args.heads, context=args.context,
+        batch_size=args.batch_size, max_tokens=args.max_tokens, variants=args.variants,
+        device=args.device, learning_rate=args.learning_rate, log_every=args.log_every,
+        audit_seed=args.audit_seed, tokenizer=args.tokenizer)
+    print(json.dumps({"qualified": report["qualified"], "arms": report["arm_qualified"],
+                      "report": str(Path(args.output) / "structured.json")}, indent=2))
+    if args.require_qualified and not report["qualified"]:
+        raise SystemExit(2)
+
+
 def cmd_recover(args):
     from seedcode.training.recovery import run_recovery
     report = run_recovery(args.output, experiment=args.experiment, steps=args.steps,
@@ -384,6 +397,24 @@ def main() -> None:
     p_rec.add_argument("--require-qualified", action="store_true")
     p_rec.add_argument("--require-memorized", action="store_true", help="Exit 2 unless all memory examples match and stop")
 
+    p_structure = sub.add_parser("structure", help="V2.5 matched neural-symbolic experiment")
+    p_structure.add_argument("--output", required=True)
+    p_structure.add_argument("--steps", type=int, default=300)
+    p_structure.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44])
+    p_structure.add_argument("--hidden", type=int, default=64)
+    p_structure.add_argument("--layers", type=int, default=2)
+    p_structure.add_argument("--heads", type=int, default=2)
+    p_structure.add_argument("--context", type=int, default=192)
+    p_structure.add_argument("--batch-size", type=int, default=8)
+    p_structure.add_argument("--max-tokens", type=int, default=128)
+    p_structure.add_argument("--variants", type=int, default=4)
+    p_structure.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
+    p_structure.add_argument("--learning-rate", type=float, default=.001)
+    p_structure.add_argument("--log-every", type=int, default=100)
+    p_structure.add_argument("--audit-seed", type=int, help="Replay an existing audit, otherwise fresh")
+    p_structure.add_argument("--tokenizer", choices=["python","opcode"], default="opcode")
+    p_structure.add_argument("--require-qualified", action="store_true")
+
     # eval
     p_eval = sub.add_parser("eval", help="Evaluate a model")
     p_eval.add_argument("--config", type=str, required=True)
@@ -502,6 +533,7 @@ def main() -> None:
         "train": cmd_train,
         "calibrate": cmd_calibrate,
         "recover": cmd_recover,
+        "structure": cmd_structure,
         "eval": cmd_eval,
         "examine": cmd_examine,
         "exam-report": cmd_exam_report,
