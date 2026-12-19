@@ -8,7 +8,54 @@ from seedcode.meta.policy import policy_from_config
 from seedcode.research import controller, judge
 from seedcode.research.strategy import (INITIAL, FEATURES, catalog, choose, curiosity,
                                         compile_strategy, score)
-from test_meta_evolution import config, arm
+from seedcode.core.config import ExperimentConfig
+from seedcode.evaluation.examination import SKILLS
+
+
+def config(tmp_path):
+    data = tmp_path / "data"
+    data.mkdir()
+    for name in ("a.py", "b.py", "c.py"):
+        (data / name).write_text("def add(a, b):\n    return a + b\n" * 8)
+    cfg = ExperimentConfig()
+    cfg.data.dataset_path = str(data)
+    cfg.data.tokenizer_type = "ascii"
+    cfg.data.max_seq_length = 96
+    cfg.model.hidden_size = 8
+    cfg.model.num_heads = 1
+    cfg.model.num_layers = 1
+    cfg.training.batch_size = 2
+    cfg.training.epochs = 1
+    cfg.training.max_steps = 1
+    cfg.training.warmup_steps = 0
+    cfg.evolution.population_size = 2
+    cfg.evolution.elitism_count = 1
+    cfg.evolution.tournament_size = 2
+    cfg.evolution.hidden_size_range = (8, 8)
+    cfg.evolution.num_layers_range = (1, 1)
+    cfg.evolution.num_heads_options = [1]
+    cfg.evolution.batch_size_options = [2]
+    cfg.evolution.mutation_rate = 0
+    cfg.evaluation.execution_enabled = True
+    cfg.evaluation.exam_max_tokens = 4
+    cfg.evaluation.syntax_check_enabled = False
+    cfg.evaluation.completion_samples = 0
+    cfg.weight_inherit.enabled = True
+    return cfg
+
+
+def arm(seed, scores, cost=1000000000, passed=None):
+    points = []
+    for i, score in enumerate(scores):
+        tasks = [str(j) for j in range(round(score*16))]
+        if passed is not None and i == len(scores)-1:
+            tasks = passed
+        points.append({"generation": i, "pass_at_1": score,
+                       "skills": {s: score for s in SKILLS}, "coverage": 1,
+                       "suite_id": str(seed), "protocol": "test",
+                       "passed_tasks": tasks, "work": cost*(i+1), "tokens": 100*(i+1)})
+    return {"seed": seed, "audit_seed": seed+100, "points": points, "wall_seconds": 1}
+
 
 
 CHALLENGER = "def score(features):\n    return 100 if features[4] == 0 else 0\n"
