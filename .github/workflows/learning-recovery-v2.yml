@@ -1,0 +1,36 @@
+name: Learning recovery V2
+on:
+  push:
+    branches: [seedcode/learning-recovery-v2]
+    paths:
+      - 'seedcode/training/recovery*.py'
+      - 'seedcode/api/cli.py'
+      - 'tests/test_recovery.py'
+      - '.github/workflows/learning-recovery-v2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m pytest tests/test_recovery.py -q
+      - run: seedcode recover --output outputs/v2-memorize --experiment memorize --steps 200 --seeds 42 43 44 --context 96 --batch-size 4 --max-tokens 64 --log-every 50 --device cpu --require-memorized
+      - run: seedcode recover --output outputs/v2-tokenizer --experiment tokenizer --steps 300 --seeds 42 43 44 --context 160 --batch-size 8 --log-every 100 --device cpu
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: learning-recovery-evidence
+          path: |
+            outputs/v2-memorize
+            outputs/v2-tokenizer
