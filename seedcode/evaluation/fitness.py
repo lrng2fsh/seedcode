@@ -20,6 +20,7 @@ class FitnessResult:
     completion_score: float
     size_penalty: float
     time_penalty: float
+    functional_score: float | None = None
 
 
 def compute_fitness(
@@ -44,8 +45,11 @@ def compute_fitness(
     size_penalty = min(param_count / max(config.max_params, 1), 1.0)
     time_penalty = min(train_seconds / max(config.max_train_seconds, 1), 1.0)
 
+    if config.functional_weight and eval_metrics.functional_score is None:
+        raise ValueError("Functional fitness requires execution_enabled")
     total = (
-        config.val_loss_weight * val_loss_score
+        config.functional_weight * (eval_metrics.functional_score or 0.0)
+        + config.val_loss_weight * val_loss_score
         + config.perplexity_weight * perplexity_score
         + config.syntax_rate_weight * syntax_score
         + config.completion_weight * completion_score
@@ -61,6 +65,7 @@ def compute_fitness(
         completion_score=completion_score,
         size_penalty=size_penalty,
         time_penalty=time_penalty,
+        functional_score=eval_metrics.functional_score,
     )
     logger.info(f"Fitness: {total:.4f} (loss={val_loss_score:.3f} ppl={perplexity_score:.3f} "
                 f"syntax={syntax_score:.3f} size_pen={size_penalty:.3f})")

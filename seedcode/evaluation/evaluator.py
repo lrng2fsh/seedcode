@@ -25,6 +25,7 @@ class EvalMetrics:
     syntax_valid_rate: float = 0.0
     completion_score: float = 0.0
     num_samples: int = 0
+    functional_score: float | None = None
 
 
 class Evaluator:
@@ -40,8 +41,6 @@ class Evaluator:
         self.model = model
         self.tokenizer = tokenizer
         self.config = config
-        if config.execution_enabled:
-            raise NotImplementedError("Functional execution requires an isolated benchmark runner; disabled until implemented")
         self.device = device or torch.device("cpu")
         self.model.to(self.device)
         self.model.eval()

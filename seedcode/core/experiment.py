@@ -83,6 +83,28 @@ class ExperimentManager:
         snippets = self._load_snippets()
         eval_metrics = evaluator.evaluate(val_loader, snippets)
 
+        # Development examination: independent generated cases, no candidate exec.
+        exam = None
+        if cfg.evaluation.execution_enabled:
+            from seedcode.evaluation.examination import examine, model_generator, write_report
+            parent_report = None
+            if self.parent_checkpoint:
+                report_path = Path(self.parent_checkpoint).parent.parent / "examination.json"
+                if report_path.is_file():
+                    parent_report = json.loads(report_path.read_text(encoding="utf-8"))
+            ec = cfg.evaluation
+            exam = examine(model_generator(model, tokenizer, ec.exam_max_tokens),
+                           seed=ec.exam_seed, variants=ec.exam_variants,
+                           threshold=ec.exam_threshold, max_regression=ec.exam_max_regression,
+                           parent=parent_report, protocol=f"greedy-v1:{ec.exam_max_tokens}")
+            exam.update(model=cfg.name, params=model.param_count(),
+                        train_steps=train_metrics.total_steps,
+                        train_seconds=train_metrics.elapsed_seconds,
+                        checkpoint=str(self.run_dir / "checkpoints" / "final_model.pt"),
+                        parent_checkpoint=self.parent_checkpoint)
+            write_report(exam, self.run_dir / "examination.json")
+            eval_metrics.functional_score = exam["pass_at_1"]
+
         # Fitness
         fitness = compute_fitness(
             eval_metrics,
@@ -104,7 +126,11 @@ class ExperimentManager:
             },
             "eval": {**asdict(eval_metrics), "param_count": model.param_count(),
                      "elapsed_seconds": train_metrics.elapsed_seconds,
-                     "inherited_tensors": len(inherited)},
+                     "inherited_tensors": len(inherited),
+                     "exam_qualified": exam["qualified"] if exam else None,
+                     "exam_skills": exam["skills"] if exam else None,
+                     "exam_parent_delta": exam["parent_delta"] if exam else None},
+            "examination": exam,
             "inherited_weights": inherited,
             "parent_checkpoint": self.parent_checkpoint,
             "fitness": asdict(fitness),

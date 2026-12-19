@@ -56,6 +56,11 @@ class EvalConfig:
     eval_batch_size: int = 32
     syntax_check_enabled: bool = True
     execution_enabled: bool = False  # sandboxed exec, off by default
+    exam_seed: int = 1001
+    exam_variants: int = 4
+    exam_max_tokens: int = 128
+    exam_threshold: float = 0.75
+    exam_max_regression: float = 0.1
     completion_samples: int = 50
     max_generation_length: int = 64
 
@@ -67,6 +72,7 @@ class FitnessConfig:
     perplexity_weight: float = 0.0  # derived from loss; avoid double-counting
     syntax_rate_weight: float = 0.2
     completion_weight: float = 0.1
+    functional_weight: float = 0.0  # development exam only; opt in
     size_penalty_weight: float = 0.1
     time_penalty_weight: float = 0.1
     # Normalization references

@@ -16,6 +16,30 @@ from seedcode.utils.logging import setup_logging
 logger = logging.getLogger(__name__)
 
 
+def cmd_examine(args: argparse.Namespace) -> None:
+    """Examine an existing trusted checkpoint without retraining."""
+    from seedcode.models.transformer import TinyCodeModel
+    from seedcode.datasets.tokenizer import CharTokenizer
+    from seedcode.evaluation.examination import examine, model_generator, write_report
+    model = TinyCodeModel.load(args.checkpoint)
+    tokenizer = CharTokenizer.load(args.tokenizer)
+    if model.config.vocab_size != tokenizer.vocab_size:
+        raise ValueError("Checkpoint and tokenizer vocabulary sizes differ")
+    parent = json.loads(Path(args.parent).read_text(encoding="utf-8")) if args.parent else None
+    report = examine(model_generator(model, tokenizer, args.max_tokens),
+                     seed=args.seed, variants=args.variants, threshold=args.threshold,
+                     parent=parent, purpose=args.purpose, protocol=f"greedy-v1:{args.max_tokens}")
+    report.update(model=Path(args.checkpoint).parent.parent.name,
+                  params=model.param_count(), checkpoint=args.checkpoint)
+    write_report(report, args.output)
+    print(json.dumps(report, indent=2))
+
+
+def cmd_exam_report(args: argparse.Namespace) -> None:
+    from seedcode.evaluation.examination import leaderboard
+    print(json.dumps(leaderboard(args.path), indent=2))
+
+
 def cmd_init(args: argparse.Namespace) -> None:
     """Initialize a new experiment config."""
     config = ExperimentConfig(name=args.name or "new_experiment")
@@ -216,6 +240,20 @@ def main() -> None:
     p_eval = sub.add_parser("eval", help="Evaluate a model")
     p_eval.add_argument("--config", type=str, required=True)
 
+    # examination of an existing model
+    p_exam = sub.add_parser("examine", help="Functionally examine a trusted checkpoint")
+    p_exam.add_argument("--checkpoint", required=True)
+    p_exam.add_argument("--tokenizer", required=True)
+    p_exam.add_argument("--seed", type=int, required=True)
+    p_exam.add_argument("--variants", type=int, default=4)
+    p_exam.add_argument("--max-tokens", type=int, default=128)
+    p_exam.add_argument("--threshold", type=float, default=.75)
+    p_exam.add_argument("--purpose", choices=["development", "audit"], default="audit")
+    p_exam.add_argument("--parent", default=None, help="Comparable parent examination JSON")
+    p_exam.add_argument("--output", required=True)
+    p_exam_report = sub.add_parser("exam-report", help="List persisted model examination reports")
+    p_exam_report.add_argument("--path", default="outputs")
+
     # evolve
     p_evolve = sub.add_parser("evolve", help="Run evolution")
     p_evolve.add_argument("--config", type=str, required=True)
@@ -265,6 +303,8 @@ def main() -> None:
         "init": cmd_init,
         "train": cmd_train,
         "eval": cmd_eval,
+        "examine": cmd_examine,
+        "exam-report": cmd_exam_report,
         "evolve": cmd_evolve,
         "lineage": cmd_lineage,
         "report": cmd_report,
