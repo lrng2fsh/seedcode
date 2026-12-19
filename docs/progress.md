@@ -59,3 +59,6 @@ python scripts/run_evolution.py
 - Bound loss contribution and disable redundant perplexity weight by default.
 - Fix setuptools build backend. Add regression tests.
 - These changes require test execution and controlled benchmarks before scientific claims. Functional correctness sandbox, continual learning, and compute-matched experiments remain research work.
+
+- Correct island evolution: fixed capacities, independent selection/mutation, snapshot-based migration and unique child names.
+- Add end-to-end inherited-training and island-capacity regression tests. Functional execution now fails closed rather than silently ignoring the flag.

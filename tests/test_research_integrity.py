@@ -57,3 +57,50 @@ def test_pareto_drives_parent_selection(tmp_path):
     loser = Individual(config=cfg.clone(), fitness_score=0, eval_metrics={"param_count": 20})
     child = EvolutionEngine(cfg, tmp_path).create_next_generation([loser, winner], 1)[0]
     assert child.parent_ids == [winner.id]
+
+
+def test_end_to_end_inherited_training(tmp_path):
+    data = tmp_path / "data"
+    data.mkdir()
+    for name in ("a.py", "b.py", "c.py"):
+        (data / name).write_text("def add(a, b):\n    return a + b\n" * 4)
+    cfg = ExperimentConfig()
+    cfg.data.dataset_path = str(data)
+    cfg.data.max_seq_length = 8
+    cfg.model.hidden_size = 8
+    cfg.model.num_layers = 1
+    cfg.model.num_heads = 1
+    cfg.training.epochs = 1
+    cfg.training.max_steps = 2
+    cfg.training.warmup_steps = 0
+    cfg.training.batch_size = 4
+    cfg.evaluation.syntax_check_enabled = False
+    cfg.evaluation.completion_samples = 0
+    cfg.evolution.population_size = 1
+    cfg.evolution.elitism_count = 1
+    cfg.evolution.mutation_rate = 0
+    cfg.weight_inherit.enabled = True
+    individuals = EvolutionEngine(cfg, tmp_path / "runs").run(2)
+    assert len(individuals) == 2
+    assert all("error" not in ind.eval_metrics for ind in individuals)
+    assert individuals[1].eval_metrics["inherited_tensors"] > 0
+    assert individuals[1].parent_ids == [individuals[0].id]
+
+
+def test_island_engine_preserves_capacity(tmp_path, monkeypatch):
+    cfg = ExperimentConfig()
+    cfg.island.enabled = True
+    cfg.island.num_islands = 2
+    cfg.island.migration_interval = 100
+    cfg.evolution.population_size = 4
+    cfg.evolution.elitism_count = 1
+    cfg.evolution.mutation_rate = 0
+    engine = EvolutionEngine(cfg, tmp_path)
+    def evaluate(ind):
+        ind.fitness_score = 1
+        return ind
+    monkeypatch.setattr(engine, "evaluate_individual", evaluate)
+    individuals = engine.run(3)
+    assert len(individuals) == 12
+    assert [len(i.population) for i in engine.island_mgr.islands] == [2, 2]
+    assert len({ind.config.name for ind in individuals}) == 12

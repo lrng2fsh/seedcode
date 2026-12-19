@@ -54,6 +54,8 @@ class IslandManager:
         migration_rate: float = 0.1,
         migration_interval: int = 2,
     ):
+        if num_islands < 1 or migration_interval < 1 or not 0 <= migration_rate <= 1:
+            raise ValueError("Invalid island configuration")
         self.num_islands = num_islands
         self.migration_rate = migration_rate
         self.migration_interval = migration_interval
@@ -73,6 +75,8 @@ class IslandManager:
 
     def distribute(self, population: list[Individual]) -> None:
         """Distribute a population across islands evenly."""
+        for island in self.islands:
+            island.population.clear()
         shuffled = list(population)
         random.shuffle(shuffled)
         for i, ind in enumerate(shuffled):
@@ -95,24 +99,26 @@ class IslandManager:
         if generation % self.migration_interval != 0 or generation == 0:
             return 0
 
+        if self.num_islands < 2 or self.migration_rate == 0:
+            return 0
+        # Snapshot sources so migrants cannot cascade through multiple islands
+        # in one migration round. Replace the worst, never grow capacity.
+        snapshots = [list(island.population) for island in self.islands]
         migrations = 0
-        for i, source in enumerate(self.islands):
-            if not source.population:
-                continue
+        for i, source in enumerate(snapshots):
             target = self.islands[(i + 1) % self.num_islands]
-            n_migrate = max(1, int(len(source.population) * self.migration_rate))
-            migrants = topk_select(source.population, n_migrate)
-
-            for migrant in migrants:
-                # Copy migrant to target (don't remove from source)
-                clone = Individual(
-                    generation=migrant.generation,
-                    parent_ids=[migrant.id],
-                    config=migrant.config.clone() if migrant.config else None,
-                    fitness_score=migrant.fitness_score,
-                    mutation_history=["island_migration"],
-                )
-                target.population.append(clone)
+            if not source or not target.population:
+                continue
+            n_migrate = min(len(target.population), max(1, int(len(source) * self.migration_rate)))
+            candidates = [ind for ind in source if "error" not in ind.eval_metrics]
+            target_ids = {ind.id for ind in target.population}
+            migrants = [ind for ind in topk_select(candidates, len(candidates))
+                        if ind.id not in target_ids][:n_migrate]
+            worst = sorted(range(len(target.population)),
+                           key=lambda j: target.population[j].fitness_score)
+            for j, migrant in zip(worst, migrants):
+                # Keep the evaluated individual and its checkpoint/lineage identity.
+                target.population[j] = migrant
                 migrations += 1
 
         logger.info(f"Migration at gen {generation}: {migrations} individuals moved")
