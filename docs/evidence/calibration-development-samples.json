@@ -1,0 +1,638 @@
+[
+  {
+    "run": "42-progressive",
+    "development": {
+      "purpose": "development",
+      "samples": [
+        {
+          "level": 0,
+          "prompt": "# Add b to a multiplied by 60.\ndef solve(a, b):\n",
+          "expected": "    return a * 60 + b\n\n",
+          "completion": "       return a * 3)\n\n\n\n\n\n\n\n\n\n\n\n eluretu\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 0,
+          "prompt": "# Add 60 to x.\ndef solve(x):\n",
+          "expected": "    return x + 60\n\n",
+          "completion": "   return xsurn xsum(v fom(v v sox, v in xs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 0,
+          "prompt": "# Add b to a multiplied by 61.\ndef solve(a, b):\n",
+          "expected": "    return a * 61 + b\n\n",
+          "completion": "       return a * 3)\n\n\n\n\n\n\n\n\n\n\n\n eluretu\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 0,
+          "prompt": "# Add 61 to x.\ndef solve(x):\n",
+          "expected": "    return x + 61\n\n",
+          "completion": "   return forn m(xsurn fom(v max(x, v in xs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 1,
+          "prompt": "# Negate x below 60; keep it otherwise.\ndef solve(x):\n",
+          "expected": "    return x if x >= 60 else -x\n\n",
+          "completion": "       ma * m(x xs)\n\n\n\n 36 else -x\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 1,
+          "prompt": "# Maximum of 60 and x.\ndef solve(x):\n",
+          "expected": "    return max(x, 60)\n\n",
+          "completion": " return x + 3)\n\n\n\n\n\n\n\n\n\n\n\n\n\n rn + b\n\n\n\n\n\n\n\n\n\n\n\n\n -x\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 1,
+          "prompt": "# Negate x below 61; keep it otherwise.\ndef solve(x):\n",
+          "expected": "    return x if x >= 61 else -x\n\n",
+          "completion": "       ma * m(x xs)\n\n\n\n 36 else -x\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 1,
+          "prompt": "# Maximum of 61 and x.\ndef solve(x):\n",
+          "expected": "    return max(x, 61)\n\n",
+          "completion": " return x + 3)\n\n\n\n\n\n\n\n\n\n\n\n\n\n rn + b\n\n\n\n\n\n\n\n\n\n\n\n\n -x\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 2,
+          "prompt": "# How many items exceed 60?\ndef solve(xs):\n",
+          "expected": "    return sum(v > 60 for v in xs)\n\n",
+          "completion": "        return max(x, v in xs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": true,
+          "exact_match": false
+        },
+        {
+          "level": 2,
+          "prompt": "# How many items are below 60?\ndef solve(xs):\n",
+          "expected": "    return sum(v < 60 for v in xs)\n\n",
+          "completion": "     return 34 for v in xs)\n\n\n\n\n\n\n\n\n\n\n\n -x\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 2,
+          "prompt": "# How many items exceed 61?\ndef solve(xs):\n",
+          "expected": "    return sum(v > 61 for v in xs)\n\n",
+          "completion": "        return max(x, v in xs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": true,
+          "exact_match": false
+        },
+        {
+          "level": 2,
+          "prompt": "# How many items are below 61?\ndef solve(xs):\n",
+          "expected": "    return sum(v < 61 for v in xs)\n\n",
+          "completion": "     return 34 for v in xs)\n\n\n\n\n\n\n\n\n\n\n\n -x\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        }
+      ],
+      "syntax_rate": 0.16666666666666666,
+      "exact_match_rate": 0.0
+    }
+  },
+  {
+    "run": "42-uniform",
+    "development": {
+      "purpose": "development",
+      "samples": [
+        {
+          "level": 0,
+          "prompt": "# Add b to a multiplied by 60.\ndef solve(a, b):\n",
+          "expected": "    return a * 60 + b\n\n",
+          "completion": "   return max(x,  3)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": true,
+          "exact_match": false
+        },
+        {
+          "level": 0,
+          "prompt": "# Add 60 to x.\ndef solve(x):\n",
+          "expected": "    return x + 60\n\n",
+          "completion": "   return m(v rn rn m(xs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 0,
+          "prompt": "# Add b to a multiplied by 61.\ndef solve(a, b):\n",
+          "expected": "    return a * 61 + b\n\n",
+          "completion": "     return m(x, 33)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": true,
+          "exact_match": false
+        },
+        {
+          "level": 0,
+          "prompt": "# Add 61 to x.\ndef solve(x):\n",
+          "expected": "    return x + 61\n\n",
+          "completion": "   return m(v max rn sum(v > max(x, 33)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 1,
+          "prompt": "# Negate x below 60; keep it otherwise.\ndef solve(x):\n",
+          "expected": "    return x if x >= 60 else -x\n\n",
+          "completion": "       return xsum(xs forn in xs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 1,
+          "prompt": "# Maximum of 60 and x.\ndef solve(x):\n",
+          "expected": "    return max(x, 60)\n\n",
+          "completion": " return rn in r(xs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": true,
+          "exact_match": false
+        },
+        {
+          "level": 1,
+          "prompt": "# Negate x below 61; keep it otherwise.\ndef solve(x):\n",
+          "expected": "    return x if x >= 61 else -x\n\n",
+          "completion": "       return xsum(xs in 3 in xs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": true,
+          "exact_match": false
+        },
+        {
+          "level": 1,
+          "prompt": "# Maximum of 61 and x.\ndef solve(x):\n",
+          "expected": "    return max(x, 61)\n\n",
+          "completion": " return rn in r(xs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": true,
+          "exact_match": false
+        },
+        {
+          "level": 2,
+          "prompt": "# How many items exceed 60?\ndef solve(xs):\n",
+          "expected": "    return sum(v > 60 for v in xs)\n\n",
+          "completion": "     return (v 33 for v in xs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 2,
+          "prompt": "# How many items are below 60?\ndef solve(xs):\n",
+          "expected": "    return sum(v < 60 for v in xs)\n\n",
+          "completion": "     return max(x, 33)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": true,
+          "exact_match": false
+        },
+        {
+          "level": 2,
+          "prompt": "# How many items exceed 61?\ndef solve(xs):\n",
+          "expected": "    return sum(v > 61 for v in xs)\n\n",
+          "completion": "       return m(v for v in xs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": true,
+          "exact_match": false
+        },
+        {
+          "level": 2,
+          "prompt": "# How many items are below 61?\ndef solve(xs):\n",
+          "expected": "    return sum(v < 61 for v in xs)\n\n",
+          "completion": "     return max(x, 33)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": true,
+          "exact_match": false
+        }
+      ],
+      "syntax_rate": 0.6666666666666666,
+      "exact_match_rate": 0.0
+    }
+  },
+  {
+    "run": "43-progressive",
+    "development": {
+      "purpose": "development",
+      "samples": [
+        {
+          "level": 0,
+          "prompt": "# Add b to a multiplied by 60.\ndef solve(a, b):\n",
+          "expected": "    return a * 60 + b\n\n",
+          "completion": "   retureturn ax v in xs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 0,
+          "prompt": "# Add 60 to x.\ndef solve(x):\n",
+          "expected": "    return x + 60\n\n",
+          "completion": "  return in maxs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n retureturetu",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 0,
+          "prompt": "# Add b to a multiplied by 61.\ndef solve(a, b):\n",
+          "expected": "    return a * 61 + b\n\n",
+          "completion": "   retureturn ax v in xs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 0,
+          "prompt": "# Add 61 to x.\ndef solve(x):\n",
+          "expected": "    return x + 61\n\n",
+          "completion": "  return in maxs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n retureturetu",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 1,
+          "prompt": "# Negate x below 60; keep it otherwise.\ndef solve(x):\n",
+          "expected": "    return x if x >= 60 else -x\n\n",
+          "completion": "      ifor  if + b\n\n\n\n\n\n\n\n\n\n\n\n\n re\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 1,
+          "prompt": "# Maximum of 60 and x.\ndef solve(x):\n",
+          "expected": "    return max(x, 60)\n\n",
+          "completion": " return x + 5)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n returetureturn in in",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 1,
+          "prompt": "# Negate x below 61; keep it otherwise.\ndef solve(x):\n",
+          "expected": "    return x if x >= 61 else -x\n\n",
+          "completion": "      ifor  if + b\n\n\n\n\n\n\n\n\n\n\n\n\n re\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 1,
+          "prompt": "# Maximum of 61 and x.\ndef solve(x):\n",
+          "expected": "    return max(x, 61)\n\n",
+          "completion": " return x + 5)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n returetureturn in in",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 2,
+          "prompt": "# How many items exceed 60?\ndef solve(xs):\n",
+          "expected": "    return sum(v > 60 for v in xs)\n\n",
+          "completion": "     retum(v retum(x, v in xs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 2,
+          "prompt": "# How many items are below 60?\ndef solve(xs):\n",
+          "expected": "    return sum(v < 60 for v in xs)\n\n",
+          "completion": "     return max(x, 50)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n retureturn in in x(x xs)",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 2,
+          "prompt": "# How many items exceed 61?\ndef solve(xs):\n",
+          "expected": "    return sum(v > 61 for v in xs)\n\n",
+          "completion": "     retum(v retum(x, v in xs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 2,
+          "prompt": "# How many items are below 61?\ndef solve(xs):\n",
+          "expected": "    return sum(v < 61 for v in xs)\n\n",
+          "completion": "     return max(x, 50)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n retureturn in in x(x xs)",
+          "syntax_valid": false,
+          "exact_match": false
+        }
+      ],
+      "syntax_rate": 0.0,
+      "exact_match_rate": 0.0
+    }
+  },
+  {
+    "run": "43-uniform",
+    "development": {
+      "purpose": "development",
+      "samples": [
+        {
+          "level": 0,
+          "prompt": "# Add b to a multiplied by 60.\ndef solve(a, b):\n",
+          "expected": "    return a * 60 + b\n\n",
+          "completion": "   return ma return x if x >= 56 else -x\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 0,
+          "prompt": "# Add 60 to x.\ndef solve(x):\n",
+          "expected": "    return x + 60\n\n",
+          "completion": "     retureturn xs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n 55)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 0,
+          "prompt": "# Add b to a multiplied by 61.\ndef solve(a, b):\n",
+          "expected": "    return a * 61 + b\n\n",
+          "completion": "   return ma return x if x >= 56 else -x\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 0,
+          "prompt": "# Add 61 to x.\ndef solve(x):\n",
+          "expected": "    return x + 61\n\n",
+          "completion": "     retureturn xs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n 55)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 1,
+          "prompt": "# Negate x below 60; keep it otherwise.\ndef solve(x):\n",
+          "expected": "    return x if x >= 60 else -x\n\n",
+          "completion": "       return xsurn v in xs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 1,
+          "prompt": "# Maximum of 60 and x.\ndef solve(x):\n",
+          "expected": "    return max(x, 60)\n\n",
+          "completion": "      return sum(xs)\n\n\n\n\n\n\n 50)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 1,
+          "prompt": "# Negate x below 61; keep it otherwise.\ndef solve(x):\n",
+          "expected": "    return x if x >= 61 else -x\n\n",
+          "completion": "       return xsurn v in xs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 1,
+          "prompt": "# Maximum of 61 and x.\ndef solve(x):\n",
+          "expected": "    return max(x, 61)\n\n",
+          "completion": "      return sum(xs)\n\n\n\n\n\n\n 50)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 2,
+          "prompt": "# How many items exceed 60?\ndef solve(xs):\n",
+          "expected": "    return sum(v > 60 for v in xs)\n\n",
+          "completion": "     return maxs) return xs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 2,
+          "prompt": "# How many items are below 60?\ndef solve(xs):\n",
+          "expected": "    return sum(v < 60 for v in xs)\n\n",
+          "completion": "     return max(x, 56)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n -x\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 2,
+          "prompt": "# How many items exceed 61?\ndef solve(xs):\n",
+          "expected": "    return sum(v > 61 for v in xs)\n\n",
+          "completion": "     return maxs) return xs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 2,
+          "prompt": "# How many items are below 61?\ndef solve(xs):\n",
+          "expected": "    return sum(v < 61 for v in xs)\n\n",
+          "completion": "     return max(x, 56)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n -x\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        }
+      ],
+      "syntax_rate": 0.0,
+      "exact_match_rate": 0.0
+    }
+  },
+  {
+    "run": "44-progressive",
+    "development": {
+      "purpose": "development",
+      "samples": [
+        {
+          "level": 0,
+          "prompt": "# Add b to a multiplied by 60.\ndef solve(a, b):\n",
+          "expected": "    return a * 60 + b\n\n",
+          "completion": "       return ax 22)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 0,
+          "prompt": "# Add 60 to x.\ndef solve(x):\n",
+          "expected": "    return x + 60\n\n",
+          "completion": "     retureturn xsum(x\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 0,
+          "prompt": "# Add b to a multiplied by 61.\ndef solve(a, b):\n",
+          "expected": "    return a * 61 + b\n\n",
+          "completion": "       return ax 22)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 0,
+          "prompt": "# Add 61 to x.\ndef solve(x):\n",
+          "expected": "    return x + 61\n\n",
+          "completion": "      ax return xmaxs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 1,
+          "prompt": "# Negate x below 60; keep it otherwise.\ndef solve(x):\n",
+          "expected": "    return x if x >= 60 else -x\n\n",
+          "completion": "       return xsum(xsum(v selse -x\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 1,
+          "prompt": "# Maximum of 60 and x.\ndef solve(x):\n",
+          "expected": "    return max(x, 60)\n\n",
+          "completion": " retureturn if m(v if xsurn xxsumxs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 1,
+          "prompt": "# Negate x below 61; keep it otherwise.\ndef solve(x):\n",
+          "expected": "    return x if x >= 61 else -x\n\n",
+          "completion": "       return xsum(xsum(v selse -x\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 1,
+          "prompt": "# Maximum of 61 and x.\ndef solve(x):\n",
+          "expected": "    return max(x, 61)\n\n",
+          "completion": " retureturn if m(v if xsurn xs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 2,
+          "prompt": "# How many items exceed 60?\ndef solve(xs):\n",
+          "expected": "    return sum(v > 60 for v in xs)\n\n",
+          "completion": "        return max(x, 22)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": true,
+          "exact_match": false
+        },
+        {
+          "level": 2,
+          "prompt": "# How many items are below 60?\ndef solve(xs):\n",
+          "expected": "    return sum(v < 60 for v in xs)\n\n",
+          "completion": "     return max(x, 22)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": true,
+          "exact_match": false
+        },
+        {
+          "level": 2,
+          "prompt": "# How many items exceed 61?\ndef solve(xs):\n",
+          "expected": "    return sum(v > 61 for v in xs)\n\n",
+          "completion": "        return max(x, 22)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": true,
+          "exact_match": false
+        },
+        {
+          "level": 2,
+          "prompt": "# How many items are below 61?\ndef solve(xs):\n",
+          "expected": "    return sum(v < 61 for v in xs)\n\n",
+          "completion": "     return max(x, 22)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": true,
+          "exact_match": false
+        }
+      ],
+      "syntax_rate": 0.3333333333333333,
+      "exact_match_rate": 0.0
+    }
+  },
+  {
+    "run": "44-uniform",
+    "development": {
+      "purpose": "development",
+      "samples": [
+        {
+          "level": 0,
+          "prompt": "# Add b to a multiplied by 60.\ndef solve(a, b):\n",
+          "expected": "    return a * 60 + b\n\n",
+          "completion": "   return ma rn * max if x >= 48 else -x\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 0,
+          "prompt": "# Add 60 to x.\ndef solve(x):\n",
+          "expected": "    return x + 60\n\n",
+          "completion": "   return rn x(xs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 0,
+          "prompt": "# Add b to a multiplied by 61.\ndef solve(a, b):\n",
+          "expected": "    return a * 61 + b\n\n",
+          "completion": "   return ma rn * max if x >= 48 else -x\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 0,
+          "prompt": "# Add 61 to x.\ndef solve(x):\n",
+          "expected": "    return x + 61\n\n",
+          "completion": "   return rn x(xs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 1,
+          "prompt": "# Negate x below 60; keep it otherwise.\ndef solve(x):\n",
+          "expected": "    return x if x >= 60 else -x\n\n",
+          "completion": "       return x if x >= 28 else -x\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": true,
+          "exact_match": false
+        },
+        {
+          "level": 1,
+          "prompt": "# Maximum of 60 and x.\ndef solve(x):\n",
+          "expected": "    return max(x, 60)\n\n",
+          "completion": " return x rn sum(xs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 1,
+          "prompt": "# Negate x below 61; keep it otherwise.\ndef solve(x):\n",
+          "expected": "    return x if x >= 61 else -x\n\n",
+          "completion": "       return x if x >= 28 else -x\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": true,
+          "exact_match": false
+        },
+        {
+          "level": 1,
+          "prompt": "# Maximum of 61 and x.\ndef solve(x):\n",
+          "expected": "    return max(x, 61)\n\n",
+          "completion": " return x rn sum(xs)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 2,
+          "prompt": "# How many items exceed 60?\ndef solve(xs):\n",
+          "expected": "    return sum(v > 60 for v in xs)\n\n",
+          "completion": "     return max ax(x * 2)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 2,
+          "prompt": "# How many items are below 60?\ndef solve(xs):\n",
+          "expected": "    return sum(v < 60 for v in xs)\n\n",
+          "completion": "     return max(x, 22)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": true,
+          "exact_match": false
+        },
+        {
+          "level": 2,
+          "prompt": "# How many items exceed 61?\ndef solve(xs):\n",
+          "expected": "    return sum(v > 61 for v in xs)\n\n",
+          "completion": "     return max ax(x * 2)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": false,
+          "exact_match": false
+        },
+        {
+          "level": 2,
+          "prompt": "# How many items are below 61?\ndef solve(xs):\n",
+          "expected": "    return sum(v < 61 for v in xs)\n\n",
+          "completion": "     return max(x, 22)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+          "syntax_valid": true,
+          "exact_match": false
+        }
+      ],
+      "syntax_rate": 0.3333333333333333,
+      "exact_match_rate": 0.0
+    }
+  }
+]

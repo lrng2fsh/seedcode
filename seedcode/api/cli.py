@@ -129,6 +129,19 @@ def cmd_init(args: argparse.Namespace) -> None:
     print(f"Config created: {out}")
 
 
+def cmd_calibrate(args):
+    from seedcode.training.calibration import run_calibration
+    report = run_calibration(args.output, steps=args.steps, seeds=args.seeds,
+        hidden=args.hidden, layers=args.layers, heads=args.heads, context=args.context,
+        batch_size=args.batch_size, max_tokens=args.max_tokens, variants=args.variants,
+        device=args.device, learning_rate=args.learning_rate, audit_seed=args.audit_seed,
+        log_every=args.log_every)
+    print(json.dumps({"qualified": report["qualified"], "arms": report["arm_qualified"],
+                      "report": str(Path(args.output) / "calibration.json")}, indent=2))
+    if args.require_qualified and not report["qualified"]:
+        raise SystemExit(2)
+
+
 def cmd_train(args: argparse.Namespace) -> None:
     """Train a single model from config."""
     config = ExperimentConfig.from_yaml(args.config)
@@ -317,6 +330,23 @@ def main() -> None:
     p_train.add_argument("--config", type=str, required=True)
     p_train.add_argument("--name", type=str, default=None)
 
+    p_cal = sub.add_parser("calibrate", help="Compare uniform and progressive baseline learning")
+    p_cal.add_argument("--output", required=True, help="New evidence directory")
+    p_cal.add_argument("--steps", type=int, default=1000)
+    p_cal.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44])
+    p_cal.add_argument("--hidden", type=int, default=128)
+    p_cal.add_argument("--layers", type=int, default=4)
+    p_cal.add_argument("--heads", type=int, default=4)
+    p_cal.add_argument("--context", type=int, default=128)
+    p_cal.add_argument("--batch-size", type=int, default=16)
+    p_cal.add_argument("--max-tokens", type=int, default=128)
+    p_cal.add_argument("--variants", type=int, default=4)
+    p_cal.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
+    p_cal.add_argument("--learning-rate", type=float, default=.001)
+    p_cal.add_argument("--audit-seed", type=int, help="Reproduce an existing audit, otherwise fresh")
+    p_cal.add_argument("--log-every", type=int, default=100)
+    p_cal.add_argument("--require-qualified", action="store_true", help="Exit 2 if learning gate fails")
+
     # eval
     p_eval = sub.add_parser("eval", help="Evaluate a model")
     p_eval.add_argument("--config", type=str, required=True)
@@ -433,6 +463,7 @@ def main() -> None:
     commands = {
         "init": cmd_init,
         "train": cmd_train,
+        "calibrate": cmd_calibrate,
         "eval": cmd_eval,
         "examine": cmd_examine,
         "exam-report": cmd_exam_report,

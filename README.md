@@ -89,3 +89,7 @@ See [Meta-evolution](docs/meta-evolution.md) for the opt-in outer loop that prop
 ## Recursive research (experimental)
 
 See [Recursive Research Engine](docs/recursive-research.md) for bounded source experiments, scientific memory, matched-query baselines and evidence-gated research strategy evolution. RSI has not been demonstrated.
+
+### Learning calibration
+
+Before running expensive recursive research trials, compare single-model uniform and progressive training on the new calibration harness. See [learning calibration](docs/learning-calibration.md) for commands, independent audit protocol, diagnostics, and the learning qualification gate. This is not a demonstration of recursive self-improvement.
