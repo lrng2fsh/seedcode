@@ -35,6 +35,7 @@ class GraphCodeModel(nn.Module):
         self.graph = compiled.spec
         self.spec = compiled.spec
         self.config: ModelConfig = compiled.config
+        self._compiled = compiled
         self._order = compiled.order
         self._incoming = compiled.incoming
         self._node_types = compiled.node_types
@@ -63,22 +64,7 @@ class GraphCodeModel(nn.Module):
     def _run_hidden(self, x: torch.Tensor) -> torch.Tensor:
         if x.dim() != 3 or x.size(-1) != self.config.hidden_size:
             raise ValueError("Hidden tensor must have shape [B, T, hidden_size]")
-        values: dict[str, torch.Tensor] = {}
-        for node_id in self._order:
-            node_type = self._node_types[node_id]
-            edges = self._incoming[node_id]
-            if node_type == "input":
-                values[node_id] = x
-            elif node_type == "output":
-                values[node_id] = values[edges[0].source]
-            else:
-                tensors = [values[edge.source] for edge in edges]
-                if node_type == "sum":
-                    values[node_id] = self.node_modules[node_id](tensors)
-                else:
-                    values[node_id] = self.node_modules[node_id](tensors[0])
-        output_id = next(node_id for node_id, kind in self._node_types.items() if kind == "output")
-        return values[output_id]
+        return self._compiled.execute_hidden(x)
 
     def forward(self, idx: torch.Tensor, targets: Optional[torch.Tensor] = None):
         B, T = idx.shape
@@ -136,16 +122,24 @@ class GraphCodeModel(nn.Module):
         edges = [EdgeSpec(ids[i], ids[i + 1]) for i in range(len(ids) - 1)]
         spec = GraphSpec.create(asdict(parent.config), nodes, edges)
         validate_graph_spec(spec, max_parameters=max_parameters)
-        model = cls(spec, max_parameters=max_parameters)
-        reference = next(parent.parameters())
-        model.to(device=reference.device, dtype=reference.dtype)
-        with torch.no_grad():
-            _copy_module(model.tok_emb, parent.tok_emb)
-            _copy_module(model.pos_emb, parent.pos_emb)
-            _copy_module(model.ln_f, parent.ln_f)
-            for i, block in enumerate(blocks):
-                _copy_module(model.node_modules[f"block_{i}"], block)
-        # Preserve tying explicitly after all copying.
-        model.head.weight = model.tok_emb.weight
-        model.train(parent.training)
+        # Construction initializes modules and would otherwise advance global RNG state.
+        cpu_rng = torch.get_rng_state()
+        cuda_rng = torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None
+        try:
+            model = cls(spec, max_parameters=max_parameters)
+            reference = next(parent.parameters())
+            model.to(device=reference.device, dtype=reference.dtype)
+            with torch.no_grad():
+                _copy_module(model.tok_emb, parent.tok_emb)
+                _copy_module(model.pos_emb, parent.pos_emb)
+                _copy_module(model.ln_f, parent.ln_f)
+                for i, block in enumerate(blocks):
+                    _copy_module(model.node_modules[f"block_{i}"], block)
+            # Preserve tying explicitly after all copying.
+            model.head.weight = model.tok_emb.weight
+            model.train(parent.training)
+        finally:
+            torch.set_rng_state(cpu_rng)
+            if cuda_rng is not None:
+                torch.cuda.set_rng_state_all(cuda_rng)
         return model

@@ -36,13 +36,19 @@ class ResidualAdapterNode(nn.Module):
 
 class SumNode(nn.Module):
     def forward(self, tensors: list[torch.Tensor]) -> torch.Tensor:
-        if not tensors:
+        if not isinstance(tensors, (list, tuple)) or not tensors:
             raise ValueError("Sum node requires inputs")
-        shape = tensors[0].shape
-        total = tensors[0]
+        if not all(torch.is_tensor(tensor) for tensor in tensors):
+            raise ValueError("Sum node inputs must be tensors")
+        first = tensors[0]
+        total = first
         for tensor in tensors[1:]:
-            if tensor.shape != shape:
+            if tensor.shape != first.shape:
                 raise ValueError("Sum node shape mismatch")
+            if tensor.dtype != first.dtype:
+                raise ValueError("Sum node dtype mismatch")
+            if tensor.device != first.device:
+                raise ValueError("Sum node device mismatch")
             total = total + tensor
         return total
 

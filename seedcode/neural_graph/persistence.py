@@ -27,7 +27,11 @@ def save_graph_model(model, path: str | Path) -> None:
 
 def load_graph_model(path: str | Path, *, device: str = "cpu"):
     from seedcode.neural_graph.model import GraphCodeModel
-    data = torch.load(path, map_location=device, weights_only=False)
+    try:
+        data = torch.load(path, map_location=device, weights_only=True)
+    except TypeError:
+        # Older PyTorch versions do not expose weights_only.
+        data = torch.load(path, map_location=device, weights_only=False)
     if not isinstance(data, dict) or data.get("checkpoint_schema_version") != CHECKPOINT_SCHEMA_VERSION:
         raise ValueError("Unsupported graph checkpoint schema")
     if not {"graph", "graph_sha256", "state_dict"} <= set(data):

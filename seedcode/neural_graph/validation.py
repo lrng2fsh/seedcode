@@ -2,17 +2,26 @@
 from __future__ import annotations
 
 import heapq
+import keyword
 import math
 import re
 from collections import defaultdict
+
+import torch.nn as nn
 
 from seedcode.neural_graph.schema import (
     GRAPH_SCHEMA_VERSION, MODEL_CONFIG_KEYS, NODE_TYPES, GraphSpec,
 )
 
 MAX_GRAPH_PARAMETERS = 5_000_000
-NODE_ID = re.compile(r"[A-Za-z][A-Za-z0-9_.-]{0,63}\Z")
+NODE_ID = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,63}\Z")
+EDGE_ID = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,63}\Z")
 SUM_PORT = re.compile(r"in([0-9]+)\Z")
+RESERVED_NODE_IDS = frozenset(
+    set(dir(nn.ModuleDict)) | set(dir(nn.Module)) |
+    {"config", "graph", "spec", "node_modules", "tok_emb", "pos_emb", "drop",
+     "ln_f", "head", "training"}
+)
 
 
 class GraphValidationError(ValueError):
@@ -59,7 +68,8 @@ def _validate_nodes(spec):
         raise GraphValidationError("Duplicate node IDs")
     by_id = {}
     for node in spec.nodes:
-        if not isinstance(node.id, str) or not NODE_ID.fullmatch(node.id):
+        if (not isinstance(node.id, str) or not NODE_ID.fullmatch(node.id) or
+                keyword.iskeyword(node.id) or node.id in RESERVED_NODE_IDS):
             raise GraphValidationError(f"Invalid node id: {node.id!r}")
         if node.type not in NODE_TYPES:
             raise GraphValidationError(f"Unsupported node type: {node.type}")
@@ -83,9 +93,15 @@ def _validate_nodes(spec):
 
 def _validate_edges(spec, by_id):
     seen = set()
+    edge_ids = set()
     incoming = defaultdict(list)
     outgoing = defaultdict(list)
     for edge in spec.edges:
+        if not isinstance(edge.id, str) or not EDGE_ID.fullmatch(edge.id):
+            raise GraphValidationError(f"Invalid edge id: {edge.id!r}")
+        if edge.id in edge_ids:
+            raise GraphValidationError("Duplicate edge ID")
+        edge_ids.add(edge.id)
         key = (edge.source, edge.source_port, edge.target, edge.target_port)
         if key in seen:
             raise GraphValidationError("Duplicate edge")
@@ -165,6 +181,11 @@ def _reachable(start, adjacency):
         seen.add(node)
         stack.extend(adjacency[node])
     return seen
+
+
+def transformer_block_count(spec: GraphSpec) -> int:
+    """Graph topology is authoritative for layer count; config.num_layers is metadata/synced."""
+    return sum(node.type == "transformer_block" for node in spec.nodes)
 
 
 def estimate_parameter_count(config, nodes):

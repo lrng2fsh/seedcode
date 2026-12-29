@@ -11,7 +11,7 @@ from seedcode.core.config import ModelConfig
 from seedcode.neural_graph.nodes import build_node_module
 from seedcode.neural_graph.schema import EdgeSpec, GraphSpec
 from seedcode.neural_graph.validation import (
-    MAX_GRAPH_PARAMETERS, topological_order, validate_graph_spec,
+    MAX_GRAPH_PARAMETERS, topological_order, transformer_block_count, validate_graph_spec,
 )
 
 
@@ -45,7 +45,10 @@ class CompiledGraph:
 
 def compile_graph(spec: GraphSpec, *, max_parameters: int = MAX_GRAPH_PARAMETERS) -> CompiledGraph:
     spec = validate_graph_spec(spec, max_parameters=max_parameters)
-    config = ModelConfig(**spec.config_dict())
+    config_values = spec.config_dict()
+    # Topology is authoritative; synchronize the wrapper config to the block count.
+    config_values["num_layers"] = transformer_block_count(spec)
+    config = ModelConfig(**config_values)
     order = topological_order(spec)
     incoming: dict[str, list[EdgeSpec]] = defaultdict(list)
     for edge in spec.edges:

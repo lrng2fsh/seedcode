@@ -28,9 +28,38 @@ def _unfreeze(value: Any) -> Any:
     return value
 
 
+def _pair_items(raw: Any, what: str) -> tuple[tuple[str, Any], ...]:
+    """Normalize string-keyed pairs and reject duplicate/non-string keys before serialization."""
+    if isinstance(raw, Mapping):
+        items = list(raw.items())
+    elif isinstance(raw, (tuple, list)):
+        items = []
+        for item in raw:
+            if not isinstance(item, (tuple, list)) or len(item) != 2:
+                raise ValueError(f"{what} must be key/value pairs")
+            items.append((item[0], item[1]))
+    else:
+        raise ValueError(f"{what} must be a mapping or key/value pairs")
+    seen = set()
+    clean = []
+    for key, value in items:
+        if not isinstance(key, str):
+            raise ValueError(f"{what} keys must be strings")
+        if key in seen:
+            raise ValueError(f"Duplicate {what} key: {key}")
+        seen.add(key)
+        clean.append((key, _freeze(value)))
+    return tuple(sorted(clean, key=lambda pair: pair[0]))
+
+
 def canonical_json(value: Any) -> str:
     """Stable JSON for hashing/serialization; rejects NaN/Infinity and non-JSON values."""
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+
+
+def _edge_id_for(source: str, source_port: str, target: str, target_port: str) -> str:
+    raw = f"{source}|{source_port}|{target}|{target_port}".encode("utf-8")
+    return "e_" + hashlib.sha1(raw).hexdigest()[:12]
 
 
 @dataclass(frozen=True)
@@ -40,18 +69,7 @@ class NodeSpec:
     params: tuple[tuple[str, Any], ...] = ()
 
     def __post_init__(self):
-        raw = self.params
-        if isinstance(raw, Mapping):
-            items = [(str(k), _freeze(v)) for k, v in raw.items()]
-        elif isinstance(raw, (tuple, list)):
-            items = []
-            for item in raw:
-                if not isinstance(item, (tuple, list)) or len(item) != 2:
-                    raise ValueError("Node params must be key/value pairs")
-                items.append((str(item[0]), _freeze(item[1])))
-        else:
-            raise ValueError("Node params must be a mapping or key/value pairs")
-        object.__setattr__(self, "params", tuple(sorted(items, key=lambda pair: pair[0])))
+        object.__setattr__(self, "params", _pair_items(self.params, "node parameter"))
 
     def params_dict(self) -> dict[str, Any]:
         return {k: _unfreeze(v) for k, v in self.params}
@@ -72,17 +90,30 @@ class EdgeSpec:
     target: str
     source_port: str = "out"
     target_port: str = "in"
+    id: str = ""
+
+    def __post_init__(self):
+        if self.id == "":
+            object.__setattr__(self, "id", _edge_id_for(
+                str(self.source), str(self.source_port), str(self.target), str(self.target_port)))
+
+    @property
+    def edge_id(self) -> str:
+        return self.id
 
     def to_dict(self) -> dict[str, Any]:
-        return {"source": self.source, "target": self.target,
+        return {"id": self.id, "source": self.source, "target": self.target,
                 "source_port": self.source_port, "target_port": self.target_port}
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> "EdgeSpec":
-        if (not isinstance(data, Mapping) or
-                set(data) != {"source", "target", "source_port", "target_port"}):
+        if not isinstance(data, Mapping):
             raise ValueError("Invalid edge object")
-        return cls(data["source"], data["target"], data["source_port"], data["target_port"])
+        required = {"id", "source", "target", "source_port", "target_port"}
+        if set(data) not in (required, required - {"id"}):
+            raise ValueError("Invalid edge object")
+        return cls(data["source"], data["target"], data["source_port"], data["target_port"],
+                   data.get("id", ""))
 
 
 @dataclass(frozen=True)
@@ -93,23 +124,21 @@ class GraphSpec:
     edges: tuple[EdgeSpec, ...]
 
     def __post_init__(self):
-        raw_cfg = self.model_config
-        if isinstance(raw_cfg, Mapping):
-            cfg_items = sorted((str(k), _freeze(v)) for k, v in raw_cfg.items())
-        elif isinstance(raw_cfg, (tuple, list)):
-            cfg_items = sorted(((str(k), _freeze(v)) for k, v in raw_cfg), key=lambda pair: pair[0])
-        else:
-            raise ValueError("model_config must be a mapping")
+        object.__setattr__(self, "model_config", _pair_items(self.model_config, "model configuration"))
         nodes = tuple(self.nodes)
         edges = tuple(self.edges)
         if any(not isinstance(node, NodeSpec) for node in nodes):
             raise ValueError("nodes must contain NodeSpec values")
         if any(not isinstance(edge, EdgeSpec) for edge in edges):
             raise ValueError("edges must contain EdgeSpec values")
-        object.__setattr__(self, "model_config", tuple(cfg_items))
         object.__setattr__(self, "nodes", tuple(sorted(nodes, key=lambda node: node.id)))
         object.__setattr__(self, "edges", tuple(sorted(
-            edges, key=lambda edge: (edge.source, edge.source_port, edge.target, edge.target_port))))
+            edges, key=lambda edge: (edge.source, edge.source_port, edge.target,
+                                     edge.target_port, edge.id))))
+
+    @property
+    def version(self) -> str:
+        return self.schema_version
 
     @classmethod
     def create(cls, model_config: Mapping[str, Any], nodes, edges,

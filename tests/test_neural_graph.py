@@ -280,13 +280,101 @@ def test_invalid_graph_cases_rejected():
         validate_graph_spec(huge)
 
 
-def test_m2_m3_stubs_are_explicitly_not_implemented():
-    from seedcode.neural_graph import mutation, morphism, optimizer_state
-    with pytest.raises(NotImplementedError):
-        mutation.insert_identity_block(None, None)
-    with pytest.raises(NotImplementedError):
-        mutation.add_residual_adapter(None, None, 4)
-    with pytest.raises(NotImplementedError):
-        morphism.build_morphism_record()
+def test_review_finding_node_ids_reject_dots_and_reserved_names():
+    parent = make_parent()
+    cfg = asdict(parent.config)
+    for bad_id in ("block.0", "parameters", "training", "modules", "state_dict", "class", "_hidden"):
+        nodes = [NodeSpec("input", "input"), NodeSpec(bad_id, "identity"),
+                 NodeSpec("output", "output")]
+        edges = [EdgeSpec("input", bad_id), EdgeSpec(bad_id, "output")]
+        with pytest.raises(GraphValidationError):
+            validate_graph_spec(GraphSpec.create(cfg, nodes, edges))
+
+
+def test_review_finding_from_transformer_preserves_global_rng_state():
+    parent = make_parent(seed=61)
+    torch.manual_seed(1234)
+    cpu_before = torch.get_rng_state().clone()
+    cuda_before = (torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None)
+    model = GraphCodeModel.from_transformer(parent)
+    assert model.param_count() == parent.param_count()
+    assert torch.equal(cpu_before, torch.get_rng_state())
+    if cuda_before is not None:
+        assert all(torch.equal(a, b) for a, b in zip(cuda_before, torch.cuda.get_rng_state_all()))
+
+
+def test_review_finding_duplicate_keys_rejected_before_serialization():
+    parent = make_parent()
+    cfg = asdict(parent.config)
+    dup_cfg = list(cfg.items()) + [("hidden_size", cfg["hidden_size"])]
+    nodes = [NodeSpec("input", "input"), NodeSpec("a", "transformer_block"),
+             NodeSpec("output", "output")]
+    edges = [EdgeSpec("input", "a"), EdgeSpec("a", "output")]
+    with pytest.raises(ValueError):
+        GraphSpec(GRAPH_SCHEMA_VERSION, dup_cfg, tuple(nodes), tuple(edges))
+    with pytest.raises(ValueError):
+        NodeSpec("a", "residual_adapter", [("width", 4), ("width", 5)])
+    with pytest.raises(ValueError):
+        GraphSpec(GRAPH_SCHEMA_VERSION, [(1, "x")], tuple(nodes), tuple(edges))
+    spec = GraphSpec.create(cfg, nodes, edges)
+    edge = spec.edges[0]
+    dup_id_edges = [EdgeSpec("input", "a", id="same"), EdgeSpec("a", "output", id="same")]
+    with pytest.raises(GraphValidationError):
+        validate_graph_spec(GraphSpec.create(cfg, nodes, dup_id_edges))
+    with pytest.raises(GraphValidationError):
+        validate_graph_spec(GraphSpec.create(
+            cfg, nodes, [EdgeSpec("input", "a", id="bad.id"), EdgeSpec("a", "output")]))
+    assert edge.id and edge.edge_id == edge.id
+
+
+def test_review_finding_topology_is_authoritative_for_num_layers():
+    parent = make_parent()
+    cfg = asdict(parent.config)
+    cfg["num_layers"] = 99
+    nodes = [NodeSpec("input", "input"), NodeSpec("only", "transformer_block"),
+             NodeSpec("output", "output")]
+    edges = [EdgeSpec("input", "only"), EdgeSpec("only", "output")]
+    spec = GraphSpec.create(cfg, nodes, edges)
+    model = GraphCodeModel(spec)
+    assert model.config.num_layers == 1
+    assert sum(node.type == "transformer_block" for node in model.graph.nodes) == 1
+    x, y = make_batch(V=cfg["vocab_size"])
+    logits, loss = model(x, y)
+    assert logits.shape == (x.size(0), x.size(1), cfg["vocab_size"])
+    assert loss is not None
+
+
+def test_review_finding_sum_node_validates_dtype_and_device():
+    from seedcode.neural_graph.nodes import SumNode
+    sum_node = SumNode()
+    with pytest.raises(ValueError):
+        sum_node([])
+    with pytest.raises(ValueError):
+        sum_node([torch.ones(2, 2), torch.ones(2, 2, dtype=torch.float64)])
+    with pytest.raises(ValueError):
+        sum_node([torch.ones(2, 2), torch.ones(3, 2)])
+    if torch.cuda.is_available():
+        with pytest.raises(ValueError):
+            sum_node([torch.ones(2, 2), torch.ones(2, 2, device="cuda")])
+        out = sum_node([torch.ones(2, 2, device="cuda"), torch.ones(2, 2, device="cuda")])
+        assert out.device.type == "cuda"
+
+
+def test_review_finding_checkpoint_is_weights_only_safe(tmp_path):
+    parent = make_parent(seed=71)
+    model = GraphCodeModel.from_transformer(parent)
+    path = tmp_path / "graph_weights_only.pt"
+    model.save(path)
+    data = torch.load(path, map_location="cpu", weights_only=True)
+    assert data["graph_sha256"] == model.graph.sha256
+    loaded = GraphCodeModel.load(path)
+    model.eval(); loaded.eval()
+    x, y = make_batch(seed=72)
+    with torch.no_grad():
+        assert torch.allclose(model(x, y)[0], loaded(x, y)[0], atol=1e-6, rtol=1e-5)
+
+
+def test_m3_stub_is_explicitly_not_implemented():
+    from seedcode.neural_graph import optimizer_state
     with pytest.raises(NotImplementedError):
         optimizer_state.migrate_optimizer_state()
