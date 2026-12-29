@@ -78,7 +78,7 @@ class ExperimentManager:
         train_metrics = trainer.train()
 
         # Eval
-        device = get_device()
+        device = trainer.device
         evaluator = Evaluator(model, tokenizer, cfg.evaluation, device)
         snippets = self._load_snippets()
         parent_report = None

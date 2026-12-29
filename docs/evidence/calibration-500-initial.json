@@ -1,0 +1,630 @@
+{
+  "version": "learning-calibration-v1",
+  "steps": 500,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "model": {
+    "vocab_size": 99,
+    "context_length": 128,
+    "hidden_size": 64,
+    "num_layers": 2,
+    "num_heads": 2,
+    "dropout": 0.0,
+    "activation": "gelu"
+  },
+  "batch_size": 8,
+  "device": "cpu",
+  "torch_version": "2.16.0+cpu",
+  "learning_rate": 0.001,
+  "max_tokens": 128,
+  "variants": 4,
+  "log_every": 100,
+  "corpus": {
+    "train": {
+      "count": 264,
+      "sha256": "7434e49336afc73338a13fdb7c1c4546ae6311fc2c056194930d06cd4801c99d"
+    },
+    "validation": {
+      "count": 72,
+      "sha256": "a7b4b37c10cd3ab857c9a15160a12b6be2f754cd7cae0ada1823bc83bf053c4a"
+    }
+  },
+  "audit_seed": 35331005,
+  "results": [
+    {
+      "seed": 42,
+      "arm": "uniform",
+      "params": 114624,
+      "initial_loss": 4.537387479686369,
+      "final_loss": 1.6409060798556647,
+      "steps": 500,
+      "input_tokens": 512000,
+      "target_tokens": 114646,
+      "seconds": 9.855087853000043,
+      "history": [
+        {
+          "step": 0,
+          "validation_loss": 4.537387479686369
+        },
+        {
+          "step": 100,
+          "train_loss": 1.8157953945364003,
+          "validation_loss": 1.6675652463463744,
+          "active_examples": 264,
+          "target_tokens": 22920
+        },
+        {
+          "step": 200,
+          "train_loss": 0.3192018003344323,
+          "validation_loss": 1.571644639416551,
+          "active_examples": 264,
+          "target_tokens": 45869
+        },
+        {
+          "step": 300,
+          "train_loss": 0.2104931389088165,
+          "validation_loss": 1.5114251361390338,
+          "active_examples": 264,
+          "target_tokens": 68644
+        },
+        {
+          "step": 400,
+          "train_loss": 0.16699205753563431,
+          "validation_loss": 1.6462159469781235,
+          "active_examples": 264,
+          "target_tokens": 91768
+        },
+        {
+          "step": 500,
+          "train_loss": 0.12907825906289833,
+          "validation_loss": 1.6409060798556647,
+          "active_examples": 264,
+          "target_tokens": 114646
+        }
+      ],
+      "initial_audit": {
+        "purpose": "audit",
+        "suite_id": "ee3dbeb119faab030894bf951867958e4093c9557a3618213c190e66c57b1512",
+        "protocol": "greedy-v1:128",
+        "task_count": 16,
+        "pass_at_1": 0.0,
+        "syntax_rate": 0.0,
+        "case_pass_rate": 0.0,
+        "prompt_coverage": 1.0,
+        "skills": {
+          "arithmetic": 0.0,
+          "conditionals": 0.0,
+          "sequences": 0.0,
+          "algorithms": 0.0
+        },
+        "status_counts": {
+          "syntax_error": 16
+        }
+      },
+      "final_audit": {
+        "purpose": "audit",
+        "suite_id": "ee3dbeb119faab030894bf951867958e4093c9557a3618213c190e66c57b1512",
+        "protocol": "greedy-v1:128",
+        "task_count": 16,
+        "pass_at_1": 0.0,
+        "syntax_rate": 0.0,
+        "case_pass_rate": 0.0,
+        "prompt_coverage": 1.0,
+        "skills": {
+          "arithmetic": 0.0,
+          "conditionals": 0.0,
+          "sequences": 0.0,
+          "algorithms": 0.0
+        },
+        "status_counts": {
+          "syntax_error": 16
+        }
+      },
+      "gate": {
+        "qualified": false,
+        "reasons": [
+          "Audit pass@1 must reach 25% and improve over initialization",
+          "At least two skill families must reach 25%"
+        ]
+      }
+    },
+    {
+      "seed": 42,
+      "arm": "progressive",
+      "params": 114624,
+      "initial_loss": 4.537387479686369,
+      "final_loss": 1.5634171622140067,
+      "steps": 500,
+      "input_tokens": 512000,
+      "target_tokens": 99016,
+      "seconds": 9.929455159000042,
+      "history": [
+        {
+          "step": 0,
+          "validation_loss": 4.537387479686369
+        },
+        {
+          "step": 100,
+          "train_loss": 1.2943215771447734,
+          "validation_loss": 3.838838584634788,
+          "active_examples": 80,
+          "target_tokens": 16840
+        },
+        {
+          "step": 200,
+          "train_loss": 0.4853839273734759,
+          "validation_loss": 3.092808285275021,
+          "active_examples": 160,
+          "target_tokens": 34510
+        },
+        {
+          "step": 300,
+          "train_loss": 0.19938814567710902,
+          "validation_loss": 3.4949954412158393,
+          "active_examples": 160,
+          "target_tokens": 54204
+        },
+        {
+          "step": 400,
+          "train_loss": 0.4608115456340045,
+          "validation_loss": 1.5887880362138784,
+          "active_examples": 264,
+          "target_tokens": 76138
+        },
+        {
+          "step": 500,
+          "train_loss": 0.19310410701690026,
+          "validation_loss": 1.5634171622140067,
+          "active_examples": 264,
+          "target_tokens": 99016
+        }
+      ],
+      "initial_audit": {
+        "purpose": "audit",
+        "suite_id": "ee3dbeb119faab030894bf951867958e4093c9557a3618213c190e66c57b1512",
+        "protocol": "greedy-v1:128",
+        "task_count": 16,
+        "pass_at_1": 0.0,
+        "syntax_rate": 0.0,
+        "case_pass_rate": 0.0,
+        "prompt_coverage": 1.0,
+        "skills": {
+          "arithmetic": 0.0,
+          "conditionals": 0.0,
+          "sequences": 0.0,
+          "algorithms": 0.0
+        },
+        "status_counts": {
+          "syntax_error": 16
+        }
+      },
+      "final_audit": {
+        "purpose": "audit",
+        "suite_id": "ee3dbeb119faab030894bf951867958e4093c9557a3618213c190e66c57b1512",
+        "protocol": "greedy-v1:128",
+        "task_count": 16,
+        "pass_at_1": 0.0,
+        "syntax_rate": 0.0,
+        "case_pass_rate": 0.0,
+        "prompt_coverage": 1.0,
+        "skills": {
+          "arithmetic": 0.0,
+          "conditionals": 0.0,
+          "sequences": 0.0,
+          "algorithms": 0.0
+        },
+        "status_counts": {
+          "syntax_error": 16
+        }
+      },
+      "gate": {
+        "qualified": false,
+        "reasons": [
+          "Audit pass@1 must reach 25% and improve over initialization",
+          "At least two skill families must reach 25%"
+        ]
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "uniform",
+      "params": 114624,
+      "initial_loss": 4.512617044927531,
+      "final_loss": 1.7116583599547162,
+      "steps": 500,
+      "input_tokens": 512000,
+      "target_tokens": 113531,
+      "seconds": 9.409683529999995,
+      "history": [
+        {
+          "step": 0,
+          "validation_loss": 4.512617044927531
+        },
+        {
+          "step": 100,
+          "train_loss": 1.8127511900245756,
+          "validation_loss": 1.679999657119103,
+          "active_examples": 264,
+          "target_tokens": 22993
+        },
+        {
+          "step": 200,
+          "train_loss": 0.3239040246928905,
+          "validation_loss": 1.7517587374536228,
+          "active_examples": 264,
+          "target_tokens": 45790
+        },
+        {
+          "step": 300,
+          "train_loss": 0.20208781883147017,
+          "validation_loss": 1.6510572396650278,
+          "active_examples": 264,
+          "target_tokens": 68298
+        },
+        {
+          "step": 400,
+          "train_loss": 0.16452327929939087,
+          "validation_loss": 1.7196150820227663,
+          "active_examples": 264,
+          "target_tokens": 90935
+        },
+        {
+          "step": 500,
+          "train_loss": 0.1404816123689407,
+          "validation_loss": 1.7116583599547162,
+          "active_examples": 264,
+          "target_tokens": 113531
+        }
+      ],
+      "initial_audit": {
+        "purpose": "audit",
+        "suite_id": "ee3dbeb119faab030894bf951867958e4093c9557a3618213c190e66c57b1512",
+        "protocol": "greedy-v1:128",
+        "task_count": 16,
+        "pass_at_1": 0.0,
+        "syntax_rate": 0.0,
+        "case_pass_rate": 0.0,
+        "prompt_coverage": 1.0,
+        "skills": {
+          "arithmetic": 0.0,
+          "conditionals": 0.0,
+          "sequences": 0.0,
+          "algorithms": 0.0
+        },
+        "status_counts": {
+          "syntax_error": 16
+        }
+      },
+      "final_audit": {
+        "purpose": "audit",
+        "suite_id": "ee3dbeb119faab030894bf951867958e4093c9557a3618213c190e66c57b1512",
+        "protocol": "greedy-v1:128",
+        "task_count": 16,
+        "pass_at_1": 0.0,
+        "syntax_rate": 0.0625,
+        "case_pass_rate": 0.0,
+        "prompt_coverage": 1.0,
+        "skills": {
+          "arithmetic": 0.0,
+          "conditionals": 0.0,
+          "sequences": 0.0,
+          "algorithms": 0.0
+        },
+        "status_counts": {
+          "syntax_error": 15,
+          "rejected": 1
+        }
+      },
+      "gate": {
+        "qualified": false,
+        "reasons": [
+          "Audit pass@1 must reach 25% and improve over initialization",
+          "At least two skill families must reach 25%"
+        ]
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "progressive",
+      "params": 114624,
+      "initial_loss": 4.512617044927531,
+      "final_loss": 1.7840945564181647,
+      "steps": 500,
+      "input_tokens": 512000,
+      "target_tokens": 98485,
+      "seconds": 9.524420926000005,
+      "history": [
+        {
+          "step": 0,
+          "validation_loss": 4.512617044927531
+        },
+        {
+          "step": 100,
+          "train_loss": 1.2934638470390059,
+          "validation_loss": 3.6080956182884893,
+          "active_examples": 80,
+          "target_tokens": 16836
+        },
+        {
+          "step": 200,
+          "train_loss": 0.5050631672381232,
+          "validation_loss": 3.1844613506066755,
+          "active_examples": 160,
+          "target_tokens": 34670
+        },
+        {
+          "step": 300,
+          "train_loss": 0.19141691241692455,
+          "validation_loss": 3.4934203689162797,
+          "active_examples": 160,
+          "target_tokens": 54184
+        },
+        {
+          "step": 400,
+          "train_loss": 0.4441107832370774,
+          "validation_loss": 1.710272402376742,
+          "active_examples": 264,
+          "target_tokens": 75889
+        },
+        {
+          "step": 500,
+          "train_loss": 0.19569858596596723,
+          "validation_loss": 1.7840945564181647,
+          "active_examples": 264,
+          "target_tokens": 98485
+        }
+      ],
+      "initial_audit": {
+        "purpose": "audit",
+        "suite_id": "ee3dbeb119faab030894bf951867958e4093c9557a3618213c190e66c57b1512",
+        "protocol": "greedy-v1:128",
+        "task_count": 16,
+        "pass_at_1": 0.0,
+        "syntax_rate": 0.0,
+        "case_pass_rate": 0.0,
+        "prompt_coverage": 1.0,
+        "skills": {
+          "arithmetic": 0.0,
+          "conditionals": 0.0,
+          "sequences": 0.0,
+          "algorithms": 0.0
+        },
+        "status_counts": {
+          "syntax_error": 16
+        }
+      },
+      "final_audit": {
+        "purpose": "audit",
+        "suite_id": "ee3dbeb119faab030894bf951867958e4093c9557a3618213c190e66c57b1512",
+        "protocol": "greedy-v1:128",
+        "task_count": 16,
+        "pass_at_1": 0.0,
+        "syntax_rate": 0.1875,
+        "case_pass_rate": 0.0,
+        "prompt_coverage": 1.0,
+        "skills": {
+          "arithmetic": 0.0,
+          "conditionals": 0.0,
+          "sequences": 0.0,
+          "algorithms": 0.0
+        },
+        "status_counts": {
+          "wrong_answer": 3,
+          "syntax_error": 13
+        }
+      },
+      "gate": {
+        "qualified": false,
+        "reasons": [
+          "Audit pass@1 must reach 25% and improve over initialization",
+          "At least two skill families must reach 25%"
+        ]
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "uniform",
+      "params": 114624,
+      "initial_loss": 4.576153022442085,
+      "final_loss": 1.7467334555843161,
+      "steps": 500,
+      "input_tokens": 512000,
+      "target_tokens": 114650,
+      "seconds": 9.70798079399998,
+      "history": [
+        {
+          "step": 0,
+          "validation_loss": 4.576153022442085
+        },
+        {
+          "step": 100,
+          "train_loss": 1.8476465397569812,
+          "validation_loss": 1.680873797206805,
+          "active_examples": 264,
+          "target_tokens": 22758
+        },
+        {
+          "step": 200,
+          "train_loss": 0.35247174707125156,
+          "validation_loss": 1.572575926320433,
+          "active_examples": 264,
+          "target_tokens": 45769
+        },
+        {
+          "step": 300,
+          "train_loss": 0.19791447386973904,
+          "validation_loss": 1.6774784220691814,
+          "active_examples": 264,
+          "target_tokens": 68742
+        },
+        {
+          "step": 400,
+          "train_loss": 0.146999201030722,
+          "validation_loss": 1.7832693446096766,
+          "active_examples": 264,
+          "target_tokens": 91795
+        },
+        {
+          "step": 500,
+          "train_loss": 0.1278859833881725,
+          "validation_loss": 1.7467334555843161,
+          "active_examples": 264,
+          "target_tokens": 114650
+        }
+      ],
+      "initial_audit": {
+        "purpose": "audit",
+        "suite_id": "ee3dbeb119faab030894bf951867958e4093c9557a3618213c190e66c57b1512",
+        "protocol": "greedy-v1:128",
+        "task_count": 16,
+        "pass_at_1": 0.0,
+        "syntax_rate": 0.0,
+        "case_pass_rate": 0.0,
+        "prompt_coverage": 1.0,
+        "skills": {
+          "arithmetic": 0.0,
+          "conditionals": 0.0,
+          "sequences": 0.0,
+          "algorithms": 0.0
+        },
+        "status_counts": {
+          "syntax_error": 16
+        }
+      },
+      "final_audit": {
+        "purpose": "audit",
+        "suite_id": "ee3dbeb119faab030894bf951867958e4093c9557a3618213c190e66c57b1512",
+        "protocol": "greedy-v1:128",
+        "task_count": 16,
+        "pass_at_1": 0.0,
+        "syntax_rate": 0.0,
+        "case_pass_rate": 0.0,
+        "prompt_coverage": 1.0,
+        "skills": {
+          "arithmetic": 0.0,
+          "conditionals": 0.0,
+          "sequences": 0.0,
+          "algorithms": 0.0
+        },
+        "status_counts": {
+          "syntax_error": 16
+        }
+      },
+      "gate": {
+        "qualified": false,
+        "reasons": [
+          "Audit pass@1 must reach 25% and improve over initialization",
+          "At least two skill families must reach 25%"
+        ]
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "progressive",
+      "params": 114624,
+      "initial_loss": 4.576153022442085,
+      "final_loss": 1.7132745838533496,
+      "steps": 500,
+      "input_tokens": 512000,
+      "target_tokens": 99105,
+      "seconds": 10.659148205999998,
+      "history": [
+        {
+          "step": 0,
+          "validation_loss": 4.576153022442085
+        },
+        {
+          "step": 100,
+          "train_loss": 1.2937875277974167,
+          "validation_loss": 3.5976165123427695,
+          "active_examples": 80,
+          "target_tokens": 16768
+        },
+        {
+          "step": 200,
+          "train_loss": 0.4704936659464272,
+          "validation_loss": 3.267722700553511,
+          "active_examples": 160,
+          "target_tokens": 34624
+        },
+        {
+          "step": 300,
+          "train_loss": 0.20504985734361073,
+          "validation_loss": 3.526537626406401,
+          "active_examples": 160,
+          "target_tokens": 54220
+        },
+        {
+          "step": 400,
+          "train_loss": 0.4436101152681244,
+          "validation_loss": 1.6428043851521024,
+          "active_examples": 264,
+          "target_tokens": 76250
+        },
+        {
+          "step": 500,
+          "train_loss": 0.19970781725903253,
+          "validation_loss": 1.7132745838533496,
+          "active_examples": 264,
+          "target_tokens": 99105
+        }
+      ],
+      "initial_audit": {
+        "purpose": "audit",
+        "suite_id": "ee3dbeb119faab030894bf951867958e4093c9557a3618213c190e66c57b1512",
+        "protocol": "greedy-v1:128",
+        "task_count": 16,
+        "pass_at_1": 0.0,
+        "syntax_rate": 0.0,
+        "case_pass_rate": 0.0,
+        "prompt_coverage": 1.0,
+        "skills": {
+          "arithmetic": 0.0,
+          "conditionals": 0.0,
+          "sequences": 0.0,
+          "algorithms": 0.0
+        },
+        "status_counts": {
+          "syntax_error": 16
+        }
+      },
+      "final_audit": {
+        "purpose": "audit",
+        "suite_id": "ee3dbeb119faab030894bf951867958e4093c9557a3618213c190e66c57b1512",
+        "protocol": "greedy-v1:128",
+        "task_count": 16,
+        "pass_at_1": 0.0,
+        "syntax_rate": 0.1875,
+        "case_pass_rate": 0.0,
+        "prompt_coverage": 1.0,
+        "skills": {
+          "arithmetic": 0.0,
+          "conditionals": 0.0,
+          "sequences": 0.0,
+          "algorithms": 0.0
+        },
+        "status_counts": {
+          "wrong_answer": 3,
+          "syntax_error": 13
+        }
+      },
+      "gate": {
+        "qualified": false,
+        "reasons": [
+          "Audit pass@1 must reach 25% and improve over initialization",
+          "At least two skill families must reach 25%"
+        ]
+      }
+    }
+  ],
+  "arm_qualified": {
+    "uniform": false,
+    "progressive": false
+  },
+  "qualified": false,
+  "minimum_seeds": 3,
+  "interpretation": "Learning screen only; no research policy promoted or RSI demonstrated."
+}

@@ -1,0 +1,39 @@
+name: Learning calibration baseline
+on:
+  push:
+    branches: [seedcode/learning-calibration]
+    paths:
+      - 'seedcode/training/calibration.py'
+      - '.github/workflows/learning-calibration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -e '.[dev]'
+      - run: seedcode calibrate --output outputs/calibration --steps 500 --seeds 42 43 44 --hidden 64 --layers 2 --heads 2 --context 128 --batch-size 8 --max-tokens 128 --device cpu
+      - name: Summarize evidence
+        run: |
+          python - <<'PY'
+          import json
+          r = json.load(open('outputs/calibration/calibration.json'))
+          print('Learning gate:', r['qualified'], r['arm_qualified'])
+          for x in r['results']:
+              print(x['seed'], x['arm'], x['initial_loss'], x['final_loss'], x['final_audit']['pass_at_1'], x['gate'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: learning-calibration-evidence
+          path: outputs/calibration

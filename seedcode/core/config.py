@@ -45,6 +45,7 @@ class TrainingConfig:
     warmup_steps: int = 100
     scheduler: str = "cosine"
     mixed_precision: bool = False
+    device: str = "auto"  # auto, cpu, cuda
     seed: int = 42
     checkpoint_every: int = 500
     log_every: int = 50

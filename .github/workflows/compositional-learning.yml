@@ -1,0 +1,33 @@
+name: Compositional learning V3
+on:
+  push:
+    branches: [seedcode/compositional-learning-v3]
+    paths:
+      - 'seedcode/training/composition*.py'
+      - 'seedcode/api/cli.py'
+      - 'tests/test_composition.py'
+      - '.github/workflows/compositional-learning.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m pytest -q
+      - run: python -m seedcode.api.cli compose --output outputs/composition-ci --steps 400 --seeds 42 43 44 --context 160 --batch-size 8 --log-every 100 --max-tokens 64 --device cpu
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compositional-learning-evidence
+          path: outputs/composition-ci

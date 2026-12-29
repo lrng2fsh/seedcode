@@ -89,3 +89,21 @@ See [Meta-evolution](docs/meta-evolution.md) for the opt-in outer loop that prop
 ## Recursive research (experimental)
 
 See [Recursive Research Engine](docs/recursive-research.md) for bounded source experiments, scientific memory, matched-query baselines and evidence-gated research strategy evolution. RSI has not been demonstrated.
+
+### Learning calibration
+
+Before running expensive recursive research trials, compare single-model uniform and progressive training on the new calibration harness. See [learning calibration](docs/learning-calibration.md) for commands, independent audit protocol, diagnostics, and the learning qualification gate. This is not a demonstration of recursive self-improvement.
+
+### Learning recovery V2
+
+Experimental learning recovery adds explicit sequence boundaries, a memorization sanity check, a reversible code-piece tokenizer, a verified synthetic curriculum, validation-based checkpoint selection and controlled ablations. See [V2 recovery](docs/learning-recovery-v2.md). No recursive self-improvement claim.
+
+### Structured learning V2.5
+
+A separate matched experiment compares direct Python generation, a bounded compositional IR, and IR with model-selected lexical copy slots. See [structured learning](docs/structured-learning-v25.md) for commands, diagnostic splits, and evidence. The compiler never infers a solution from the instruction.
+
+### V3 compositional learning (experimental)
+Matched V2.5-style, prefix, procedural, and execution-informed curriculum arms with withheld operator-pair audits and functional checkpoint selection. See [protocol and GPU commands](docs/compositional-learning-v3.md). This experiment does not promote policies or demonstrate RSI.
+
+### V4 hierarchical skill-plan learning (experimental)
+Learned mode and postfix operation selection, persistent training-only skill evidence, trace-informed supervision and paired V3 controls with fresh two- and three-operation audits. See [V4 protocol and GPU commands](docs/hierarchical-learning-v4.md). No automatic promotion or RSI claim.

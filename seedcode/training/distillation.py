@@ -41,7 +41,7 @@ class DistillationTrainer:
         self.alpha = alpha  # weight for distillation loss vs hard loss
         self.output_dir = Path(output_dir)
         self.output_dir.mkdir(parents=True, exist_ok=True)
-        self.device = get_device()
+        self.device = get_device(train_config.device)
 
         self.teacher.to(self.device).eval()
         self.student.to(self.device)

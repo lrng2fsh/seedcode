@@ -1,0 +1,365 @@
+{
+  "version": "learning-recovery-v2",
+  "experiment": "memorize",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "steps": 200,
+  "hidden": 64,
+  "layers": 2,
+  "heads": 2,
+  "context": 96,
+  "batch_size": 4,
+  "max_tokens": 64,
+  "variants": 4,
+  "device": "cpu",
+  "torch_version": "2.16.0+cpu",
+  "learning_rate": 0.001,
+  "log_every": 50,
+  "patience": 0,
+  "fixed_update_budget": true,
+  "arms": [
+    {
+      "name": "char-eos",
+      "mode": "char",
+      "eos": true,
+      "scale": "expanded",
+      "dropout": 0.0,
+      "selection": "best"
+    },
+    {
+      "name": "python-eos",
+      "mode": "python",
+      "eos": true,
+      "scale": "expanded",
+      "dropout": 0.0,
+      "selection": "best"
+    }
+  ],
+  "implementation": {
+    "recovery.py": "3afd75a11b224de6108ad1c89e6a2cbfa05b92ebeb6359da2ed6ffc5e5f04d5c",
+    "recovery_data.py": "70559a1cdda3cf128590c4523ca301ca71ae954c1fd43972c6f4df2abd2ea60e"
+  },
+  "corpus": {
+    "char-eos": {
+      "count": 4,
+      "sha256": "62ada350b2f257f4ad9bed6c962e3fa4758e2769308c7d6d0d57b36f950142ad"
+    },
+    "python-eos": {
+      "count": 4,
+      "sha256": "62ada350b2f257f4ad9bed6c962e3fa4758e2769308c7d6d0d57b36f950142ad"
+    },
+    "validation": {
+      "count": 4,
+      "sha256": "62ada350b2f257f4ad9bed6c962e3fa4758e2769308c7d6d0d57b36f950142ad"
+    }
+  },
+  "memorization_only": true,
+  "results": [
+    {
+      "seed": 42,
+      "arm": "char-eos",
+      "params": 114112,
+      "steps": 200,
+      "input_tokens": 76800,
+      "target_tokens": 15015,
+      "parameter_input_tokens": 8763801600,
+      "seconds": 2.0996473010000045,
+      "initial_loss": 4.672748209635417,
+      "selected_loss": 0.01791789213816325,
+      "last_loss": 0.01791789213816325,
+      "selected_checkpoint": "best",
+      "selected_step": 200,
+      "history": [
+        {
+          "step": 0,
+          "validation_loss": 4.672748209635417
+        },
+        {
+          "step": 50,
+          "train_loss": 2.420561583202533,
+          "validation_loss": 1.0176416015625
+        },
+        {
+          "step": 100,
+          "train_loss": 0.47572453909483625,
+          "validation_loss": 0.14668601989746094
+        },
+        {
+          "step": 150,
+          "train_loss": 0.0762661174624793,
+          "validation_loss": 0.03753294626871745
+        },
+        {
+          "step": 200,
+          "train_loss": 0.02533389786726105,
+          "validation_loss": 0.01791789213816325
+        }
+      ],
+      "development": {
+        "exact_match_rate": 1.0,
+        "syntax_rate": 1.0,
+        "eos_rate": 1.0,
+        "stop_counts": {
+          "eos": 4
+        }
+      },
+      "memorized": true
+    },
+    {
+      "seed": 42,
+      "arm": "python-eos",
+      "params": 114112,
+      "steps": 200,
+      "input_tokens": 76800,
+      "target_tokens": 7591,
+      "parameter_input_tokens": 8763801600,
+      "seconds": 1.908973747999994,
+      "initial_loss": 4.8101951197574015,
+      "selected_loss": 0.016650708098160594,
+      "last_loss": 0.016650708098160594,
+      "selected_checkpoint": "best",
+      "selected_step": 200,
+      "history": [
+        {
+          "step": 0,
+          "validation_loss": 4.8101951197574015
+        },
+        {
+          "step": 50,
+          "train_loss": 2.40504180069541,
+          "validation_loss": 0.9445365102667558
+        },
+        {
+          "step": 100,
+          "train_loss": 0.4115825929416397,
+          "validation_loss": 0.11051800376490543
+        },
+        {
+          "step": 150,
+          "train_loss": 0.05784731697077309,
+          "validation_loss": 0.030310455121492084
+        },
+        {
+          "step": 200,
+          "train_loss": 0.022521268156674105,
+          "validation_loss": 0.016650708098160594
+        }
+      ],
+      "development": {
+        "exact_match_rate": 1.0,
+        "syntax_rate": 1.0,
+        "eos_rate": 1.0,
+        "stop_counts": {
+          "eos": 4
+        }
+      },
+      "memorized": true
+    },
+    {
+      "seed": 43,
+      "arm": "char-eos",
+      "params": 114112,
+      "steps": 200,
+      "input_tokens": 76800,
+      "target_tokens": 14996,
+      "parameter_input_tokens": 8763801600,
+      "seconds": 1.81369664500005,
+      "initial_loss": 4.743816324869791,
+      "selected_loss": 0.017271814346313478,
+      "last_loss": 0.017271814346313478,
+      "selected_checkpoint": "best",
+      "selected_step": 200,
+      "history": [
+        {
+          "step": 0,
+          "validation_loss": 4.743816324869791
+        },
+        {
+          "step": 50,
+          "train_loss": 2.490458669180566,
+          "validation_loss": 1.064145304361979
+        },
+        {
+          "step": 100,
+          "train_loss": 0.5269165391166697,
+          "validation_loss": 0.17655677795410157
+        },
+        {
+          "step": 150,
+          "train_loss": 0.08090411691377178,
+          "validation_loss": 0.03632525126139323
+        },
+        {
+          "step": 200,
+          "train_loss": 0.024758714885254114,
+          "validation_loss": 0.017271814346313478
+        }
+      ],
+      "development": {
+        "exact_match_rate": 1.0,
+        "syntax_rate": 1.0,
+        "eos_rate": 1.0,
+        "stop_counts": {
+          "eos": 4
+        }
+      },
+      "memorized": true
+    },
+    {
+      "seed": 43,
+      "arm": "python-eos",
+      "params": 114112,
+      "steps": 200,
+      "input_tokens": 76800,
+      "target_tokens": 7607,
+      "parameter_input_tokens": 8763801600,
+      "seconds": 1.8914645620000101,
+      "initial_loss": 4.859210767244038,
+      "selected_loss": 0.01689407699986508,
+      "last_loss": 0.01689407699986508,
+      "selected_checkpoint": "best",
+      "selected_step": 200,
+      "history": [
+        {
+          "step": 0,
+          "validation_loss": 4.859210767244038
+        },
+        {
+          "step": 50,
+          "train_loss": 2.4401996798125296,
+          "validation_loss": 0.9875608745374178
+        },
+        {
+          "step": 100,
+          "train_loss": 0.4142548152489023,
+          "validation_loss": 0.10696615670856677
+        },
+        {
+          "step": 150,
+          "train_loss": 0.05595357939112061,
+          "validation_loss": 0.030778809597617703
+        },
+        {
+          "step": 200,
+          "train_loss": 0.02282001792862462,
+          "validation_loss": 0.01689407699986508
+        }
+      ],
+      "development": {
+        "exact_match_rate": 1.0,
+        "syntax_rate": 1.0,
+        "eos_rate": 1.0,
+        "stop_counts": {
+          "eos": 4
+        }
+      },
+      "memorized": true
+    },
+    {
+      "seed": 44,
+      "arm": "char-eos",
+      "params": 114112,
+      "steps": 200,
+      "input_tokens": 76800,
+      "target_tokens": 14995,
+      "parameter_input_tokens": 8763801600,
+      "seconds": 1.8431938879999734,
+      "initial_loss": 4.7679825846354165,
+      "selected_loss": 0.01764210859934489,
+      "last_loss": 0.01764210859934489,
+      "selected_checkpoint": "best",
+      "selected_step": 200,
+      "history": [
+        {
+          "step": 0,
+          "validation_loss": 4.7679825846354165
+        },
+        {
+          "step": 50,
+          "train_loss": 2.431579978571078,
+          "validation_loss": 1.0529750569661458
+        },
+        {
+          "step": 100,
+          "train_loss": 0.49123837227702266,
+          "validation_loss": 0.15618614196777345
+        },
+        {
+          "step": 150,
+          "train_loss": 0.08020504976422287,
+          "validation_loss": 0.03868261337280274
+        },
+        {
+          "step": 200,
+          "train_loss": 0.025233533099047804,
+          "validation_loss": 0.01764210859934489
+        }
+      ],
+      "development": {
+        "exact_match_rate": 1.0,
+        "syntax_rate": 1.0,
+        "eos_rate": 1.0,
+        "stop_counts": {
+          "eos": 4
+        }
+      },
+      "memorized": true
+    },
+    {
+      "seed": 44,
+      "arm": "python-eos",
+      "params": 114112,
+      "steps": 200,
+      "input_tokens": 76800,
+      "target_tokens": 7609,
+      "parameter_input_tokens": 8763801600,
+      "seconds": 1.6844727800000783,
+      "initial_loss": 4.832419144479852,
+      "selected_loss": 0.016090035438537598,
+      "last_loss": 0.016090035438537598,
+      "selected_checkpoint": "best",
+      "selected_step": 200,
+      "history": [
+        {
+          "step": 0,
+          "validation_loss": 4.832419144479852
+        },
+        {
+          "step": 50,
+          "train_loss": 2.369088738671751,
+          "validation_loss": 0.8940431695235403
+        },
+        {
+          "step": 100,
+          "train_loss": 0.3902797400013222,
+          "validation_loss": 0.1081150958412572
+        },
+        {
+          "step": 150,
+          "train_loss": 0.05684000100109787,
+          "validation_loss": 0.030624113584819593
+        },
+        {
+          "step": 200,
+          "train_loss": 0.022106943667710988,
+          "validation_loss": 0.016090035438537598
+        }
+      ],
+      "development": {
+        "exact_match_rate": 1.0,
+        "syntax_rate": 1.0,
+        "eos_rate": 1.0,
+        "stop_counts": {
+          "eos": 4
+        }
+      },
+      "memorized": true
+    }
+  ],
+  "memorized": true,
+  "qualified": false,
+  "interpretation": "In-sample sanity check only; never qualifies generalization."
+}

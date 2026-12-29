@@ -129,6 +129,72 @@ def cmd_init(args: argparse.Namespace) -> None:
     print(f"Config created: {out}")
 
 
+def cmd_hierarchy(args):
+    from seedcode.training.hierarchy import run_hierarchy
+    settings = vars(args).copy()
+    for key in ("command", "require_qualified"):
+        settings.pop(key, None)
+    report = run_hierarchy(**settings)
+    print(json.dumps({"qualified": report["qualified"], "arms": report["arm_qualified"],
+                      "report": str(Path(args.output) / "hierarchy.json")}, indent=2))
+    if args.require_qualified and not report["qualified"]:
+        raise SystemExit(2)
+
+
+def cmd_compose(args):
+    from seedcode.training.composition import run_composition
+    settings = vars(args).copy()
+    for key in ("command", "require_qualified"):
+        settings.pop(key, None)
+    report = run_composition(**settings)
+    print(json.dumps({"qualified": report["qualified"], "arms": report["arm_qualified"],
+                      "report": str(Path(args.output) / "composition.json")}, indent=2))
+    if args.require_qualified and not report["qualified"]:
+        raise SystemExit(2)
+
+
+def cmd_structure(args):
+    from seedcode.training.structured import run_structured
+    report = run_structured(args.output, steps=args.steps, seeds=args.seeds,
+        hidden=args.hidden, layers=args.layers, heads=args.heads, context=args.context,
+        batch_size=args.batch_size, max_tokens=args.max_tokens, variants=args.variants,
+        device=args.device, learning_rate=args.learning_rate, log_every=args.log_every,
+        audit_seed=args.audit_seed, tokenizer=args.tokenizer)
+    print(json.dumps({"qualified": report["qualified"], "arms": report["arm_qualified"],
+                      "report": str(Path(args.output) / "structured.json")}, indent=2))
+    if args.require_qualified and not report["qualified"]:
+        raise SystemExit(2)
+
+
+def cmd_recover(args):
+    from seedcode.training.recovery import run_recovery
+    report = run_recovery(args.output, experiment=args.experiment, steps=args.steps,
+        seeds=args.seeds, hidden=args.hidden, layers=args.layers, heads=args.heads,
+        context=args.context, batch_size=args.batch_size, max_tokens=args.max_tokens,
+        variants=args.variants, device=args.device, learning_rate=args.learning_rate,
+        log_every=args.log_every, patience=args.patience, audit_seed=args.audit_seed)
+    print(json.dumps({"qualified": report["qualified"], "memorized": report.get("memorized"),
+                      "arms": report.get("arm_qualified"),
+                      "report": str(Path(args.output) / "recovery.json")}, indent=2))
+    if args.require_qualified and not report["qualified"]:
+        raise SystemExit(2)
+    if args.require_memorized and not report.get("memorized", False):
+        raise SystemExit(2)
+
+
+def cmd_calibrate(args):
+    from seedcode.training.calibration import run_calibration
+    report = run_calibration(args.output, steps=args.steps, seeds=args.seeds,
+        hidden=args.hidden, layers=args.layers, heads=args.heads, context=args.context,
+        batch_size=args.batch_size, max_tokens=args.max_tokens, variants=args.variants,
+        device=args.device, learning_rate=args.learning_rate, audit_seed=args.audit_seed,
+        log_every=args.log_every)
+    print(json.dumps({"qualified": report["qualified"], "arms": report["arm_qualified"],
+                      "report": str(Path(args.output) / "calibration.json")}, indent=2))
+    if args.require_qualified and not report["qualified"]:
+        raise SystemExit(2)
+
+
 def cmd_train(args: argparse.Namespace) -> None:
     """Train a single model from config."""
     config = ExperimentConfig.from_yaml(args.config)
@@ -317,6 +383,98 @@ def main() -> None:
     p_train.add_argument("--config", type=str, required=True)
     p_train.add_argument("--name", type=str, default=None)
 
+    p_cal = sub.add_parser("calibrate", help="Compare uniform and progressive baseline learning")
+    p_cal.add_argument("--output", required=True, help="New evidence directory")
+    p_cal.add_argument("--steps", type=int, default=1000)
+    p_cal.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44])
+    p_cal.add_argument("--hidden", type=int, default=128)
+    p_cal.add_argument("--layers", type=int, default=4)
+    p_cal.add_argument("--heads", type=int, default=4)
+    p_cal.add_argument("--context", type=int, default=128)
+    p_cal.add_argument("--batch-size", type=int, default=16)
+    p_cal.add_argument("--max-tokens", type=int, default=128)
+    p_cal.add_argument("--variants", type=int, default=4)
+    p_cal.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
+    p_cal.add_argument("--learning-rate", type=float, default=.001)
+    p_cal.add_argument("--audit-seed", type=int, help="Reproduce an existing audit, otherwise fresh")
+    p_cal.add_argument("--log-every", type=int, default=100)
+    p_cal.add_argument("--require-qualified", action="store_true", help="Exit 2 if learning gate fails")
+
+    p_rec = sub.add_parser("recover", help="V2 learning recovery and controlled ablations")
+    p_rec.add_argument("--output", required=True)
+    p_rec.add_argument("--experiment", choices=["memorize", "termination", "tokenizer", "data",
+                                              "regularization", "selection"], default="memorize")
+    p_rec.add_argument("--steps", type=int, default=300)
+    p_rec.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44])
+    p_rec.add_argument("--hidden", type=int, default=64)
+    p_rec.add_argument("--layers", type=int, default=2)
+    p_rec.add_argument("--heads", type=int, default=2)
+    p_rec.add_argument("--context", type=int, default=192)
+    p_rec.add_argument("--batch-size", type=int, default=8)
+    p_rec.add_argument("--max-tokens", type=int, default=128)
+    p_rec.add_argument("--variants", type=int, default=4)
+    p_rec.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
+    p_rec.add_argument("--learning-rate", type=float, default=.001)
+    p_rec.add_argument("--log-every", type=int, default=50)
+    p_rec.add_argument("--patience", type=int, default=0, help="Validation checks without improvement; 0 uses full budget")
+    p_rec.add_argument("--audit-seed", type=int, help="Reproduce a previous audit; otherwise fresh")
+    p_rec.add_argument("--require-qualified", action="store_true")
+    p_rec.add_argument("--require-memorized", action="store_true", help="Exit 2 unless all memory examples match and stop")
+
+    p_hierarchy = sub.add_parser("hierarchy", help="V4 hierarchical skill learning")
+    p_hierarchy.add_argument("--output", required=True)
+    p_hierarchy.add_argument("--steps", type=int, default=400)
+    p_hierarchy.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44])
+    p_hierarchy.add_argument("--hidden", type=int, default=64)
+    p_hierarchy.add_argument("--layers", type=int, default=2)
+    p_hierarchy.add_argument("--heads", type=int, default=2)
+    p_hierarchy.add_argument("--context", type=int, default=192)
+    p_hierarchy.add_argument("--batch-size", type=int, default=8)
+    p_hierarchy.add_argument("--max-tokens", type=int, default=128)
+    p_hierarchy.add_argument("--variants", type=int, default=4)
+    p_hierarchy.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
+    p_hierarchy.add_argument("--learning-rate", type=float, default=.001)
+    p_hierarchy.add_argument("--log-every", type=int, default=100)
+    p_hierarchy.add_argument("--audit-seed", type=int, help="Replay an existing audit, otherwise fresh")
+    p_hierarchy.add_argument("--require-qualified", action="store_true")
+    p_hierarchy.add_argument("--procedural-count", type=int, default=1200)
+
+    p_compose = sub.add_parser("compose", help="V3 compositional learning")
+    p_compose.add_argument("--output", required=True)
+    p_compose.add_argument("--steps", type=int, default=400)
+    p_compose.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44])
+    p_compose.add_argument("--hidden", type=int, default=64)
+    p_compose.add_argument("--layers", type=int, default=2)
+    p_compose.add_argument("--heads", type=int, default=2)
+    p_compose.add_argument("--context", type=int, default=192)
+    p_compose.add_argument("--batch-size", type=int, default=8)
+    p_compose.add_argument("--max-tokens", type=int, default=128)
+    p_compose.add_argument("--variants", type=int, default=4)
+    p_compose.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
+    p_compose.add_argument("--learning-rate", type=float, default=.001)
+    p_compose.add_argument("--log-every", type=int, default=100)
+    p_compose.add_argument("--audit-seed", type=int, help="Replay an existing audit, otherwise fresh")
+    p_compose.add_argument("--require-qualified", action="store_true")
+    p_compose.add_argument("--procedural-count", type=int, default=1200)
+
+    p_structure = sub.add_parser("structure", help="V2.5 matched neural-symbolic experiment")
+    p_structure.add_argument("--output", required=True)
+    p_structure.add_argument("--steps", type=int, default=300)
+    p_structure.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44])
+    p_structure.add_argument("--hidden", type=int, default=64)
+    p_structure.add_argument("--layers", type=int, default=2)
+    p_structure.add_argument("--heads", type=int, default=2)
+    p_structure.add_argument("--context", type=int, default=192)
+    p_structure.add_argument("--batch-size", type=int, default=8)
+    p_structure.add_argument("--max-tokens", type=int, default=128)
+    p_structure.add_argument("--variants", type=int, default=4)
+    p_structure.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
+    p_structure.add_argument("--learning-rate", type=float, default=.001)
+    p_structure.add_argument("--log-every", type=int, default=100)
+    p_structure.add_argument("--audit-seed", type=int, help="Replay an existing audit, otherwise fresh")
+    p_structure.add_argument("--tokenizer", choices=["python","opcode"], default="opcode")
+    p_structure.add_argument("--require-qualified", action="store_true")
+
     # eval
     p_eval = sub.add_parser("eval", help="Evaluate a model")
     p_eval.add_argument("--config", type=str, required=True)
@@ -433,6 +591,11 @@ def main() -> None:
     commands = {
         "init": cmd_init,
         "train": cmd_train,
+        "calibrate": cmd_calibrate,
+        "recover": cmd_recover,
+        "structure": cmd_structure,
+        "compose": cmd_compose,
+        "hierarchy": cmd_hierarchy,
         "eval": cmd_eval,
         "examine": cmd_examine,
         "exam-report": cmd_exam_report,
