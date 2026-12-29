@@ -1,4 +1,9 @@
-"""Immutable, canonically serializable adaptive neural graph specification (v1)."""
+"""Immutable, canonically serializable adaptive neural graph specification (v1).
+
+Graph topology is authoritative for layer count: ``model_config['num_layers']``
+is retained as source metadata, while ``GraphCodeModel.config.num_layers`` is
+synchronized to the number of ``transformer_block`` nodes by the compiler.
+"""
 from __future__ import annotations
 
 import hashlib

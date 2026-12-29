@@ -374,6 +374,23 @@ def test_review_finding_checkpoint_is_weights_only_safe(tmp_path):
         assert torch.allclose(model(x, y)[0], loaded(x, y)[0], atol=1e-6, rtol=1e-5)
 
 
+def test_review_finding_graph_execution_is_consolidated(monkeypatch):
+    parent = make_parent(seed=81)
+    model = GraphCodeModel.from_transformer(parent)
+    calls = []
+    original = model._compiled.execute_hidden
+
+    def wrapped(x):
+        calls.append(tuple(x.shape))
+        return original(x)
+
+    monkeypatch.setattr(model._compiled, "execute_hidden", wrapped)
+    hidden = torch.randn(2, 5, parent.config.hidden_size)
+    out = model._run_hidden(hidden)
+    assert calls == [(2, 5, parent.config.hidden_size)]
+    assert out.shape == hidden.shape
+
+
 def test_m3_stub_is_explicitly_not_implemented():
     from seedcode.neural_graph import optimizer_state
     with pytest.raises(NotImplementedError):
