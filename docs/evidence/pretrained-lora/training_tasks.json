@@ -1,0 +1,1747 @@
+[
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: feafe -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: bcdfbcd -> NEXT: ",
+    "answer": "f"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: fadefad -> NEXT: ",
+    "answer": "e"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: eeedeee -> NEXT: ",
+    "answer": "d"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: ceace -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: eedee -> NEXT: ",
+    "answer": "d"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: fefbfef -> NEXT: ",
+    "answer": "b"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: bffabff -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: ffaff -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: dfadf -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: aabaa -> NEXT: ",
+    "answer": "b"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: dbfdb -> NEXT: ",
+    "answer": "f"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: fdefd -> NEXT: ",
+    "answer": "e"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: abedabe -> NEXT: ",
+    "answer": "d"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: bcebc -> NEXT: ",
+    "answer": "e"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: ccdeccd -> NEXT: ",
+    "answer": "e"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: dbedb -> NEXT: ",
+    "answer": "e"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: cfacf -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: acdeacd -> NEXT: ",
+    "answer": "e"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: dcfcdcf -> NEXT: ",
+    "answer": "c"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: daaedaa -> NEXT: ",
+    "answer": "e"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: aacbaac -> NEXT: ",
+    "answer": "b"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: bcdbc -> NEXT: ",
+    "answer": "d"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: beadbea -> NEXT: ",
+    "answer": "d"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: dfedf -> NEXT: ",
+    "answer": "e"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: fabafab -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: aebae -> NEXT: ",
+    "answer": "b"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: ffadffa -> NEXT: ",
+    "answer": "d"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: dbcdb -> NEXT: ",
+    "answer": "c"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: cdfcd -> NEXT: ",
+    "answer": "f"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: aaacaaa -> NEXT: ",
+    "answer": "c"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: afecafe -> NEXT: ",
+    "answer": "c"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: debde -> NEXT: ",
+    "answer": "b"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: efaef -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: bfacbfa -> NEXT: ",
+    "answer": "c"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: fdbcfdb -> NEXT: ",
+    "answer": "c"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: dabadab -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: fadbfad -> NEXT: ",
+    "answer": "b"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: ccfdccf -> NEXT: ",
+    "answer": "d"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: aacfaac -> NEXT: ",
+    "answer": "f"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: afceafc -> NEXT: ",
+    "answer": "e"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: befbe -> NEXT: ",
+    "answer": "f"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: bedbe -> NEXT: ",
+    "answer": "d"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: ccdaccd -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: cefce -> NEXT: ",
+    "answer": "f"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: afaeafa -> NEXT: ",
+    "answer": "e"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: bbdbb -> NEXT: ",
+    "answer": "d"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: dbebdbe -> NEXT: ",
+    "answer": "b"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: eecaeec -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: abaeaba -> NEXT: ",
+    "answer": "e"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: bfabf -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: edcfedc -> NEXT: ",
+    "answer": "f"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: facafac -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: feacfea -> NEXT: ",
+    "answer": "c"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: baedbae -> NEXT: ",
+    "answer": "d"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: cbdecbd -> NEXT: ",
+    "answer": "e"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: bdfabdf -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: eaeceae -> NEXT: ",
+    "answer": "c"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: cabca -> NEXT: ",
+    "answer": "b"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: befabef -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: dcedc -> NEXT: ",
+    "answer": "e"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: ddbfddb -> NEXT: ",
+    "answer": "f"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: dffadff -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: efeaefe -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: bbabb -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: fcafc -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: dacda -> NEXT: ",
+    "answer": "c"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: fedafed -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: aeecaee -> NEXT: ",
+    "answer": "c"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: ddbeddb -> NEXT: ",
+    "answer": "e"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: bafba -> NEXT: ",
+    "answer": "f"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: bdfbd -> NEXT: ",
+    "answer": "f"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: aefcaef -> NEXT: ",
+    "answer": "c"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: fcacfca -> NEXT: ",
+    "answer": "c"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: eebaeeb -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: fdbefdb -> NEXT: ",
+    "answer": "e"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: facfa -> NEXT: ",
+    "answer": "c"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: aedfaed -> NEXT: ",
+    "answer": "f"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: baeabae -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: feecfee -> NEXT: ",
+    "answer": "c"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: fedefed -> NEXT: ",
+    "answer": "e"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: ecaec -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: bacba -> NEXT: ",
+    "answer": "c"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: edcbedc -> NEXT: ",
+    "answer": "b"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: cccbccc -> NEXT: ",
+    "answer": "b"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: febfe -> NEXT: ",
+    "answer": "b"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: cfadcfa -> NEXT: ",
+    "answer": "d"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: dcbcdcb -> NEXT: ",
+    "answer": "c"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: cddacdd -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: fefcfef -> NEXT: ",
+    "answer": "c"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: afdaf -> NEXT: ",
+    "answer": "d"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: baeba -> NEXT: ",
+    "answer": "e"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: ffdbffd -> NEXT: ",
+    "answer": "b"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: eacaeac -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: afcaf -> NEXT: ",
+    "answer": "c"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: dbfbdbf -> NEXT: ",
+    "answer": "b"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: afefafe -> NEXT: ",
+    "answer": "f"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: bbebb -> NEXT: ",
+    "answer": "e"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: bddfbdd -> NEXT: ",
+    "answer": "f"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: fdfafdf -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: effceff -> NEXT: ",
+    "answer": "c"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: dbcedbc -> NEXT: ",
+    "answer": "e"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: cedce -> NEXT: ",
+    "answer": "d"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: deade -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: fefdfef -> NEXT: ",
+    "answer": "d"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: eebee -> NEXT: ",
+    "answer": "b"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: dceadce -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: aceac -> NEXT: ",
+    "answer": "e"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: fddbfdd -> NEXT: ",
+    "answer": "b"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: efcaefc -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: dcbdc -> NEXT: ",
+    "answer": "b"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: fbdefbd -> NEXT: ",
+    "answer": "e"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: decde -> NEXT: ",
+    "answer": "c"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: ddadd -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: dcbedcb -> NEXT: ",
+    "answer": "e"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: cbfcb -> NEXT: ",
+    "answer": "f"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: dfcdf -> NEXT: ",
+    "answer": "c"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: dfeadfe -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: cdcacdc -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: adcdadc -> NEXT: ",
+    "answer": "d"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: beaebea -> NEXT: ",
+    "answer": "e"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: ecdec -> NEXT: ",
+    "answer": "d"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: bcabc -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: fedcfed -> NEXT: ",
+    "answer": "c"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: acdcacd -> NEXT: ",
+    "answer": "c"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: badba -> NEXT: ",
+    "answer": "d"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: babdbab -> NEXT: ",
+    "answer": "d"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: abeab -> NEXT: ",
+    "answer": "e"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: bdbebdb -> NEXT: ",
+    "answer": "e"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: cebce -> NEXT: ",
+    "answer": "b"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: ffdff -> NEXT: ",
+    "answer": "d"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: aaecaae -> NEXT: ",
+    "answer": "c"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: efbef -> NEXT: ",
+    "answer": "b"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: dcefdce -> NEXT: ",
+    "answer": "f"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: cffbcff -> NEXT: ",
+    "answer": "b"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: ccfaccf -> NEXT: ",
+    "answer": "a"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: adbcadb -> NEXT: ",
+    "answer": "c"
+  },
+  {
+    "family": "pattern_recognition",
+    "prompt": "PATTERN: daacdaa -> NEXT: ",
+    "answer": "c"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 2 7 12 17 22 -> NEXT: ",
+    "answer": "27"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 20 24 28 32 36 -> NEXT: ",
+    "answer": "40"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 14 17 20 23 26 -> NEXT: ",
+    "answer": "29"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 18 19 20 21 22 -> NEXT: ",
+    "answer": "23"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 17 20 23 26 29 -> NEXT: ",
+    "answer": "32"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 1 3 5 7 9 -> NEXT: ",
+    "answer": "11"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 18 23 28 33 38 -> NEXT: ",
+    "answer": "43"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 9 10 11 12 13 -> NEXT: ",
+    "answer": "14"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 18 21 24 27 30 -> NEXT: ",
+    "answer": "33"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 4 9 14 19 24 -> NEXT: ",
+    "answer": "29"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 3 4 5 6 7 -> NEXT: ",
+    "answer": "8"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 15 20 25 30 35 -> NEXT: ",
+    "answer": "40"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 20 21 22 23 24 -> NEXT: ",
+    "answer": "25"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 13 17 21 25 29 -> NEXT: ",
+    "answer": "33"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 6 9 12 15 18 -> NEXT: ",
+    "answer": "21"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 2 6 10 14 18 -> NEXT: ",
+    "answer": "22"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 6 8 10 12 14 -> NEXT: ",
+    "answer": "16"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 15 18 21 24 27 -> NEXT: ",
+    "answer": "30"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 11 16 21 26 31 -> NEXT: ",
+    "answer": "36"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 9 13 17 21 25 -> NEXT: ",
+    "answer": "29"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 14 15 16 17 18 -> NEXT: ",
+    "answer": "19"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 2 3 4 5 6 -> NEXT: ",
+    "answer": "7"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 1 6 11 16 21 -> NEXT: ",
+    "answer": "26"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 7 8 9 10 11 -> NEXT: ",
+    "answer": "12"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 13 15 17 19 21 -> NEXT: ",
+    "answer": "23"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 16 19 22 25 28 -> NEXT: ",
+    "answer": "31"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 14 16 18 20 22 -> NEXT: ",
+    "answer": "24"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 5 7 9 11 13 -> NEXT: ",
+    "answer": "15"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 3 5 7 9 11 -> NEXT: ",
+    "answer": "13"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 7 9 11 13 15 -> NEXT: ",
+    "answer": "17"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 19 24 29 34 39 -> NEXT: ",
+    "answer": "44"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 16 17 18 19 20 -> NEXT: ",
+    "answer": "21"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 13 14 15 16 17 -> NEXT: ",
+    "answer": "18"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 13 16 19 22 25 -> NEXT: ",
+    "answer": "28"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 12 14 16 18 20 -> NEXT: ",
+    "answer": "22"
+  },
+  {
+    "family": "sequence_prediction",
+    "prompt": "SEQ: 18 20 22 24 26 -> NEXT: ",
+    "answer": "28"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 5 + 3 = ",
+    "answer": "8"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 7 + 9 = ",
+    "answer": "16"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 9 + 6 = ",
+    "answer": "15"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 2 + 3 = ",
+    "answer": "5"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 11 - 2 = ",
+    "answer": "9"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 11 - 8 = ",
+    "answer": "3"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 5 - 4 = ",
+    "answer": "1"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 1 + 9 = ",
+    "answer": "10"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 6 - 3 = ",
+    "answer": "3"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 2 + 6 = ",
+    "answer": "8"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 3 - 1 = ",
+    "answer": "2"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 4 + 3 = ",
+    "answer": "7"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 16 - 8 = ",
+    "answer": "8"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 7 - 4 = ",
+    "answer": "3"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 15 - 9 = ",
+    "answer": "6"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 13 - 7 = ",
+    "answer": "6"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 4 + 9 = ",
+    "answer": "13"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 9 + 1 = ",
+    "answer": "10"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 12 - 8 = ",
+    "answer": "4"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 3 + 7 = ",
+    "answer": "10"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 15 - 9 = ",
+    "answer": "6"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 9 - 6 = ",
+    "answer": "3"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 3 + 6 = ",
+    "answer": "9"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 13 - 9 = ",
+    "answer": "4"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 1 + 2 = ",
+    "answer": "3"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 10 - 7 = ",
+    "answer": "3"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 9 + 3 = ",
+    "answer": "12"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 3 + 3 = ",
+    "answer": "6"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 11 - 7 = ",
+    "answer": "4"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 11 - 3 = ",
+    "answer": "8"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 45 - 7 = ",
+    "answer": "38"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 7 * 4 = ",
+    "answer": "28"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 12 + 2 = ",
+    "answer": "14"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 13 - 9 = ",
+    "answer": "4"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 5 * 6 = ",
+    "answer": "30"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 44 + 8 = ",
+    "answer": "52"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 9 * 4 = ",
+    "answer": "36"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 17 - 8 = ",
+    "answer": "9"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 36 - 7 = ",
+    "answer": "29"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 26 + 7 = ",
+    "answer": "33"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 25 + 8 = ",
+    "answer": "33"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 14 + 9 = ",
+    "answer": "23"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 5 * 3 = ",
+    "answer": "15"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 16 + 6 = ",
+    "answer": "22"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 6 * 3 = ",
+    "answer": "18"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 4 * 5 = ",
+    "answer": "20"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 2 * 5 = ",
+    "answer": "10"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 44 + 7 = ",
+    "answer": "51"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 7 * 6 = ",
+    "answer": "42"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 34 + 7 = ",
+    "answer": "41"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 39 - 3 = ",
+    "answer": "36"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 43 - 4 = ",
+    "answer": "39"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 4 * 2 = ",
+    "answer": "8"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 8 * 2 = ",
+    "answer": "16"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 3 * 5 = ",
+    "answer": "15"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 34 - 4 = ",
+    "answer": "30"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 41 - 9 = ",
+    "answer": "32"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 19 - 3 = ",
+    "answer": "16"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 48 + 7 = ",
+    "answer": "55"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 2 * 8 + 2 = ",
+    "answer": "18"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 7 * 5 + 3 = ",
+    "answer": "38"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: (3 + 2) * 9 = ",
+    "answer": "45"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: (6 + 3) * 8 = ",
+    "answer": "72"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: (8 + 7) * 5 = ",
+    "answer": "75"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 2 * 2 + 3 = ",
+    "answer": "7"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: (2 + 9) * 1 = ",
+    "answer": "11"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 2 * 6 + 4 = ",
+    "answer": "16"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 5 * 4 + 1 = ",
+    "answer": "21"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 5 * 5 + 2 = ",
+    "answer": "27"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 9 * 2 + 5 = ",
+    "answer": "23"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: (7 + 4) * 4 = ",
+    "answer": "44"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 5 * 6 + 2 = ",
+    "answer": "32"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 4 * 4 + 3 = ",
+    "answer": "19"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: (4 + 5) * 7 = ",
+    "answer": "63"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: (5 + 4) * 9 = ",
+    "answer": "81"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: (7 + 3) * 9 = ",
+    "answer": "90"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 2 * 5 + 7 = ",
+    "answer": "17"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: (7 + 5) * 6 = ",
+    "answer": "72"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 8 * 6 + 4 = ",
+    "answer": "52"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 4 * 9 + 8 = ",
+    "answer": "44"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 7 * 9 + 4 = ",
+    "answer": "67"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 4 * 2 + 1 = ",
+    "answer": "9"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: (7 + 9) * 7 = ",
+    "answer": "112"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 3 * 4 + 6 = ",
+    "answer": "18"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: (4 + 3) * 3 = ",
+    "answer": "21"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: (4 + 2) * 6 = ",
+    "answer": "36"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: 4 * 4 + 9 = ",
+    "answer": "25"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: (8 + 9) * 6 = ",
+    "answer": "102"
+  },
+  {
+    "family": "arithmetic",
+    "prompt": "CALC: (9 + 3) * 9 = ",
+    "answer": "108"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+2, g(x)=2*x -> f(g(8))= ",
+    "answer": "18"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+1, g(x)=4*x -> f(g(6))= ",
+    "answer": "25"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+5, g(x)=3*x -> f(g(1))= ",
+    "answer": "8"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+3, g(x)=2*x -> f(g(8))= ",
+    "answer": "19"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+2, g(x)=3*x -> f(g(3))= ",
+    "answer": "11"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+5, g(x)=4*x -> f(g(3))= ",
+    "answer": "17"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+4, g(x)=2*x -> f(g(7))= ",
+    "answer": "18"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+5, g(x)=1*x -> f(g(1))= ",
+    "answer": "6"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+4, g(x)=4*x -> f(g(4))= ",
+    "answer": "20"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+2, g(x)=2*x -> f(g(6))= ",
+    "answer": "14"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+5, g(x)=2*x -> f(g(4))= ",
+    "answer": "13"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+2, g(x)=1*x -> f(g(1))= ",
+    "answer": "3"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+6, g(x)=4*x -> f(g(3))= ",
+    "answer": "18"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+3, g(x)=2*x -> f(g(3))= ",
+    "answer": "9"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+4, g(x)=3*x -> f(g(2))= ",
+    "answer": "10"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+6, g(x)=2*x -> f(g(3))= ",
+    "answer": "12"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+4, g(x)=4*x -> f(g(1))= ",
+    "answer": "8"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+2, g(x)=3*x -> f(g(6))= ",
+    "answer": "20"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+2, g(x)=2*x -> f(g(3))= ",
+    "answer": "8"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+4, g(x)=2*x -> f(g(2))= ",
+    "answer": "8"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+3, g(x)=2*x -> f(g(3))= ",
+    "answer": "9"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+3, g(x)=3*x -> f(g(1))= ",
+    "answer": "6"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+5, g(x)=2*x -> f(g(3))= ",
+    "answer": "11"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+3, g(x)=1*x -> f(g(2))= ",
+    "answer": "5"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+2, g(x)=1*x -> f(g(8))= ",
+    "answer": "10"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+3, g(x)=2*x -> f(g(7))= ",
+    "answer": "17"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+5, g(x)=3*x -> f(g(1))= ",
+    "answer": "8"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+5, g(x)=3*x -> f(g(7))= ",
+    "answer": "26"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+3, g(x)=4*x -> f(g(5))= ",
+    "answer": "23"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+12, g(x)=x*1 -> g(f(5))= ",
+    "answer": "17"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+8, g(x)=x*2 -> g(f(4))= ",
+    "answer": "24"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+7, g(x)=x*1 -> g(f(7))= ",
+    "answer": "14"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+6, g(x)=x*2 -> g(f(5))= ",
+    "answer": "22"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+9, g(x)=x*3 -> g(f(4))= ",
+    "answer": "39"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+9, g(x)=x*3 -> g(f(8))= ",
+    "answer": "51"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+9, g(x)=x*1 -> g(f(3))= ",
+    "answer": "12"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+2, g(x)=x*1 -> g(f(7))= ",
+    "answer": "9"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+5, g(x)=x*1 -> g(f(2))= ",
+    "answer": "7"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+9, g(x)=x*4 -> g(f(2))= ",
+    "answer": "44"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+6, g(x)=x*3 -> g(f(3))= ",
+    "answer": "27"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+9, g(x)=x*3 -> g(f(2))= ",
+    "answer": "33"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+7, g(x)=x*3 -> g(f(3))= ",
+    "answer": "30"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+9, g(x)=x*4 -> g(f(8))= ",
+    "answer": "68"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+4, g(x)=x*1 -> g(f(4))= ",
+    "answer": "8"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+7, g(x)=x*4 -> g(f(8))= ",
+    "answer": "60"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+9, g(x)=x*4 -> g(f(5))= ",
+    "answer": "56"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+11, g(x)=x*4 -> g(f(6))= ",
+    "answer": "68"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+10, g(x)=x*1 -> g(f(2))= ",
+    "answer": "12"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+11, g(x)=x*1 -> g(f(5))= ",
+    "answer": "16"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+6, g(x)=x*4 -> g(f(6))= ",
+    "answer": "48"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+8, g(x)=x*3 -> g(f(3))= ",
+    "answer": "33"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+8, g(x)=x*3 -> g(f(6))= ",
+    "answer": "42"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+6, g(x)=x*4 -> g(f(8))= ",
+    "answer": "56"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+2, g(x)=x*1 -> g(f(3))= ",
+    "answer": "5"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+6, g(x)=x*1 -> g(f(3))= ",
+    "answer": "9"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+4, g(x)=x*1 -> g(f(4))= ",
+    "answer": "8"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+11, g(x)=x*4 -> g(f(2))= ",
+    "answer": "52"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+9, g(x)=3*x -> f(g(f(14)))= ",
+    "answer": "78"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+8, g(x)=5*x -> f(g(f(15)))= ",
+    "answer": "123"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+12, g(x)=2*x -> f(g(f(9)))= ",
+    "answer": "54"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+7, g(x)=5*x -> f(g(f(8)))= ",
+    "answer": "82"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+9, g(x)=5*x -> f(g(f(12)))= ",
+    "answer": "114"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+10, g(x)=5*x -> f(g(f(13)))= ",
+    "answer": "125"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+2, g(x)=4*x -> f(g(f(12)))= ",
+    "answer": "58"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+6, g(x)=3*x -> f(g(f(14)))= ",
+    "answer": "66"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+2, g(x)=3*x -> f(g(f(11)))= ",
+    "answer": "41"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+3, g(x)=4*x -> f(g(f(7)))= ",
+    "answer": "43"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+12, g(x)=3*x -> f(g(f(6)))= ",
+    "answer": "66"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+8, g(x)=2*x -> f(g(f(13)))= ",
+    "answer": "50"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+8, g(x)=2*x -> f(g(f(14)))= ",
+    "answer": "52"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+2, g(x)=4*x -> f(g(f(12)))= ",
+    "answer": "58"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+12, g(x)=2*x -> f(g(f(8)))= ",
+    "answer": "52"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+6, g(x)=4*x -> f(g(f(13)))= ",
+    "answer": "82"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+10, g(x)=4*x -> f(g(f(12)))= ",
+    "answer": "98"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+10, g(x)=2*x -> f(g(f(15)))= ",
+    "answer": "60"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+6, g(x)=2*x -> f(g(f(12)))= ",
+    "answer": "42"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+6, g(x)=2*x -> f(g(f(6)))= ",
+    "answer": "30"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+11, g(x)=2*x -> f(g(f(8)))= ",
+    "answer": "49"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+10, g(x)=4*x -> f(g(f(13)))= ",
+    "answer": "102"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+9, g(x)=3*x -> f(g(f(12)))= ",
+    "answer": "72"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+9, g(x)=3*x -> f(g(f(7)))= ",
+    "answer": "57"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+10, g(x)=2*x -> f(g(f(5)))= ",
+    "answer": "40"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+10, g(x)=3*x -> f(g(f(11)))= ",
+    "answer": "73"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+6, g(x)=2*x -> f(g(f(5)))= ",
+    "answer": "28"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+4, g(x)=3*x -> f(g(f(14)))= ",
+    "answer": "58"
+  },
+  {
+    "family": "rule_composition",
+    "prompt": "COMPOSE: f(x)=x+10, g(x)=5*x -> f(g(f(8)))= ",
+    "answer": "100"
+  }
+]
