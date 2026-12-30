@@ -1,6 +1,6 @@
 # Adaptive neural graph — M4.1 progress and handoff
 
-Status: M4.1 designed, implemented, regression-tested and CPU/CUDA smoke-tested. No full M4.1 experiment has been executed; M5 has not been started; `main` has not been modified. The original frozen M4 protocol and evidence remain unchanged in `docs/adaptive-neural-graph-m4-full/` and `docs/adaptive-neural-graph-progress.md`.
+Status: M4.1 designed, implemented, regression-tested, CPU/CUDA smoke-tested and the full three-seed GPU experiment executed and recorded. The result is an exploratory negative/inconclusive finding (no functional mastery, no growth/migration advantage). M5 has not been started; `main` has not been modified. The original frozen M4 protocol and evidence remain unchanged in `docs/adaptive-neural-graph-m4-full/` and `docs/adaptive-neural-graph-progress.md`.
 
 Read [M4.1 specification](adaptive-neural-graph-m4.1-spec.md) in full.
 
@@ -11,7 +11,8 @@ Read [M4.1 specification](adaptive-neural-graph-m4.1-spec.md) in full.
 - [x] Optimizer-migration separation control
 - [x] Diagnostics, matched-budget metrics and report
 - [x] Regression tests and CPU/CUDA smoke evidence
-- [x] Proposed full experiment configuration for review (not executed)
+- [x] Proposed full experiment configuration for review
+- [x] Full three-seed M4.1 GPU experiment executed and recorded (negative/inconclusive)
 
 ## Implementation summary
 - Package: `seedcode/experiments/adaptive_graph/m41/`
@@ -36,7 +37,27 @@ Read [M4.1 specification](adaptive-neural-graph-m4.1-spec.md) in full.
   - protocol `5b91274a167adf80...`, wall `4.84s`, peak CUDA memory `18.69 MB`; same arm/parameter outcomes demonstrated CUDA execution.
 - Unit/integration coverage includes task family generation, split disjointness/fresh seeds, tokenizer coverage/answer masking, protocol hash tamper rejection, progressive mastery/retention advancement and compute-to-mastery, all growth policies including plateau/targeted triggers, conventional no-graph parity with graph parity, targeted edge selection from gradient stats, budget stop, diagnostics/failure patterns, parameter efficiency, retention-undefined behavior, report comparisons, and CPU/CUDA smoke.
 
-## Proposed full M4.1 experiment configuration (for review; NOT executed)
+## Full M4.1 experiment evidence (executed 2026-12-30)
+
+- **Workspace and protocol:** `outputs/m4.1-full-gpu` (checkpoints/results local, not committed); protocol SHA256 `522b84eb3b097d15c649158b3da7cfbbfa9cf891869278863a32a573325ff79f`; fresh split seeds train `20280101`, development `20280102`, audit `885769052`, final `1840555069`. Protocol/init/tokenizer were persisted before training and verified unchanged; checkpoints were saved per seed/arm, all 18 models were frozen in `training_frozen.json`, and independent audit/final evaluation loaded only frozen checkpoints. No prior M4/V4 audit tasks/seeds were reused.
+- **Pre-execution verification and defect corrections:** all six arms implemented intended controls; datasets were disjoint/deduplicated with training-only tokenizer; mastery used exact functional correctness (not loss); protocol was persisted before training; all models frozen before audit/final; per-seed results, checkpoints and diagnostics preserved. The proposed safety cap (`2e12` parameter-tokens) did not bind before 300 steps, so before observing results the shared budget was corrected to a binding comparable cap of `54,500,000,000` parameter-tokens and `1,000,000,000,000` attention-aware FLOP proxy; evaluation compute is accounted separately in result costs and cost reconciliation passed for all 18 runs. No task/model/curriculum setting was changed after results.
+- **Run:** `M41_EXIT=0`; 18/18 finalized; all configured budgets respected; no runtime failures.
+- **Aggregate results (mean of seeds 52/53/54):**
+  - `fixed_arch`: dev acc `0.0556`, audit `0.0222`, final `0.0250`, dev loss `2.2358`, mastered levels `0.0`, retention `null`, mean parameter-tokens `54,027,878,400`, FLOP proxy `563,497,458,517`, wall `17.72 s`.
+  - `fixed_migration`: identical metrics to fixed_arch (`0.0556 / 0.0222 / 0.0250`, loss `2.2358`, masteries `0`); optimizer migration had zero measured effect.
+  - `plateau_graph`: dev `0.0556`, audit `0.0222`, final `0.0250`, loss `2.2358`; growth triggered on seed 53 only.
+  - `targeted_adapter_graph`: dev `0.0556`, audit `0.0222`, final `0.0250`, loss `2.2358`; adapter growth triggered on seed 53 only.
+  - `scheduled_conventional`: dev `0.0556`, audit `0.0222`, final `0.0278`, loss `2.2278`; 2 scheduled block growths per seed, stopped at comparable budget (~step 233).
+  - `scheduled_graph`: dev `0.0500`, audit `0.0194`, final `0.0278`, loss `2.2023`; 2 scheduled block growths per seed, stopped at comparable budget.
+- **Mastery/progression/compute-to-mastery/retention:** no mastery events, no progression events, all compute-to-mastery entries `null`, all retention values `null`/undefined (no mastered family/level). Fixed small transformer did not achieve functional mastery; growth comparisons are negative/inconclusive.
+- **Paired comparisons:** optimizer migration `fixed_migration vs fixed_arch` mean diff `0.0` on dev/audit accuracy and loss; structural growth `scheduled_graph vs fixed_migration` mean dev acc `-0.00556`, audit acc `-0.00278`, loss `-0.02544`; graph vs conventional `scheduled_graph vs scheduled_conventional` mean dev acc `-0.00556`, audit acc `-0.00278`, loss `-0.02544`; plateau/targeted vs fixed migration accuracy diffs `0.0`.
+- **Accuracy by difficulty (mean across five families; dev/audit):** fixed/conventional/plateau/targeted/migration D1 `0.1167/0.0417`, D2 `0.0500/0.0250`, D3 `0/0`; scheduled_graph D1 `0.1083/0.0250`, D2 `0.0333/0.0333`, D3 `0.0083/0`. Per-family/level values in `report.json`.
+- **Failures:** all-arm development/audit/final category counts dominated by wrong value (`1663/1638/1694`), wrong pattern (`344/396/385`), empty/unsupported (`23/70/23`), format/non-numeric (`12/9/2`), correct (`118/47/56`). Representative seed-52 fixed_arch failures: `PATTERN: ebebebeb -> NEXT: ` expected `e`, generated `a\n`; `PATTERN: efefefefef -> NEXT: ` expected `e`, generated `a\n`.
+- **Cost reconciliation:** all 18 results reconcile exactly; totals across runs wall `329.29 s`, input tokens `7,669,248`, selection processed tokens `2,760,556`, final processed tokens `3,104,953`, evaluation tokens `5,883,664`, parameter-tokens `977,249,906,688`, attention-aware FLOP proxy `10,565,546,471,136`; max peak CUDA `71.93 MB`, max process memory `1,917.23 MB`.
+- **Evidence committed (no checkpoints):** `docs/evidence/adaptive-neural-graph-m4.1-full/{protocol.json,init.json,tokenizer.json,training_frozen.json,report.json,results.json,summary.json,findings.md}`. Local model checkpoints remain in `outputs/m4.1-full-gpu` and are not committed.
+- **Interpretation:** negative/inconclusive exploratory result; no functional mastery or architecture/growth/migration advantage. Preserve negative results and undefined retention; no policy promotion. Full metrics and methodology details are in `docs/evidence/adaptive-neural-graph-m4.1-full/findings.md`.
+
+## Proposed full M4.1 experiment configuration (historical proposal; executed with binding budget correction recorded above)
 Use the Python API with fresh audit/final split seeds generated and frozen at protocol creation (audit/final seeds omitted below on purpose; do not reuse M4 seeds/results):
 
 ```python
@@ -91,10 +112,11 @@ save_m41_report(report, "outputs/m4.1-calibration-report.json")
 Proposed resource estimate (not measured): tokenizer vocab 76; base 2-block model 117,248 parameters; 3/4-block grown models 167,232 / 217,216 parameters; 18 arm/seed runs (6 arms × 3 seeds), 300 steps each, 460,800 input tokens per arm; ≈1.35×10^12 parameter-tokens total, ≈1.2×10^13 attention-aware training FLOP proxy plus evaluation; peak CUDA memory well under 1 GB plus context; no large checkpoints are saved by the M4.1 runner (only JSON results/report), disk small; provisional wall estimate 15–45 minutes on the GTX 1060; budgets provide safety caps.
 
 ## Limitations
-- Full M4.1 experiment is intentionally unexecuted pending review.
-- M4.1 has a Python API (no separate CLI/workspace resume yet); audit/final evaluation occurs after each arm's training and is never used for progression, plateau detection or checkpoint selection.
-- The five synthetic families and exact-match answer scoring are calibration tools, not broad code benchmarks; three seeds are exploratory.
+- The five synthetic families and exact-match answer scoring are calibration tools, not broad code benchmarks; three seeds are exploratory and the result is negative/inconclusive.
+- Workspace runner executed the full experiment with checkpoint/freeze support; no interactive CLI resume was needed for this uninterrupted run. The M4.1 workspace and checkpoints are local (not committed).
+- Plateau/targeted growth did not trigger on every seed under the corrected matched compute budget (they did not reach plateau condition before budget/step end on seeds 52/54); no functional mastery was reached so compute-to-mastery and retention remain null/undefined.
+- Growth comparisons remain underpowered/inconclusive given zero mastery and small seed count; they do not support graph architecture or efficiency claims.
 - Negative results, undefined retention and inconclusive comparisons are preserved; no promotion or M5 work follows.
 
 ## Next action
-Review the proposed full M4.1 configuration and implementation; then decide whether to run the full M4.1 experiment. Do not start M5, alter the frozen M4 evidence/protocol, execute the full M4.1 experiment, or merge `main` without explicit approval.
+Stop for independent review of the completed full M4.1 experiment and evidence in `docs/evidence/adaptive-neural-graph-m4.1-full/`. Do not start M5, merge `main`, tune against audit data, or execute additional experiments without approval.

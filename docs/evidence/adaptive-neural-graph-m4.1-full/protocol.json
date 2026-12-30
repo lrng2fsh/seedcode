@@ -1,0 +1,65 @@
+{
+  "schema_version": "adaptive-neural-graph-m4.1-protocol-v1",
+  "seeds": [
+    52,
+    53,
+    54
+  ],
+  "max_difficulty": 3,
+  "train_examples_per_level": 24,
+  "development_examples_per_level": 8,
+  "audit_examples_per_level": 8,
+  "final_examples_per_level": 8,
+  "data_seed": 20280101,
+  "development_seed": 20280102,
+  "audit_seed": 885769052,
+  "final_seed": 1840555069,
+  "context_length": 192,
+  "batch_size": 8,
+  "hidden_size": 64,
+  "num_layers": 2,
+  "num_heads": 4,
+  "dropout": 0.0,
+  "max_parameters": 5000000,
+  "max_steps": 300,
+  "eval_every": 25,
+  "mastery_threshold": 0.8,
+  "retention_floor": 0.5,
+  "plateau_patience": 3,
+  "plateau_min_improvement": 0.01,
+  "scheduled_growth_steps": [
+    100,
+    200
+  ],
+  "adapter_width": 8,
+  "max_growth_events": 2,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "warmup_steps": 10,
+  "min_lr": 0.0,
+  "functional_max_tokens": 16,
+  "budget": {
+    "max_wall_seconds": 7200.0,
+    "max_disk_mb": 2048.0,
+    "max_memory_mb": 4096.0,
+    "max_tokens": null,
+    "max_parameter_tokens": 54500000000,
+    "max_estimated_flops": 1000000000000
+  },
+  "device": "cuda",
+  "data_fingerprints": [
+    [
+      "dataset",
+      "9476f27260447b64b1507c8f16a92b192815883e027caabda6c9d0da43ec8b99"
+    ],
+    [
+      "split",
+      "0724cdb01094e88c11806c1688ae805f5e2ad24ab746717e3cf95aabb865935e"
+    ],
+    [
+      "tokenizer",
+      "424a23bcedd1507b4a94b4b5f812d1aa3f33fdf142c16c2244368649a21517a1"
+    ]
+  ],
+  "protocol_sha256": "522b84eb3b097d15c649158b3da7cfbbfa9cf891869278863a32a573325ff79f"
+}

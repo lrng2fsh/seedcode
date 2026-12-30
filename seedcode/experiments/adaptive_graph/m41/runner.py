@@ -4,7 +4,9 @@ from __future__ import annotations
 import copy
 import json
 import math
+import os
 import random
+import secrets
 import time
 from collections import defaultdict
 from dataclasses import asdict
@@ -19,20 +21,27 @@ from seedcode.experiments.adaptive_graph.m41.growth import (
     conventional_grow_transformer, grow_graph_identity, grow_graph_targeted_adapter,
 )
 from seedcode.experiments.adaptive_graph.m41.protocol import (
-    M41_ARM_DEFINITIONS, M41_ARMS, M41Protocol,
+    M41_ARM_DEFINITIONS, M41_ARMS, M41Protocol, create_m41_protocol,
+    load_m41_protocol, save_m41_protocol,
 )
 from seedcode.experiments.adaptive_graph.m41.tasks import (
     TASK_FAMILIES, EncodedTask, M41Data, build_m41_data,
 )
 from seedcode.models.transformer import TinyCodeModel
-from seedcode.neural_graph.budgets import training_flops_proxy, process_rss_mb
+from seedcode.neural_graph.budgets import (
+    forward_flops_proxy, process_rss_mb, training_flops_proxy,
+)
 from seedcode.neural_graph.interval_trainer import GlobalStepScheduler, _resolve_device
 from seedcode.neural_graph.model import GraphCodeModel
 from seedcode.neural_graph.morphism import state_dict_sha256
 from seedcode.neural_graph.optimizer_state import (
     create_adamw_optimizer, rebuild_adamw_optimizer,
 )
-from seedcode.neural_graph.persistence import preserve_rng_state
+from seedcode.neural_graph.persistence import (
+    _atomic_write, _atomic_write_json, _sha256_file, compute_manifest_sha256,
+    detect_implementation_commit, load_artifact, preserve_rng_state,
+    save_model_artifact,
+)
 from seedcode.training.trainer import set_seed
 
 M41_RESULT_SCHEMA_VERSION = "adaptive-neural-graph-m4.1-result-v1"
@@ -71,7 +80,8 @@ def greedy_answer(model, tokenizer, prompt: str, max_tokens: int):
     model.eval()
     device = next(model.parameters()).device
     ids = tokenizer.encode(prompt)
-    stats = {"generated_tokens": 0, "processed_tokens": 0, "context_pair_units": 0}
+    stats = {"generated_tokens": 0, "processed_tokens": 0,
+             "context_pair_units": 0, "forward_calls": 0}
     if tokenizer.unk_id in ids or len(ids) > model.config.context_length:
         return None, stats
     x = torch.tensor([ids], dtype=torch.long, device=device)
@@ -82,6 +92,7 @@ def greedy_answer(model, tokenizer, prompt: str, max_tokens: int):
             batch, length = int(context.shape[0]), int(context.shape[1])
             stats["processed_tokens"] += int(context.numel())
             stats["context_pair_units"] += batch * length * length
+            stats["forward_calls"] += 1
             logits, _ = model(context)
             token = int(logits[0, -1].argmax().item())
             stats["generated_tokens"] += 1
@@ -138,6 +149,9 @@ def evaluate_split_exact(model, tokenizer, data: M41Data, split: str, protocol: 
     total_count = 0
     generated_tokens = 0
     processed_tokens = 0
+    context_pair_units = 0
+    forward_calls = 0
+    start_wall = time.perf_counter()
     for family in TASK_FAMILIES:
         by_family_level[family] = {}
         counts[family] = {}
@@ -155,6 +169,8 @@ def evaluate_split_exact(model, tokenizer, data: M41Data, split: str, protocol: 
                     model, tokenizer, task.prompt, protocol.functional_max_tokens)
                 generated_tokens += stats["generated_tokens"]
                 processed_tokens += stats["processed_tokens"]
+                context_pair_units += stats["context_pair_units"]
+                forward_calls += stats["forward_calls"]
                 category = _classify_failure(task, generated)
                 category_counts[category] += 1
                 if category == "correct":
@@ -185,6 +201,11 @@ def evaluate_split_exact(model, tokenizer, data: M41Data, split: str, protocol: 
         "failure_examples": failures,
         "generated_tokens": generated_tokens,
         "processed_tokens": processed_tokens,
+        "context_pair_units": context_pair_units,
+        "forward_calls": forward_calls,
+        "estimated_flops": forward_flops_proxy(
+            model, processed_tokens, context_pair_units),
+        "wall_seconds": time.perf_counter() - start_wall,
     }
 
 
@@ -197,12 +218,24 @@ def evaluate_split_loss(model, encoded_by_family: dict[str, dict[int, tuple[Enco
     total_loss = 0.0
     total_tokens = 0
     total_correct = 0
+    processed_tokens = 0
+    context_pair_units = 0
+    forward_calls = 0
+    estimated_flops = 0.0
+    start_wall = time.perf_counter()
     for family in TASK_FAMILIES:
         for level, examples in encoded_by_family[family].items():
             for start in range(0, len(examples), 32):
                 batch = examples[start:start + 32]
                 x = torch.stack([item.x for item in batch]).to(device)
                 y = torch.stack([item.y for item in batch]).to(device)
+                batch_size, length = int(x.shape[0]), int(x.shape[1])
+                tokens_now = batch_size * length
+                pair_units = batch_size * length * length
+                processed_tokens += tokens_now
+                context_pair_units += pair_units
+                forward_calls += 1
+                estimated_flops += forward_flops_proxy(model, tokens_now, pair_units)
                 logits, _ = model(x)
                 loss = F.cross_entropy(
                     logits.reshape(-1, logits.size(-1)), y.reshape(-1),
@@ -216,6 +249,11 @@ def evaluate_split_loss(model, encoded_by_family: dict[str, dict[int, tuple[Enco
         "loss": total_loss / max(total_tokens, 1),
         "token_accuracy": total_correct / max(total_tokens, 1),
         "target_tokens": total_tokens,
+        "processed_tokens": processed_tokens,
+        "context_pair_units": context_pair_units,
+        "forward_calls": forward_calls,
+        "estimated_flops": estimated_flops,
+        "wall_seconds": time.perf_counter() - start_wall,
     }
 
 
@@ -319,7 +357,160 @@ def _apply_growth(arm: str, model, optimizer, protocol: M41Protocol, seed: int,
     return child, new_optimizer, event
 
 
-def run_m41_arm(protocol: M41Protocol, data: M41Data, seed: int, arm: str, device):
+def _empty_eval_cost():
+    return {
+        "wall_seconds": 0.0,
+        "generated_tokens": 0,
+        "processed_tokens": 0,
+        "context_pair_units": 0,
+        "forward_calls": 0,
+        "estimated_flops": 0.0,
+    }
+
+
+def _add_eval_cost(target: dict[str, Any], evaluation: dict[str, Any]):
+    for key in ("generated_tokens", "processed_tokens", "context_pair_units",
+                "forward_calls"):
+        target[key] += int(evaluation.get(key, 0))
+    target["wall_seconds"] += float(evaluation.get("wall_seconds", 0.0))
+    target["estimated_flops"] += float(evaluation.get("estimated_flops", 0.0))
+
+
+def _final_evaluate_model(model, data: M41Data, protocol: M41Protocol, device):
+    device_obj = _resolve_device(device if isinstance(device, str) else str(device))
+    final_dev = evaluate_split_exact(
+        model, data.tokenizer, data, "development", protocol)
+    final_audit = evaluate_split_exact(
+        model, data.tokenizer, data, "audit", protocol)
+    final_final = evaluate_split_exact(
+        model, data.tokenizer, data, "final", protocol)
+    train_exact = evaluate_split_exact(
+        model, data.tokenizer, data, "train", protocol,
+        max_examples_per_level=min(4, protocol.train_examples_per_level))
+    final_dev_loss = evaluate_split_loss(
+        model, data.encoded["development"], device=device_obj)
+    final_audit_loss = evaluate_split_loss(
+        model, data.encoded["audit"], device=device_obj)
+    final_final_loss = evaluate_split_loss(
+        model, data.encoded["final"], device=device_obj)
+    train_loss = evaluate_split_loss(model, data.encoded["train"], device=device_obj)
+    cost = _empty_eval_cost()
+    for evaluation in (final_dev, final_audit, final_final, train_exact,
+                       final_dev_loss, final_audit_loss, final_final_loss, train_loss):
+        _add_eval_cost(cost, evaluation)
+    return {
+        "development": final_dev,
+        "audit": final_audit,
+        "final": final_final,
+        "train": train_exact,
+        "losses": {
+            "train": train_loss,
+            "development": final_dev_loss,
+            "audit": final_audit_loss,
+            "final": final_final_loss,
+        },
+        "cost": cost,
+    }
+
+
+def _attach_final_evaluation(result: dict[str, Any], final_eval: dict[str, Any],
+                             protocol: M41Protocol, final_params: int):
+    final_dev = final_eval["development"]
+    final_audit = final_eval["audit"]
+    final_final = final_eval["final"]
+    train_exact = final_eval["train"]
+    losses = final_eval["losses"]
+    mastery_events = result["mastery_events"]
+    mastered = [(event["family"], event["level"])
+                for event in mastery_events.values()]
+    retention = {}
+    for split_name, evaluation in (("development", final_dev),
+                                   ("audit", final_audit),
+                                   ("final", final_final)):
+        if not mastered:
+            retention[split_name] = None
+            continue
+        retained = sum(
+            evaluation["accuracy_by_family_level"][family][level]
+            >= protocol.mastery_threshold for family, level in mastered)
+        retention[split_name] = retained / len(mastered)
+    generalization_gaps = {
+        "train_minus_development_accuracy": (
+            train_exact["overall_accuracy"] - final_dev["overall_accuracy"]),
+        "development_minus_audit_accuracy": (
+            final_dev["overall_accuracy"] - final_audit["overall_accuracy"]),
+        "development_minus_final_accuracy": (
+            final_dev["overall_accuracy"] - final_final["overall_accuracy"]),
+        "development_minus_audit_loss": (
+            losses["development"]["loss"] - losses["audit"]["loss"]),
+    }
+    param_millions = max(final_params / 1_000_000, 1e-9)
+    parameter_efficiency = {
+        "final_params": final_params,
+        "mastered_family_levels": len(mastered),
+        "mastered_levels_per_million_parameters": len(mastered) / param_millions,
+        "audit_accuracy_per_million_parameters": (
+            final_audit["overall_accuracy"] / param_millions),
+        "development_accuracy_per_million_parameters": (
+            final_dev["overall_accuracy"] / param_millions),
+    }
+    result.update({
+        "final_params": final_params,
+        "development_final": final_dev,
+        "audit_final": final_audit,
+        "final_final": final_final,
+        "train_evaluation": train_exact,
+        "losses": losses,
+        "retention": retention,
+        "generalization_gaps": generalization_gaps,
+        "parameter_efficiency": parameter_efficiency,
+        "finalized": True,
+    })
+    return result
+
+
+def _build_costs(training_cost, selection_cost, final_cost):
+    total = {
+        "wall_seconds": (
+            training_cost["wall_seconds"] + selection_cost["wall_seconds"]
+            + final_cost["wall_seconds"]),
+        "input_tokens": training_cost["input_tokens"],
+        "selection_generated_tokens": selection_cost["generated_tokens"],
+        "selection_processed_tokens": selection_cost["processed_tokens"],
+        "final_generated_tokens": final_cost["generated_tokens"],
+        "final_processed_tokens": final_cost["processed_tokens"],
+        "evaluation_tokens": (
+            selection_cost["processed_tokens"] + final_cost["generated_tokens"]
+            + final_cost["processed_tokens"]),
+        "parameter_tokens": training_cost["parameter_tokens"],
+        "estimated_flops": (
+            training_cost["estimated_flops"] + selection_cost["estimated_flops"]
+            + final_cost["estimated_flops"]),
+        "peak_device_memory_mb": max(
+            training_cost.get("peak_device_memory_mb", 0.0),
+            final_cost.get("peak_device_memory_mb", 0.0)),
+        "process_memory_mb": max(
+            training_cost.get("process_memory_mb") or 0.0,
+            final_cost.get("process_memory_mb") or 0.0),
+    }
+    return {
+        "training": training_cost,
+        "selection_evaluation": selection_cost,
+        "final_evaluation": final_cost,
+        "total": total,
+        # Backward-compatible flat fields used by existing reports/tests.
+        "wall_seconds": total["wall_seconds"],
+        "input_tokens": total["input_tokens"],
+        "parameter_tokens": total["parameter_tokens"],
+        "estimated_flops": total["estimated_flops"],
+        "peak_device_memory_mb": total["peak_device_memory_mb"],
+        "process_memory_mb": total["process_memory_mb"],
+    }
+
+
+def run_m41_arm(protocol: M41Protocol, data: M41Data, seed: int, arm: str, device,
+                *, final_split_evaluation: bool = True,
+                save_checkpoint_path: str | Path | None = None):
     device_obj = _resolve_device(device if isinstance(device, str) else str(device))
     model = create_m41_initial_model(arm, protocol, data, seed, device_obj)
     set_seed(seed)
@@ -352,6 +543,7 @@ def run_m41_arm(protocol: M41Protocol, data: M41Data, seed: int, arm: str, devic
     grad_interval = {"norm_sum": 0.0, "norm_max": 0.0, "count": 0, "zero_total": 0,
                      "nonfinite": 0, "node_sum": defaultdict(float), "node_steps": 0}
     stop_reason = None
+    selection_eval_cost = _empty_eval_cost()
 
     def reset_grad_interval():
         nonlocal grad_interval
@@ -368,6 +560,8 @@ def run_m41_arm(protocol: M41Protocol, data: M41Data, seed: int, arm: str, devic
             model, {f: {lvl: data.encoded["development"][f][lvl]
                         for lvl in dev_exact["accuracy_by_family_level"][f]}
                      for f in TASK_FAMILIES}, device=device_obj)
+        _add_eval_cost(selection_eval_cost, dev_exact)
+        _add_eval_cost(selection_eval_cost, dev_loss)
         current_accuracies = [
             dev_exact["accuracy_by_family_level"][family][active_levels[family]]
             for family in TASK_FAMILIES
@@ -498,11 +692,7 @@ def run_m41_arm(protocol: M41Protocol, data: M41Data, seed: int, arm: str, devic
         if should_eval:
             do_evaluation("progress")
             if not budget_reached and step < protocol.max_steps:
-                node_means = {
-                    key: value / max(grad_interval.get("node_steps", 1), 1)
-                    for key, value in defaultdict(float).items()
-                }
-                # node stats from the just-recorded evaluation entry
+                # Node stats from the just-recorded evaluation interval.
                 node_means = history[-1]["gradient_stats"]["mean_node_grad_norms"]
                 if arm in ("scheduled_graph", "scheduled_conventional"):
                     if (step in protocol.scheduled_growth_steps
@@ -547,63 +737,29 @@ def run_m41_arm(protocol: M41Protocol, data: M41Data, seed: int, arm: str, devic
 
     if not history or history[-1]["step"] != step:
         do_evaluation("final")
-    final_dev = evaluate_split_exact(
-        model, data.tokenizer, data, "development", protocol)
-    final_audit = evaluate_split_exact(
-        model, data.tokenizer, data, "audit", protocol)
-    final_final = evaluate_split_exact(
-        model, data.tokenizer, data, "final", protocol)
-    train_exact = evaluate_split_exact(
-        model, data.tokenizer, data, "train", protocol,
-        max_examples_per_level=min(4, protocol.train_examples_per_level))
-    final_dev_loss = evaluate_split_loss(
-        model, data.encoded["development"], device=device_obj)
-    final_audit_loss = evaluate_split_loss(
-        model, data.encoded["audit"], device=device_obj)
-    final_final_loss = evaluate_split_loss(
-        model, data.encoded["final"], device=device_obj)
-    train_loss = evaluate_split_loss(model, data.encoded["train"], device=device_obj)
-
-    mastered = [(event["family"], event["level"]) for event in mastery_events.values()]
-    retention = {}
-    for split_name, evaluation in (("development", final_dev),
-                                   ("audit", final_audit),
-                                   ("final", final_final)):
-        if not mastered:
-            retention[split_name] = None
-            continue
-        retained = sum(
-            evaluation["accuracy_by_family_level"][family][level]
-            >= protocol.mastery_threshold for family, level in mastered)
-        retention[split_name] = retained / len(mastered)
-
-    def gap(left, right):
-        return left - right
-
-    generalization_gaps = {
-        "train_minus_development_accuracy": gap(
-            train_exact["overall_accuracy"], final_dev["overall_accuracy"]),
-        "development_minus_audit_accuracy": gap(
-            final_dev["overall_accuracy"], final_audit["overall_accuracy"]),
-        "development_minus_final_accuracy": gap(
-            final_dev["overall_accuracy"], final_final["overall_accuracy"]),
-        "development_minus_audit_loss": gap(
-            final_dev_loss["loss"], final_audit_loss["loss"]),
-    }
-    param_millions = max(model.param_count() / 1_000_000, 1e-9)
-    parameter_efficiency = {
-        "final_params": model.param_count(),
-        "mastered_family_levels": len(mastered),
-        "mastered_levels_per_million_parameters": len(mastered) / param_millions,
-        "audit_accuracy_per_million_parameters": (
-            final_audit["overall_accuracy"] / param_millions),
-        "development_accuracy_per_million_parameters": (
-            final_dev["overall_accuracy"] / param_millions),
-    }
+    checkpoint_record = None
+    if save_checkpoint_path is not None:
+        checkpoint_record = save_m41_checkpoint(
+            model, Path(save_checkpoint_path), protocol, data, seed, arm)
     wall_seconds = time.perf_counter() - start_wall
     peak_device = (torch.cuda.max_memory_allocated() / (1024 * 1024)
                    if torch.cuda.is_available() else 0.0)
     rss = process_rss_mb()
+    training_cost = {
+        "wall_seconds": wall_seconds,
+        "input_tokens": tokens,
+        "parameter_tokens": parameter_tokens,
+        "estimated_flops": estimated_flops,
+        "peak_device_memory_mb": peak_device,
+        "process_memory_mb": rss,
+        "budget": protocol.budget.to_dict(),
+        "within_parameter_token_budget": (
+            protocol.budget.max_parameter_tokens is None
+            or parameter_tokens <= protocol.budget.max_parameter_tokens),
+        "within_estimated_flops_budget": (
+            protocol.budget.max_estimated_flops is None
+            or estimated_flops <= protocol.budget.max_estimated_flops),
+    }
     result = {
         "schema_version": M41_RESULT_SCHEMA_VERSION,
         "protocol_sha256": protocol.protocol_sha256,
@@ -619,27 +775,187 @@ def run_m41_arm(protocol: M41Protocol, data: M41Data, seed: int, arm: str, devic
         "progression_events": progression_events,
         "mastery_events": mastery_events,
         "compute_to_mastery": compute_to_mastery,
-        "development_final": final_dev,
-        "audit_final": final_audit,
-        "final_final": final_final,
-        "train_evaluation": train_exact,
-        "losses": {
-            "train": train_loss, "development": final_dev_loss,
-            "audit": final_audit_loss, "final": final_final_loss,
-        },
-        "retention": retention,
-        "generalization_gaps": generalization_gaps,
-        "parameter_efficiency": parameter_efficiency,
-        "costs": {
-            "wall_seconds": wall_seconds,
-            "input_tokens": tokens,
-            "parameter_tokens": parameter_tokens,
-            "estimated_flops": estimated_flops,
-            "peak_device_memory_mb": peak_device,
-            "process_memory_mb": rss,
+        "finalized": False,
+        "checkpoint": checkpoint_record,
+    }
+    if final_split_evaluation:
+        final_eval = _final_evaluate_model(model, data, protocol, device_obj)
+        result["costs"] = _build_costs(
+            training_cost, selection_eval_cost, final_eval["cost"])
+        _attach_final_evaluation(result, final_eval, protocol, model.param_count())
+    else:
+        result["costs"] = _build_costs(
+            training_cost, selection_eval_cost, _empty_eval_cost())
+    return result
+
+
+def save_m41_checkpoint(model, path_dir: str | Path, protocol: M41Protocol,
+                        data: M41Data, seed: int, arm: str) -> dict[str, Any]:
+    path_dir = Path(path_dir)
+    path_dir.parent.mkdir(parents=True, exist_ok=True)
+    if hasattr(model, "graph"):
+        manifest = save_model_artifact(
+            model, path_dir, tokenizer_sha256=data.tokenizer_sha256,
+            seed=seed, implementation_commit=detect_implementation_commit(),
+            metrics={"phase": "m41_frozen", "protocol_sha256": protocol.protocol_sha256,
+                     "seed": seed, "arm": arm})
+        return {
+            "model_type": "graph",
+            "path": str(path_dir),
+            "version_id": manifest["version_id"],
+            "manifest_sha256": manifest["manifest_sha256"],
+            "tensor_sha256": manifest["tensor_sha256"],
+            "graph_sha256": manifest["graph_sha256"],
+        }
+    path_dir.mkdir(parents=True, exist_ok=True)
+    checkpoint_path = path_dir / "model.pt"
+    payload = {
+        "model_type": "tiny",
+        "config": asdict(model.config),
+        "state_dict": model.state_dict(),
+        "tokenizer_sha256": data.tokenizer_sha256,
+        "protocol_sha256": protocol.protocol_sha256,
+        "seed": seed,
+        "arm": arm,
+        "state_sha256": state_dict_sha256(model),
+    }
+    _atomic_write(checkpoint_path, lambda tmp: torch.save(payload, tmp))
+    return {
+        "model_type": "tiny",
+        "path": str(checkpoint_path),
+        "file_sha256": _sha256_file(checkpoint_path),
+        "state_sha256": payload["state_sha256"],
+    }
+
+
+def load_m41_checkpoint(record: dict[str, Any], protocol: M41Protocol,
+                        data: M41Data, device):
+    device_obj = _resolve_device(device if isinstance(device, str) else str(device))
+    if record["model_type"] == "graph":
+        model, manifest = load_artifact(
+            Path(record["path"]), device=str(device_obj))
+        if manifest["manifest_sha256"] != record["manifest_sha256"]:
+            raise ValueError("M4.1 graph checkpoint manifest hash mismatch")
+        return model
+    path = Path(record["path"])
+    if _sha256_file(path) != record["file_sha256"]:
+        raise ValueError("M4.1 tiny checkpoint file hash mismatch")
+    payload = torch.load(path, map_location="cpu", weights_only=False)
+    if payload.get("protocol_sha256") != protocol.protocol_sha256:
+        raise ValueError("M4.1 checkpoint protocol hash mismatch")
+    if payload.get("tokenizer_sha256") != data.tokenizer_sha256:
+        raise ValueError("M4.1 checkpoint tokenizer hash mismatch")
+    with preserve_rng_state():
+        model = TinyCodeModel(ModelConfig(**payload["config"]))
+        model.load_state_dict(payload["state_dict"], strict=True)
+        model.head.weight = model.tok_emb.weight
+        model.to(device_obj)
+    if state_dict_sha256(model) != payload["state_sha256"]:
+        raise ValueError("M4.1 checkpoint state hash mismatch")
+    return model
+
+
+def initialize_m41_workspace(workspace: str | Path, **settings: Any) -> dict[str, Any]:
+    workspace = Path(workspace)
+    if workspace.exists() and any(workspace.iterdir()):
+        raise FileExistsError(f"Workspace must be fresh: {workspace}")
+    workspace.mkdir(parents=True, exist_ok=True)
+    protocol = create_m41_protocol(**settings)
+    data = build_m41_data(protocol)
+    save_m41_protocol(protocol, workspace / "protocol.json")
+    data.tokenizer.save(workspace / "tokenizer.json")
+    init = {
+        "schema_version": "adaptive-neural-graph-m4.1-workspace-v1",
+        "protocol_sha256": protocol.protocol_sha256,
+        "data_fingerprints": protocol.data_fingerprints_dict(),
+        "seeds": list(protocol.seeds),
+        "arms": list(M41_ARMS),
+        "environment": {
+            "torch": str(torch.__version__),
+            "cuda_available": bool(torch.cuda.is_available()),
+            "device": protocol.device,
         },
     }
-    return result
+    init["manifest_sha256"] = compute_manifest_sha256(init)
+    _atomic_write_json(workspace / "init.json", init)
+    return init
+
+
+def load_m41_workspace(workspace: str | Path):
+    from seedcode.datasets.tokenizer import CharTokenizer
+    workspace = Path(workspace)
+    protocol = load_m41_protocol(workspace / "protocol.json")
+    init_path = workspace / "init.json"
+    init = json.loads(init_path.read_text(encoding="utf-8"))
+    if compute_manifest_sha256(init) != init.get("manifest_sha256"):
+        raise ValueError("M4.1 workspace init manifest hash mismatch")
+    if init.get("protocol_sha256") != protocol.protocol_sha256:
+        raise ValueError("M4.1 workspace protocol hash mismatch")
+    data = build_m41_data(protocol)
+    saved_tokenizer = CharTokenizer.load(workspace / "tokenizer.json")
+    if saved_tokenizer.char2idx != data.tokenizer.char2idx:
+        raise ValueError("M4.1 workspace tokenizer mismatch")
+    return protocol, data
+
+
+def run_m41_workspace(workspace: str | Path, *, device: str | None = None):
+    workspace = Path(workspace)
+    protocol, data = load_m41_workspace(workspace)
+    sensor_arm_results = []
+    protocol_bytes = (workspace / "protocol.json").read_bytes()
+    for seed in protocol.seeds:
+        for arm in M41_ARMS:
+            arm_dir = workspace / "runs" / f"seed-{seed}" / f"arm-{arm}"
+            arm_dir.mkdir(parents=True, exist_ok=True)
+            result = run_m41_arm(
+                protocol, data, seed, arm, device or protocol.device,
+                final_split_evaluation=False,
+                save_checkpoint_path=arm_dir / "model")
+            result["finalized"] = False
+            _atomic_write_json(arm_dir / "result.json", result)
+            sensor_arm_results.append(result)
+    if (workspace / "protocol.json").read_bytes() != protocol_bytes:
+        raise ValueError("Frozen M4.1 protocol changed during training")
+    freeze_payload = {
+        "schema_version": "adaptive-neural-graph-m4.1-freeze-v1",
+        "protocol_sha256": protocol.protocol_sha256,
+        "frozen_before_audit": True,
+        "runs": [{
+            "seed": result["seed"],
+            "arm": result["arm"],
+            "checkpoint": result["checkpoint"],
+            "final_params": result["final_params"],
+            "steps": result["steps"],
+            "stop_reason": result["stop_reason"],
+            "training_parameter_tokens": result["costs"]["training"]["parameter_tokens"],
+            "training_estimated_flops": result["costs"]["training"]["estimated_flops"],
+        } for result in sensor_arm_results],
+    }
+    freeze_payload["manifest_sha256"] = compute_manifest_sha256(freeze_payload)
+    _atomic_write_json(workspace / "training_frozen.json", freeze_payload)
+    for result in sensor_arm_results:
+        seed = result["seed"]
+        arm = result["arm"]
+        arm_dir = workspace / "runs" / f"seed-{seed}" / f"arm-{arm}"
+        model = load_m41_checkpoint(result["checkpoint"], protocol, data, device or protocol.device)
+        final_eval = _final_evaluate_model(model, data, protocol, device or protocol.device)
+        final_cost = final_eval["cost"]
+        final_cost["peak_device_memory_mb"] = (
+            torch.cuda.max_memory_allocated() / (1024 * 1024)
+            if torch.cuda.is_available() else 0.0)
+        final_cost["process_memory_mb"] = process_rss_mb() or 0.0
+        costs = _build_costs(
+            result["costs"]["training"],
+            result["costs"]["selection_evaluation"],
+            final_cost)
+        result["costs"] = costs
+        _attach_final_evaluation(result, final_eval, protocol, result["final_params"])
+        result["finalized"] = True
+        _atomic_write_json(arm_dir / "result.json", result)
+    report = build_m41_report(protocol, sensor_arm_results)
+    _atomic_write_json(workspace / "report.json", report)
+    _atomic_write_json(workspace / "results.json", report)
+    return report
 
 
 def run_m41_experiment(protocol: M41Protocol, *, device: str | None = None):

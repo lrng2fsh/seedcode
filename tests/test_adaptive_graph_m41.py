@@ -9,8 +9,9 @@ from seedcode.experiments.adaptive_graph.m41 import (
     M41_ARMS, TASK_FAMILIES, build_m41_data, build_m41_report,
     choose_targeted_adapter_edge, conventional_grow_transformer,
     create_m41_protocol, create_m41_initial_model, evaluate_split_exact,
-    grow_graph_identity, grow_graph_targeted_adapter, run_m41_arm,
-    run_m41_experiment, save_m41_protocol, load_m41_protocol,
+    grow_graph_identity, grow_graph_targeted_adapter, initialize_m41_workspace,
+    run_m41_arm, run_m41_experiment, run_m41_workspace, save_m41_protocol,
+    load_m41_protocol,
 )
 from seedcode.experiments.adaptive_graph.m41 import runner as m41_runner
 from seedcode.models.transformer import TinyCodeModel
@@ -316,6 +317,57 @@ def test_m41_plateau_and_targeted_growth_trigger(monkeypatch):
     assert targeted["growth_events"][0]["parameter_delta"] > 0
     assert plateau["mastery_events"] == {}
     assert plateau["retention"]["audit"] is None
+
+
+def test_m41_workspace_freezes_before_audit_and_reconciles_costs(tmp_path, monkeypatch):
+    workspace = tmp_path / "m41_workspace"
+    protocol = create_m41_protocol(**tiny_protocol_settings())
+    init = initialize_m41_workspace(workspace, **tiny_protocol_settings())
+    assert init["protocol_sha256"] == protocol.protocol_sha256
+    assert (workspace / "protocol.json").exists()
+    assert (workspace / "tokenizer.json").exists()
+    assert not (workspace / "runs").exists()
+    original_final_eval = m41_runner._final_evaluate_model
+    seen_frozen = []
+
+    def wrapped_final_eval(model, data, proto, device):
+        seen_frozen.append((workspace / "training_frozen.json").exists())
+        return original_final_eval(model, data, proto, device)
+
+    monkeypatch.setattr(m41_runner, "_final_evaluate_model", wrapped_final_eval)
+    report = run_m41_workspace(workspace, device="cpu")
+    assert seen_frozen and all(seen_frozen)
+    frozen = json.loads((workspace / "training_frozen.json").read_text(encoding="utf-8"))
+    assert frozen["protocol_sha256"] == protocol.protocol_sha256
+    assert frozen["frozen_before_audit"] is True
+    assert len(frozen["runs"]) == len(protocol.seeds) * len(M41_ARMS)
+    assert (workspace / "report.json").exists() and (workspace / "results.json").exists()
+    assert len(report["results"]) == len(protocol.seeds) * len(M41_ARMS)
+    for result in report["results"]:
+        assert result["finalized"] is True
+        assert result["checkpoint"] is not None
+        checkpoint_path = Path(result["checkpoint"]["path"])
+        assert checkpoint_path.exists()
+        costs = result["costs"]
+        total = costs["total"]
+        assert total["wall_seconds"] == pytest.approx(
+            costs["training"]["wall_seconds"]
+            + costs["selection_evaluation"]["wall_seconds"]
+            + costs["final_evaluation"]["wall_seconds"], rel=1e-9, abs=1e-9)
+        assert total["estimated_flops"] == pytest.approx(
+            costs["training"]["estimated_flops"]
+            + costs["selection_evaluation"]["estimated_flops"]
+            + costs["final_evaluation"]["estimated_flops"], rel=1e-9, abs=1e-6)
+        assert costs["selection_evaluation"]["processed_tokens"] > 0
+        assert costs["final_evaluation"]["processed_tokens"] > 0
+        assert costs["final_evaluation"]["estimated_flops"] > 0
+        assert total["parameter_tokens"] == costs["training"]["parameter_tokens"]
+        assert total["input_tokens"] == costs["training"]["input_tokens"]
+        assert result["development_final"]["overall_accuracy"] is not None
+        assert result["audit_final"]["overall_accuracy"] is not None
+        assert result["final_final"]["overall_accuracy"] is not None
+        assert result["generalization_gaps"]
+        assert result["parameter_efficiency"]
 
 
 @pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA not available")
