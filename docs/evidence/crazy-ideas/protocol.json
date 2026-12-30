@@ -1,0 +1,25 @@
+{
+  "schema_version": "crazy-ideas-protocol-v1",
+  "frozen_before_run": true,
+  "idea1_operator_invention": {
+    "seed": 9701,
+    "max_helper_candidates": 60,
+    "max_candidates_per_target_synthesis": 15000,
+    "max_ast_size": 9,
+    "promising_if": "operator found only when it lowers future synthesis cost"
+  },
+  "idea2_dreamer_curriculum": {
+    "seed": 9801,
+    "total_updates_per_arm": 400,
+    "rounds": 4,
+    "promising_if_dev_accuracy_gain": 0.1
+  },
+  "idea3_evolve_learning_rule": {
+    "seed": 9901,
+    "generations": 10,
+    "population": 12,
+    "lifetime_updates": 20,
+    "promising_if": "heldout MSE <= backprop baseline"
+  },
+  "scope": "minimal local CPU/GPU pilots; stop after one run per idea; report negative results"
+}
