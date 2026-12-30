@@ -1,0 +1,26 @@
+{
+  "schema_version": "pretrained-prompt-diagnosis-protocol-v1",
+  "frozen_before_run": true,
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "dtype": "float16",
+  "device": "cuda",
+  "evaluation": {
+    "tasks_file": "docs/evidence/pretrained-zero-shot/tasks.json",
+    "batch_size": 2
+  },
+  "examples": {
+    "source_file": "docs/evidence/pretrained-lora/training_tasks.json",
+    "per_family": 4
+  },
+  "variants": {
+    "explicit_family_instruction": {
+      "max_new_tokens": 8,
+      "parser": "strip"
+    },
+    "short_reasoning_answer_field": {
+      "max_new_tokens": 64,
+      "parser": "ANSWER_field"
+    }
+  },
+  "no_training": true
+}
