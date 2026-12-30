@@ -1,0 +1,63 @@
+{
+  "name": "periodic_abstraction_discovered_v1",
+  "family": "periodic",
+  "variables": {
+    "sequence": "list[symbol]",
+    "P": "period symbols",
+    "p": "integer period"
+  },
+  "relationships": [
+    "forall i >= p: sequence[i] == sequence[i - p]",
+    "next_symbol = sequence[len(sequence) mod p]"
+  ],
+  "constraints": [
+    "1 <= p <= min(max_period, len(sequence)-1)",
+    "at least one observed repetition supports p",
+    "prefer smallest p when multiple periods fit"
+  ],
+  "procedure": "bounded periodic constraint search -> repeat base period -> next symbol",
+  "source": "automatically_discovered",
+  "evidence": {
+    "method": "bounded schema discovery",
+    "candidate_families": [
+      "periodic",
+      "copy_first",
+      "copy_last",
+      "majority"
+    ],
+    "family_scores": {
+      "periodic": {
+        "teaching_accuracy": 1.0,
+        "verification_accuracy": 1.0,
+        "description_length": 8,
+        "correct": 15,
+        "verification_correct": 15
+      },
+      "copy_first": {
+        "teaching_accuracy": 0.0,
+        "verification_accuracy": 0.0,
+        "description_length": 1,
+        "correct": 0,
+        "verification_correct": 0
+      },
+      "copy_last": {
+        "teaching_accuracy": 0.0,
+        "verification_accuracy": 0.0,
+        "description_length": 1,
+        "correct": 0,
+        "verification_correct": 0
+      },
+      "majority": {
+        "teaching_accuracy": 0.0,
+        "verification_accuracy": 0.0,
+        "description_length": 1,
+        "correct": 0,
+        "verification_correct": 0
+      }
+    },
+    "teaching_examples": 15,
+    "verification_examples": 15,
+    "candidates_evaluated": 242,
+    "search_space": "period 1..16 plus 3 copy shortcuts"
+  }
+}
