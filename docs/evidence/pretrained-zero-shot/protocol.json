@@ -1,0 +1,29 @@
+{
+  "schema_version": "pretrained-zero-shot-protocol-v1",
+  "frozen_before_run": true,
+  "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "dtype": "float16",
+  "device": "cuda",
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 8
+  },
+  "prompt_template": "Answer the following task with only the final answer, no explanation.\n{prompt}",
+  "seeds": {
+    "pattern_sequence": 9811,
+    "arithmetic": 9812,
+    "rule_composition": 9813
+  },
+  "counts": {
+    "pattern_per_regime": 12,
+    "sequence_per_regime": 8,
+    "arithmetic_per_difficulty": 8,
+    "rule_composition_per_difficulty": 8
+  },
+  "metrics": [
+    "exact_match",
+    "latency",
+    "peak_cuda_mb"
+  ],
+  "no_training": true
+}
