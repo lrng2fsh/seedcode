@@ -1,0 +1,30 @@
+{
+  "schema_version": "pretrained-fewshot-protocol-v1",
+  "frozen_before_run": true,
+  "models": [
+    "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+    "Qwen/Qwen2.5-Coder-1.5B-Instruct"
+  ],
+  "dtype": "float16",
+  "device": "cuda",
+  "few_shot": {
+    "examples_per_family": 4,
+    "source_file": "docs/evidence/pretrained-lora/training_tasks.json",
+    "prompt_header": "Examples of the task format:"
+  },
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 8
+  },
+  "evaluation": {
+    "tasks_file": "docs/evidence/pretrained-zero-shot/tasks.json",
+    "batch_size": 2
+  },
+  "metrics": [
+    "exact_match",
+    "wall_seconds",
+    "peak_cuda_mb",
+    "oom_flag"
+  ],
+  "no_training": true
+}
