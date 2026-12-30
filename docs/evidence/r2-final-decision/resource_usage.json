@@ -1,0 +1,10 @@
+{
+  "schema_version": "r2-resource-usage-v1",
+  "api_calls": 0,
+  "billed_provider_usd": 0.0,
+  "docker_containers_started": 0,
+  "scored_tasks_executed": 0,
+  "local_work": "repository clone, static source/license/paper inspection, environment checks",
+  "subscription_usage": "coding-agent subscription usage is separate and not metered in this harness",
+  "budget_status": "within USD 10 and 4-hour limits; no incremental API charge incurred"
+}

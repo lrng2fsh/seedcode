@@ -1,0 +1,48 @@
+{
+  "schema_version": "r2-feasibility-v1",
+  "decision": "BLOCKED",
+  "recommendation": "suspend_r2_pending_environment_and_budget_authorization",
+  "scientific_result": false,
+  "upstream": {
+    "name": "SkillLearnBench",
+    "repository": "https://github.com/cxcscmu/SkillLearnBench",
+    "paper": "https://arxiv.org/abs/2604.20087",
+    "pinned_commit": "1015ac8628f715057cb1e4cf28be56c44d9720d7",
+    "license": "MITNC-1.0 (MIT + NO CLAUDE License)",
+    "tasks_checked": 20,
+    "verifier_test_scripts_checked": 100,
+    "required_runtime": "Docker container execution; provider API agent (Claude Code/Codex/Gemini Code); optional metrics judge API"
+  },
+  "stage0_checks": {
+    "repository_cloned": true,
+    "docker_cli_present": true,
+    "docker_daemon_reachable": false,
+    "docker_error": "failed to connect to npipe:////./pipe/dockerDesktopLinuxEngine; daemon not running",
+    "anthropic_api_key_set": false,
+    "openai_api_key_set": false,
+    "gemini_api_key_set": false,
+    "skilllearnbench_env_file_present": false,
+    "required_python_dependencies_present": {
+      "anthropic": false,
+      "openai": false,
+      "rich": false,
+      "tomli": false,
+      "dataclaw": false,
+      "json_repair": false
+    }
+  },
+  "agentcl_backup": {
+    "paper": "https://arxiv.org/abs/2606.02461",
+    "dataset_repository": "https://huggingface.co/datasets/osunlp/AgentCL",
+    "evaluation": "dataset/task streams available, but no self-contained runnable agent baseline in this workspace; would also require provider-backed agent and independent verification setup",
+    "suitable_as_immediate_substitute": false
+  },
+  "blockers": [
+    "No provider API credentials (ANTHROPIC_API_KEY, OPENAI_API_KEY, GEMINI_API_KEY unset; no .env) so no upstream agent can be invoked or billed under the USD 10 cap.",
+    "Docker daemon is not running/unreachable; SkillLearnBench documents Docker as a hard requirement for every trial.",
+    "Required upstream Python packages are not installed; installing them would still leave the two hard blockers above.",
+    "No credible baseline can be reproduced or paired within budget under these conditions; a homemade toy benchmark is explicitly prohibited."
+  ],
+  "protocol_frozen": false,
+  "scored_execution_started": false
+}
