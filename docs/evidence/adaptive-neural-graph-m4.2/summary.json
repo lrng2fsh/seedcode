@@ -1,0 +1,478 @@
+{
+  "schema_version": "adaptive-neural-graph-m4.2-compact-summary-v1",
+  "stage0": {
+    "passed": true,
+    "elapsed_seconds": 2.3310142001137137,
+    "checks": {
+      "answer_masking": true,
+      "causal_alignment": true,
+      "decoding_correctness": true,
+      "gradient_flow": true,
+      "rule_solvers": true,
+      "tokenization_eos": true
+    }
+  },
+  "stage1": {
+    "passed": true,
+    "elapsed_seconds": 117.14110350003466,
+    "ladder": [
+      {
+        "example_count": 1,
+        "step_cap": 500,
+        "passed": true,
+        "best_train_accuracy": 1.0,
+        "best_development_accuracy": 0.0625,
+        "steps_to_train_memorization": 100,
+        "costs": {
+          "estimated_flops": 98773072896.0,
+          "evaluation_tokens": 11758,
+          "final_generated_tokens": 64,
+          "final_processed_tokens": 1949,
+          "input_tokens": 96000,
+          "parameter_tokens": 11255808000.0,
+          "peak_device_memory_mb": 22.07568359375,
+          "process_memory_mb": 1911.21484375,
+          "selection_generated_tokens": 320,
+          "selection_processed_tokens": 9745,
+          "wall_seconds": 8.989185100188479
+        }
+      },
+      {
+        "example_count": 10,
+        "step_cap": 1500,
+        "passed": true,
+        "best_train_accuracy": 1.0,
+        "best_development_accuracy": 0.15625,
+        "steps_to_train_memorization": 100,
+        "costs": {
+          "estimated_flops": 2886464968192.0,
+          "evaluation_tokens": 44392,
+          "final_generated_tokens": 91,
+          "final_processed_tokens": 2722,
+          "input_tokens": 2880000,
+          "parameter_tokens": 337674240000.0,
+          "peak_device_memory_mb": 57.18798828125,
+          "process_memory_mb": 1912.19140625,
+          "selection_generated_tokens": 1391,
+          "selection_processed_tokens": 41579,
+          "wall_seconds": 23.150078900158405
+        }
+      },
+      {
+        "example_count": 100,
+        "step_cap": 3000,
+        "passed": true,
+        "best_train_accuracy": 1.0,
+        "best_development_accuracy": 0.53125,
+        "steps_to_train_memorization": 300,
+        "costs": {
+          "estimated_flops": 18483399179264.0,
+          "evaluation_tokens": 323256,
+          "final_generated_tokens": 338,
+          "final_processed_tokens": 10433,
+          "input_tokens": 18432000,
+          "parameter_tokens": 2161115136000.0,
+          "peak_device_memory_mb": 144.21630859375,
+          "process_memory_mb": 1912.62890625,
+          "selection_generated_tokens": 10123,
+          "selection_processed_tokens": 312485,
+          "wall_seconds": 114.04126659967005
+        }
+      }
+    ]
+  },
+  "stage2": {
+    "elapsed_seconds": 134.02716000005603,
+    "params": 117248,
+    "steps": 10000,
+    "final_train_accuracy": 1.0,
+    "final_development_accuracy": 0.53125,
+    "checkpoints": [
+      {
+        "step": 300,
+        "train_loss": 1.0091630148887634,
+        "train_accuracy": 0.9375,
+        "development_accuracy": 0.53125,
+        "development_categories": {
+          "correct": 17,
+          "wrong_value": 15
+        },
+        "peak_device_memory_mb": 81.25341796875
+      },
+      {
+        "step": 1000,
+        "train_loss": 0.00345419065002352,
+        "train_accuracy": 1.0,
+        "development_accuracy": 0.53125,
+        "development_categories": {
+          "correct": 17,
+          "empty_or_unsupported": 1,
+          "wrong_value": 14
+        },
+        "peak_device_memory_mb": 81.25341796875
+      },
+      {
+        "step": 3000,
+        "train_loss": 0.00024193940305849537,
+        "train_accuracy": 1.0,
+        "development_accuracy": 0.53125,
+        "development_categories": {
+          "correct": 17,
+          "empty_or_unsupported": 1,
+          "wrong_value": 14
+        },
+        "peak_device_memory_mb": 81.25341796875
+      },
+      {
+        "step": 10000,
+        "train_loss": 1.4450550417677732e-05,
+        "train_accuracy": 1.0,
+        "development_accuracy": 0.53125,
+        "development_categories": {
+          "correct": 17,
+          "wrong_value": 15
+        },
+        "peak_device_memory_mb": 81.25341796875
+      }
+    ],
+    "costs": {
+      "estimated_flops": 30725143331840.0,
+      "evaluation_tokens": 217161,
+      "final_generated_tokens": 321,
+      "final_processed_tokens": 9851,
+      "input_tokens": 30720000,
+      "parameter_tokens": 3601858560000.0,
+      "peak_device_memory_mb": 81.25341796875,
+      "process_memory_mb": 1910.328125,
+      "selection_generated_tokens": 6741,
+      "selection_processed_tokens": 206989,
+      "wall_seconds": 149.43482889863662
+    }
+  },
+  "stage3": {
+    "elapsed_seconds": 176.57926679984666,
+    "steps": 1000,
+    "selection_rationale": "Stage2 117K held-out accuracy saturated by step 300 (0.531); 1000-step budget used across capacities.",
+    "results": [
+      {
+        "capacity": "117k",
+        "params": 117248,
+        "final_train_accuracy": 1.0,
+        "final_development_accuracy": 0.53125,
+        "costs": {
+          "estimated_flops": 3074479002112.0,
+          "evaluation_tokens": 29850,
+          "final_generated_tokens": 319,
+          "final_processed_tokens": 9792,
+          "input_tokens": 3072000,
+          "parameter_tokens": 360185856000.0,
+          "peak_device_memory_mb": 81.25341796875,
+          "process_memory_mb": 1910.52734375,
+          "selection_generated_tokens": 643,
+          "selection_processed_tokens": 19739,
+          "wall_seconds": 18.300334400264546
+        }
+      },
+      {
+        "capacity": "500k",
+        "params": 473280,
+        "final_train_accuracy": 1.0,
+        "final_development_accuracy": 0.5,
+        "costs": {
+          "estimated_flops": 11470768773504.0,
+          "evaluation_tokens": 29853,
+          "final_generated_tokens": 320,
+          "final_processed_tokens": 9823,
+          "input_tokens": 3072000,
+          "parameter_tokens": 1453916160000.0,
+          "peak_device_memory_mb": 211.8359375,
+          "process_memory_mb": 1912.86328125,
+          "selection_generated_tokens": 642,
+          "selection_processed_tokens": 19710,
+          "wall_seconds": 38.18528880062513
+        }
+      },
+      {
+        "capacity": "2m",
+        "params": 1831296,
+        "final_train_accuracy": 1.0,
+        "final_development_accuracy": 0.5,
+        "costs": {
+          "estimated_flops": 39300985573632.0,
+          "evaluation_tokens": 29783,
+          "final_generated_tokens": 320,
+          "final_processed_tokens": 9821,
+          "input_tokens": 3072000,
+          "parameter_tokens": 5625741312000.0,
+          "peak_device_memory_mb": 289.11669921875,
+          "process_memory_mb": 1918.37109375,
+          "selection_generated_tokens": 640,
+          "selection_processed_tokens": 19642,
+          "wall_seconds": 51.69116680021398
+        }
+      },
+      {
+        "capacity": "5m",
+        "params": 4533856,
+        "final_train_accuracy": 1.0,
+        "final_development_accuracy": 0.53125,
+        "costs": {
+          "estimated_flops": 92447202772800.0,
+          "evaluation_tokens": 29877,
+          "final_generated_tokens": 322,
+          "final_processed_tokens": 9882,
+          "input_tokens": 3072000,
+          "parameter_tokens": 13928005632000.0,
+          "peak_device_memory_mb": 401.70556640625,
+          "process_memory_mb": 1932.625,
+          "selection_generated_tokens": 641,
+          "selection_processed_tokens": 19673,
+          "wall_seconds": 80.95368420006707
+        }
+      }
+    ]
+  },
+  "stage4": {
+    "confirmation_protocol_sha256": "1700f7190752af0074807b56fa8827b7eaf19808f837568514c4a74cbf2d823a",
+    "source_protocol_sha256": "60fe5bca67534f7611d084409fa042b2de47113f60d5d76ecfa2f45b8bcc3f46",
+    "selected_config": {
+      "capacity": "117k",
+      "hidden_size": 64,
+      "num_heads": 4,
+      "num_layers": 2,
+      "steps": 1000,
+      "train_families": [
+        "pattern_recognition",
+        "sequence_prediction"
+      ],
+      "train_levels": [
+        1,
+        2
+      ]
+    },
+    "seeds": [
+      52,
+      53,
+      54
+    ],
+    "means": {
+      "audit_accuracy": 0.5,
+      "development_accuracy": 0.5416666666666666,
+      "final_accuracy": 0.5
+    },
+    "runs": {
+      "52": {
+        "development_accuracy": 0.53125,
+        "audit_accuracy": 0.5,
+        "final_accuracy": 0.5,
+        "audit_categories": {
+          "correct": 16,
+          "empty_or_unsupported": 1,
+          "wrong_value": 15
+        },
+        "final_categories": {
+          "correct": 16,
+          "wrong_value": 16
+        },
+        "audit_by_family_level": {
+          "pattern_recognition_d1": {
+            "accuracy": 1.0,
+            "correct": 8,
+            "total": 8
+          },
+          "pattern_recognition_d2": {
+            "accuracy": 1.0,
+            "correct": 8,
+            "total": 8
+          },
+          "sequence_prediction_d1": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "total": 8
+          },
+          "sequence_prediction_d2": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "total": 8
+          }
+        },
+        "final_by_family_level": {
+          "pattern_recognition_d1": {
+            "accuracy": 1.0,
+            "correct": 8,
+            "total": 8
+          },
+          "pattern_recognition_d2": {
+            "accuracy": 1.0,
+            "correct": 8,
+            "total": 8
+          },
+          "sequence_prediction_d1": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "total": 8
+          },
+          "sequence_prediction_d2": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "total": 8
+          }
+        },
+        "training_costs": {
+          "estimated_flops": 3074632453632.0,
+          "evaluation_tokens": 30449,
+          "final_generated_tokens": 324,
+          "final_processed_tokens": 10039,
+          "input_tokens": 3072000,
+          "parameter_tokens": 360185856000.0,
+          "peak_device_memory_mb": 81.25341796875,
+          "process_memory_mb": 1910.0,
+          "selection_generated_tokens": 648,
+          "selection_processed_tokens": 20086,
+          "wall_seconds": 18.081371000269428
+        }
+      },
+      "53": {
+        "development_accuracy": 0.53125,
+        "audit_accuracy": 0.5,
+        "final_accuracy": 0.5,
+        "audit_categories": {
+          "correct": 16,
+          "empty_or_unsupported": 1,
+          "wrong_value": 15
+        },
+        "final_categories": {
+          "correct": 16,
+          "wrong_value": 16
+        },
+        "audit_by_family_level": {
+          "pattern_recognition_d1": {
+            "accuracy": 1.0,
+            "correct": 8,
+            "total": 8
+          },
+          "pattern_recognition_d2": {
+            "accuracy": 1.0,
+            "correct": 8,
+            "total": 8
+          },
+          "sequence_prediction_d1": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "total": 8
+          },
+          "sequence_prediction_d2": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "total": 8
+          }
+        },
+        "final_by_family_level": {
+          "pattern_recognition_d1": {
+            "accuracy": 1.0,
+            "correct": 8,
+            "total": 8
+          },
+          "pattern_recognition_d2": {
+            "accuracy": 1.0,
+            "correct": 8,
+            "total": 8
+          },
+          "sequence_prediction_d1": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "total": 8
+          },
+          "sequence_prediction_d2": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "total": 8
+          }
+        },
+        "training_costs": {
+          "estimated_flops": 3074561015808.0,
+          "evaluation_tokens": 30161,
+          "final_generated_tokens": 321,
+          "final_processed_tokens": 9947,
+          "input_tokens": 3072000,
+          "parameter_tokens": 360185856000.0,
+          "peak_device_memory_mb": 81.25341796875,
+          "process_memory_mb": 1911.0078125,
+          "selection_generated_tokens": 642,
+          "selection_processed_tokens": 19893,
+          "wall_seconds": 18.114863299997523
+        }
+      },
+      "54": {
+        "development_accuracy": 0.5625,
+        "audit_accuracy": 0.5,
+        "final_accuracy": 0.5,
+        "audit_categories": {
+          "correct": 16,
+          "wrong_value": 16
+        },
+        "final_categories": {
+          "correct": 16,
+          "wrong_value": 16
+        },
+        "audit_by_family_level": {
+          "pattern_recognition_d1": {
+            "accuracy": 1.0,
+            "correct": 8,
+            "total": 8
+          },
+          "pattern_recognition_d2": {
+            "accuracy": 1.0,
+            "correct": 8,
+            "total": 8
+          },
+          "sequence_prediction_d1": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "total": 8
+          },
+          "sequence_prediction_d2": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "total": 8
+          }
+        },
+        "final_by_family_level": {
+          "pattern_recognition_d1": {
+            "accuracy": 1.0,
+            "correct": 8,
+            "total": 8
+          },
+          "pattern_recognition_d2": {
+            "accuracy": 1.0,
+            "correct": 8,
+            "total": 8
+          },
+          "sequence_prediction_d1": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "total": 8
+          },
+          "sequence_prediction_d2": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "total": 8
+          }
+        },
+        "training_costs": {
+          "estimated_flops": 3074707467776.0,
+          "evaluation_tokens": 30748,
+          "final_generated_tokens": 327,
+          "final_processed_tokens": 10150,
+          "input_tokens": 3072000,
+          "parameter_tokens": 360185856000.0,
+          "peak_device_memory_mb": 81.98583984375,
+          "process_memory_mb": 1912.4921875,
+          "selection_generated_tokens": 653,
+          "selection_processed_tokens": 20271,
+          "wall_seconds": 16.0567597001791
+        }
+      }
+    }
+  }
+}

@@ -99,7 +99,8 @@ def _arithmetic_candidate(rng: random.Random, difficulty: int) -> tuple[str, str
             return f"CALC: {a} + {b} = ", str(a + b)
         if op == "-":
             return f"CALC: {a} - {b} = ", str(a - b)
-        return f"CALC: {b} * {rng.randint(2, 6)} = ", str(b * rng.randint(2, 6))
+        c = rng.randint(2, 6)
+        return f"CALC: {b} * {c} = ", str(b * c)
     a, b, c = rng.randint(2, 9), rng.randint(2, 9), rng.randint(1, 9)
     if rng.random() < 0.5:
         return f"CALC: {a} * {b} + {c} = ", str(a * b + c)
