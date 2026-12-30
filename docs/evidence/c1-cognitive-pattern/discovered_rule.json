@@ -30,8 +30,8 @@
         "teaching_accuracy": 1.0,
         "verification_accuracy": 1.0,
         "description_length": 8,
-        "correct": 15,
-        "verification_correct": 15
+        "correct": 3,
+        "verification_correct": 3
       },
       "copy_first": {
         "teaching_accuracy": 0.0,
@@ -55,9 +55,14 @@
         "verification_correct": 0
       }
     },
-    "teaching_examples": 15,
-    "verification_examples": 15,
-    "candidates_evaluated": 242,
+    "teaching_examples": 3,
+    "verification_examples": 3,
+    "candidates_evaluated": 46,
     "search_space": "period 1..16 plus 3 copy shortcuts"
+  },
+  "semantics": {
+    "engine": "periodic_constraint_search",
+    "family": "periodic",
+    "max_period": 16
   }
 }

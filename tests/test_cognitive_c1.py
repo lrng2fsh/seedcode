@@ -1,8 +1,9 @@
 import json
 
 from seedcode.cognitive.pattern_rules import (
-    discover_pattern_rule, execute_periodic, execute_rule, rule_storage_bytes,
-    teacher_periodic_rule,
+    discover_pattern_rule, execute_periodic, execute_rule,
+    execute_serialized_rule, rule_from_json, rule_storage_bytes,
+    rule_to_json, teacher_periodic_rule,
 )
 from seedcode.cognitive.proof_of_concept import build_c1_suites, run_c1_poc
 
@@ -17,6 +18,12 @@ def test_rule_representation_has_variables_constraints_procedure_evidence():
     assert execute_rule(rule, "bcabca")["prediction"] == "b"
     assert execute_periodic("abcab")["prediction"] == "c"
     assert execute_periodic("abcdef")["prediction"] is None
+    assert execute_periodic("aabaa")["prediction"] is None
+    assert execute_periodic("aabaa")["status"] == "ambiguous_conflicting_predictions"
+    # Executable semantics survive JSON serialization/restoration.
+    restored = rule_from_json(rule_to_json(rule))
+    assert execute_serialized_rule(rule_to_json(rule), "bcabca")["prediction"] == "b"
+    assert restored.semantics["engine"] == "periodic_constraint_search"
 
 
 def test_discovery_selects_periodic_rule_and_uses_bounded_search():
@@ -35,7 +42,7 @@ def test_c1_benchmark_is_solver_verified_and_non_copy():
     suites = build_c1_suites(seed=9501)
     assert {"teaching", "standard", "unfamiliar_symbols",
             "variable_lengths", "competing_rules",
-            "adversarial_copy_fails", "no_solution"} <= set(suites)
+            "adversarial_copy_fails", "no_solution", "ambiguous"} <= set(suites)
     for suite in ("unfamiliar_symbols", "adversarial_copy_fails"):
         assert suites[suite]
         for task in suites[suite]:

@@ -26,6 +26,15 @@ class PatternRule:
     procedure: str
     source: str
     evidence: dict[str, Any]
+    semantics: dict[str, Any] = None
+
+    def __post_init__(self):
+        if self.semantics is None:
+            self.semantics = {
+                "engine": "periodic_constraint_search" if self.family == "periodic" else "shortcut",
+                "family": self.family,
+                "max_period": MAX_PERIOD,
+            }
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -77,8 +86,18 @@ def execute_periodic(sequence: Sequence[str], max_period: int = MAX_PERIOD) -> d
         return {"prediction": None, "status": "abstain", "tested_hypotheses": tested,
                 "admissible_candidates": 0, "selected_period": None,
                 "competing_predictions": []}
-    selected = min(candidates, key=lambda item: (item["period"], item["description_length"]))
     competing = sorted({item["next"] for item in candidates})
+    if len(competing) > 1:
+        return {
+            "prediction": None,
+            "status": "ambiguous_conflicting_predictions",
+            "tested_hypotheses": tested,
+            "admissible_candidates": len(candidates),
+            "selected_period": None,
+            "competing_predictions": competing,
+            "competing_candidates": candidates,
+        }
+    selected = min(candidates, key=lambda item: (item["period"], item["description_length"]))
     return {
         "prediction": selected["next"],
         "status": "executed",
@@ -200,9 +219,23 @@ def discover_pattern_rule(examples: list[tuple[str, str]], *,
     )
 
 
-def execute_rule(rule: PatternRule, sequence: Sequence[str]) -> dict[str, Any]:
+def rule_from_json(payload: str | dict[str, Any]) -> PatternRule:
+    data = json.loads(payload) if isinstance(payload, str) else payload
+    return PatternRule(**data)
+
+
+def execute_serialized_rule(payload: str | dict[str, Any],
+                             sequence: Sequence[str]) -> dict[str, Any]:
+    """Restore executable rule semantics from JSON and run the same engine."""
+    return execute_rule(rule_from_json(payload), sequence)
+
+
+def execute_rule(rule: PatternRule | dict[str, Any], sequence: Sequence[str]) -> dict[str, Any]:
+    if isinstance(rule, dict):
+        rule = rule_from_json(rule)
     if rule.family == "periodic":
-        return execute_periodic(sequence)
+        semantics = rule.semantics or {}
+        return execute_periodic(sequence, max_period=int(semantics.get("max_period", MAX_PERIOD)))
     if rule.family in SHORTCUT_FAMILIES:
         return {"prediction": _download_shortcut(rule.family, sequence),
                 "status": "executed", "tested_hypotheses": 1,

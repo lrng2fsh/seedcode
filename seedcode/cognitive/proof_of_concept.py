@@ -13,8 +13,8 @@ from typing import Any
 import torch
 
 from seedcode.cognitive.pattern_rules import (
-    MAX_PERIOD, PatternRule, discover_pattern_rule, execute_rule,
-    rule_storage_bytes, rule_to_json, teacher_periodic_rule,
+    MAX_PERIOD, PatternRule, _periodic_candidates, discover_pattern_rule,
+    execute_rule, rule_storage_bytes, rule_to_json, teacher_periodic_rule,
 )
 from seedcode.experiments.adaptive_graph.m41.runner import greedy_answer
 from seedcode.experiments.adaptive_graph.m43.benchmark import (
@@ -27,6 +27,7 @@ from seedcode.teaching.integrity import normalize_prompt
 C1_THRESHOLDS = {
     "overall_solvable_accuracy_min": 0.90,
     "no_solution_abstention_min": 0.95,
+    "ambiguous_abstention_min": 0.95,
     "false_answer_on_unsolvable_max": 0.05,
     "average_inference_hypotheses_max": 50,
     "discovery_candidates_max": 500,
@@ -56,9 +57,13 @@ def _verify_task(task: C1Task) -> None:
                           regime=task.suite, prompt=task.prompt,
                           answer="" if task.expected is None else task.expected)
     if task.expected is None:
-        try:
-            solve_pattern(solver_task)
-        except ValueError:
+        candidates, _ = _periodic_candidates(task.sequence, MAX_PERIOD)
+        predictions = {item["next"] for item in candidates}
+        if task.suite == "ambiguous":
+            if len(predictions) > 1:
+                return
+            raise ValueError(f"Ambiguous task lacks conflicting predictions: {task.id}")
+        if not candidates:
             return
         raise ValueError(f"No-solution task unexpectedly solvable: {task.id}")
     predicted = solve_pattern(solver_task)
@@ -71,17 +76,20 @@ def build_c1_suites(seed: int = 9501) -> dict[str, list[C1Task]]:
     suites: dict[str, list[C1Task]] = {
         "teaching": [], "standard": [], "unfamiliar_symbols": [],
         "variable_lengths": [], "competing_rules": [],
-        "adversarial_copy_fails": [], "no_solution": [],
+        "adversarial_copy_fails": [], "no_solution": [], "ambiguous": [],
     }
     seen_sequences: set[str] = set()
 
+    def unambiguous(sequence: str) -> bool:
+        candidates, _ = _periodic_candidates(sequence, MAX_PERIOD)
+        return len({item["next"] for item in candidates}) <= 1
+
     def add_patterns(suite: str, alphabet: str, regime: str, count: int):
-        for _ in range(count):
-            for _attempt in range(10000):
-                candidate = _pattern_candidate(rng, alphabet, regime)
-                sequence = candidate["sequence"]
-                if sequence not in seen_sequences:
-                    break
+        while len(suites[suite]) < count:
+            candidate = _pattern_candidate(rng, alphabet, regime)
+            sequence = candidate["sequence"]
+            if sequence in seen_sequences or not unambiguous(sequence):
+                continue
             seen_sequences.add(sequence)
             suites[suite].append(_task(suite, len(suites[suite]), sequence,
                                        candidate["answer"]))
@@ -108,7 +116,7 @@ def build_c1_suites(seed: int = 9501) -> dict[str, list[C1Task]]:
         phase = rng.randrange(period)
         sequence = "".join(base[(phase + i) % period] for i in range(length))
         answer = base[(phase + length) % period]
-        if sequence in seen_sequences:
+        if sequence in seen_sequences or not unambiguous(sequence):
             continue
         seen_sequences.add(sequence)
         suites["variable_lengths"].append(
@@ -117,12 +125,18 @@ def build_c1_suites(seed: int = 9501) -> dict[str, list[C1Task]]:
     # Competing periods: complete repetitions allow multiple period lengths.
     for base in ("ab", "abc", "abca", "abcd", "abcde"):
         sequence = base * 2
-        if sequence in seen_sequences:
+        if sequence in seen_sequences or not unambiguous(sequence):
             continue
         seen_sequences.add(sequence)
         answer = sequence[0]
         suites["competing_rules"].append(
             _task("competing_rules", len(suites["competing_rules"]), sequence, answer))
+
+    # Ambiguous finite sequences: multiple admissible periods predict different symbols.
+    for sequence in ("aabaa", "bbabb", "ccbcc", "ddbdd"):
+        seen_sequences.add(sequence)
+        suites["ambiguous"].append(
+            _task("ambiguous", len(suites["ambiguous"]), sequence, None))
 
     # Unsolvable-within-bound tasks: unique symbols cannot support any repeated period.
     alphabet = "abcdefghijklmnopqrstuvwxyz"
@@ -186,7 +200,8 @@ def _evaluate_rule(rule: PatternRule, suites: dict[str, list[C1Task]]) -> dict[s
             "wall_seconds": duration,
             "examples": per_task[:4],
         }
-    solvable = [suite for suite in suites if suite not in ("no_solution", "teaching")]
+    solvable = [suite for suite in suites
+                if suite not in ("no_solution", "teaching", "ambiguous")]
     solvable_correct = sum(suite_outputs[s]["correct"] for s in solvable)
     solvable_total = sum(suite_outputs[s]["total"] for s in solvable)
     no_solution = suite_outputs["no_solution"]
@@ -194,6 +209,7 @@ def _evaluate_rule(rule: PatternRule, suites: dict[str, list[C1Task]]) -> dict[s
         "suites": suite_outputs,
         "solvable_accuracy": solvable_correct / solvable_total if solvable_total else 0.0,
         "no_solution_abstention": no_solution["accuracy"],
+        "ambiguous_abstention": suite_outputs.get("ambiguous", {}).get("accuracy", 0.0),
         "false_answers_on_unsolvable": no_solution["false_answers"],
         "hypotheses_total": sum(all_hypotheses),
         "hypotheses_avg": (sum(all_hypotheses) / len(all_hypotheses)
@@ -241,7 +257,8 @@ def _evaluate_neural(workspace: str | Path, checkpoint: str,
             "false_answers": false_answers,
             "wall_seconds": duration, "failures": failures,
         }
-    solvable = [suite for suite in suites if suite not in ("no_solution", "teaching")]
+    solvable = [suite for suite in suites
+                if suite not in ("no_solution", "teaching", "ambiguous")]
     solvable_correct = sum(suite_outputs[s]["correct"] for s in solvable)
     solvable_total = sum(suite_outputs[s]["total"] for s in solvable)
     return {
@@ -298,13 +315,15 @@ def _evaluate_hybrid(rule: PatternRule, workspace: str | Path, checkpoint: str,
             "neural_fallbacks": fallbacks,
             "false_answers": false_answers,
         }
-    solvable = [suite for suite in suites if suite not in ("no_solution", "teaching")]
+    solvable = [suite for suite in suites
+                if suite not in ("no_solution", "teaching", "ambiguous")]
     solvable_correct = sum(suite_outputs[s]["correct"] for s in solvable)
     solvable_total = sum(suite_outputs[s]["total"] for s in solvable)
     return {
         "suites": suite_outputs,
         "solvable_accuracy": solvable_correct / solvable_total if solvable_total else 0.0,
         "no_solution_abstention": suite_outputs["no_solution"]["accuracy"],
+        "ambiguous_abstention": suite_outputs.get("ambiguous", {}).get("accuracy", 0.0),
         "false_answers_on_unsolvable": suite_outputs["no_solution"]["false_answers"],
         "wall_seconds": time.perf_counter() - start_all,
         "execution_mode": "hybrid_symbolic_then_confident_neural_fallback",
@@ -357,8 +376,12 @@ def run_c1_poc(workspace: str | Path, *, neural_workspace: str | Path | None = N
                 excluded_overlaps += len(suites[suite]) - len(kept)
                 suites[suite] = kept
     teaching = [(task.sequence, task.expected) for task in suites["teaching"]]
-    discovery_examples = teaching[:20]
-    verification_examples = teaching[20:]
+    if len(teaching) < 2:
+        raise ValueError("Need at least two disjoint teaching/verification examples")
+    split_index = max(1, len(teaching) // 2)
+    discovery_examples = teaching[:split_index]
+    verification_examples = teaching[split_index:]
+    assert not (set(discovery_examples) & set(verification_examples))
     teacher_rule = teacher_periodic_rule({
         "method": "explicit teacher-supplied periodic schema",
         "constrained_period_search": True,
@@ -381,6 +404,7 @@ def run_c1_poc(workspace: str | Path, *, neural_workspace: str | Path | None = N
     c_passes = (
         discovered_eval["solvable_accuracy"] >= thresholds["overall_solvable_accuracy_min"]
         and discovered_eval["no_solution_abstention"] >= thresholds["no_solution_abstention_min"]
+        and discovered_eval["ambiguous_abstention"] >= thresholds["ambiguous_abstention_min"]
         and discovered_eval["false_answers_on_unsolvable"]
         / max(discovered_eval["suites"]["no_solution"]["total"], 1)
         <= thresholds["false_answer_on_unsolvable_max"]

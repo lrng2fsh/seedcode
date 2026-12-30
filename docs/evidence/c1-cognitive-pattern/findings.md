@@ -18,3 +18,10 @@ The automatically discovered explicit periodic rule (C) met all predeclared thre
 - Hybrid D's neural fallback produced 11 false answers on 12 no-solution tasks, showing that explicit rules should abstain unless a calibrated neural confidence gate is available.
 
 The rule stores variables, equality relationships, bounded constraints, a reusable procedure and supporting teaching/verification search evidence. The experiment stayed within a small synchronous search and reused existing SeedCode verification, benchmark and persistence components.
+
+## C2 pre-work corrections (re-run)
+
+- Teaching and verification examples are now disjoint after overlap filtering (3 discovery / 3 verification).
+- Conflicting admissible periods now return an explicit ambiguous-abstention state; ambiguous tasks are included in the suite.
+- Rule JSON now includes executable semantics and is verified after serialization/restore.
+- Corrected result: C solvable `1.000`, abstention `1.000`; A weights-only solvable `0.5079`, abstention `0.000`. C1 remains selection among predefined rule families, not program synthesis.
