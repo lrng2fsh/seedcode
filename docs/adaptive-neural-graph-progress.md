@@ -1,6 +1,6 @@
 # Adaptive neural graph — progress and handoff
 
-Status: M1 implemented, M1 review findings addressed, M2 implemented, M2 review findings addressed, and M3 implemented and verified. Commits: M1 `78c5515`, M1 review fixes `74888aa`, M2 implementation `7a6b213`, M3 implementation `77f5594` (progress evidence commit follows). Baseline: `275e4493890bdb2e67925706432063ebe1471e11` (merged PR #9). Branch: `research/adaptive-neural-graph`. M4 has not been started and `main` has not been merged.
+Status: M1 implemented, M1 review findings addressed, M2 implemented, M2 review findings addressed, M3 implemented and verified, M3 architectural review findings addressed, and M4 matched-budget benchmark implemented with CPU/CUDA smoke evidence. Commits: M1 `78c5515`, M1 review fixes `74888aa`, M2 implementation `7a6b213`, M3 implementation `77f5594`, M3 review fixes + M4 implementation `eb74e8a` (progress evidence commit follows). Baseline: `275e4493890bdb2e67925706432063ebe1471e11` (merged PR #9). Branch: `research/adaptive-neural-graph`. M5 has not been started and `main` has not been merged.
 
 Read [implementation specification](adaptive-neural-graph-spec.md) in full.
 
@@ -8,12 +8,12 @@ Read [implementation specification](adaptive-neural-graph-spec.md) in full.
 - [x] M1 equivalent graph model and parity tests
 - [x] M2 function-preserving growth
 - [x] M3 persistence and training intervals
-- [ ] M4 matched-budget benchmark
+- [x] M4 matched-budget benchmark
 - [ ] M5 bounded graph evolution
 - [ ] M6 continual learning and curiosity
 
 ## Coding agent starting instruction
-M1–M3 are implemented only on `research/adaptive-neural-graph`. Inspect actual source and tests, preserve TinyCodeModel and default behavior, and stop for review before M4. Do not start M4, merge `main`, change GPU drivers, replace PyTorch, fabricate evidence, or tune against audit tasks without explicit review/go-ahead. For the next milestone, follow the M4 section of the specification and review the M3 evidence below first.
+M1–M4 are implemented only on `research/adaptive-neural-graph`. Inspect actual source and tests, preserve TinyCodeModel and default behavior, and stop for review before M5. Do not start M5 or M6, merge `main`, change GPU drivers, replace PyTorch, fabricate evidence, or tune against audit tasks without explicit review/go-ahead. Full-scale M4 experiments have not been run; the M4 evidence below is protocol/CLI validation and small CPU/CUDA smoke only. For the next milestone, review the M3 review-fix and M4 evidence first.
 
 ## M1 implementation summary
 - `seedcode/neural_graph/schema.py`: frozen `NodeSpec`, `EdgeSpec`, `GraphSpec`; canonical JSON (`sort_keys`, compact separators, no NaN/Infinity), deterministic node/edge ordering and SHA256; `GraphSpec.create` / `to_dict` / `from_dict` / `canonical_json`.
@@ -67,6 +67,75 @@ Regression tests for these findings are in `tests/test_neural_graph_m3.py`.
 - `optimizer_state.py`: stable parameter IDs (sorted `named_parameters` keys; tied duplicates omitted), `optimizer_parameter_ids`, `OptimizerMigrationReport`, `migrate_optimizer_state`, `create_adamw_optimizer`, `rebuild_adamw_optimizer`, `optimizer_state_by_parameter_id`. AdamW moments/step migrate only for unchanged parameter IDs with matching shape/dtype; new or mismatched IDs start fresh; dropped IDs are reported; `reset=True` clears all state as the explicit matched control.
 - `interval_trainer.py`: `GraphTrainingConfig`, `GlobalStepScheduler`, `GraphIntervalTrainer`. Topology is fixed within each interval; interval boundaries rebuild AdamW and migrate (or explicitly reset) optimizer state; scheduled growth only occurs at validated interval boundaries and manual `apply_structural_change` rejects non-boundary calls. Scheduler global progress (`global_step`), data position and RNG state are preserved across boundaries and checkpoint resume and are never reset by the reset control; only optimizer state is reset in `reset_optimizer_on_growth=True` mode. Trainer checkpoints atomically publish a model artifact plus hashed trainer state/manifest (`optimizer` state, scheduler config/global step, RNG, data position, losses/LR history, boundary/growth records) and restore exact continuation.
 
+## M3 architectural review findings addressed (`eb74e8a`)
+1. Multi-operation structural mutations are transactional in `GraphIntervalTrainer` and `apply_morphism_plan`: all operations are applied to a local candidate chain and the optimizer/artifact boundary commits complete before model, optimizer, growth records, processed-boundary state or boundary history are changed. Any failure (including optional `GraphArtifactStore` commit failure) restores the old state and active artifact pointer; regression tests cover failed second operations, optimizer/moment preservation and unchanged artifact versions.
+2. Training checkpoints persist and verify `dataset`, `tokenizer`, `split` and `batch_source` fingerprints. `GraphTrainingConfig` carries dataset/tokenizer/split/batch-source hashes; trainer state, checkpoint manifest and `expected_fingerprints` on resume reject any mismatch (including changed or tampered batch-source contents and external expected fingerprints).
+3. Trainer checkpoint replacement is crash-recoverable with immutable checkpoint versions under `versions/<id>/` and an atomic `active.json` pointer. `save_checkpoint` never overwrites previous versions; `recover_trainer_checkpoint` explicitly selects the latest complete version after a crash/corrupt pointer. Tests cover pointer-write crashes, missing/corrupt pointers, interrupted writes and stale staging cleanup.
+4. `GraphArtifactStore` verifies parent manifest, graph and tensor hashes at commit time and throughout lineage (`verify_lineage`, enabled by default in `verify`/`load`/`activate`). Parent overrides and mutation parent hashes must match the verified parent manifest; tampered ancestor weights/manifests/link fields are rejected.
+5. `GraphArtifactStore` is integrated with training boundary persistence: when a trainer receives a store, it commits an initial version, pre-boundary trained snapshots when needed, and each growth operation version with parent/mutation hashes and boundary metrics; boundary history records artifact versions/manifest hashes. Tests verify lineage, model hashes and rollback to an earlier boundary.
+6. Manual and scheduled boundary mutations have deterministic interaction: scheduled operations at a boundary run first in configured order, then manual operations; scheduled operations execute exactly once. Manual calls at an already processed scheduled boundary apply only the manual operation and never repeat/duplicate scheduled growth.
+7. Configurable `ResourceBudget`/`ResourceMonitor` supports wall-time, disk, memory, token, parameter-token and estimated-FLOP budgets across graph training, trainer checkpoints and M4 workspace cumulative accounting. Tests cover each budget kind, deterministic memory/wall checks, disk promotion prevention, and workspace cumulative parameter-token budget exhaustion.
+
+Regression tests for these seven findings are in `tests/test_neural_graph_review_fixes.py` (7 tests).
+
+## M4 implementation summary (`eb74e8a`)
+- `seedcode/experiments/adaptive_graph/`:
+  - `protocol.py`: frozen, self-hashed `AdaptiveGraphProtocol` (`adaptive-neural-graph-m4-protocol-v1`) including seeds, architecture/growth schedule, data/suite fingerprints, pre-registered screening-gate thresholds and budgets. `create_protocol` freezes development/audit/final suite seeds before training; `load_protocol` verifies immutability.
+  - `data.py`: deterministic synthetic sequence and code corpora split before windowing, deduplicated/disjoint splits, training-only `CharTokenizer` construction, dataset/tokenizer/split fingerprints and paired deterministic batch schedules.
+  - `evaluation.py`: existing original functional exam (`make_suite`/`examine`), withheld composition (`procedural`) and depth-three (`deep_audit`) secondary suites, final untouched functional/corpus test evaluation, greedy generation with token accounting, and suite fingerprint verification.
+  - `arms.py`: all six arms A–F: A fixed small transformer; B fixed larger transformer at final grown capacity; C TinyCodeModel config layer-growth evolution using existing `inherit_weights` (fresh optimizer); D graph growth with function-preserving initialization and optimizer migration; E same graph schedule with random initialization control; F graph wrapper fixed at final capacity. Paired seeds/data order/initial weights where applicable (A/C/D/E share base initial weights; B/F share final initial weights), memory/wall/disk/compute budgets, immutable trainer checkpoints and boundary artifact persistence.
+  - `benchmark.py`: fresh workspace initialize, resumable run, resume, post-training freeze-before-audit evaluation, and report generation. Workspace contains `protocol.json`, `tokenizer.json`, per-seed/arm `result.json`/`progress.json`/checkpoints, `training_frozen.json`, `report.json`, `results.json` and workspace cumulative `budget_state.json`.
+  - Report includes per-seed metrics, learning curves, parameter growth/mutation events, GPU/process/disk memory usage, functional accuracy/retention for all suites, final untouched test metrics, matched-token and matched-compute paired baseline comparisons, aggregate statistics, pre-registered screening gate, and complete cost accounting (training, validation selection, evaluation, zero search/rejected overhead explicitly charged/recorded).
+- CLI: opt-in `graph-init`, `graph-run`, `graph-resume` and `graph-report` in `seedcode/api/cli.py`, preserving all prior default commands and behavior.
+
+## M4 evidence log
+- Date: 2026-12-30
+- Environment: Windows 10 (10.0.19045), `.venv`, Python `3.12.0`, PyTorch `2.7.1+cu118`, `safetensors 0.8.0`, CUDA available on `NVIDIA GeForce GTX 1060`.
+- Focused tests command:
+  - `.venv\Scripts\python.exe -m pytest tests/test_neural_graph.py tests/test_neural_graph_m2.py tests/test_neural_graph_m3.py tests/test_neural_graph_review_fixes.py tests/test_adaptive_graph_m4.py -q`
+  - Result: `51 passed in 34.08s`
+- Full suite command:
+  - `.venv\Scripts\python.exe -m pytest -q`
+  - Result: `226 passed in 93.35s (0:01:33)`
+- Skipped tests: none in this environment (CUDA tests executed on GTX 1060; explicit skip guards remain for CPU-only machines).
+- M3 review regression coverage: transactional multi-op failure preserving model/optimizer/growth/boundary/artifact state; dataset/tokenizer/split/batch-source checkpoint fingerprint verification; immutable checkpoint versions + atomic pointer + explicit recovery + corrupt/missing pointer recovery + interrupted write cleanup; artifact lineage parent manifest/graph/tensor/override/mutation hash verification; training boundary `GraphArtifactStore` integration with lineage/rollback; manual vs scheduled boundary ordering/once-only behavior; all six budget kinds and workspace cumulative budget enforcement.
+- M4 protocol/data coverage: frozen protocol round trip and tamper rejection; training-only tokenizer equality to tokenizer fit on train split; documented charset coverage without evaluation prompts in training; deduplicated disjoint splits; deterministic paired batch schedules; suite fingerprints; six-arm topology/initial-pairing/capacity and growth-schedule checks.
+- M4 smoke CLI (CPU, 2 paired seeds × 6 arms, `max_steps=2`, hidden 16, context 128, tiny evaluation settings):
+  - Workspace: `C:\Users\kevinx\AppData\Local\Temp\opencode\m4-final-cpu-smoke`
+  - Commands: `graph-init` with `--seeds 42 43 --max-steps 2 --interval-steps 1 --eval-every 1 --context 128 --batch-size 2 --hidden 16 --layers 1 --heads 2 --growth-blocks 1 --learning-rate 0.01 --train-doc-count 16 --validation-doc-count 6 --development-doc-count 4 --audit-doc-count 4 --final-doc-count 6 --functional-variants 1 --functional-max-tokens 4 --composition-count 4 --deep-count 4 --development-suite-seed 111 --audit-seed 222 --final-seed 333 --device cpu --max-wall-seconds 600 --max-disk-mb 512 --max-memory-mb 4096 --max-parameter-tokens 500000000 --max-estimated-flops 5000000000`, then `graph-run --workspace ... --device cpu`, then `graph-report --workspace ...`.
+  - Result: exit 0, protocol `149af81354bfbbfe...`, 12 arm results, CPU wall for init+run+report `24.73s`; workspace budget usage: `parameter_tokens=54,419,456`, `estimated_flops=1,051,382,784`, `tokens=46,340`, `peak_process_memory_mb=416.82`, `peak_disk_mb=9.68`, `wall_seconds=11.33` (trainer-monitor wall excluding process launch); screening gate `qualified=false` (smoke only).
+- M4 smoke CLI (CUDA GTX 1060, 1 seed × 6 arms, same tiny settings except `--device cuda`):
+  - Workspace: `C:\Users\kevinx\AppData\Local\Temp\opencode\m4-final-cuda-smoke`
+  - Result: exit 0, protocol `fed83aa35d5e6a4f...`, 6 arm results, CUDA wall for init+run+report `22.47s`; workspace budget usage: `parameter_tokens=27,209,728`, `estimated_flops=526,601,856`, `tokens=23,228`, `peak_device_memory_mb=18.88`, `peak_process_memory_mb=1,908.28`, `peak_disk_mb=4.85`, `wall_seconds=8.25`; screening gate `qualified=false` (smoke only). Device/CPU transfer and CUDA generation paths exercised.
+- Resumability/tamper tests: partial workspace stops after selected training arms without freezing/evaluating audit data; `graph-resume` completes remaining arms and evaluation; tampered protocol/tokenizer rejected; mid-arm checkpoint resume exercised in the test suite; all arms freeze before audit evaluation marker is validated.
+- Smoke functional accuracy was zero (expected for tiny 2-step models and 1-variant/4-token evaluation); smoke validates protocol, arms, checkpointing, budgets, costs, reports and CLI, not scientific performance. No full-scale experiment was executed.
+- M4 limitations: full-scale benchmark results, calibrated wall-time/VRAM measurements and scientific conclusions are pending; smoke uses tiny models/steps and subset seeds; arm C is a controlled TinyCodeModel layer-growth/inheritance baseline (not a full population evolution loop); growth schedules are fixed and pre-registered so autonomous-versus-random/fixed schedule search is later work; parameter-token work and FLOPs are explicitly proxies (training ~6·N·T, evaluation ~2·N·tokens) rather than measured hardware FLOPs; three seeds are exploratory and the screening gate is not statistical significance or promotion; no M5/M6 or `main` merge.
+
+## M4 full-experiment commands and estimated resources (GTX 1060 6 GB)
+No full-scale run was executed. The following pre-registered-style command is suitable after review; it uses fresh random audit/final suite seeds frozen in `protocol.json` at init (pass `--audit-seed`/`--final-seed` only to replay an existing audit protocol, never to tune). Use a fresh workspace:
+
+```powershell
+git fetch origin
+git switch research/adaptive-neural-graph
+git pull
+.venv\Scripts\python.exe -m pytest -q
+
+$ws = "outputs\m4-adaptive-graph-gpu"
+if (Test-Path $ws) { throw "Use a fresh workspace: $ws" }
+.venv\Scripts\python.exe -m seedcode.api.cli graph-init --workspace $ws --seeds 42 43 44 --max-steps 200 --interval-steps 40 --eval-every 40 --context 192 --batch-size 8 --hidden 64 --layers 2 --heads 4 --growth-blocks 2 --max-parameters 5000000 --learning-rate 0.001 --weight-decay 0.01 --dropout 0.0 --warmup-steps 10 --train-doc-count 96 --validation-doc-count 24 --development-doc-count 12 --audit-doc-count 8 --final-doc-count 24 --functional-variants 8 --functional-max-tokens 64 --composition-count 16 --deep-count 16 --device cuda --max-wall-seconds 14400 --max-disk-mb 4096 --max-memory-mb 4096 --max-parameter-tokens 1200000000000 --max-estimated-flops 7500000000000
+.venv\Scripts\python.exe -m seedcode.api.cli graph-run --workspace $ws --device cuda
+# If interrupted (Ctrl-C/power loss): rerun the frozen workspace with:
+.venv\Scripts\python.exe -m seedcode.api.cli graph-resume --workspace $ws --device cuda
+.venv\Scripts\python.exe -m seedcode.api.cli graph-report --workspace $ws
+```
+
+Estimated resources for those exact settings (calculated from model/window counts; not a measured full run):
+- Models: vocab 99; A/base 118,720 parameters (2 blocks); B/F/final 218,688 parameters (4 blocks); D/C/E grow 118,720 → 218,688 at boundaries 40 and 80.
+- Training work: 18 arm runs (3 seeds × 6 arms), 3,600 optimizer steps total; 307,200 input tokens per arm; parameter-token work per seed ≈ A 36.47B, B 67.18B, C/D/E 57.97B, F 67.18B; total ≈ 1.034×10^12 parameter-tokens; rough training FLOPs proxy (6 × parameter-tokens) ≈ 6.21×10^12 (proxy, not exact FLOPs) plus evaluation generation/corpus proxies.
+- Memory: parameters+optimizer < 10 MB; expected peak CUDA allocated ≪ 1 GB plus PyTorch CUDA context (< ~1 GB total observed on tiny smoke 18.9 MB allocated with ~1.9 GB process RSS); 4 GB workspace budget leaves headroom under 6 GB VRAM.
+- Disk: 18 arm checkpoint/artifact histories (initial + 5 evaluation snapshots + boundary snapshots) estimated roughly 0.3–0.8 GB with tiny-model scaling; 4 GB disk budget is conservative. Verify free space before running.
+- Wall time: provisional estimate roughly 10–40 minutes on the GTX 1060 depending on evaluation generation throughput; CPU fallback may take multiple hours. The 4-hour `--max-wall-seconds` budget is a safety cap; run a small pilot first if timing on the target machine is unknown. Do not claim efficiency from equal steps; use `report.json` matched-token and matched-compute comparisons and cost accounting.
+
 ## M3 evidence log
 - Date: 2026-12-30
 - Environment: Windows 10 (10.0.19045), `.venv`, Python `3.12.0`, PyTorch `2.7.1+cu118`, CUDA available on `NVIDIA GeForce GTX 1060`, `safetensors 0.8.0` (installed locally for graph feature; optional extra `graph` added to `pyproject.toml`).
@@ -90,7 +159,7 @@ Regression tests for these findings are in `tests/test_neural_graph_m3.py`.
 - Uninterrupted vs resumed training: dropout-enabled graph training with two scheduled growth boundaries; saving after one mid-interval step and resuming restores losses, LR history, data position, RNG (CPU/CUDA), optimizer state, graph hash, boundary history and final weights within tolerance (and exact final CPU RNG state).
 - CPU/CUDA transfer: artifact saved on CPU loads on CUDA with tied identity/state hash and logits/loss parity; artifact saved on CUDA loads back on CPU with exact state hash; legacy CUDA checkpoint loads on CPU.
 - Optional SQLite index: indexes versions/nodes/edges/tensor refs/mutations/active model; tensor_refs contain text hashes/shapes/dtypes only; artifact directory remains loadable after copying without the DB.
-- Known limitations: M3 adds no M4 benchmark, architecture search, removal operators, or M5/M6 evolution; trainer uses a global-step warmup/cosine schedule rather than persisting arbitrary external `torch.optim.lr_scheduler` internals; data position is resumable for sequence/callable batch sources; RNG restoration covers PyTorch CPU/CUDA RNG (the graph trainer does not use Python/numpy RNG); reset control resets optimizer state at every interval boundary including no-growth boundaries, while scheduler progress, data position and RNG are preserved for both migrate and reset controls; SQLite index is optional and not authoritative; safetensors is required for M3 artifacts only (legacy `.pt` checkpoints still load without it if PyTorch can load them).
+- Known limitations (at M3 completion): M3 added no M4 benchmark, architecture search, removal operators, or M5/M6 evolution; trainer uses a global-step warmup/cosine schedule rather than persisting arbitrary external `torch.optim.lr_scheduler` internals; data position is resumable for sequence/callable batch sources; RNG restoration covers PyTorch CPU/CUDA RNG (the graph trainer does not use Python/numpy RNG); reset control resets optimizer state at every interval boundary including no-growth boundaries, while scheduler progress, data position and RNG are preserved for both migrate and reset controls; SQLite index is optional and not authoritative; safetensors is required for M3 artifacts only (legacy `.pt` checkpoints still load without it if PyTorch can load them).
 
 ## M2 evidence log
 - Date: 2026-12-29
@@ -129,4 +198,4 @@ Regression tests for these findings are in `tests/test_neural_graph_m3.py`.
 - Known limitations (at M1 completion): M1 only; no structural growth, architecture search, optimizer migration, safetensors/manifest DB index, benchmarks, or evolution. Checkpoint format is M1 torch checkpoint; M3 persistence requirements were future work at that point (now implemented in `77f5594`). `GraphCodeModel` state-dict keys use `node_modules.block_i.*`; parent `TinyCodeModel` keys remain unchanged.
 
 ## Next action
-Stop for review before M4. M4 (matched-budget benchmark/CLI) and later milestones require review of the M3 evidence and explicit go-ahead. Do not merge `main` or start M4 automatically.
+Stop for review before M5. M5 (bounded graph evolution) and M6 require review of the M3 review-fix and M4 evidence plus explicit go-ahead; run full-scale M4 only on a fresh workspace with resources approved. Do not merge `main` or start M5 automatically.
