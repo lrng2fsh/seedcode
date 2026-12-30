@@ -34,6 +34,7 @@ class GraphCodeModel(nn.Module):
         compiled = compile_graph(graph, max_parameters=max_parameters)
         self.graph = compiled.spec
         self.spec = compiled.spec
+        self.max_parameters = max_parameters
         self.config: ModelConfig = compiled.config
         self._compiled = compiled
         self._order = compiled.order
@@ -104,6 +105,9 @@ class GraphCodeModel(nn.Module):
     @classmethod
     def load(cls, path: str | Path, device: str = "cpu") -> "GraphCodeModel":
         from seedcode.neural_graph.persistence import load_graph_model
+        if Path(path).is_dir():
+            from seedcode.neural_graph.persistence import load_model_artifact
+            return load_model_artifact(path, device=device)
         return load_graph_model(path, device=device)
 
     @classmethod

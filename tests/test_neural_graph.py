@@ -391,7 +391,7 @@ def test_review_finding_graph_execution_is_consolidated(monkeypatch):
     assert out.shape == hidden.shape
 
 
-def test_m3_stub_is_explicitly_not_implemented():
+def test_m3_optimizer_state_module_is_implemented():
     from seedcode.neural_graph import optimizer_state
-    with pytest.raises(NotImplementedError):
-        optimizer_state.migrate_optimizer_state()
+    assert callable(optimizer_state.migrate_optimizer_state)
+    assert callable(optimizer_state.rebuild_adamw_optimizer)

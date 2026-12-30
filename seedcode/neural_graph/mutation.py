@@ -10,7 +10,8 @@ from seedcode.neural_graph.model import GraphCodeModel, _copy_module
 from seedcode.neural_graph.morphism import MorphismRecord, state_dict_sha256
 from seedcode.neural_graph.schema import EdgeSpec, GraphSpec, NodeSpec
 from seedcode.neural_graph.validation import (
-    GraphValidationError, estimate_parameter_count, validate_graph_spec,
+    MAX_GRAPH_PARAMETERS, GraphValidationError, estimate_parameter_count,
+    validate_graph_spec,
 )
 
 SUPPORTED_OPERATIONS = ("insert_identity_block", "add_residual_adapter")
@@ -28,9 +29,18 @@ def _next_node_id(graph: GraphSpec, prefix: str) -> str:
     return f"{prefix}_{index}"
 
 
+def _resolve_budget(value) -> int:
+    budget = MAX_GRAPH_PARAMETERS if value is None else value
+    if isinstance(budget, bool) or not isinstance(budget, int) or budget < 1:
+        raise ValueError("max_parameters must be a positive integer")
+    return budget
+
+
 def _split_edge(graph: GraphSpec, edge_id: str, new_node: NodeSpec, operation: str,
-                *, seed: int, parent_checkpoint_sha256: str | None = None):
-    graph = validate_graph_spec(graph)
+                *, seed: int, parent_checkpoint_sha256: str | None = None,
+                max_parameters: int | None = None):
+    budget = _resolve_budget(max_parameters)
+    graph = validate_graph_spec(graph, max_parameters=budget)
     if isinstance(seed, bool) or not isinstance(seed, int):
         raise ValueError("seed must be an integer")
     matches = [edge for edge in graph.edges if edge.id == edge_id]
@@ -44,7 +54,7 @@ def _split_edge(graph: GraphSpec, edge_id: str, new_node: NodeSpec, operation: s
         graph.schema_version, graph.model_config,
         tuple(graph.nodes) + (new_node,),
         tuple(e for e in graph.edges if e.id != edge.id) + (first, second))
-    validate_graph_spec(new_graph)
+    validate_graph_spec(new_graph, max_parameters=budget)
     added_nodes = (new_id,)
     added_edges = tuple(sorted((first.id, second.id)))
     removed_edges = (edge.id,)
@@ -55,68 +65,87 @@ def _split_edge(graph: GraphSpec, edge_id: str, new_node: NodeSpec, operation: s
         operation=operation, parent_graph_sha256=graph.sha256,
         parent_checkpoint_sha256=parent_checkpoint_sha256, seed=seed,
         changed_ids=changed_ids, added_nodes=added_nodes, added_edges=added_edges,
-        removed_edges=removed_edges, parameter_delta=delta)
+        removed_edges=removed_edges, parameter_delta=delta,
+        scope="graph_only", weight_preserving_initialization=False)
     return new_graph, record
 
 
 def insert_identity_block(graph, edge_id: str, *, seed: int = 0,
-                          parent_checkpoint_sha256: str | None = None):
+                          parent_checkpoint_sha256: str | None = None,
+                          max_parameters: int | None = None):
     """Insert a zero-output-projection transformer block on edge_id.
 
-    Accepts GraphSpec (returns new GraphSpec, MorphismRecord) or GraphCodeModel
-    (returns new GraphCodeModel, MorphismRecord with unchanged tensors copied).
+    Accepts GraphSpec (returns new GraphSpec, MorphismRecord with scope
+    ``graph_only`` and no weights initialized) or GraphCodeModel (returns new
+    GraphCodeModel, MorphismRecord with scope ``model`` and unchanged tensors
+    copied by node ID).
     """
     if isinstance(graph, GraphCodeModel):
-        return apply_morphism(graph, "insert_identity_block", edge_id, seed=seed)
+        return apply_morphism(graph, "insert_identity_block", edge_id, seed=seed,
+                              max_parameters=max_parameters)
     if not isinstance(graph, GraphSpec):
         raise TypeError("graph must be GraphSpec or GraphCodeModel")
+    budget = _resolve_budget(max_parameters)
     # Use an internal temporary name for allocation; _split_edge validates the final ID.
     node_id = _next_node_id(graph, "block")
     return _split_edge(graph, edge_id, NodeSpec(node_id, "transformer_block"),
                        "insert_identity_block", seed=seed,
-                       parent_checkpoint_sha256=parent_checkpoint_sha256)
+                       parent_checkpoint_sha256=parent_checkpoint_sha256,
+                       max_parameters=budget)
 
 
 def add_residual_adapter(graph, edge_id: str, width: int, *, seed: int = 0,
-                         parent_checkpoint_sha256: str | None = None):
-    """Insert a zero-output-projection residual adapter on edge_id."""
+                         parent_checkpoint_sha256: str | None = None,
+                         max_parameters: int | None = None):
+    """Insert a zero-output-projection residual adapter on edge_id.
+
+    GraphSpec calls are topology-only (``graph_only`` scope).  GraphCodeModel
+    calls perform weight-preserving model-level initialization.
+    """
     if isinstance(graph, GraphCodeModel):
-        return apply_morphism(graph, "add_residual_adapter", edge_id, width=width, seed=seed)
+        return apply_morphism(graph, "add_residual_adapter", edge_id, width=width,
+                              seed=seed, max_parameters=max_parameters)
     if not isinstance(graph, GraphSpec):
         raise TypeError("graph must be GraphSpec or GraphCodeModel")
+    budget = _resolve_budget(max_parameters)
     if isinstance(width, bool) or not isinstance(width, int) or not 1 <= width <= 4096:
         raise GraphValidationError("Invalid residual adapter width")
     node_id = _next_node_id(graph, "adapter")
     return _split_edge(graph, edge_id, NodeSpec(node_id, "residual_adapter", {"width": width}),
                        "add_residual_adapter", seed=seed,
-                       parent_checkpoint_sha256=parent_checkpoint_sha256)
+                       parent_checkpoint_sha256=parent_checkpoint_sha256,
+                       max_parameters=budget)
 
 
 def apply_morphism(parent_model, operation: str, edge_id: str, *, width: int | None = None,
-                   seed: int = 0):
+                   seed: int = 0, max_parameters: int | None = None):
     """Grow a GraphCodeModel, copying unchanged tensors by stable node ID."""
     if not isinstance(parent_model, GraphCodeModel):
         raise TypeError("parent_model must be a GraphCodeModel")
     if operation not in SUPPORTED_OPERATIONS:
         raise GrowthNotImplementedError(f"Unsupported growth operation: {operation}")
+    budget = (parent_model.max_parameters if max_parameters is None
+              else _resolve_budget(max_parameters))
     parent_checkpoint_hash = state_dict_sha256(parent_model)
     if operation == "insert_identity_block":
         new_graph, record = insert_identity_block(
             parent_model.graph, edge_id, seed=seed,
-            parent_checkpoint_sha256=parent_checkpoint_hash)
+            parent_checkpoint_sha256=parent_checkpoint_hash,
+            max_parameters=budget)
     else:
         if width is None:
             raise GraphValidationError("add_residual_adapter requires width")
         new_graph, record = add_residual_adapter(
             parent_model.graph, edge_id, width, seed=seed,
-            parent_checkpoint_sha256=parent_checkpoint_hash)
+            parent_checkpoint_sha256=parent_checkpoint_hash,
+            max_parameters=budget)
     cpu_rng = torch.get_rng_state()
     cuda_rng = torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None
     try:
         torch.manual_seed(seed)
         if torch.cuda.is_available():
             torch.cuda.manual_seed_all(seed)
-        child = GraphCodeModel(new_graph)
+        child = GraphCodeModel(new_graph, max_parameters=budget)
     finally:
         torch.set_rng_state(cpu_rng)
         if cuda_rng is not None:
@@ -146,14 +175,16 @@ def apply_morphism(parent_model, operation: str, edge_id: str, *, width: int | N
     child_keys = set(child.state_dict())
     mapping = tuple(sorted((key, key if key in parent_keys else None) for key in child_keys))
     record = replace(record, tensor_mapping=mapping,
-                     parameter_delta=child.param_count() - parent_model.param_count())
+                     parameter_delta=child.param_count() - parent_model.param_count(),
+                     scope="model", weight_preserving_initialization=True)
     return child, record
 
 
 def mutate_graph(graph, operation: str, edge_id: str, *, width: int | None = None,
-                 seed: int = 0):
+                 seed: int = 0, max_parameters: int | None = None):
     if operation == "insert_identity_block":
-        return insert_identity_block(graph, edge_id, seed=seed)
+        return insert_identity_block(graph, edge_id, seed=seed, max_parameters=max_parameters)
     if operation == "add_residual_adapter":
-        return add_residual_adapter(graph, edge_id, width, seed=seed)
+        return add_residual_adapter(graph, edge_id, width, seed=seed,
+                                    max_parameters=max_parameters)
     raise GrowthNotImplementedError(f"Unsupported growth operation: {operation}")
