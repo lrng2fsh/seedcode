@@ -1,0 +1,52 @@
+{
+  "schema_version": "nature-controls-protocol-v1",
+  "frozen_before_run": true,
+  "seeds": [
+    52,
+    53,
+    54
+  ],
+  "tasks": {
+    "task_a_pattern_seed": 9701,
+    "task_a_dev_seed": 9702,
+    "task_b_sequence_seed": 9711,
+    "task_b_dev_seed": 9712,
+    "counts": {
+      "pattern_train": 40,
+      "pattern_dev": 16,
+      "sequence_train": 60,
+      "sequence_dev": 12
+    }
+  },
+  "training": {
+    "phase_a_updates": 400,
+    "phase_b_updates": 400,
+    "batch_size": 8,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "context_length": 192,
+    "replay_fraction_a": 0.25,
+    "uncertainty_candidate_multiplier": 2,
+    "ewc_lambda": 5.0,
+    "freeze_prefixes": [
+      "tok_emb",
+      "blocks.0"
+    ]
+  },
+  "arms": [
+    "baseline",
+    "replay_consolidation",
+    "uncertainty_gated",
+    "ewc_homeostasis",
+    "selective_freeze"
+  ],
+  "success_criteria": {
+    "matched_total_updates_required": true,
+    "retention_gain_absolute_min": 0.1,
+    "acquisition_loss_absolute_max": 0.05,
+    "primary_retention_metric": "task_a_training_exact_accuracy_after_phase_b",
+    "secondary_retention_metric": "task_a_development_exact_accuracy_after_phase_b",
+    "acquisition_metric": "task_b_development_exact_accuracy_after_phase_b"
+  },
+  "stop_rule": "Run all predeclared seeds/arms; stop mechanism if it fails retention or acquisition threshold."
+}
