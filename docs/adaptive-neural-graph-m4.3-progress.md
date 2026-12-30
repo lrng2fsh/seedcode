@@ -1,6 +1,6 @@
 # Adaptive neural graph — M4.3 progress and handoff
 
-Status: M4.3 diagnostic benchmark implemented, development pilots executed, and fresh confirmation protocol frozen but **not executed**. Historical M4.1/M4.2 evidence and negative results are preserved. No graph growth, U1–U4, M5, or `main` merge work was added.
+Status: M4.3 diagnostic benchmark implemented, development pilots executed, fresh frozen confirmation protocol executed without tuning, and shortcut/template limitations reviewed. Historical M4.1/M4.2 evidence and negative results are preserved. No graph growth, U1–U4, M5, or `main` merge work was added.
 
 Read [M4.3 specification](adaptive-neural-graph-m4.3-spec.md) and compact evidence in [docs/evidence/adaptive-neural-graph-m4.3/](evidence/adaptive-neural-graph-m4.3/findings.md).
 
@@ -24,7 +24,8 @@ Read [M4.3 specification](adaptive-neural-graph-m4.3-spec.md) and compact eviden
 - [x] **Matched-ish compute budget:** all views trained with the same shared binding cap of 350B parameter tokens (908–972 steps on the ~117K fixed architecture); exact cost fields recorded.
 - [x] **Development-only selection:** selected pattern `pattern_direct` and sequence `C_v3_structured_actions` using development accuracy only.
 - [x] **Fresh confirmation protocol frozen before evaluation:** `confirmation_protocol.json`, manifest SHA256 `7fa2592833bea4537ec77b79d2c34ecbca729cdcfa3d34b12fa1dfd5270ae97e`, seeds train/development/audit/final `20290401/20290402/20290403/20290404`.
-- [ ] **Full confirmation experiment:** intentionally not executed; awaiting independent review.
+- [x] **Independent confirmation executed without tuning:** pattern direct `0.75` audit/final (regimes: partial/offset/adversarial `1.0`, unseen symbols `0.0`); C V3 structured actions `0.60` audit/final (interpolation/unseen operands/unseen steps `1.0`, extrapolation/quadratic `0.0`). Neural-only and tool-assisted matched.
+- [x] **Shortcut review:** C has one unique linear action target in training and a constant-template baseline alone matches its `0.60` accuracy; it reflects template emission + deterministic slot execution, not independent neural answer generation. Pattern has varied targets (majority baseline `0.1797`) but fails unseen symbols.
 
 ## Development pilot summary
 
@@ -44,9 +45,9 @@ Cost ranges: view wall `11.8–16.4 s`, parameter tokens `350.08B–350.29B`, pe
 ## Interpretation and limitations
 
 - The pattern shortcut weakness is addressed: first-character and last-value copying score zero, majority and nearest-neighbor are far below the learned pattern view, and adversarial cases fail copying by construction. However, unseen-symbol pattern generalization remained zero.
-- Structured action/plan representations (C/D) demonstrate better rule transfer on unseen operand magnitudes and step sizes than direct/neural-reasoning/numeric views, but all views failed length extrapolation and unseen quadratic composition. Neural-only equals tool-assisted in this pilot, so executor logic did not rescue partial plans.
+- Structured action/plan representations (C/D) demonstrated rule transfer on unseen operand magnitudes and step sizes, but the shortcut review shows C's linear training target is a single positional template; a constant-template baseline alone matches its `0.60` development/confirmation accuracy. This is template emission plus deterministic slot execution, not independent neural answer generation. All views failed length extrapolation and unseen quadratic composition.
 - Numeric representation ablations did not show an advantage for digit or place-value renderings in this small pilot.
-- Pilots are single-seed, synthetic, and small; they are not confirmation evidence. The frozen confirmation protocol has not been run.
+- The frozen confirmation protocol was executed single-seed without tuning: pattern `0.75` and C actions `0.60` on audit and final. These remain limited by the single-seed protocol, the structured-action template shortcut, unseen-symbol failure (`0.0`), extrapolation/quadratic failure (`0.0`), and small synthetic task families.
 
 ## M4.1 arithmetic-defect implications
 
@@ -54,4 +55,4 @@ The M4.1 arithmetic generator defect was discovered during M4.2 solver verificat
 
 ## Next action
 
-Review the M4.3 benchmark, pilot results, and frozen confirmation protocol. Do not run confirmation audit/final evaluation, tune on confirmation data, start graph growth/M5/U1–U4, or merge `main` without approval.
+M4.3 is complete including independent confirmation and shortcut review. Continue with the separately approved teacher-guided learning pivot (T0/T1) and stop for independent review; do not start graph growth/M5/U1–U4 or merge `main` without approval.

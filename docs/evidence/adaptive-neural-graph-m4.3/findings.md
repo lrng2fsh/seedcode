@@ -48,12 +48,15 @@ All sequence views used the same ~117K fixed TinyCodeModel family (117,312–125
 - Every view used the binding shared parameter-token cap: `350.08B–350.29B` parameter tokens. Total view wall time was `11.8–16.4 s`, peak CUDA memory `81.3–83.4 MB`, process memory about `1,910 MB`.
 - Exact tokens, attention-aware FLOP proxy, wall time and memory are retained in each pilot JSON.
 
-## Frozen confirmation protocol
+## Frozen confirmation protocol and executed result
 
 - Protocol file: `confirmation_protocol.json`, manifest SHA256 `7fa2592833bea4537ec77b79d2c34ecbca729cdcfa3d34b12fa1dfd5270ae97e`.
 - Development-selected configuration: pattern `pattern_direct`; sequence `C_v3_structured_actions`; fixed 117K, 1,000-step cap, shared 350B parameter-token cap, seed 52.
-- Fresh confirmation split seeds: train `20290401`, development `20290402`, audit `20290403`, final `20290404`; all `832` confirmation tasks were solver-verified during protocol construction (solver check passed).
-- No confirmation training or audit/final evaluation has been run. Freeze occurred before evaluation and must be reviewed before execution.
+- Fresh confirmation split seeds: train `20290401`, development `20290402`, audit `20290403`, final `20290404`; all `832` confirmation tasks were solver-verified during protocol construction and execution.
+- The frozen protocol was executed without tuning: pattern direct scored `0.75` development, `0.75` audit, `0.75` final; C V3 structured actions scored `0.60` development, `0.60` audit, `0.60` final. Pattern regimes were partial `1.0`, variable offset `1.0`, adversarial `1.0`, unseen symbol `0.0`; sequence regimes were interpolation `1.0`, unseen operands `1.0`, unseen step sizes `1.0`, extrapolation `0.0`, unseen quadratic composition `0.0` on audit and final.
+- Neural-only exact and tool-assisted accuracy were identical (`0.75` and `0.60`); deterministic execution did not recover any partial structured prediction.
+- **Shortcut review:** C's linear action target is a trivial positional template. Across the 24 confirmation training sequences there was exactly one unique training target (`@add;@n4;@sub;@n4;@n3;`), and a majority-target template baseline alone scores `0.60` on development, matching the model's full confirmation accuracy. The model learned to emit a constant slot-referencing plan, not independent neural answer generation. The pattern direct targets have 6 unique values out of 64 training examples and a majority-template baseline of `0.1797`; the pattern result is therefore not explained by a constant answer template, although unseen-symbol generalization remains zero.
+- Confirmation evidence is in `confirmation_result.json`; source confirmation run workspace is `outputs/m4.3-confirmation` (checkpoints not committed).
 
 ## M4.1 arithmetic-defect implication
 
