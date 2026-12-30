@@ -47,9 +47,18 @@ Read [specification](teacher-guided-learning-spec.md) and [architecture](teacher
   - transfer regimes unseen symbols, unseen operands, unseen step sizes, extrapolation and quadratic rule composition all `0.0`.
 - Evidence: `docs/evidence/teacher-guided-learning-t2.0/` (`pilot_evidence.json`, `independent_eval.json`, `independent_eval_protocol.json`, `findings.md`). Checkpoints remain local/uncommitted.
 
+## T2.1 abstraction/prerequisite pilot (completed 2026-12-30)
+
+- Additional integrity hardening: exact/normalized prompt overlap auditing and cross-split filtering; fresh diagnostics exclude submitted training prompts; evaluator isolation via stdin-only protocol and multi-checkpoint retention deltas; teacher wall cost recorded.
+- Preserved T2.0 workspace as source; T2.1 copy branched all five strategies from identical checkpoint `v000001` and gave each a matched 1,000 updates.
+- Development results: fixed control `0.0849`, direct `0.1887`, contrastive `0.2264`, symbol substitution `0.3396`, progressive/interleaved `0.2736`; training memorization `0.91–1.00`; no mastery.
+- Fresh disjoint `m–r` symbol transfer was `0.000` for every branch, showing the apparent `g–l` symbol gain was training-alphabet overlap rather than transfer. All branches retained.
+- Frozen confirmation protocol (`v000001` baseline vs selected `v000015`) is **not executed** pending independent review.
+- Evidence: `docs/evidence/teacher-guided-learning-t2.1/`.
+
 ## Verification evidence
 
-- Focused tests: `tests/test_teacher_student.py` (`11 passed`) covering initialization, capabilities, disabled graph, solver-verified lessons, separated mastery evidence, fresh diagnostics/evaluation exclusion, checkpoint tamper/lineage checks, locking and transactional staging, projected/cumulative budgets, teacher budget non-reset, gradient inspection, optimizer/RNG persistence, branching/restoring and separate-process evaluator smoke.
+- Focused tests: `tests/test_teacher_student.py` (`13 passed`) covering initialization, capabilities, disabled graph, solver-verified lessons, separated mastery evidence, fresh diagnostics/evaluation exclusion, checkpoint tamper/lineage checks, locking and transactional staging, projected/cumulative budgets, teacher budget non-reset, gradient inspection, optimizer/RNG persistence, branching/restoring and separate-process evaluator smoke.
 - GTX 1060 CUDA smoke (workspace `outputs/t1-teacher-smoke`, compact report `docs/evidence/teacher-guided-learning-t1-smoke.json`):
   - initialized `117,952`-parameter fixed student on CUDA;
   - submitted/verified 3 lessons; inspected gradients (`total_grad_norm 9.52`, no missing grads);
@@ -57,7 +66,7 @@ Read [specification](teacher-guided-learning-spec.md) and [architecture](teacher
   - evaluated lessons (`0.333`) and development (`0.014`), diagnosed failures;
   - created branch `smoke_branch`, restored `main` head, saved checkpoint, recorded hypothesis;
   - workspace artifacts include model/optimizer/RNG/lineage files and history.
-- Full regression suite: `258 passed in 114.79s`.
+- Full regression suite: `260 passed in 125.16s`.
 
 ## Limitations / review notes
 

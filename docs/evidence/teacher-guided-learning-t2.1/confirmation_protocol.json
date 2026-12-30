@@ -1,0 +1,43 @@
+{
+  "baseline_checkpoint": "v000001",
+  "checkpoints": [
+    "v000001",
+    "v000015"
+  ],
+  "final_checkpoint": "v000015",
+  "frozen_before_confirmation_evaluation": true,
+  "schema_version": "teacher-guided-t2.1-confirmation-protocol-v1",
+  "seeds": {
+    "audit": 8303,
+    "development": 8302,
+    "final": 8304,
+    "train": 8301
+  },
+  "selected_checkpoint": "v000015",
+  "selected_strategy_from_development": "symbol_substitution",
+  "status": "frozen_not_executed",
+  "suites": {
+    "audit_generalization": {
+      "arithmetic_count_per_difficulty": 8,
+      "arithmetic_seed": 8402,
+      "counts": {
+        "pattern": 16,
+        "sequence": 12
+      },
+      "rule_composition_count_per_difficulty": 4,
+      "rule_composition_seed": 8403,
+      "seed": 8401
+    },
+    "final_retention": {
+      "arithmetic_count_per_difficulty": 5,
+      "arithmetic_seed": 8412,
+      "counts": {
+        "pattern": 12,
+        "sequence": 8
+      },
+      "rule_composition_count_per_difficulty": 3,
+      "rule_composition_seed": 8413,
+      "seed": 8411
+    }
+  }
+}

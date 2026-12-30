@@ -98,34 +98,89 @@ def evaluate_suite(student: PersistentStudent, tasks: list[M43Task]) -> dict[str
     }
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--workspace", required=True)
-    parser.add_argument("--protocol", required=True)
-    parser.add_argument("--output", required=True)
-    parser.add_argument("--device", default="cpu")
-    args = parser.parse_args(argv)
-    protocol = json.loads(Path(args.protocol).read_text(encoding="utf-8"))
-    student = PersistentStudent(args.workspace, device=args.device)
-    status = student.status()
-    evaluated_version = status["head"]
-    evaluated_branch = status["active_branch"]
-    lineage = student.verify_checkpoint(evaluated_version)
-    results = {
-        "schema_version": "teacher-guided-independent-evaluation-v1",
-        "protocol_sha256": hashlib.sha256(
-            Path(args.protocol).read_bytes()).hexdigest(),
-        "workspace": str(Path(args.workspace).resolve()),
-        "evaluated_checkpoint": evaluated_version,
-        "evaluated_branch": evaluated_branch,
-        "checkpoint_manifest_sha256": lineage["manifest_sha256"],
-        "tokenizer_sha256": status["tokenizer_sha256"],
-        "suites": {},
-    }
+def _evaluate_version(student: PersistentStudent, version_id: str,
+                      protocol: dict[str, Any]) -> dict[str, Any]:
+    student._verify_checkpoint(version_id)
+    student._load_checkpoint(version_id)
+    suites = {}
     for suite in protocol["suites"]:
         tasks = build_eval_suite(protocol, suite)
-        results["suites"][suite] = evaluate_suite(student, tasks)
-    _atomic_write_json(args.output, results)
+        suites[suite] = evaluate_suite(student, tasks)
+    return {"suites": suites}
+
+
+def main(argv=None):
+    import sys
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--workspace", required=True)
+    parser.add_argument("--protocol", default=None)
+    parser.add_argument("--protocol-stdin", action="store_true")
+    parser.add_argument("--output", default=None)
+    parser.add_argument("--device", default="cpu")
+    args = parser.parse_args(argv)
+    if args.protocol_stdin:
+        raw = sys.stdin.read()
+        protocol = json.loads(raw)
+        protocol_bytes = raw.encode("utf-8")
+    elif args.protocol:
+        raw_bytes = Path(args.protocol).read_bytes()
+        protocol = json.loads(raw_bytes.decode("utf-8"))
+        protocol_bytes = raw_bytes
+    else:
+        raise SystemExit("Provide --protocol or --protocol-stdin")
+    student = PersistentStudent(args.workspace, device=args.device)
+    status = student.status()
+    active_head = status["head"]
+    active_branch = status["active_branch"]
+    checkpoints = protocol.get("checkpoints") or [active_head]
+    evaluated = {}
+    for version in checkpoints:
+        lineage = student._verify_checkpoint(version)
+        evaluation = _evaluate_version(student, version, protocol)
+        evaluation["lineage_branch"] = lineage.get("branch")
+        evaluation["checkpoint_manifest_sha256"] = lineage["manifest_sha256"]
+        evaluated[version] = evaluation
+    final_version = protocol.get("final_checkpoint") or active_head
+    if final_version not in evaluated:
+        final_version = checkpoints[-1]
+    results = {
+        "schema_version": "teacher-guided-independent-evaluation-v2",
+        "protocol_sha256": hashlib.sha256(protocol_bytes).hexdigest(),
+        "workspace": str(Path(args.workspace).resolve()),
+        "evaluated_checkpoint": final_version,
+        "evaluated_branch": active_branch,
+        "tokenizer_sha256": status["tokenizer_sha256"],
+        "evaluations": evaluated,
+        "suites": evaluated[final_version]["suites"],
+    }
+    baseline_version = protocol.get("baseline_checkpoint")
+    if baseline_version and baseline_version in evaluated:
+        retention = {}
+        baseline_suites = evaluated[baseline_version]["suites"]
+        final_suites = evaluated[final_version]["suites"]
+        for suite in protocol["suites"]:
+            base = baseline_suites[suite]
+            final = final_suites[suite]
+            by_family = {}
+            for family, final_vals in final["by_family"].items():
+                base_acc = base["by_family"].get(family, {}).get("accuracy", 0.0)
+                by_family[family] = {
+                    "baseline_accuracy": base_acc,
+                    "final_accuracy": final_vals["accuracy"],
+                    "retention_delta": final_vals["accuracy"] - base_acc,
+                }
+            retention[suite] = {
+                "baseline_checkpoint": baseline_version,
+                "final_checkpoint": final_version,
+                "baseline_accuracy": base["accuracy"],
+                "final_accuracy": final["accuracy"],
+                "retention_delta": final["accuracy"] - base["accuracy"],
+                "by_family": by_family,
+            }
+        results["retention_vs_baseline"] = retention
+    if args.output:
+        _atomic_write_json(args.output, results)
+    print(json.dumps(results, sort_keys=True))
 
 
 if __name__ == "__main__":

@@ -43,6 +43,7 @@ from seedcode.neural_graph.optimizer_state import create_adamw_optimizer
 from seedcode.neural_graph.persistence import (
     _atomic_write, _atomic_write_json, compute_manifest_sha256,
 )
+from seedcode.teaching.integrity import normalize_prompt, prompt_digest
 from seedcode.training.trainer import set_seed
 
 TEACHER_SCHEMA_VERSION = "teacher-guided-student-v1.1"
@@ -561,7 +562,13 @@ class PersistentStudent:
                 for p in sorted(folder.glob("*.json"))]
 
     def _prompt_hash(self, prompt: str) -> str:
-        return hashlib.sha256(prompt.encode()).hexdigest()
+        return prompt_digest(prompt, normalized=False)
+
+    def _normalized_prompt_hash(self, prompt: str) -> str:
+        return prompt_digest(prompt, normalized=True)
+
+    def _reserved_prompt_digests(self) -> set[str]:
+        return set(self.state.get("reserved_evaluation_prompts", []))
 
     def submit_lesson(self, *, family: str, prompt: str, answer: str,
                       teacher_note: str = "",
@@ -573,7 +580,9 @@ class PersistentStudent:
                 raise StudentError("Lesson family, prompt and answer are required")
             if self.tokenizer.unk_id in self.tokenizer.encode(prompt + str(answer)):
                 raise StudentError("Lesson contains characters outside tokenizer identity")
-            if self._prompt_hash(prompt) in set(self.state.get("reserved_evaluation_prompts", [])):
+            reserved = self._reserved_prompt_digests()
+            if (self._prompt_hash(prompt) in reserved
+                    or self._normalized_prompt_hash(prompt) in reserved):
                 raise StudentError("Evaluation prompts cannot be submitted as training lessons")
             verification = verify_lesson(canonical, prompt, str(answer))
             lesson_id = lesson_id or hashlib.sha256(
@@ -693,9 +702,22 @@ class PersistentStudent:
                         id=f"development-rule_composition-d{difficulty}-{index}",
                         family="rule_composition", regime=f"difficulty_{difficulty}",
                         prompt=prompt, answer=answer))
+            submitted_hashes = set()
+            for lesson in self._lessons():
+                submitted_hashes.add(self._prompt_hash(lesson["prompt"]))
+                submitted_hashes.add(self._normalized_prompt_hash(lesson["prompt"]))
             reserved = set(self.state.setdefault("reserved_evaluation_prompts", []))
+            fresh, skipped = [], 0
             for task in flat:
-                reserved.add(self._prompt_hash(task.prompt))
+                exact_hash = self._prompt_hash(task.prompt)
+                norm_hash = self._normalized_prompt_hash(task.prompt)
+                if exact_hash in submitted_hashes or norm_hash in submitted_hashes:
+                    skipped += 1
+                    continue
+                fresh.append(task)
+                reserved.add(exact_hash)
+                reserved.add(norm_hash)
+            flat = fresh
             self.state["reserved_evaluation_prompts"] = sorted(reserved)
             self.state["development_diagnostic_counter"] = counter + 1
             _atomic_write_json(self.state_path, self.state)
@@ -703,6 +725,7 @@ class PersistentStudent:
                                      task.answer, CONTEXT_LENGTH) for task in flat]
         result = self._evaluate_examples(examples, "development")
         result["diagnostic_seed"] = seed
+        result["excluded_training_overlap"] = skipped
         return result
 
     def diagnose_failures(self, limit: int = 8) -> list[dict[str, Any]]:

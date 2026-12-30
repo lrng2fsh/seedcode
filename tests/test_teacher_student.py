@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -251,3 +253,50 @@ def test_separate_evaluator_process_smoke(tmp_path):
     assert result["evaluated_branch"] == "main"
     assert result["suites"]["audit_probe"]["total"] > 0
     assert result["tokenizer_sha256"] == student.status()["tokenizer_sha256"]
+
+
+def test_normalized_prompt_overlap_is_rejected(tmp_path):
+    from seedcode.teaching.integrity import audit_prompt_overlap, prompt_digest
+    student = _student(tmp_path / "student")
+    student.state["reserved_evaluation_prompts"].append(
+        prompt_digest("SEQ: 1 2 3 -> NEXT: ", normalized=True))
+    with pytest.raises(StudentError):
+        student.submit_lesson(family="sequence_prediction",
+                              prompt="  seq:   1 2 3 -> next:  ",
+                              answer="4", teacher_note="normalized overlap")
+    audit = audit_prompt_overlap({
+        "train": ["SEQ: 1 2 3 -> NEXT: "],
+        "development": ["  seq:   1 2 3 -> next:  "],
+    })
+    assert audit["passed"] is False
+    assert audit["pairs"][0]["normalized_overlap_count"] == 1
+
+
+def test_evaluator_stdin_isolation_and_retention_comparison(tmp_path):
+    workspace = tmp_path / "student"
+    student = _student(workspace)
+    protocol = {
+        "schema_version": "teacher-guided-eval-protocol-v1",
+        "checkpoints": [student.status()["head"]],
+        "baseline_checkpoint": student.status()["head"],
+        "final_checkpoint": student.status()["head"],
+        "suites": {
+            "retention_probe": {
+                "seed": 9191,
+                "counts": {"pattern": 1, "sequence": 1},
+                "arithmetic_seed": 9192,
+                "arithmetic_count_per_difficulty": 1,
+                "rule_composition_seed": 9193,
+                "rule_composition_count_per_difficulty": 1,
+            }
+        },
+    }
+    completed = subprocess.run(
+        [sys.executable, "-m", "seedcode.teaching.evaluator",
+         "--workspace", str(workspace), "--protocol-stdin", "--device", "cpu"],
+        input=json.dumps(protocol), text=True, capture_output=True, check=True)
+    result = json.loads(completed.stdout)
+    assert result["protocol_sha256"]
+    assert "retention_vs_baseline" in result
+    assert result["retention_vs_baseline"]["retention_probe"]["retention_delta"] == 0.0
+    assert not (workspace / "eval_protocol.json").exists()
