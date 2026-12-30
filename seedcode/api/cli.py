@@ -153,6 +153,69 @@ def cmd_compose(args):
         raise SystemExit(2)
 
 
+def _graph_init_settings(args):
+    """Collect explicitly provided protocol settings from argparse namespace."""
+    from seedcode.neural_graph.budgets import ResourceBudget
+    fields = (
+        "seeds", "max_steps", "interval_steps", "eval_every", "context_length",
+        "batch_size", "hidden_size", "num_layers", "num_heads", "growth_blocks",
+        "max_parameters", "learning_rate", "weight_decay", "dropout", "warmup_steps",
+        "min_lr", "tokenizer_type", "data_seed", "train_doc_count",
+        "validation_doc_count", "development_doc_count", "audit_doc_count",
+        "final_doc_count", "functional_variants", "functional_max_tokens",
+        "composition_count", "deep_count", "development_suite_seed",
+        "audit_suite_seed", "final_suite_seed", "device", "gate_min_relative_improvement",
+        "gate_min_paired_seed_fraction", "gate_max_retention_regression",
+        "gate_zero_baseline_absolute_loss_reduction", "gate_compute_cap_reference_arm",
+        "gate_compute_cap_multiplier",
+    )
+    settings = {}
+    for name in fields:
+        value = getattr(args, name, None)
+        if value is not None:
+            settings[name] = value
+    budget_fields = (
+        "max_wall_seconds", "max_disk_mb", "max_memory_mb", "max_tokens",
+        "max_parameter_tokens", "max_estimated_flops",
+    )
+    budget = {name: getattr(args, name, None) for name in budget_fields}
+    if any(value is not None for value in budget.values()):
+        settings["budget"] = ResourceBudget(**budget)
+    return settings
+
+
+def cmd_graph_init(args):
+    from seedcode.experiments.adaptive_graph import initialize_experiment
+    settings = _graph_init_settings(args)
+    result = initialize_experiment(args.workspace, **settings)
+    print(json.dumps(result, indent=2))
+
+
+def cmd_graph_run(args):
+    from seedcode.experiments.adaptive_graph import run_experiment
+    result = run_experiment(args.workspace, device=args.device)
+    print(json.dumps(result, indent=2))
+
+
+def cmd_graph_resume(args):
+    from seedcode.experiments.adaptive_graph import resume_experiment
+    result = resume_experiment(args.workspace, device=args.device)
+    print(json.dumps(result, indent=2))
+
+
+def cmd_graph_report(args):
+    from seedcode.experiments.adaptive_graph import build_report
+    report = build_report(args.workspace, output_path=args.output)
+    path = Path(args.output) if args.output else Path(args.workspace) / "report.json"
+    print(json.dumps({
+        "report": str(path),
+        "protocol_sha256": report["protocol_sha256"],
+        "strongest_matched_baseline_arm":
+            report["screening_gate"]["strongest_matched_baseline_arm"],
+        "screening_gate_qualified": report["screening_gate"]["qualified"],
+    }, indent=2))
+
+
 def cmd_structure(args):
     from seedcode.training.structured import run_structured
     report = run_structured(args.output, steps=args.steps, seeds=args.seeds,
@@ -457,6 +520,61 @@ def main() -> None:
     p_compose.add_argument("--require-qualified", action="store_true")
     p_compose.add_argument("--procedural-count", type=int, default=1200)
 
+    # M4 adaptive neural graph matched-budget benchmark (opt-in)
+    p_gi = sub.add_parser("graph-init", help="Initialize a fresh frozen M4 benchmark workspace")
+    p_gi.add_argument("--workspace", required=True)
+    p_gi.add_argument("--seeds", type=int, nargs="+", default=None)
+    p_gi.add_argument("--max-steps", type=int, default=None)
+    p_gi.add_argument("--interval-steps", type=int, default=None)
+    p_gi.add_argument("--eval-every", type=int, default=None)
+    p_gi.add_argument("--context", dest="context_length", type=int, default=None)
+    p_gi.add_argument("--batch-size", type=int, default=None)
+    p_gi.add_argument("--hidden", dest="hidden_size", type=int, default=None)
+    p_gi.add_argument("--layers", dest="num_layers", type=int, default=None)
+    p_gi.add_argument("--heads", dest="num_heads", type=int, default=None)
+    p_gi.add_argument("--growth-blocks", type=int, default=None)
+    p_gi.add_argument("--max-parameters", type=int, default=None)
+    p_gi.add_argument("--learning-rate", type=float, default=None)
+    p_gi.add_argument("--weight-decay", type=float, default=None)
+    p_gi.add_argument("--dropout", type=float, default=None)
+    p_gi.add_argument("--warmup-steps", type=int, default=None)
+    p_gi.add_argument("--min-lr", type=float, default=None)
+    p_gi.add_argument("--data-seed", type=int, default=None)
+    p_gi.add_argument("--train-doc-count", type=int, default=None)
+    p_gi.add_argument("--validation-doc-count", type=int, default=None)
+    p_gi.add_argument("--development-doc-count", type=int, default=None)
+    p_gi.add_argument("--audit-doc-count", type=int, default=None)
+    p_gi.add_argument("--final-doc-count", type=int, default=None)
+    p_gi.add_argument("--functional-variants", type=int, default=None)
+    p_gi.add_argument("--functional-max-tokens", type=int, default=None)
+    p_gi.add_argument("--composition-count", type=int, default=None)
+    p_gi.add_argument("--deep-count", type=int, default=None)
+    p_gi.add_argument("--development-suite-seed", type=int, default=None)
+    p_gi.add_argument("--audit-seed", dest="audit_suite_seed", type=int, default=None)
+    p_gi.add_argument("--final-seed", dest="final_suite_seed", type=int, default=None)
+    p_gi.add_argument("--device", choices=["auto", "cpu", "cuda"], default=None)
+    p_gi.add_argument("--max-wall-seconds", type=float, default=None)
+    p_gi.add_argument("--max-disk-mb", type=float, default=None)
+    p_gi.add_argument("--max-memory-mb", type=float, default=None)
+    p_gi.add_argument("--max-tokens", type=int, default=None)
+    p_gi.add_argument("--max-parameter-tokens", type=float, default=None)
+    p_gi.add_argument("--max-estimated-flops", type=float, default=None)
+    p_gi.add_argument("--gate-min-relative-improvement", type=float, default=None)
+    p_gi.add_argument("--gate-min-paired-seed-fraction", type=float, default=None)
+    p_gi.add_argument("--gate-max-retention-regression", type=float, default=None)
+    p_gi.add_argument("--gate-zero-baseline-absolute-loss-reduction", type=float, default=None)
+    p_gi.add_argument("--gate-compute-cap-reference-arm", choices=list("ABCEF"), default=None)
+    p_gi.add_argument("--gate-compute-cap-multiplier", type=float, default=None)
+    p_gr = sub.add_parser("graph-run", help="Run/train/evaluate the frozen M4 benchmark")
+    p_gr.add_argument("--workspace", required=True)
+    p_gr.add_argument("--device", choices=["auto", "cpu", "cuda"], default=None)
+    p_gres = sub.add_parser("graph-resume", help="Resume an incomplete M4 benchmark workspace")
+    p_gres.add_argument("--workspace", required=True)
+    p_gres.add_argument("--device", choices=["auto", "cpu", "cuda"], default=None)
+    p_grep = sub.add_parser("graph-report", help="Build machine-readable M4 benchmark report")
+    p_grep.add_argument("--workspace", required=True)
+    p_grep.add_argument("--output", default=None)
+
     p_structure = sub.add_parser("structure", help="V2.5 matched neural-symbolic experiment")
     p_structure.add_argument("--output", required=True)
     p_structure.add_argument("--steps", type=int, default=300)
@@ -593,6 +711,10 @@ def main() -> None:
         "train": cmd_train,
         "calibrate": cmd_calibrate,
         "recover": cmd_recover,
+        "graph-init": cmd_graph_init,
+        "graph-run": cmd_graph_run,
+        "graph-resume": cmd_graph_resume,
+        "graph-report": cmd_graph_report,
         "structure": cmd_structure,
         "compose": cmd_compose,
         "hierarchy": cmd_hierarchy,

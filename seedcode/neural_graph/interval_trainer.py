@@ -1,36 +1,65 @@
-"""Fixed-topology training intervals for adaptive graph models (M3).
+"""Fixed-topology training intervals for adaptive graph models (M3 + review fixes).
 
 Topology is fixed inside an interval.  At interval boundaries the optimizer is
-rebuilt: AdamW moments and step are migrated only for unchanged stable
-parameter IDs with matching shape/dtype, while new parameters start with fresh
-state.  ``reset_optimizer_on_growth`` selects the explicit reset matched-control
-mode.  Scheduler global progress, data position and RNG state are never reset
-at boundaries (the same rule applies to migrate and reset controls).
+rebuilt transactionally: AdamW moments and step are migrated only for unchanged
+stable parameter IDs with matching shape/dtype, while new parameters start with
+fresh state.  If any operation in a multi-operation boundary fails, the model,
+optimizer, growth records, boundary state and optional GraphArtifactStore active
+pointer are preserved.
+
+Scheduled boundary mutations and manual boundary mutations have deterministic
+order: all scheduled operations at a boundary run first (in configured order),
+then any manual operation in the same transaction; scheduled operations run
+exactly once.  Trainer checkpoints use immutable version directories plus an
+atomic active pointer, with explicit recovery and dataset/tokenizer/split/batch
+source fingerprint verification.
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import math
 import os
+import re
 import shutil
 import tempfile
-import uuid
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable, Mapping, Sequence
 
 import torch
 
-from seedcode.neural_graph.morphism import MorphismRecord, state_dict_sha256
-from seedcode.neural_graph.mutation import SUPPORTED_OPERATIONS, apply_morphism
+from seedcode.neural_graph.budgets import (
+    BudgetExceededError, ResourceBudget, ResourceMonitor,
+)
+from seedcode.neural_graph.morphism import (
+    MorphismRecord, state_dict_sha256, tensor_sha256,
+)
+from seedcode.neural_graph.mutation import (
+    SUPPORTED_OPERATIONS, apply_morphism, apply_random_growth,
+)
 from seedcode.neural_graph.optimizer_state import rebuild_adamw_optimizer
 from seedcode.neural_graph.persistence import (
-    _atomic_write_json, _sha256_file, compute_manifest_sha256, detect_implementation_commit,
-    load_artifact, preserve_rng_state, read_manifest, save_model_artifact,
+    ArtifactCorruptionError, ArtifactIncompleteError, _atomic_write, _atomic_write_json,
+    _sha256_file, compute_manifest_sha256, detect_implementation_commit, load_artifact,
+    preserve_rng_state, read_manifest, save_model_artifact, verify_artifact,
 )
 from seedcode.neural_graph.schema import canonical_json
 
-TRAINER_STATE_SCHEMA_VERSION = "adaptive-neural-graph-trainer-state-v1"
-TRAINER_CHECKPOINT_SCHEMA_VERSION = "adaptive-neural-graph-trainer-checkpoint-v1"
+TRAINER_STATE_SCHEMA_VERSION = "adaptive-neural-graph-trainer-state-v2"
+TRAINER_CHECKPOINT_SCHEMA_VERSION = "adaptive-neural-graph-trainer-checkpoint-v2"
+TRAINER_CHECKPOINT_POINTER_SCHEMA_VERSION = "adaptive-neural-graph-trainer-active-v1"
+CHECKPOINT_VERSION_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}\Z")
+FINGERPRINT_KEYS = ("dataset", "tokenizer", "split", "batch_source")
+REQUIRED_TRAINER_MANIFEST_KEYS = frozenset({
+    "schema_version", "checkpoint_version_id", "model_version_id",
+    "model_manifest_sha256", "trainer_state_sha256", "global_step",
+    "data_position", "total_steps", "interval_steps", "fingerprints",
+    "manifest_sha256",
+})
+REQUIRED_POINTER_KEYS = frozenset({
+    "schema_version", "checkpoint_version_id", "manifest_sha256",
+})
 
 
 class StructuralChangeError(ValueError):
@@ -80,7 +109,11 @@ class GraphTrainingConfig:
     device: str = "cpu"
     seed: int | None = None
     reset_optimizer_on_growth: bool = False
-    tokenizer_sha256: str = "unknown"
+    tokenizer_sha256: str = "unspecified"
+    dataset_sha256: str = "unspecified"
+    split_sha256: str = "unspecified"
+    batch_source_fingerprint: str | None = None
+    budget: ResourceBudget = field(default_factory=ResourceBudget)
     growth_schedule: tuple[tuple[int, tuple[dict[str, Any], ...]], ...] = field(default_factory=tuple)
 
     def __post_init__(self):
@@ -98,8 +131,20 @@ class GraphTrainingConfig:
             raise ValueError("device must be cpu, cuda or auto")
         if self.seed is not None and (isinstance(self.seed, bool) or not isinstance(self.seed, int)):
             raise ValueError("seed must be an integer or None")
-        if not isinstance(self.tokenizer_sha256, str) or not self.tokenizer_sha256:
-            raise ValueError("tokenizer_sha256 must be a non-empty string")
+        for name in ("tokenizer_sha256", "dataset_sha256", "split_sha256"):
+            value = getattr(self, name)
+            if not isinstance(value, str) or not value:
+                raise ValueError(f"{name} must be a non-empty string")
+        if self.batch_source_fingerprint is not None and (
+                not isinstance(self.batch_source_fingerprint, str)
+                or not self.batch_source_fingerprint):
+            raise ValueError("batch_source_fingerprint must be a non-empty string or None")
+        budget = self.budget
+        if isinstance(budget, Mapping):
+            budget = ResourceBudget.from_dict(dict(budget))
+        if not isinstance(budget, ResourceBudget):
+            raise TypeError("budget must be a ResourceBudget")
+        object.__setattr__(self, "budget", budget)
         betas = tuple(float(value) for value in self.betas)
         if len(betas) != 2:
             raise ValueError("betas must contain two values")
@@ -137,7 +182,9 @@ class GraphTrainingConfig:
                 op_dict = dict(op)
                 if "operation" not in op_dict or "edge_id" not in op_dict:
                     raise ValueError("growth operation requires operation and edge_id")
-                canonical_json(op_dict)  # reject non-serializable values early
+                if op_dict.get("initialization", "preserving") not in ("preserving", "random"):
+                    raise ValueError("growth initialization must be preserving or random")
+                canonical_json(op_dict)
                 clean_ops.append(op_dict)
             normalized.append((boundary, tuple(clean_ops)))
         object.__setattr__(self, "growth_schedule", tuple(sorted(normalized)))
@@ -156,6 +203,10 @@ class GraphTrainingConfig:
             "seed": self.seed,
             "reset_optimizer_on_growth": self.reset_optimizer_on_growth,
             "tokenizer_sha256": self.tokenizer_sha256,
+            "dataset_sha256": self.dataset_sha256,
+            "split_sha256": self.split_sha256,
+            "batch_source_fingerprint": self.batch_source_fingerprint,
+            "budget": self.budget.to_dict(),
             "growth_schedule": [
                 [boundary, [dict(op) for op in ops]]
                 for boundary, ops in self.growth_schedule
@@ -180,7 +231,11 @@ class GraphTrainingConfig:
             device=data.get("device", "cpu"),
             seed=data.get("seed"),
             reset_optimizer_on_growth=data.get("reset_optimizer_on_growth", False),
-            tokenizer_sha256=data.get("tokenizer_sha256", "unknown"),
+            tokenizer_sha256=data.get("tokenizer_sha256", "unspecified"),
+            dataset_sha256=data.get("dataset_sha256", "unspecified"),
+            split_sha256=data.get("split_sha256", "unspecified"),
+            batch_source_fingerprint=data.get("batch_source_fingerprint"),
+            budget=ResourceBudget.from_dict(data.get("budget")),
             growth_schedule=schedule,
         )
 
@@ -191,6 +246,163 @@ def _resolve_device(requested: str) -> torch.device:
     if requested == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("CUDA requested but unavailable")
     return torch.device(requested)
+
+
+def _canonical_hash(value: Any) -> str:
+    return hashlib.sha256(canonical_json(value).encode("utf-8")).hexdigest()
+
+
+def fingerprint_batch_source(batch_source) -> str:
+    """Deterministic fingerprint of a batch source (sequence, callable or provider)."""
+    for attr in ("fingerprint_sha256", "fingerprint"):
+        value = getattr(batch_source, attr, None)
+        if value is None:
+            continue
+        if callable(value):
+            value = value()
+        if isinstance(value, str):
+            if re.fullmatch(r"[0-9a-f]{64}", value):
+                return value
+            return hashlib.sha256(value.encode("utf-8")).hexdigest()
+        return _canonical_hash(value)
+    if isinstance(batch_source, (list, tuple)):
+        digest = hashlib.sha256()
+        digest.update(f"sequence:{len(batch_source)}".encode("utf-8"))
+        for index, batch in enumerate(batch_source):
+            if (not isinstance(batch, (tuple, list)) or len(batch) != 2
+                    or not all(torch.is_tensor(item) for item in batch)):
+                raise TypeError("Batch source items must be (tensor, tensor) pairs")
+            digest.update(f"|{index}|".encode("utf-8"))
+            for tensor in batch:
+                digest.update(
+                    f"{tuple(tensor.shape)}|{tensor.dtype}|{tensor_sha256(tensor)}".encode("utf-8"))
+        return digest.hexdigest()
+    if callable(batch_source):
+        code = getattr(batch_source, "__code__", None)
+        payload = {
+            "type": f"{type(batch_source).__module__}.{type(batch_source).__qualname__}",
+            "module": getattr(batch_source, "__module__", None),
+            "qualname": getattr(batch_source, "__qualname__", None),
+        }
+        if code is not None:
+            payload["code_sha256"] = hashlib.sha256(code.co_code).hexdigest()
+            defaults = getattr(batch_source, "__defaults__", None)
+            if defaults is not None:
+                payload["defaults_repr"] = repr(defaults)
+        return _canonical_hash(payload)
+    payload = {"type": f"{type(batch_source).__module__}.{type(batch_source).__qualname__}"}
+    if hasattr(batch_source, "__dict__"):
+        try:
+            canonical_json(batch_source.__dict__)
+            payload["state"] = batch_source.__dict__
+        except Exception:
+            pass
+    return _canonical_hash(payload)
+
+
+def _trainer_manifest_sha(manifest: Mapping[str, Any]) -> str:
+    return compute_manifest_sha256(manifest)
+
+
+def _write_checkpoint_pointer(root: Path, manifest: Mapping[str, Any]) -> None:
+    pointer = {
+        "schema_version": TRAINER_CHECKPOINT_POINTER_SCHEMA_VERSION,
+        "checkpoint_version_id": manifest["checkpoint_version_id"],
+        "manifest_sha256": manifest["manifest_sha256"],
+    }
+    _atomic_write_json(root / "active.json", pointer)
+
+
+def _validate_checkpoint_version_id(value: str) -> str:
+    if (not isinstance(value, str) or not CHECKPOINT_VERSION_RE.fullmatch(value)
+            or ".." in value):
+        raise ValueError(f"Invalid checkpoint version id: {value!r}")
+    return value
+
+
+def _checkpoint_versions_dir(root: Path) -> Path:
+    return root / "versions"
+
+
+def _read_trainer_manifest(version_dir: Path) -> dict[str, Any]:
+    manifest_path = version_dir / "trainer_manifest.json"
+    if not manifest_path.exists():
+        raise ArtifactIncompleteError(f"Trainer manifest missing: {manifest_path}")
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        raise ArtifactCorruptionError("Invalid trainer manifest JSON") from exc
+    if not isinstance(manifest, dict) or set(manifest) != REQUIRED_TRAINER_MANIFEST_KEYS:
+        raise ArtifactCorruptionError("Trainer manifest keys mismatch")
+    if manifest["schema_version"] != TRAINER_CHECKPOINT_SCHEMA_VERSION:
+        raise ArtifactCorruptionError("Unsupported trainer checkpoint schema")
+    if not isinstance(manifest["manifest_sha256"], str):
+        raise ArtifactCorruptionError("Invalid trainer manifest hash")
+    if _trainer_manifest_sha(manifest) != manifest["manifest_sha256"]:
+        raise ArtifactCorruptionError("Trainer manifest hash mismatch")
+    _validate_checkpoint_version_id(manifest["checkpoint_version_id"])
+    if manifest["checkpoint_version_id"] != version_dir.name:
+        raise ArtifactCorruptionError("Trainer manifest version id mismatch")
+    return manifest
+
+
+def _read_checkpoint_pointer(root: Path) -> tuple[str, dict[str, Any]] | None:
+    pointer_path = root / "active.json"
+    if not pointer_path.exists():
+        return None
+    try:
+        pointer = json.loads(pointer_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        raise ArtifactCorruptionError("Invalid trainer active pointer JSON") from exc
+    if not isinstance(pointer, dict) or set(pointer) != REQUIRED_POINTER_KEYS:
+        raise ArtifactCorruptionError("Invalid trainer active pointer")
+    if pointer["schema_version"] != TRAINER_CHECKPOINT_POINTER_SCHEMA_VERSION:
+        raise ArtifactCorruptionError("Unsupported trainer active pointer schema")
+    version_id = _validate_checkpoint_version_id(pointer["checkpoint_version_id"])
+    version_dir = _checkpoint_versions_dir(root) / version_id
+    manifest = _read_trainer_manifest(version_dir)
+    if manifest["manifest_sha256"] != pointer["manifest_sha256"]:
+        raise ArtifactCorruptionError("Trainer active pointer manifest hash mismatch")
+    return version_id, manifest
+
+
+def _verify_checkpoint_version(version_dir: Path) -> dict[str, Any]:
+    manifest = _read_trainer_manifest(version_dir)
+    model_dir = version_dir / "model"
+    model_manifest = verify_artifact(model_dir, verify_tensors=True)
+    if model_manifest["version_id"] != manifest["model_version_id"]:
+        raise ArtifactCorruptionError("Trainer model version mismatch")
+    if model_manifest["manifest_sha256"] != manifest["model_manifest_sha256"]:
+        raise ArtifactCorruptionError("Trainer model manifest hash mismatch")
+    state_path = version_dir / "trainer_state.pt"
+    if not state_path.exists():
+        raise ArtifactIncompleteError("Trainer state missing")
+    if _sha256_file(state_path) != manifest["trainer_state_sha256"]:
+        raise ArtifactCorruptionError("Trainer state hash mismatch")
+    return manifest
+
+
+def recover_trainer_checkpoint(path: str | Path) -> dict[str, Any]:
+    """Explicit recovery: select the latest complete checkpoint version and fix pointer."""
+    root = Path(path)
+    versions_dir = _checkpoint_versions_dir(root)
+    if not versions_dir.exists():
+        raise ArtifactIncompleteError("No trainer checkpoint versions directory")
+    candidates = []
+    for entry in sorted(versions_dir.iterdir()):
+        if not entry.is_dir() or entry.name.startswith("."):
+            continue
+        try:
+            manifest = _verify_checkpoint_version(entry)
+        except Exception:
+            continue
+        candidates.append((int(manifest["global_step"]), manifest["checkpoint_version_id"], manifest))
+    if not candidates:
+        raise ArtifactIncompleteError("No complete trainer checkpoint version found")
+    candidates.sort(key=lambda item: (item[0], item[1]))
+    manifest = candidates[-1][2]
+    _write_checkpoint_pointer(root, manifest)
+    return manifest
 
 
 class GraphIntervalTrainer:
@@ -217,6 +429,12 @@ class GraphIntervalTrainer:
             torch.manual_seed(config.seed)
             if torch.cuda.is_available():
                 torch.cuda.manual_seed_all(config.seed)
+        self._batch_source_fingerprint = fingerprint_batch_source(batch_source)
+        if (config.batch_source_fingerprint is not None
+                and config.batch_source_fingerprint != self._batch_source_fingerprint):
+            raise ValueError("batch_source fingerprint does not match config")
+        self.monitor = ResourceMonitor(config.budget)
+        self._disk_paths = [artifact_store.root] if artifact_store is not None else []
         self.optimizer = self._build_optimizer()
         self.global_step = 0
         self.data_position = 0
@@ -225,14 +443,39 @@ class GraphIntervalTrainer:
         self.processed_boundaries: set[int] = set()
         self.boundary_history: list[dict[str, Any]] = []
         self.growth_records: list[MorphismRecord] = []
+        self.initial_artifact_manifest: dict[str, Any] | None = None
         self._set_lr(self.scheduler.lr_at(0))
+        self.monitor.check(model=self.model, paths=self._disk_paths, device=self.device)
+        if artifact_store is not None:
+            if artifact_store.active_version() is None:
+                self.initial_artifact_manifest = artifact_store.commit(
+                    self.model,
+                    tokenizer_sha256=self.config.tokenizer_sha256,
+                    seed=self._artifact_seed(),
+                    mutation=None,
+                    metrics={"phase": "initial", "global_step": 0,
+                             "data_position": 0, "fingerprints": self.fingerprints()},
+                    implementation_commit=detect_implementation_commit())
+            else:
+                self.initial_artifact_manifest = artifact_store.verify(
+                    verify_tensors=True, verify_lineage=True)
+
+    def _artifact_seed(self) -> int:
+        return self.config.seed if self.config.seed is not None else 0
+
+    def fingerprints(self) -> dict[str, str]:
+        return {
+            "dataset": self.config.dataset_sha256,
+            "tokenizer": self.config.tokenizer_sha256,
+            "split": self.config.split_sha256,
+            "batch_source": self._batch_source_fingerprint,
+        }
 
     def _build_optimizer(self):
         from seedcode.neural_graph.optimizer_state import create_adamw_optimizer
-        optimizer = create_adamw_optimizer(
+        return create_adamw_optimizer(
             self.model, lr=self.config.lr, weight_decay=self.config.weight_decay,
             betas=self.config.betas, eps=self.config.eps)
-        return optimizer
 
     def _set_lr(self, lr: float) -> None:
         for group in self.optimizer.param_groups:
@@ -271,46 +514,148 @@ class GraphIntervalTrainer:
         loss_value = float(loss.detach().cpu())
         self.losses.append(loss_value)
         self.global_step += 1
+        self.monitor.record_step(self.model, int(x.numel()))
+        self.monitor.check(model=self.model, paths=self._disk_paths, device=self.device)
         return loss_value
 
     def _apply_growth_and_rebuild(self, boundary: int, ops: Sequence[Mapping[str, Any]],
                                   *, record_boundary: bool) -> dict[str, Any]:
         old_model = self.model
         old_optimizer = self.optimizer
-        growth_records: list[MorphismRecord] = []
-        with preserve_rng_state():
-            for op in ops:
-                operation = op.get("operation")
-                if operation not in SUPPORTED_OPERATIONS:
-                    from seedcode.neural_graph.mutation import GrowthNotImplementedError
-                    raise GrowthNotImplementedError(
-                        f"Unsupported growth operation: {operation}")
-                child, record = apply_morphism(
-                    self.model, operation, op["edge_id"], width=op.get("width"),
-                    seed=op.get("seed", 0))
-                self.model = child
-                self.growth_records.append(record)
-                growth_records.append(record)
-            new_optimizer, report = rebuild_adamw_optimizer(
-                old_model, old_optimizer, self.model,
-                reset=self.config.reset_optimizer_on_growth)
+        old_artifact_version = (
+            self.artifact_store.active_version() if self.artifact_store is not None else None)
+        staged_models = []
+        staged_records: list[MorphismRecord] = []
+        try:
+            with preserve_rng_state():
+                candidate = old_model
+                for op in ops:
+                    operation = op.get("operation")
+                    if operation not in SUPPORTED_OPERATIONS:
+                        from seedcode.neural_graph.mutation import GrowthNotImplementedError
+                        raise GrowthNotImplementedError(
+                            f"Unsupported growth operation: {operation}")
+                    initialization = op.get("initialization", "preserving")
+                    if initialization == "preserving":
+                        child, record = apply_morphism(
+                            candidate, operation, op["edge_id"], width=op.get("width"),
+                            seed=op.get("seed", 0))
+                    elif initialization == "random":
+                        child, record = apply_random_growth(
+                            candidate, operation, op["edge_id"], width=op.get("width"),
+                            seed=op.get("seed", 0))
+                    else:
+                        raise ValueError(
+                            f"Unsupported growth initialization: {initialization}")
+                    candidate = child
+                    staged_models.append(child)
+                    staged_records.append(record)
+                new_optimizer, report = rebuild_adamw_optimizer(
+                    old_model, old_optimizer, candidate,
+                    reset=self.config.reset_optimizer_on_growth)
+                for group in new_optimizer.param_groups:
+                    group["lr"] = self.scheduler.lr_at(self.global_step)
+                self.monitor.check(model=candidate, paths=self._disk_paths, device=self.device)
+
+                artifact_manifests: list[dict[str, Any]] = []
+                if self.artifact_store is not None:
+                    store = self.artifact_store
+                    try:
+                        if ops:
+                            pre_hash = state_dict_sha256(old_model)
+                            active_manifest = (
+                                store.read_manifest(old_artifact_version)
+                                if old_artifact_version is not None else None)
+                            if (active_manifest is None
+                                    or active_manifest["tensor_sha256"] != pre_hash
+                                    or active_manifest["graph_sha256"] != old_model.graph.sha256):
+                                pre_manifest = store.commit(
+                                    old_model,
+                                    tokenizer_sha256=self.config.tokenizer_sha256,
+                                    seed=self._artifact_seed(),
+                                    mutation=None,
+                                    metrics={"phase": "pre_boundary",
+                                             "boundary": boundary,
+                                             "global_step": self.global_step,
+                                             "data_position": self.data_position},
+                                    implementation_commit=detect_implementation_commit())
+                            else:
+                                pre_manifest = active_manifest
+                            parent_manifest = pre_manifest
+                            for model_step, record in zip(staged_models, staged_records):
+                                manifest = store.commit(
+                                    model_step,
+                                    tokenizer_sha256=self.config.tokenizer_sha256,
+                                    seed=self._artifact_seed(),
+                                    parent_version=parent_manifest["version_id"],
+                                    mutation=record,
+                                    metrics={"phase": "boundary_growth",
+                                             "boundary": boundary,
+                                             "global_step": self.global_step,
+                                             "data_position": self.data_position},
+                                    implementation_commit=detect_implementation_commit())
+                                artifact_manifests.append(manifest)
+                                parent_manifest = manifest
+                        else:
+                            manifest = store.commit(
+                                old_model,
+                                tokenizer_sha256=self.config.tokenizer_sha256,
+                                seed=self._artifact_seed(),
+                                mutation=None,
+                                metrics={"phase": "boundary",
+                                         "boundary": boundary,
+                                         "global_step": self.global_step,
+                                         "data_position": self.data_position},
+                                implementation_commit=detect_implementation_commit())
+                            artifact_manifests.append(manifest)
+                        final_manifest = artifact_manifests[-1]
+                        if (final_manifest["graph_sha256"] != candidate.graph.sha256
+                                or final_manifest["tensor_sha256"] != state_dict_sha256(candidate)):
+                            raise ArtifactCorruptionError(
+                                "Boundary artifact manifest does not match candidate model")
+                        self.monitor.check(
+                            model=candidate, paths=self._disk_paths, device=self.device)
+                    except BaseException:
+                        if old_artifact_version is not None:
+                            try:
+                                store.activate(old_artifact_version)
+                            except Exception:
+                                pass
+                        raise
+            # Commit transaction only after every operation, optimizer rebuild and
+            # optional boundary artifact commit succeeded.
+            self.model = candidate
             self.optimizer = new_optimizer
-            self._set_lr(self.scheduler.lr_at(self.global_step))
-        entry = {
-            "boundary": boundary,
-            "global_step": self.global_step,
-            "data_position": self.data_position,
-            "growth_records": [record.to_dict() for record in growth_records],
-            "growth_record_hashes": [record.sha256 for record in growth_records],
-            "optimizer_migration": report.to_dict(),
-            "optimizer_reset": bool(self.config.reset_optimizer_on_growth),
-            "model_graph_sha256": self.model.graph.sha256,
-            "model_state_sha256": state_dict_sha256(self.model),
-        }
-        self.boundary_history.append(entry)
-        if record_boundary:
-            self.processed_boundaries.add(boundary)
-        return entry
+            self.growth_records.extend(staged_records)
+            entry = {
+                "boundary": boundary,
+                "global_step": self.global_step,
+                "data_position": self.data_position,
+                "growth_records": [record.to_dict() for record in staged_records],
+                "growth_record_hashes": [record.sha256 for record in staged_records],
+                "optimizer_migration": report.to_dict(),
+                "optimizer_reset": bool(self.config.reset_optimizer_on_growth),
+                "model_graph_sha256": self.model.graph.sha256,
+                "model_state_sha256": state_dict_sha256(self.model),
+                "parameter_count": self.model.param_count(),
+                "num_layers": self.model.config.num_layers,
+            }
+            if artifact_manifests:
+                entry.update({
+                    "artifact_version": artifact_manifests[-1]["version_id"],
+                    "artifact_manifest_sha256": artifact_manifests[-1]["manifest_sha256"],
+                    "artifact_parent_version": artifact_manifests[-1]["parent_version"],
+                    "artifact_versions": [item["version_id"] for item in artifact_manifests],
+                    "artifact_manifest_sha256s": [item["manifest_sha256"]
+                                                 for item in artifact_manifests],
+                })
+            self.boundary_history.append(entry)
+            if record_boundary:
+                self.processed_boundaries.add(boundary)
+            return entry
+        except BaseException:
+            # Pure local transaction: nothing on self was changed before commit.
+            raise
 
     def _maybe_handle_boundary(self) -> None:
         if (self.global_step > 0
@@ -324,7 +669,13 @@ class GraphIntervalTrainer:
     def apply_structural_change(self, operation: str | Mapping[str, Any], *,
                                 edge_id: str | None = None, width: int | None = None,
                                 seed: int = 0) -> dict[str, Any]:
-        """Explicitly apply a structural change at an interval boundary only."""
+        """Apply an explicit structural change at an interval boundary only.
+
+        If the boundary has not yet processed scheduled operations, scheduled
+        operations run first in configured order and the manual operation follows
+        in the same transaction.  Already-processed scheduled boundaries are not
+        repeated.
+        """
         if not self._is_boundary():
             raise StructuralChangeError(
                 "Structural changes are only allowed at interval boundaries")
@@ -336,8 +687,13 @@ class GraphIntervalTrainer:
                 op["width"] = width
         if "operation" not in op or "edge_id" not in op:
             raise ValueError("Structural change requires operation and edge_id")
+        if self.global_step not in self.processed_boundaries:
+            scheduled = [dict(item) for item in
+                         dict(self.config.growth_schedule).get(self.global_step, ())]
+            return self._apply_growth_and_rebuild(
+                self.global_step, scheduled + [op], record_boundary=True)
         return self._apply_growth_and_rebuild(
-            self.global_step, (op,), record_boundary=True)
+            self.global_step, (op,), record_boundary=False)
 
     def train(self, steps: int | None = None) -> list[float]:
         if steps is None:
@@ -379,9 +735,12 @@ class GraphIntervalTrainer:
             "model_graph_sha256": self.model.graph.sha256,
             "model_state_sha256": state_dict_sha256(self.model),
             "device": str(self.device),
+            "fingerprints": self.fingerprints(),
+            "resource_usage": self.monitor.state_dict(),
         }
 
-    def load_state_dict(self, state: Mapping[str, Any], *, restore_rng: bool = True):
+    def load_state_dict(self, state: Mapping[str, Any], *, restore_rng: bool = True,
+                        expected_fingerprints: Mapping[str, str] | None = None):
         if not isinstance(state, Mapping) or state.get("schema_version") != TRAINER_STATE_SCHEMA_VERSION:
             raise ValueError("Unsupported trainer state schema")
         if state["model_graph_sha256"] != self.model.graph.sha256:
@@ -397,6 +756,18 @@ class GraphIntervalTrainer:
             raise ValueError("Trainer state config does not match trainer")
         if state.get("scheduler") != self.scheduler.state_dict():
             raise ValueError("Trainer scheduler state does not match trainer config")
+        state_fingerprints = state.get("fingerprints")
+        if not isinstance(state_fingerprints, Mapping) or set(state_fingerprints) != set(FINGERPRINT_KEYS):
+            raise ValueError("Trainer state is missing required fingerprints")
+        current_fingerprints = self.fingerprints()
+        if dict(state_fingerprints) != current_fingerprints:
+            raise ValueError("Trainer dataset/tokenizer/split/batch-source fingerprint mismatch")
+        if expected_fingerprints is not None:
+            for key, expected in expected_fingerprints.items():
+                if key not in FINGERPRINT_KEYS:
+                    raise ValueError(f"Unknown fingerprint key: {key}")
+                if current_fingerprints.get(key) != expected:
+                    raise ValueError(f"Trainer {key} fingerprint mismatch on resume")
         self.optimizer.load_state_dict(state["optimizer_state_dict"])
         self.global_step = int(state["global_step"])
         self.data_position = int(state["data_position"])
@@ -406,6 +777,7 @@ class GraphIntervalTrainer:
         self.boundary_history = [dict(entry) for entry in state.get("boundary_history", [])]
         self.growth_records = [MorphismRecord.from_dict(record)
                                for record in state.get("growth_records", [])]
+        self.monitor.load_state_dict(state.get("resource_usage"))
         self._set_lr(self.scheduler.lr_at(self.global_step))
         if restore_rng:
             rng = state["rng_state"]
@@ -422,10 +794,11 @@ class GraphIntervalTrainer:
                         metrics: Mapping[str, Any] | None = None,
                         seed: int | None = None,
                         version_id: str | None = None) -> dict[str, Any]:
-        path = Path(path)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        staging = Path(tempfile.mkdtemp(
-            prefix=f".{path.name}.", suffix=".tmp", dir=str(path.parent)))
+        """Publish an immutable checkpoint version and atomically move active pointer."""
+        root = Path(path)
+        versions_dir = _checkpoint_versions_dir(root)
+        versions_dir.mkdir(parents=True, exist_ok=True)
+        staging = Path(tempfile.mkdtemp(prefix=".staging-", suffix=".tmp", dir=str(versions_dir)))
         try:
             token_hash = tokenizer_sha256 or self.config.tokenizer_sha256
             commit = implementation_commit or detect_implementation_commit()
@@ -452,78 +825,83 @@ class GraphIntervalTrainer:
                 "data_position": self.data_position,
                 "total_steps": self.config.total_steps,
                 "interval_steps": self.config.interval_steps,
+                "fingerprints": self.fingerprints(),
             }
-            trainer_manifest = dict(core)
-            trainer_manifest["manifest_sha256"] = compute_manifest_sha256(trainer_manifest)
-            _atomic_write_json(staging / "trainer_manifest.json", trainer_manifest)
-            if path.exists():
-                backup = path.with_name(f".{path.name}.bak-{uuid.uuid4().hex}")
-                os.replace(path, backup)
-                try:
-                    os.replace(staging, path)
-                except BaseException:
-                    os.replace(backup, path)
-                    raise
-                else:
-                    shutil.rmtree(backup, ignore_errors=True)
+            version_digest = hashlib.sha256(canonical_json(core).encode("utf-8")).hexdigest()
+            checkpoint_version_id = f"ckpt_{version_digest[:16]}"
+            manifest = dict(core)
+            manifest["checkpoint_version_id"] = checkpoint_version_id
+            manifest = json.loads(canonical_json(manifest))
+            manifest["manifest_sha256"] = _trainer_manifest_sha(manifest)
+            _atomic_write_json(staging / "trainer_manifest.json", manifest)
+            self.monitor.check(model=self.model, paths=[root], device=self.device)
+            final_dir = versions_dir / checkpoint_version_id
+            if final_dir.exists():
+                existing = _verify_checkpoint_version(final_dir)
+                if existing["manifest_sha256"] != manifest["manifest_sha256"]:
+                    raise ArtifactCorruptionError(
+                        f"Checkpoint version {checkpoint_version_id} already exists differently")
+                shutil.rmtree(staging)
+                staging = None
             else:
-                os.replace(staging, path)
-            staging = None
-            return trainer_manifest
+                os.replace(staging, final_dir)
+                staging = None
+            _write_checkpoint_pointer(root, manifest)
+            return manifest
         finally:
             if staging is not None and staging.exists():
                 shutil.rmtree(staging, ignore_errors=True)
 
     @classmethod
     def load_checkpoint(cls, path: str | Path, batch_source, *,
-                        device: str | None = None, artifact_store=None):
-        from seedcode.neural_graph.model import GraphCodeModel  # noqa: F401
-        path = Path(path)
-        manifest_path = path / "trainer_manifest.json"
-        if not manifest_path.exists():
-            raise ValueError("Trainer checkpoint manifest missing")
-        import json
-        try:
-            trainer_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        except Exception as exc:
-            raise ValueError("Invalid trainer checkpoint manifest") from exc
-        required = {"schema_version", "model_version_id", "model_manifest_sha256",
-                    "trainer_state_sha256", "global_step", "data_position",
-                    "total_steps", "interval_steps", "manifest_sha256"}
-        if not isinstance(trainer_manifest, dict) or set(trainer_manifest) != required:
-            raise ValueError("Invalid trainer checkpoint manifest keys")
-        if trainer_manifest["schema_version"] != TRAINER_CHECKPOINT_SCHEMA_VERSION:
-            raise ValueError("Unsupported trainer checkpoint schema")
-        if compute_manifest_sha256(trainer_manifest) != trainer_manifest["manifest_sha256"]:
-            raise ValueError("Trainer checkpoint manifest hash mismatch")
-        state_path = path / "trainer_state.pt"
-        if not state_path.exists():
-            raise ValueError("Trainer checkpoint state missing")
-        if _sha256_file(state_path) != trainer_manifest["trainer_state_sha256"]:
-            raise ValueError("Trainer checkpoint state hash mismatch")
-        model_dir = path / "model"
-        model_manifest = read_manifest(model_dir)
-        if model_manifest["manifest_sha256"] != trainer_manifest["model_manifest_sha256"]:
-            raise ValueError("Trainer checkpoint model manifest hash mismatch")
-        if model_manifest["version_id"] != trainer_manifest["model_version_id"]:
-            raise ValueError("Trainer checkpoint model version mismatch")
-        # Load trainer state after artifact; model load preserves RNG.
+                        device: str | None = None, artifact_store=None,
+                        version_id: str | None = None, recover: bool = False,
+                        expected_fingerprints: Mapping[str, str] | None = None):
+        root = Path(path)
+        versions_dir = _checkpoint_versions_dir(root)
+        if version_id is not None:
+            version_id = _validate_checkpoint_version_id(version_id)
+            manifest = _verify_checkpoint_version(versions_dir / version_id)
+        else:
+            try:
+                pointer = _read_checkpoint_pointer(root)
+            except ArtifactCorruptionError:
+                if not recover:
+                    raise
+                pointer = None
+            if pointer is None:
+                if not recover:
+                    raise ArtifactIncompleteError("Trainer active pointer missing")
+                manifest = recover_trainer_checkpoint(root)
+                version_id = manifest["checkpoint_version_id"]
+            else:
+                version_id, manifest = pointer
+        version_dir = versions_dir / version_id
+        manifest = _verify_checkpoint_version(version_dir)
+        state_path = version_dir / "trainer_state.pt"
         try:
             state = torch.load(state_path, map_location="cpu", weights_only=True)
         except TypeError:
             state = torch.load(state_path, map_location="cpu", weights_only=False)
         if not isinstance(state, dict) or state.get("schema_version") != TRAINER_STATE_SCHEMA_VERSION:
             raise ValueError("Unsupported trainer state schema")
+        if dict(state.get("fingerprints", {})) != dict(manifest["fingerprints"]):
+            raise ValueError("Trainer state fingerprints do not match checkpoint manifest")
+        if state["global_step"] != manifest["global_step"] or state["data_position"] != manifest["data_position"]:
+            raise ValueError("Trainer checkpoint manifest/state step mismatch")
         config = GraphTrainingConfig.from_dict(state["config"])
-        if trainer_manifest["total_steps"] != config.total_steps or trainer_manifest["interval_steps"] != config.interval_steps:
+        if (manifest["total_steps"] != config.total_steps
+                or manifest["interval_steps"] != config.interval_steps):
             raise ValueError("Trainer checkpoint manifest/config mismatch")
         if device is not None:
             config = replace(config, device=device)
-        model, manifest = load_artifact(
-            model_dir, device=_resolve_device(config.device).type)
-        if manifest["manifest_sha256"] != trainer_manifest["model_manifest_sha256"]:
+        model, model_manifest = load_artifact(
+            version_dir / "model", device=_resolve_device(config.device).type)
+        if model_manifest["manifest_sha256"] != manifest["model_manifest_sha256"]:
             raise ValueError("Loaded model manifest mismatch")
+        if model_manifest["tokenizer_sha256"] != config.tokenizer_sha256:
+            raise ValueError("Model artifact tokenizer hash does not match trainer config")
         trainer = cls(model, batch_source, config, artifact_store=artifact_store,
                       seed_rng=False)
-        trainer.load_state_dict(state)
+        trainer.load_state_dict(state, expected_fingerprints=expected_fingerprints)
         return trainer

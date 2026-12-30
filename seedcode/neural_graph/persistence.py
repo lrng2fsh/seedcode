@@ -612,25 +612,53 @@ class GraphArtifactStore:
         max_parameters: int | None = None,
         activate: bool = True,
     ) -> dict[str, Any]:
-        parent_manifest = None
         if parent_version is _AUTO_PARENT:
             pointer = self._read_pointer()
-            if pointer is not None:
-                parent_version, parent_manifest = pointer
-            else:
-                parent_version = None
-        elif parent_version is None:
-            parent_version = None
-        else:
+            parent_version = pointer[0] if pointer is not None else None
+        elif parent_version is not None:
             parent_version = _validate_version_id(parent_version)
-            parent_manifest = read_manifest(self.version_path(parent_version))
-        if parent_manifest is not None:
-            if parent_manifest_sha256 is None:
-                parent_manifest_sha256 = parent_manifest["manifest_sha256"]
-            if parent_graph_sha256 is None:
-                parent_graph_sha256 = parent_manifest["graph_sha256"]
-            if parent_checkpoint_sha256 is None:
-                parent_checkpoint_sha256 = parent_manifest["tensor_sha256"]
+        mutation_mapping = None
+        if mutation is not None:
+            if hasattr(mutation, "to_dict"):
+                mutation_mapping = mutation.to_dict()
+            elif isinstance(mutation, Mapping):
+                mutation_mapping = dict(mutation)
+            else:
+                raise TypeError("mutation must be a MorphismRecord, mapping or None")
+
+        parent_manifest = None
+        if parent_version is not None:
+            parent_manifest = verify_artifact(
+                self.version_path(parent_version), verify_tensors=True)
+            if (parent_manifest_sha256 is not None
+                    and parent_manifest_sha256 != parent_manifest["manifest_sha256"]):
+                raise ArtifactError("Parent manifest hash does not match parent version")
+            if (parent_graph_sha256 is not None
+                    and parent_graph_sha256 != parent_manifest["graph_sha256"]):
+                raise ArtifactError("Parent graph hash does not match parent version")
+            if (parent_checkpoint_sha256 is not None
+                    and parent_checkpoint_sha256 != parent_manifest["tensor_sha256"]):
+                raise ArtifactError("Parent checkpoint tensor hash does not match parent version")
+            parent_manifest_sha256 = parent_manifest["manifest_sha256"]
+            parent_graph_sha256 = parent_manifest["graph_sha256"]
+            parent_checkpoint_sha256 = parent_manifest["tensor_sha256"]
+            if mutation_mapping is not None:
+                declared_graph = mutation_mapping.get("parent_graph_sha256")
+                declared_tensor = mutation_mapping.get("parent_checkpoint_sha256")
+                if (declared_graph is not None
+                        and declared_graph != parent_manifest["graph_sha256"]):
+                    raise ArtifactError("Mutation parent graph hash does not match parent version")
+                if (declared_tensor is not None
+                        and declared_tensor != parent_manifest["tensor_sha256"]):
+                    raise ArtifactError("Mutation parent tensor hash does not match parent version")
+        else:
+            if any(value is not None for value in (
+                    parent_manifest_sha256, parent_graph_sha256, parent_checkpoint_sha256)):
+                raise ArtifactError("Root artifact cannot declare parent hashes without parent_version")
+            if mutation_mapping is not None and (
+                    mutation_mapping.get("parent_graph_sha256") is not None
+                    or mutation_mapping.get("parent_checkpoint_sha256") is not None):
+                raise ArtifactError("Root artifact mutation cannot declare parent hashes")
 
         staging = Path(tempfile.mkdtemp(
             prefix=".staging-", suffix=".tmp", dir=str(self.versions_dir)))
@@ -665,7 +693,74 @@ class GraphArtifactStore:
     def read_manifest(self, version_id: str) -> dict[str, Any]:
         return read_manifest(self.version_path(version_id))
 
-    def verify(self, version_id: str | None = None, *, verify_tensors: bool = True) -> dict[str, Any]:
+    def verify_lineage(self, version_id: str | None = None, *,
+                       verify_tensors: bool = True) -> tuple[dict[str, Any], ...]:
+        """Verify every ancestor manifest, graph, tensor and parent hash link."""
+        if version_id is None:
+            pointer = self._read_pointer()
+            if pointer is None:
+                raise ArtifactIncompleteError("No active graph version")
+            version_id = pointer[0]
+        version_id = _validate_version_id(version_id)
+        chain: list[dict[str, Any]] = []
+        seen: set[str] = set()
+        current: str | None = version_id
+        while current is not None:
+            if current in seen:
+                raise ArtifactCorruptionError("Cycle in artifact lineage")
+            seen.add(current)
+            directory = self.version_path(current)
+            manifest = verify_artifact(directory, verify_tensors=verify_tensors)
+            parent_version = manifest.get("parent_version")
+            if parent_version is None:
+                for key in ("parent_manifest_sha256", "parent_graph_sha256",
+                            "parent_checkpoint_sha256"):
+                    if manifest.get(key) is not None:
+                        raise ArtifactCorruptionError(
+                            f"Root artifact {current} has unexpected {key}")
+                mutation = manifest.get("mutation")
+                if isinstance(mutation, Mapping) and (
+                        mutation.get("parent_graph_sha256") is not None
+                        or mutation.get("parent_checkpoint_sha256") is not None):
+                    raise ArtifactCorruptionError(
+                        f"Root artifact {current} mutation declares parent hashes")
+            else:
+                parent_version = _validate_version_id(parent_version)
+                if parent_version not in seen:
+                    parent_directory = self.version_path(parent_version)
+                    if not parent_directory.exists():
+                        raise ArtifactIncompleteError(
+                            f"Parent version missing: {parent_version}")
+                    parent_manifest = verify_artifact(
+                        parent_directory, verify_tensors=verify_tensors)
+                    if manifest.get("parent_manifest_sha256") != parent_manifest["manifest_sha256"]:
+                        raise ArtifactCorruptionError(
+                            f"Parent manifest hash chain mismatch for {current}")
+                    if manifest.get("parent_graph_sha256") != parent_manifest["graph_sha256"]:
+                        raise ArtifactCorruptionError(
+                            f"Parent graph hash chain mismatch for {current}")
+                    if manifest.get("parent_checkpoint_sha256") != parent_manifest["tensor_sha256"]:
+                        raise ArtifactCorruptionError(
+                            f"Parent tensor hash chain mismatch for {current}")
+                    mutation = manifest.get("mutation")
+                    if isinstance(mutation, Mapping):
+                        declared_graph = mutation.get("parent_graph_sha256")
+                        declared_tensor = mutation.get("parent_checkpoint_sha256")
+                        if (declared_graph is not None
+                                and declared_graph != parent_manifest["graph_sha256"]):
+                            raise ArtifactCorruptionError(
+                                f"Mutation parent graph mismatch for {current}")
+                        if (declared_tensor is not None
+                                and declared_tensor != parent_manifest["tensor_sha256"]):
+                            raise ArtifactCorruptionError(
+                                f"Mutation parent tensor mismatch for {current}")
+            chain.append(manifest)
+            current = manifest.get("parent_version")
+        chain.reverse()
+        return tuple(chain)
+
+    def verify(self, version_id: str | None = None, *, verify_tensors: bool = True,
+               verify_lineage: bool = True) -> dict[str, Any]:
         pointer_manifest = None
         if version_id is None:
             pointer = self._read_pointer()
@@ -674,12 +769,16 @@ class GraphArtifactStore:
             version_id, pointer_manifest = pointer
         manifest = verify_artifact(self.version_path(version_id),
                                    verify_tensors=verify_tensors)
+        if verify_lineage:
+            lineage = self.verify_lineage(version_id, verify_tensors=verify_tensors)
+            manifest = lineage[-1]
         if pointer_manifest is not None and manifest["manifest_sha256"] != pointer_manifest["manifest_sha256"]:
             raise ArtifactCorruptionError("Active pointer manifest hash mismatch")
         return manifest
 
     def activate(self, version_id: str) -> dict[str, Any]:
-        manifest = verify_artifact(self.version_path(version_id), verify_tensors=True)
+        verify_artifact(self.version_path(version_id), verify_tensors=True)
+        manifest = self.verify_lineage(version_id, verify_tensors=True)[-1]
         self._write_pointer(manifest)
         return manifest
 
@@ -698,7 +797,7 @@ class GraphArtifactStore:
         return self.activate(target_version)
 
     def load(self, version_id: str | None = None, *, device: str = "cpu",
-             max_parameters: int | None = None):
+             max_parameters: int | None = None, verify_lineage: bool = True):
         pointer_manifest = None
         if version_id is None:
             pointer = self._read_pointer()
@@ -707,6 +806,8 @@ class GraphArtifactStore:
             version_id, pointer_manifest = pointer
         model, manifest = load_artifact(
             self.version_path(version_id), device=device, max_parameters=max_parameters)
+        if verify_lineage:
+            manifest = self.verify_lineage(version_id, verify_tensors=True)[-1]
         if pointer_manifest is not None and manifest["manifest_sha256"] != pointer_manifest["manifest_sha256"]:
             raise ArtifactCorruptionError("Active pointer manifest hash mismatch")
         return model, manifest

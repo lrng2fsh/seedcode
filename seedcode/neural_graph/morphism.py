@@ -80,8 +80,9 @@ class MorphismRecord:
             raise ValueError("Morphism scope must be 'graph_only' or 'model'")
         if self.scope == "graph_only" and self.weight_preserving_initialization:
             raise ValueError("Graph-only mutations cannot claim weight-preserving initialization")
-        if self.scope == "model" and not self.weight_preserving_initialization:
-            raise ValueError("Model-level mutations must record weight-preserving initialization")
+        # A model-level mutation may explicitly record non-weight-preserving
+        # initialization (for example an experimental random-init control);
+        # graph-only mutations can never claim weight preservation.
 
     def to_dict(self) -> dict:
         return {

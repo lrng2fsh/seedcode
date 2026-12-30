@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import replace
+from typing import Any, Iterable, Mapping
 
 import torch
 import torch.nn as nn
@@ -178,6 +179,85 @@ def apply_morphism(parent_model, operation: str, edge_id: str, *, width: int | N
                      parameter_delta=child.param_count() - parent_model.param_count(),
                      scope="model", weight_preserving_initialization=True)
     return child, record
+
+
+def apply_random_growth(parent_model, operation: str, edge_id: str, *,
+                        width: int | None = None, seed: int = 0,
+                        max_parameters: int | None = None):
+    """Grow topology with a freshly random-initialized child (experimental control)."""
+    if not isinstance(parent_model, GraphCodeModel):
+        raise TypeError("parent_model must be a GraphCodeModel")
+    if operation not in SUPPORTED_OPERATIONS:
+        raise GrowthNotImplementedError(f"Unsupported growth operation: {operation}")
+    budget = (parent_model.max_parameters if max_parameters is None
+              else _resolve_budget(max_parameters))
+    parent_checkpoint_hash = state_dict_sha256(parent_model)
+    if operation == "insert_identity_block":
+        new_graph, record = insert_identity_block(
+            parent_model.graph, edge_id, seed=seed,
+            parent_checkpoint_sha256=parent_checkpoint_hash,
+            max_parameters=budget)
+    else:
+        if width is None:
+            raise GraphValidationError("add_residual_adapter requires width")
+        new_graph, record = add_residual_adapter(
+            parent_model.graph, edge_id, width, seed=seed,
+            parent_checkpoint_sha256=parent_checkpoint_hash,
+            max_parameters=budget)
+    cpu_rng = torch.get_rng_state()
+    cuda_rng = torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None
+    try:
+        torch.manual_seed(seed)
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(seed)
+        child = GraphCodeModel(new_graph, max_parameters=budget)
+    finally:
+        torch.set_rng_state(cpu_rng)
+        if cuda_rng is not None:
+            torch.cuda.set_rng_state_all(cuda_rng)
+    reference = next(parent_model.parameters())
+    child.to(device=reference.device, dtype=reference.dtype)
+    child.head.weight = child.tok_emb.weight
+    child.train(parent_model.training)
+    mapping = tuple(sorted((key, None) for key in child.state_dict()))
+    record = replace(record, tensor_mapping=mapping,
+                     parameter_delta=child.param_count() - parent_model.param_count(),
+                     parent_checkpoint_sha256=parent_checkpoint_hash,
+                     scope="model", weight_preserving_initialization=False)
+    return child, record
+
+
+def apply_morphism_plan(parent_model, operations: Iterable[Mapping[str, Any]], *,
+                        max_parameters: int | None = None):
+    """Apply multiple growth operations transactionally (parent untouched on failure)."""
+    if not isinstance(parent_model, GraphCodeModel):
+        raise TypeError("parent_model must be a GraphCodeModel")
+    candidate = parent_model
+    records = []
+    budget = max_parameters if max_parameters is not None else parent_model.max_parameters
+    for operation_spec in operations:
+        if not isinstance(operation_spec, Mapping):
+            raise TypeError("Each growth operation must be a mapping")
+        operation = operation_spec.get("operation")
+        edge_id = operation_spec.get("edge_id")
+        if not isinstance(operation, str) or not isinstance(edge_id, str):
+            raise ValueError("Growth operation requires operation and edge_id")
+        seed = operation_spec.get("seed", 0)
+        width = operation_spec.get("width")
+        initialization = operation_spec.get("initialization", "preserving")
+        if initialization == "preserving":
+            child, record = apply_morphism(
+                candidate, operation, edge_id, width=width, seed=seed,
+                max_parameters=budget)
+        elif initialization == "random":
+            child, record = apply_random_growth(
+                candidate, operation, edge_id, width=width, seed=seed,
+                max_parameters=budget)
+        else:
+            raise ValueError(f"Unsupported growth initialization: {initialization}")
+        candidate = child
+        records.append(record)
+    return candidate, tuple(records)
 
 
 def mutate_graph(graph, operation: str, edge_id: str, *, width: int | None = None,
