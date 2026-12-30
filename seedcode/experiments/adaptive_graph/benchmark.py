@@ -223,12 +223,18 @@ def _history_entry(trainer, model, protocol, checkpoint_version_id: str,
     return {
         "step": int(trainer.global_step),
         "tokens": int(snapshot["tokens"]),
+        "training_context_pair_units": float(snapshot.get("context_pair_units", 0.0)),
         "parameter_tokens": float(snapshot["parameter_tokens"]),
         "estimated_flops": float(snapshot["estimated_flops"]),
         "elapsed_seconds": float(snapshot["elapsed_seconds"]),
         "validation_loss": float(validation["loss"]),
         "validation_token_accuracy": float(validation["token_accuracy"]),
-        "validation_tokens": int(validation["tokens"]),
+        "validation_tokens": int(validation["target_tokens"]),
+        "validation_target_tokens": int(validation["target_tokens"]),
+        "validation_processed_tokens": int(validation["processed_tokens"]),
+        "validation_context_pair_units": int(validation["context_pair_units"]),
+        "validation_forward_calls": int(validation["forward_calls"]),
+        "validation_estimated_flops": float(validation["estimated_flops"]),
         "validation_wall_seconds": float(validation["wall_seconds"]),
         "params": int(model.param_count()),
         "num_layers": int(model.config.num_layers),
@@ -283,26 +289,34 @@ def _build_training_result(protocol: AdaptiveGraphProtocol, seed: int, arm: str,
                       float(rss) if rss is not None else 0.0)
     disk_mb = directory_size_mb(arm_dir)
     history = sorted(history, key=lambda entry: entry["step"])
-    selection_tokens = sum(int(entry["validation_tokens"]) for entry in history)
-    selection_wall = sum(float(entry["validation_wall_seconds"]) for entry in history)
-    selection_flops = sum(
-        2.0 * float(entry["params"]) * float(entry["validation_tokens"])
-        for entry in history)
+    selection = {
+        "wall_seconds": sum(float(entry["validation_wall_seconds"]) for entry in history),
+        "processed_tokens": sum(int(entry["validation_processed_tokens"])
+                                for entry in history),
+        "target_tokens": sum(int(entry["validation_target_tokens"]) for entry in history),
+        "context_pair_units": sum(int(entry["validation_context_pair_units"])
+                                  for entry in history),
+        "forward_calls": sum(int(entry["validation_forward_calls"]) for entry in history),
+        "estimated_flops": sum(float(entry["validation_estimated_flops"])
+                               for entry in history),
+    }
+    checkpoint_saving = {
+        "wall_seconds": float(progress.get("checkpoint_save_wall_seconds", 0.0)),
+        "checkpoint_count": int(progress.get("checkpoint_save_count", 0)),
+    }
     costs = {
         "training": {
-            "wall_seconds": float(snapshot["elapsed_seconds"]),
+            "wall_seconds": float(progress.get("training_wall_seconds", 0.0)),
             "input_tokens": int(snapshot["tokens"]),
+            "context_pair_units": float(snapshot.get("context_pair_units", 0.0)),
             "parameter_tokens": float(snapshot["parameter_tokens"]),
             "estimated_flops": float(snapshot["estimated_flops"]),
             "peak_memory_mb": peak_memory,
             "peak_device_memory_mb": peak_device,
             "peak_disk_mb": max(float(snapshot.get("peak_disk_mb", 0.0)), disk_mb),
         },
-        "selection_evaluation": {
-            "tokens": selection_tokens,
-            "wall_seconds": selection_wall,
-            "estimated_flops": selection_flops,
-        },
+        "checkpoint_selection": selection,
+        "checkpoint_saving": checkpoint_saving,
         "evaluation": None,
         "search": {
             "search_candidates": 0,
@@ -395,6 +409,9 @@ def _run_arm_training(workspace: Path, protocol: AdaptiveGraphProtocol, bundle,
             progress = _reconcile_history(
                 progress, trainer, trainer.model, protocol, active_id,
                 val_x, val_y, device)
+            progress.setdefault("training_wall_seconds", 0.0)
+            progress.setdefault("checkpoint_save_wall_seconds", 0.0)
+            progress.setdefault("checkpoint_save_count", 0)
             _atomic_write_json(progress_path, progress)
             history = progress["history"]
         else:
@@ -402,7 +419,9 @@ def _run_arm_training(workspace: Path, protocol: AdaptiveGraphProtocol, bundle,
             config = graph_training_config(arm, protocol, bundle, seed, device)
             trainer = GraphIntervalTrainer(
                 model, batch_source, config, artifact_store=store)
+            cp_start = time.perf_counter()
             cp = trainer.save_checkpoint(checkpoint_root)
+            initial_save_wall = time.perf_counter() - cp_start
             validation = evaluate_corpus_split(
                 trainer.model, val_x, val_y, device=trainer.device)
             entry = _history_entry(
@@ -420,15 +439,22 @@ def _run_arm_training(workspace: Path, protocol: AdaptiveGraphProtocol, bundle,
                 "best_checkpoint_version_id": cp["checkpoint_version_id"],
                 "history": history,
                 "training_complete": False,
+                "training_wall_seconds": 0.0,
+                "checkpoint_save_wall_seconds": initial_save_wall,
+                "checkpoint_save_count": 1,
             }
             _atomic_write_json(progress_path, progress)
 
         while trainer.global_step < protocol.max_steps:
             chunk = min(protocol.eval_every, protocol.max_steps - trainer.global_step)
+            train_start = time.perf_counter()
             trainer.train(chunk)
+            train_wall = time.perf_counter() - train_start
             validation = evaluate_corpus_split(
                 trainer.model, val_x, val_y, device=trainer.device)
+            cp_start = time.perf_counter()
             cp = trainer.save_checkpoint(checkpoint_root)
+            checkpoint_wall = time.perf_counter() - cp_start
             entry = _history_entry(
                 trainer, trainer.model, protocol, cp["checkpoint_version_id"], validation)
             history.append(entry)
@@ -441,6 +467,12 @@ def _run_arm_training(workspace: Path, protocol: AdaptiveGraphProtocol, bundle,
                 "best_loss": float(best["validation_loss"]),
                 "best_checkpoint_version_id": best["checkpoint_version_id"],
                 "training_complete": trainer.global_step >= protocol.max_steps,
+                "training_wall_seconds": (
+                    float(progress.get("training_wall_seconds", 0.0)) + train_wall),
+                "checkpoint_save_wall_seconds": (
+                    float(progress.get("checkpoint_save_wall_seconds", 0.0))
+                    + checkpoint_wall),
+                "checkpoint_save_count": int(progress.get("checkpoint_save_count", 0)) + 1,
             })
             _atomic_write_json(progress_path, progress)
         progress["training_complete"] = True
@@ -464,6 +496,9 @@ def _run_arm_training(workspace: Path, protocol: AdaptiveGraphProtocol, bundle,
             progress = _reconcile_history(
                 progress, trainer, trainer.model, protocol, active_id,
                 val_x, val_y, device)
+            progress.setdefault("training_wall_seconds", 0.0)
+            progress.setdefault("checkpoint_save_wall_seconds", 0.0)
+            progress.setdefault("checkpoint_save_count", 0)
             _atomic_write_json(progress_path, progress)
             history = progress["history"]
         else:
@@ -472,7 +507,9 @@ def _run_arm_training(workspace: Path, protocol: AdaptiveGraphProtocol, bundle,
             trainer = TransformerArmTrainer(
                 model, batch_source, config, arm=arm,
                 growth_boundaries=growth_boundaries)
+            cp_start = time.perf_counter()
             cp = trainer.save_checkpoint(checkpoint_root)
+            initial_save_wall = time.perf_counter() - cp_start
             validation = evaluate_corpus_split(
                 trainer.model, val_x, val_y, device=trainer.device)
             entry = _history_entry(
@@ -490,15 +527,22 @@ def _run_arm_training(workspace: Path, protocol: AdaptiveGraphProtocol, bundle,
                 "best_checkpoint_version_id": cp["checkpoint_version_id"],
                 "history": history,
                 "training_complete": False,
+                "training_wall_seconds": 0.0,
+                "checkpoint_save_wall_seconds": initial_save_wall,
+                "checkpoint_save_count": 1,
             }
             _atomic_write_json(progress_path, progress)
 
         while trainer.global_step < protocol.max_steps:
             chunk = min(protocol.eval_every, protocol.max_steps - trainer.global_step)
+            train_start = time.perf_counter()
             trainer.train(chunk)
+            train_wall = time.perf_counter() - train_start
             validation = evaluate_corpus_split(
                 trainer.model, val_x, val_y, device=trainer.device)
+            cp_start = time.perf_counter()
             cp = trainer.save_checkpoint(checkpoint_root)
+            checkpoint_wall = time.perf_counter() - cp_start
             entry = _history_entry(
                 trainer, trainer.model, protocol, cp["checkpoint_version_id"], validation)
             history.append(entry)
@@ -511,6 +555,12 @@ def _run_arm_training(workspace: Path, protocol: AdaptiveGraphProtocol, bundle,
                 "best_loss": float(best["validation_loss"]),
                 "best_checkpoint_version_id": best["checkpoint_version_id"],
                 "training_complete": trainer.global_step >= protocol.max_steps,
+                "training_wall_seconds": (
+                    float(progress.get("training_wall_seconds", 0.0)) + train_wall),
+                "checkpoint_save_wall_seconds": (
+                    float(progress.get("checkpoint_save_wall_seconds", 0.0))
+                    + checkpoint_wall),
+                "checkpoint_save_count": int(progress.get("checkpoint_save_count", 0)) + 1,
             })
             _atomic_write_json(progress_path, progress)
         progress["training_complete"] = True
@@ -520,15 +570,20 @@ def _run_arm_training(workspace: Path, protocol: AdaptiveGraphProtocol, bundle,
         protocol, seed, arm, trainer, trainer.model, history, progress, arm_dir)
     _atomic_write_json(result_path, result)
     costs = result["costs"]
+    selection = costs["checkpoint_selection"]
+    checkpoint_saving = costs["checkpoint_saving"]
     _charge_workspace_budget(
         workspace, protocol,
-        wall_seconds=costs["training"]["wall_seconds"],
-        tokens=costs["training"]["input_tokens"] + costs["selection_evaluation"]["tokens"],
+        wall_seconds=(costs["training"]["wall_seconds"] + selection["wall_seconds"]
+                      + checkpoint_saving["wall_seconds"]),
+        tokens=(costs["training"]["input_tokens"] + selection["processed_tokens"]),
         parameter_tokens=costs["training"]["parameter_tokens"],
         estimated_flops=(costs["training"]["estimated_flops"]
-                         + costs["selection_evaluation"]["estimated_flops"]),
-        peak_memory_mb=costs["training"]["peak_memory_mb"],
-        peak_device_memory_mb=costs["training"]["peak_device_memory_mb"],
+                         + selection["estimated_flops"]),
+        peak_memory_mb=max(costs["training"]["peak_memory_mb"],
+                           selection.get("peak_memory_mb", 0.0)),
+        peak_device_memory_mb=max(costs["training"]["peak_device_memory_mb"],
+                                  selection.get("peak_device_memory_mb", 0.0)),
     )
     return result
 
@@ -613,7 +668,7 @@ def _evaluate_workspace(workspace: Path, protocol: AdaptiveGraphProtocol, bundle
             arm, checkpoint_root, result["initial_checkpoint_version_id"], device)
         best_model = load_checkpoint_model(
             arm, checkpoint_root, result["best_checkpoint_version_id"], device)
-        start = time.monotonic()
+        start = time.perf_counter()
         initial_eval = evaluate_all_suites(initial_model, tokenizer, protocol)
         initial_corpus = evaluate_corpus_split(
             initial_model, final_x, final_y, device=device)
@@ -621,7 +676,7 @@ def _evaluate_workspace(workspace: Path, protocol: AdaptiveGraphProtocol, bundle
             best_model, tokenizer, protocol, parents=initial_eval["reports"])
         selected_corpus = evaluate_corpus_split(
             best_model, final_x, final_y, device=device)
-        eval_wall = time.monotonic() - start
+        eval_wall = time.perf_counter() - start
         suite_summaries: dict[str, Any] = {}
         for name in SUITE_NAMES:
             initial_summary = initial_eval["suites"][name]
@@ -634,10 +689,15 @@ def _evaluate_workspace(workspace: Path, protocol: AdaptiveGraphProtocol, bundle
                 "functional_delta": (
                     selected_summary["pass_at_1"] - initial_summary["pass_at_1"]),
                 "retention": selected_summary.get("retention"),
+                "retention_defined": selected_summary.get("retention_defined", False),
+                "reference_solved": selected_summary.get("reference_solved"),
+                "selected_solved": selected_summary.get("selected_solved"),
                 "syntax_rate": selected_summary["syntax_rate"],
                 "case_pass_rate": selected_summary["case_pass_rate"],
                 "skills": selected_summary["skills"],
                 "prompt_coverage": selected_summary.get("prompt_coverage"),
+                "unsupported_task_count": selected_summary.get("unsupported_task_count", 0),
+                "unsupported_task_ids": selected_summary.get("unsupported_task_ids", []),
                 "protocol": selected_summary.get("protocol"),
                 "purpose": selected_summary.get("purpose"),
                 "initial": {
@@ -645,17 +705,33 @@ def _evaluate_workspace(workspace: Path, protocol: AdaptiveGraphProtocol, bundle
                     "solved": initial_summary["solved"],
                     "syntax_rate": initial_summary["syntax_rate"],
                     "case_pass_rate": initial_summary["case_pass_rate"],
+                    "prompt_coverage": initial_summary.get("prompt_coverage"),
+                    "unsupported_task_count": initial_summary.get("unsupported_task_count", 0),
+                    "processed_tokens": initial_summary["processed_tokens"],
                 },
                 "selected": {
                     "pass_at_1": selected_summary["pass_at_1"],
                     "solved": selected_summary["solved"],
                     "syntax_rate": selected_summary["syntax_rate"],
                     "case_pass_rate": selected_summary["case_pass_rate"],
+                    "prompt_coverage": selected_summary.get("prompt_coverage"),
+                    "unsupported_task_count": selected_summary.get("unsupported_task_count", 0),
                     "generated_tokens": selected_summary["generated_tokens"],
+                    "processed_tokens": selected_summary["processed_tokens"],
                 },
                 "generated_tokens": (
                     initial_summary["generated_tokens"]
                     + selected_summary["generated_tokens"]),
+                "processed_tokens": (
+                    initial_summary["processed_tokens"]
+                    + selected_summary["processed_tokens"]),
+                "context_pair_units": (
+                    initial_summary["context_pair_units"]
+                    + selected_summary["context_pair_units"]),
+                "forward_calls": (
+                    initial_summary["forward_calls"] + selected_summary["forward_calls"]),
+                "estimated_flops": (
+                    initial_summary["estimated_flops"] + selected_summary["estimated_flops"]),
             }
         final_test = {
             "initial": initial_corpus,
@@ -666,28 +742,45 @@ def _evaluate_workspace(workspace: Path, protocol: AdaptiveGraphProtocol, bundle
         }
         generated_tokens = (
             initial_eval["generated_tokens"] + selected_eval["generated_tokens"])
+        generation_processed_tokens = (
+            initial_eval["processed_tokens"] + selected_eval["processed_tokens"])
+        corpus_processed_tokens = (
+            initial_corpus["processed_tokens"] + selected_corpus["processed_tokens"])
+        processed_tokens = generation_processed_tokens + corpus_processed_tokens
+        corpus_target_tokens = (
+            initial_corpus["target_tokens"] + selected_corpus["target_tokens"])
         calls = initial_eval["calls"] + selected_eval["calls"]
-        corpus_tokens = initial_corpus["tokens"] + selected_corpus["tokens"]
-        params_initial = initial_model.param_count()
-        params_best = best_model.param_count()
+        forward_calls = (
+            initial_eval["forward_calls"] + selected_eval["forward_calls"]
+            + initial_corpus["forward_calls"] + selected_corpus["forward_calls"])
+        context_pair_units = (
+            initial_eval["context_pair_units"] + selected_eval["context_pair_units"]
+            + initial_corpus["context_pair_units"] + selected_corpus["context_pair_units"])
         eval_flops = (
-            2.0 * params_initial * (initial_eval["generated_tokens"] + initial_corpus["tokens"])
-            + 2.0 * params_best * (selected_eval["generated_tokens"] + selected_corpus["tokens"])
-        )
+            initial_eval["estimated_flops"] + selected_eval["estimated_flops"]
+            + initial_corpus["estimated_flops"] + selected_corpus["estimated_flops"])
         peak_device = (torch.cuda.max_memory_allocated() / MIB
                        if torch.cuda.is_available() else 0.0)
         rss = process_rss_mb()
         peak_memory = max(
             float(rss) if rss is not None else 0.0,
             float(result["costs"]["training"]["peak_memory_mb"]))
-        evaluation = {
+        eval_cost = {
             "wall_seconds": eval_wall,
             "generated_tokens": generated_tokens,
+            "processed_tokens": processed_tokens,
+            "generation_processed_tokens": generation_processed_tokens,
+            "corpus_processed_tokens": corpus_processed_tokens,
+            "corpus_target_tokens": corpus_target_tokens,
+            "context_pair_units": context_pair_units,
+            "forward_calls": forward_calls,
             "calls": calls,
-            "corpus_tokens": corpus_tokens,
             "estimated_flops": eval_flops,
             "peak_memory_mb": peak_memory,
             "peak_device_memory_mb": peak_device,
+        }
+        evaluation = {
+            **eval_cost,
             "suites": suite_summaries,
             "final_untouched_test": final_test,
             "functional_accuracy": {
@@ -698,31 +791,43 @@ def _evaluate_workspace(workspace: Path, protocol: AdaptiveGraphProtocol, bundle
                 "audit_composition_pass_at_1": suite_summaries["audit_composition"]["pass_at_1"],
                 "audit_depth_three_pass_at_1": suite_summaries["audit_depth_three"]["pass_at_1"],
             },
+            "functional_prompt_coverage": {
+                name: suite_summaries[name]["prompt_coverage"] for name in SUITE_NAMES
+            },
+            "unsupported_tasks": {
+                name: {
+                    "count": suite_summaries[name]["unsupported_task_count"],
+                    "task_ids": suite_summaries[name]["unsupported_task_ids"],
+                } for name in SUITE_NAMES
+            },
             "retention": {
                 name: suite_summaries[name]["retention"] for name in SUITE_NAMES
+            },
+            "retention_defined": {
+                name: suite_summaries[name]["retention_defined"] for name in SUITE_NAMES
             },
         }
         result["evaluation"] = evaluation
         result["evaluated"] = True
         costs = result["costs"]
-        costs["evaluation"] = {
-            "wall_seconds": eval_wall,
-            "generated_tokens": generated_tokens,
-            "calls": calls,
-            "corpus_tokens": corpus_tokens,
-            "estimated_flops": eval_flops,
-            "peak_memory_mb": peak_memory,
-            "peak_device_memory_mb": peak_device,
-        }
+        costs["evaluation"] = eval_cost
         disk_mb = directory_size_mb(arm_dir)
         training = costs["training"]
-        selection = costs["selection_evaluation"]
+        selection = costs["checkpoint_selection"]
+        checkpoint_saving = costs["checkpoint_saving"]
         search = costs["search"]
         costs["total"] = {
-            "wall_seconds": training["wall_seconds"] + eval_wall + search["search_wall_seconds"],
-            "input_tokens": training["input_tokens"],
-            "evaluation_tokens": (
-                selection["tokens"] + generated_tokens + corpus_tokens),
+            "wall_seconds": (
+                training["wall_seconds"] + selection["wall_seconds"]
+                + checkpoint_saving["wall_seconds"] + eval_wall
+                + search["search_wall_seconds"]),
+            "training_input_tokens": training["input_tokens"],
+            "selection_processed_tokens": selection["processed_tokens"],
+            "evaluation_generated_tokens": generated_tokens,
+            "evaluation_processed_tokens": processed_tokens,
+            "tokens_charged": (
+                training["input_tokens"] + selection["processed_tokens"]
+                + generated_tokens + processed_tokens),
             "parameter_tokens": training["parameter_tokens"],
             "estimated_flops": (
                 training["estimated_flops"] + selection["estimated_flops"]
@@ -737,7 +842,7 @@ def _evaluate_workspace(workspace: Path, protocol: AdaptiveGraphProtocol, bundle
         _charge_workspace_budget(
             workspace, protocol,
             wall_seconds=eval_wall,
-            tokens=generated_tokens + corpus_tokens,
+            tokens=generated_tokens + processed_tokens,
             estimated_flops=eval_flops,
             peak_memory_mb=peak_memory,
             peak_device_memory_mb=peak_device,
@@ -871,6 +976,19 @@ def _compact_result(result: dict[str, Any]) -> dict[str, Any]:
         "retention": {
             name: suites[name]["retention"] for name in SUITE_NAMES
         },
+        "retention_defined": {
+            name: bool(suites[name].get("retention_defined", False))
+            for name in SUITE_NAMES
+        },
+        "functional_prompt_coverage": {
+            name: suites[name].get("prompt_coverage") for name in SUITE_NAMES
+        },
+        "unsupported_tasks": {
+            name: {
+                "count": suites[name].get("unsupported_task_count", 0),
+                "task_ids": suites[name].get("unsupported_task_ids", []),
+            } for name in SUITE_NAMES
+        },
         "final_test_loss": float(final_test["selected"]["loss"]),
         "initial_test_loss": float(final_test["initial"]["loss"]),
         "final_test_token_accuracy": float(final_test["selected"]["token_accuracy"]),
@@ -879,6 +997,14 @@ def _compact_result(result: dict[str, Any]) -> dict[str, Any]:
         "peak_process_memory_mb": float(result["costs"]["total"]["peak_memory_mb"]),
         "peak_disk_mb": float(result["costs"]["total"]["peak_disk_mb"]),
     }
+
+
+def _sample_std(values):
+    values = [float(v) for v in values if v is not None]
+    if len(values) < 2:
+        return None
+    mean = sum(values) / len(values)
+    return math.sqrt(sum((value - mean) ** 2 for value in values) / (len(values) - 1))
 
 
 def _paired_stats(values_by_seed: dict[int, dict[str, float | None]],
@@ -904,28 +1030,49 @@ def _paired_stats(values_by_seed: dict[int, dict[str, float | None]],
         gains.append(gain)
         if rel is not None:
             relative.append(rel)
+    mean_gain = _mean(gains)
+    std_gain = _sample_std(gains)
+    standard_error = (std_gain / math.sqrt(len(gains))
+                      if std_gain is not None and gains else None)
+    ci95 = ([mean_gain - 1.96 * standard_error, mean_gain + 1.96 * standard_error]
+            if mean_gain is not None and standard_error is not None else None)
+    rel_std = _sample_std(relative)
+    rel_se = (rel_std / math.sqrt(len(relative))
+              if rel_std is not None and relative else None)
     return {
         "baseline_arm": baseline_arm,
         "compare_arm": compare_arm,
         "lower_is_better": lower_is_better,
         "per_seed": per_seed,
-        "mean_gain": _mean(gains),
+        "mean_gain": mean_gain,
+        "std_gain": std_gain,
+        "standard_error_gain": standard_error,
+        "ci95_approx_normal": ci95,
+        "min_gain": min(gains) if gains else None,
+        "max_gain": max(gains) if gains else None,
         "mean_relative_gain": _mean(relative),
+        "std_relative_gain": rel_std,
+        "standard_error_relative_gain": rel_se,
         "positive_gain_seeds": sum(gain > 0 for gain in gains),
         "total_seeds": len(gains),
         "positive_gain_fraction": (sum(gain > 0 for gain in gains) / len(gains)
                                    if gains else 0.0),
+        "uncertainty_note": (
+            "Small-n descriptive uncertainty (sample std/standard error and normal "
+            "approximate interval); not statistical significance."),
     }
 
 
+def _nearest_compute_point(history: list[dict[str, Any]], threshold: float):
+    return min(
+        history,
+        key=lambda entry: (
+            abs(float(entry["parameter_tokens"]) - float(threshold)),
+            int(entry["step"])))
+
+
 def _select_compute_point(history: list[dict[str, Any]], threshold: float):
-    selected = history[0]
-    for entry in history:
-        if float(entry["parameter_tokens"]) <= threshold + 1e-9:
-            selected = entry
-        else:
-            break
-    return selected
+    return _nearest_compute_point(history, threshold)
 
 
 def build_report(workspace: str | Path, *, output_path: str | Path | None = None) -> dict[str, Any]:
@@ -945,6 +1092,8 @@ def build_report(workspace: str | Path, *, output_path: str | Path | None = None
     parameter_growth: dict[str, dict[str, Any]] = {}
     memory_usage: dict[str, dict[str, Any]] = {}
     functional: dict[str, dict[str, Any]] = {}
+    functional_prompt_coverage: dict[str, dict[str, Any]] = {}
+    unsupported_tasks: dict[str, dict[str, Any]] = {}
     for result in results:
         seed = int(result["seed"])
         arm = result["arm"]
@@ -967,8 +1116,15 @@ def build_report(workspace: str | Path, *, output_path: str | Path | None = None
         functional.setdefault(str(seed), {})[arm] = {
             "accuracy": c["functional_accuracy"],
             "retention": c["retention"],
+            "retention_defined": c["retention_defined"],
+            "prompt_coverage": c["functional_prompt_coverage"],
+            "unsupported_tasks": c["unsupported_tasks"],
             "suites": result["evaluation"]["suites"],
         }
+        functional_prompt_coverage.setdefault(str(seed), {})[arm] = \
+            result["evaluation"]["functional_prompt_coverage"]
+        unsupported_tasks.setdefault(str(seed), {})[arm] = \
+            result["evaluation"]["unsupported_tasks"]
 
     # Matched-token comparison: equal token budget for every arm by construction.
     token_metrics: dict[str, dict[int, dict[str, float | None]]] = {
@@ -1013,21 +1169,35 @@ def build_report(workspace: str | Path, *, output_path: str | Path | None = None
                     lower_is_better=True)
                 for baseline in token_baselines
             },
+            "D_efficiency_vs_each_baseline": {
+                baseline: _paired_stats(
+                    token_metrics["learning_efficiency"], baseline, "D",
+                    lower_is_better=False)
+                for baseline in token_baselines
+            },
             "D_audit_pass_vs_each_baseline": {
                 baseline: _paired_stats(
                     token_metrics["audit_pass_at_1"], baseline, "D",
                     lower_is_better=False)
                 for baseline in token_baselines
             },
+            "D_retention_vs_each_baseline": {
+                baseline: _paired_stats(
+                    token_metrics["audit_retention"], baseline, "D",
+                    lower_is_better=False)
+                for baseline in token_baselines
+            },
         },
     }
 
-    # Matched-compute comparison via cumulative parameter-token / FLOP-proxy thresholds.
-    fractions = (0.25, 0.5, 0.75, 1.0)
+    # Matched-compute comparison via nearest checkpoint to shared compute thresholds.
+    fractions = tuple(protocol.matched_compute_fractions)
+    tolerance = protocol.matched_compute_max_mismatch_fraction
     matched_compute_per_seed: dict[str, Any] = {}
     compute_loss_values: dict[str, dict[int, dict[str, float | None]]] = {
         f"{fraction:.2f}": {seed: {} for seed in protocol.seeds} for fraction in fractions
     }
+    compute_within_tolerance: dict[str, bool] = {}
     for seed in protocol.seeds:
         final_parameter_tokens = {
             arm: float(compact[seed][arm]["costs"]["parameter_tokens"]) for arm in ARMS
@@ -1037,29 +1207,61 @@ def build_report(workspace: str | Path, *, output_path: str | Path | None = None
         seed_entry: dict[str, Any] = {
             "final_parameter_tokens_by_arm": final_parameter_tokens,
             "thresholds": thresholds,
+            "threshold_mismatches": {},
             "points": {},
         }
         for label, threshold in thresholds.items():
             seed_entry["points"][label] = {}
+            mismatches = []
             for arm in ARMS:
                 result = next(r for r in results
                               if int(r["seed"]) == seed and r["arm"] == arm)
-                point = _select_compute_point(result["history"], threshold)
+                point = _nearest_compute_point(result["history"], threshold)
+                actual_tokens = float(point["parameter_tokens"])
+                mismatch = actual_tokens - threshold
+                mismatch_fraction = (
+                    abs(mismatch) / threshold) if threshold > 0 else 0.0
+                within = bool(mismatch_fraction <= tolerance + 1e-12)
+                mismatches.append((arm, mismatch_fraction, within))
                 seed_entry["points"][label][arm] = {
                     "step": int(point["step"]),
                     "tokens": int(point["tokens"]),
-                    "parameter_tokens": float(point["parameter_tokens"]),
+                    "parameter_tokens": actual_tokens,
                     "estimated_flops": float(point["estimated_flops"]),
                     "validation_loss": float(point["validation_loss"]),
                     "validation_token_accuracy": float(point["validation_token_accuracy"]),
                     "params": int(point["params"]),
+                    "compute_mismatch_parameter_tokens": mismatch,
+                    "compute_mismatch_fraction": mismatch_fraction,
+                    "within_tolerance": within,
                 }
                 compute_loss_values[label][seed][arm] = float(point["validation_loss"])
+            max_mismatch = max(item[1] for item in mismatches)
+            outside = sorted(item[0] for item in mismatches if not item[2])
+            all_within = bool(max_mismatch <= tolerance + 1e-12)
+            compute_within_tolerance[label] = (
+                compute_within_tolerance.get(label, True) and all_within)
+            seed_entry["threshold_mismatches"][label] = {
+                "target_parameter_tokens": threshold,
+                "max_compute_mismatch_fraction": max_mismatch,
+                "max_compute_mismatch_tolerance": tolerance,
+                "within_tolerance": all_within,
+                "arms_outside_tolerance": outside,
+            }
         matched_compute_per_seed[str(seed)] = seed_entry
     matched_compute = {
-        "basis": "shared cumulative parameter-token thresholds (estimated FLOPs = 6*parameter_tokens proxy)",
+        "basis": (
+            "nearest evaluation checkpoint to shared cumulative parameter-token thresholds; "
+            "attention-aware training/evaluation FLOPs are reported separately"),
         "proxy_note": "Parameter-token work is a proxy, not exact FLOPs.",
+        "checkpoint_interval_eval_every": protocol.eval_every,
         "threshold_fractions_of_min_arm_final_compute": list(fractions),
+        "max_compute_mismatch_tolerance": tolerance,
+        "mismatch_definition": (
+            "abs(selected_parameter_tokens - target_parameter_tokens) / target_parameter_tokens"),
+        "all_seeds_thresholds_within_tolerance": bool(
+            all(compute_within_tolerance.values())),
+        "thresholds_within_tolerance": compute_within_tolerance,
         "per_seed": matched_compute_per_seed,
         "paired_comparisons_D_vs_each_baseline": {
             label: {
@@ -1067,6 +1269,10 @@ def build_report(workspace: str | Path, *, output_path: str | Path | None = None
                                         lower_is_better=True)
                 for baseline in token_baselines
             }
+            for label in compute_loss_values
+        },
+        "paired_comparisons_valid_within_tolerance": {
+            label: compute_within_tolerance.get(label, False)
             for label in compute_loss_values
         },
     }
@@ -1083,7 +1289,10 @@ def build_report(workspace: str | Path, *, output_path: str | Path | None = None
             "std_final_validation_loss": _std(m["final_validation_loss"] for m in arm_metrics),
             "mean_validation_loss_reduction": _mean(m["validation_loss_reduction"] for m in arm_metrics),
             "mean_learning_efficiency": _mean(m["learning_efficiency"] for m in arm_metrics),
+            "std_learning_efficiency": _std(m["learning_efficiency"] for m in arm_metrics),
             "mean_audit_pass_at_1": _mean(m["functional_accuracy"]["audit_functional"] for m in arm_metrics),
+            "std_audit_pass_at_1": _std(
+                m["functional_accuracy"]["audit_functional"] for m in arm_metrics),
             "mean_audit_composition_pass_at_1": _mean(
                 m["functional_accuracy"]["audit_composition"] for m in arm_metrics),
             "mean_audit_depth_three_pass_at_1": _mean(
@@ -1091,16 +1300,29 @@ def build_report(workspace: str | Path, *, output_path: str | Path | None = None
             "mean_final_functional_pass_at_1": _mean(
                 m["functional_accuracy"]["final_functional"] for m in arm_metrics),
             "mean_final_test_loss": _mean(m["final_test_loss"] for m in arm_metrics),
+            "std_final_test_loss": _std(m["final_test_loss"] for m in arm_metrics),
             "mean_final_test_token_accuracy": _mean(
                 m["final_test_token_accuracy"] for m in arm_metrics),
             "mean_audit_retention": _mean(m["retention"]["audit_functional"] for m in arm_metrics),
+            "audit_retention_defined_seeds": sum(
+                bool(m["retention_defined"]["audit_functional"]) for m in arm_metrics),
             "mean_final_retention": _mean(m["retention"]["final_functional"] for m in arm_metrics),
+            "final_retention_defined_seeds": sum(
+                bool(m["retention_defined"]["final_functional"]) for m in arm_metrics),
+            "mean_audit_prompt_coverage": _mean(
+                m["functional_prompt_coverage"]["audit_functional"] for m in arm_metrics),
+            "mean_audit_unsupported_tasks": _mean(
+                m["unsupported_tasks"]["audit_functional"]["count"] for m in arm_metrics),
             "mean_parameter_tokens": _mean(
                 m["costs"]["parameter_tokens"] for m in arm_metrics),
             "mean_estimated_flops": _mean(
                 m["costs"]["estimated_flops"] for m in arm_metrics),
             "mean_total_wall_seconds": _mean(
                 m["costs"]["wall_seconds"] for m in arm_metrics),
+            "std_total_wall_seconds": _std(
+                m["costs"]["wall_seconds"] for m in arm_metrics),
+            "mean_tokens_charged": _mean(
+                m["costs"]["tokens_charged"] for m in arm_metrics),
             "mean_peak_device_memory_mb": _mean(
                 m["peak_device_memory_mb"] for m in arm_metrics),
             "mean_peak_process_memory_mb": _mean(
@@ -1109,15 +1331,18 @@ def build_report(workspace: str | Path, *, output_path: str | Path | None = None
             "final_params": [m["final_params"] for m in arm_metrics],
         }
 
-    # Pre-registered screening gate D vs strongest matched baseline (development-selected).
+    # Pre-registered screening gate: accuracy and efficiency baselines separately.
     baseline_arms = [arm for arm in ARMS if arm != "D"]
-    strongest_baseline = min(
+    strongest_accuracy_baseline = min(
         baseline_arms,
         key=lambda arm: (aggregate[arm]["mean_final_validation_loss"], arm))
+    strongest_efficiency_baseline = min(
+        baseline_arms,
+        key=lambda arm: (-aggregate[arm]["mean_learning_efficiency"], arm))
     d_reduction = aggregate["D"]["mean_validation_loss_reduction"]
-    base_reduction = aggregate[strongest_baseline]["mean_validation_loss_reduction"]
+    base_reduction = aggregate[strongest_efficiency_baseline]["mean_validation_loss_reduction"]
     d_eff = aggregate["D"]["mean_learning_efficiency"]
-    base_eff = aggregate[strongest_baseline]["mean_learning_efficiency"]
+    base_eff = aggregate[strongest_efficiency_baseline]["mean_learning_efficiency"]
     zero_baseline = (base_eff is None or base_eff <= 0 or base_reduction is None
                      or base_reduction <= 0)
     if zero_baseline:
@@ -1126,6 +1351,7 @@ def build_report(workspace: str | Path, *, output_path: str | Path | None = None
             and d_reduction >= protocol.gate_zero_baseline_absolute_loss_reduction)
         relative_detail = {
             "mode": "zero_baseline_absolute_loss_reduction",
+            "baseline_arm": strongest_efficiency_baseline,
             "threshold": protocol.gate_zero_baseline_absolute_loss_reduction,
             "D_mean_loss_reduction": d_reduction,
         }
@@ -1134,22 +1360,60 @@ def build_report(workspace: str | Path, *, output_path: str | Path | None = None
         criterion_relative = bool(relative_gain >= protocol.gate_min_relative_improvement)
         relative_detail = {
             "mode": "relative_efficiency_improvement",
+            "baseline_arm": strongest_efficiency_baseline,
             "D_mean_learning_efficiency": d_eff,
-            "strongest_baseline_mean_learning_efficiency": base_eff,
+            "strongest_efficiency_baseline_mean_learning_efficiency": base_eff,
             "relative_gain": relative_gain,
             "threshold": protocol.gate_min_relative_improvement,
         }
-    loss_gain_stats = _paired_stats(
-        token_metrics["final_validation_loss"], strongest_baseline, "D",
-        lower_is_better=True)
+    efficiency_paired = _paired_stats(
+        token_metrics["learning_efficiency"], strongest_efficiency_baseline, "D",
+        lower_is_better=False)
     criterion_paired = bool(
-        loss_gain_stats["positive_gain_fraction"] >= protocol.gate_min_paired_seed_fraction)
-    d_retention = aggregate["D"]["mean_audit_retention"]
-    base_retention = aggregate[strongest_baseline]["mean_audit_retention"]
-    d_ret = d_retention if d_retention is not None else 0.0
-    base_ret = base_retention if base_retention is not None else 0.0
-    retention_regression = base_ret - d_ret
-    criterion_retention = bool(retention_regression <= protocol.gate_max_retention_regression)
+        efficiency_paired["positive_gain_fraction"]
+        >= protocol.gate_min_paired_seed_fraction)
+    loss_paired_accuracy = _paired_stats(
+        token_metrics["final_validation_loss"], strongest_accuracy_baseline, "D",
+        lower_is_better=True)
+    d_retention_values = [
+        compact[seed]["D"]["retention"]["audit_functional"] for seed in protocol.seeds]
+    base_retention_values = [
+        compact[seed][strongest_accuracy_baseline]["retention"]["audit_functional"]
+        for seed in protocol.seeds]
+    retention_defined_seeds = [
+        seed for seed in protocol.seeds
+        if compact[seed]["D"]["retention_defined"]["audit_functional"]
+        and compact[seed][strongest_accuracy_baseline]["retention_defined"]["audit_functional"]]
+    undefined_retention_seeds = [
+        seed for seed in protocol.seeds if seed not in retention_defined_seeds]
+    if undefined_retention_seeds:
+        criterion_retention = False
+        retention_detail = {
+            "baseline_arm": strongest_accuracy_baseline,
+            "reason": "retention undefined because reference model solved zero tasks",
+            "undefined_seeds": [str(seed) for seed in undefined_retention_seeds],
+            "D_retention_by_seed": {
+                str(seed): compact[seed]["D"]["retention"]["audit_functional"]
+                for seed in protocol.seeds},
+            "baseline_retention_by_seed": {
+                str(seed): compact[seed][strongest_accuracy_baseline]["retention"]["audit_functional"]
+                for seed in protocol.seeds},
+            "threshold": protocol.gate_max_retention_regression,
+        }
+    else:
+        d_ret = _mean(d_retention_values)
+        base_ret = _mean(base_retention_values)
+        retention_regression = base_ret - d_ret
+        criterion_retention = bool(
+            retention_regression <= protocol.gate_max_retention_regression)
+        retention_detail = {
+            "baseline_arm": strongest_accuracy_baseline,
+            "D_mean_audit_retention": d_ret,
+            "baseline_mean_audit_retention": base_ret,
+            "retention_regression": retention_regression,
+            "threshold": protocol.gate_max_retention_regression,
+            "defined_seeds": [str(seed) for seed in retention_defined_seeds],
+        }
     reference_arm = protocol.gate_compute_cap_reference_arm
     d_flops = aggregate["D"]["mean_estimated_flops"]
     ref_flops = aggregate[reference_arm]["mean_estimated_flops"]
@@ -1159,27 +1423,42 @@ def build_report(workspace: str | Path, *, output_path: str | Path | None = None
         and compute_ratio <= protocol.gate_compute_cap_multiplier + 1e-12)
     reasons = []
     if not criterion_relative:
-        reasons.append("D did not meet pre-registered relative/zero-baseline efficiency threshold")
+        reasons.append(
+            "D did not meet pre-registered efficiency advantage threshold vs "
+            "strongest efficiency baseline")
     if not criterion_paired:
-        reasons.append("D did not show positive paired validation-loss gain on enough seeds")
+        reasons.append(
+            "D did not show positive paired efficiency gain on enough seeds vs "
+            "strongest efficiency baseline")
     if not criterion_retention:
-        reasons.append("D retention regression exceeded threshold")
+        if undefined_retention_seeds:
+            reasons.append(
+                "retention undefined because reference model solved zero tasks")
+        else:
+            reasons.append("D retention regression exceeded threshold")
     if not criterion_compute:
         reasons.append("D exceeded pre-registered compute cap")
     screening_gate = {
         "comparison_arm": "D",
-        "strongest_matched_baseline_arm": strongest_baseline,
-        "selected_by": "lowest mean final validation loss among non-D arms",
+        "strongest_accuracy_baseline_arm": strongest_accuracy_baseline,
+        "strongest_efficiency_baseline_arm": strongest_efficiency_baseline,
+        "strongest_matched_baseline_arm": strongest_accuracy_baseline,
+        "baseline_selection": {
+            "accuracy": "lowest mean final validation loss among non-D arms",
+            "efficiency": "highest mean learning efficiency among non-D arms",
+            "accuracy_arm": strongest_accuracy_baseline,
+            "efficiency_arm": strongest_efficiency_baseline,
+        },
         "primary_metric": protocol.primary_metric,
         "efficiency_metric": protocol.efficiency_metric,
         "criteria": {
             "relative_improvement": criterion_relative,
             "relative_improvement_detail": relative_detail,
             "positive_paired_gain": criterion_paired,
-            "positive_paired_gain_detail": loss_gain_stats,
+            "positive_paired_gain_detail": efficiency_paired,
+            "positive_paired_accuracy_loss_detail": loss_paired_accuracy,
             "retention_no_regression": criterion_retention,
-            "retention_regression": retention_regression,
-            "retention_threshold": protocol.gate_max_retention_regression,
+            "retention_detail": retention_detail,
             "within_compute_cap": criterion_compute,
             "compute_ratio_vs_reference": compute_ratio,
             "compute_cap_reference_arm": reference_arm,
@@ -1189,20 +1468,33 @@ def build_report(workspace: str | Path, *, output_path: str | Path | None = None
         "reasons": reasons,
         "interpretation": (
             "Exploratory screen only; three seeds are not statistical significance; "
-            "negative results are valid and no policy is promoted."),
+            "undefined retention never satisfies the retention criterion; negative "
+            "results are valid and no policy is promoted."),
     }
 
     cost_accounting = {
-        "charged": ["training", "selection_evaluation", "evaluation", "search"],
+        "charged": [
+            "training", "checkpoint_selection", "checkpoint_saving", "evaluation",
+            "search",
+        ],
+        "definitions": {
+            "training": "optimizer update steps (forward/backward/optimizer + boundary rebuilds)",
+            "checkpoint_selection": "validation-loss evaluation used for checkpoint selection",
+            "checkpoint_saving": "time spent saving immutable trainer/model checkpoints",
+            "evaluation": "post-freeze audit/final suite and corpus evaluation",
+            "search": "candidate search/rejected trials (zero for fixed pre-registered schedule)",
+        },
         "search_overhead_note": (
             "Fixed pre-registered growth schedule has zero candidate search/rejected trials; "
-            "evaluation and selection costs are charged."),
+            "training, checkpoint selection, checkpoint saving and evaluation costs are charged."),
         "per_seed_arm": {
             str(seed): {arm: {
                 "training": next(r for r in results
                                  if int(r["seed"]) == seed and r["arm"] == arm)["costs"]["training"],
-                "selection_evaluation": next(r for r in results
-                                             if int(r["seed"]) == seed and r["arm"] == arm)["costs"]["selection_evaluation"],
+                "checkpoint_selection": next(r for r in results
+                                             if int(r["seed"]) == seed and r["arm"] == arm)["costs"]["checkpoint_selection"],
+                "checkpoint_saving": next(r for r in results
+                                          if int(r["seed"]) == seed and r["arm"] == arm)["costs"]["checkpoint_saving"],
                 "evaluation": next(r for r in results
                                    if int(r["seed"]) == seed and r["arm"] == arm)["costs"]["evaluation"],
                 "search": next(r for r in results
@@ -1214,6 +1506,7 @@ def build_report(workspace: str | Path, *, output_path: str | Path | None = None
         "aggregate_by_arm": {
             arm: {
                 "mean_total_wall_seconds": aggregate[arm]["mean_total_wall_seconds"],
+                "mean_tokens_charged": aggregate[arm]["mean_tokens_charged"],
                 "mean_parameter_tokens": aggregate[arm]["mean_parameter_tokens"],
                 "mean_estimated_flops": aggregate[arm]["mean_estimated_flops"],
                 "mean_peak_device_memory_mb": aggregate[arm]["mean_peak_device_memory_mb"],
@@ -1223,6 +1516,33 @@ def build_report(workspace: str | Path, *, output_path: str | Path | None = None
             for arm in ARMS
         },
     }
+
+    # Per-seed paired differences vs both strongest baselines with small-n uncertainty.
+    total_flops_values = {
+        seed: {arm: float(compact[seed][arm]["costs"]["estimated_flops"]) for arm in ARMS}
+        for seed in protocol.seeds
+    }
+    per_seed_paired_differences = {}
+    for label, baseline_arm in (
+            ("vs_strongest_accuracy_baseline", strongest_accuracy_baseline),
+            ("vs_strongest_efficiency_baseline", strongest_efficiency_baseline)):
+        per_seed_paired_differences[label] = {
+            "baseline_arm": baseline_arm,
+            "final_validation_loss": _paired_stats(
+                token_metrics["final_validation_loss"], baseline_arm, "D",
+                lower_is_better=True),
+            "learning_efficiency": _paired_stats(
+                token_metrics["learning_efficiency"], baseline_arm, "D",
+                lower_is_better=False),
+            "audit_pass_at_1": _paired_stats(
+                token_metrics["audit_pass_at_1"], baseline_arm, "D",
+                lower_is_better=False),
+            "audit_retention": _paired_stats(
+                token_metrics["audit_retention"], baseline_arm, "D",
+                lower_is_better=False),
+            "total_estimated_flops": _paired_stats(
+                total_flops_values, baseline_arm, "D", lower_is_better=True),
+        }
 
     report = {
         "schema_version": REPORT_SCHEMA_VERSION,
@@ -1235,10 +1555,13 @@ def build_report(workspace: str | Path, *, output_path: str | Path | None = None
         "parameter_growth": parameter_growth,
         "memory_usage": memory_usage,
         "functional_accuracy": functional,
+        "functional_prompt_coverage": functional_prompt_coverage,
+        "unsupported_tasks": unsupported_tasks,
         "paired_baseline_comparisons": {
             "matched_tokens": matched_tokens["paired_comparisons"],
             "matched_compute": matched_compute["paired_comparisons_D_vs_each_baseline"],
         },
+        "per_seed_paired_differences": per_seed_paired_differences,
         "matched_tokens": matched_tokens,
         "matched_compute": matched_compute,
         "aggregate": aggregate,
@@ -1248,9 +1571,26 @@ def build_report(workspace: str | Path, *, output_path: str | Path | None = None
             _load_budget_state(workspace) if _budget_path(workspace).exists() else None),
         "notes": [
             "Paired seeds: " + ", ".join(str(seed) for seed in protocol.seeds),
+            "Arm C is conventional TinyCodeModel layer growth with exact-shape weight "
+            "inheritance, not full SeedCode population evolution.",
             "Matched-token comparisons use the equal input-token budget; matched-compute "
-            "comparisons use shared cumulative parameter-token thresholds.",
-            "Parameter-token work and estimated FLOPs are proxies, not exact FLOPs.",
+            "comparisons use nearest evaluation checkpoint to shared cumulative parameter-token "
+            "thresholds with explicit mismatch and pre-registered tolerance "
+            f"{protocol.matched_compute_max_mismatch_fraction}.",
+            "Training FLOP proxy is attention-aware (6*N*T + 12*L*H*sum(B*T^2)); evaluation "
+            "forward proxy is attention-aware (2*N*T + 4*L*H*sum(B*T^2)). Parameter-token "
+            "work and FLOPs are proxies, not measured hardware FLOPs.",
+            "Autoregressive evaluation distinguishes generated tokens from processed context "
+            "tokens; every forward pass processes actual context tokens and records context-pair "
+            "units.",
+            "Retention is undefined when the reference model solved zero tasks and never "
+            "automatically satisfies a retention criterion.",
+            "Strongest accuracy baseline and strongest efficiency baseline are reported "
+            "separately; D's claimed efficiency advantage is tested against the efficiency "
+            "baseline, while paired accuracy loss and retention are reported against the "
+            "accuracy baseline.",
+            "Per-seed paired differences include small-n descriptive uncertainty (sample std, "
+            "standard error and normal approximate interval); not statistical significance.",
             "Development selection uses validation loss only; audit and final suites are "
             "evaluated after all models are frozen.",
             "Three seeds are exploratory; no policy promotion or RSI claim is made.",

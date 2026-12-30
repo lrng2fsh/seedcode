@@ -167,7 +167,8 @@ def _graph_init_settings(args):
         "audit_suite_seed", "final_suite_seed", "device", "gate_min_relative_improvement",
         "gate_min_paired_seed_fraction", "gate_max_retention_regression",
         "gate_zero_baseline_absolute_loss_reduction", "gate_compute_cap_reference_arm",
-        "gate_compute_cap_multiplier",
+        "gate_compute_cap_multiplier", "matched_compute_fractions",
+        "matched_compute_max_mismatch_fraction",
     )
     settings = {}
     for name in fields:
@@ -210,8 +211,10 @@ def cmd_graph_report(args):
     print(json.dumps({
         "report": str(path),
         "protocol_sha256": report["protocol_sha256"],
-        "strongest_matched_baseline_arm":
-            report["screening_gate"]["strongest_matched_baseline_arm"],
+        "strongest_accuracy_baseline_arm":
+            report["screening_gate"]["strongest_accuracy_baseline_arm"],
+        "strongest_efficiency_baseline_arm":
+            report["screening_gate"]["strongest_efficiency_baseline_arm"],
         "screening_gate_qualified": report["screening_gate"]["qualified"],
     }, indent=2))
 
@@ -565,6 +568,8 @@ def main() -> None:
     p_gi.add_argument("--gate-zero-baseline-absolute-loss-reduction", type=float, default=None)
     p_gi.add_argument("--gate-compute-cap-reference-arm", choices=list("ABCEF"), default=None)
     p_gi.add_argument("--gate-compute-cap-multiplier", type=float, default=None)
+    p_gi.add_argument("--matched-compute-fractions", type=float, nargs="+", default=None)
+    p_gi.add_argument("--matched-compute-max-mismatch-fraction", type=float, default=None)
     p_gr = sub.add_parser("graph-run", help="Run/train/evaluate the frozen M4 benchmark")
     p_gr.add_argument("--workspace", required=True)
     p_gr.add_argument("--device", choices=["auto", "cpu", "cuda"], default=None)

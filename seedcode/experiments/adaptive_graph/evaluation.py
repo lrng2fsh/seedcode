@@ -10,6 +10,7 @@ import torch
 import torch.nn.functional as F
 
 from seedcode.evaluation.examination import examine, make_suite, score_task
+from seedcode.neural_graph.budgets import forward_flops_proxy
 from seedcode.neural_graph.schema import canonical_json
 from seedcode.training.composition_data import procedural
 from seedcode.training.hierarchy_data import deep_audit
@@ -75,12 +76,23 @@ def verify_suite_fingerprints(protocol) -> dict[str, str]:
     return computed
 
 
+def _new_generation_stats() -> dict[str, int]:
+    return {
+        "calls": 0,
+        "generated_tokens": 0,
+        "processed_tokens": 0,
+        "context_pair_units": 0,
+        "forward_calls": 0,
+        "unsupported_prompts": 0,
+    }
+
+
 def _greedy_generator(model, tokenizer, max_tokens: int):
     if not 1 <= max_tokens <= 512:
         raise ValueError("max_tokens must be between 1 and 512")
     model.eval()
     device = next(model.parameters()).device
-    stats = {"calls": 0, "generated_tokens": 0, "unsupported_prompts": 0}
+    stats = _new_generation_stats()
 
     @torch.no_grad()
     def generate(prompt: str) -> str | None:
@@ -92,7 +104,12 @@ def _greedy_generator(model, tokenizer, max_tokens: int):
         x = torch.tensor([ids], dtype=torch.long, device=device)
         chars: list[str] = []
         for _ in range(max_tokens):
-            logits, _ = model(x[:, -model.config.context_length:])
+            context = x[:, -model.config.context_length:]
+            batch, length = int(context.shape[0]), int(context.shape[1])
+            stats["processed_tokens"] += int(context.numel())
+            stats["context_pair_units"] += batch * length * length
+            stats["forward_calls"] += 1
+            logits, _ = model(context)
             token = int(logits[0, -1].argmax().item())
             stats["generated_tokens"] += 1
             if token == tokenizer.unk_id:
@@ -117,11 +134,13 @@ def _functional_protocol_string(protocol, suite_name: str) -> str:
 
 
 def _summary_from_tasks(results: list[dict[str, Any]], suite_id: str,
-                        parent_passed: set[str] | None,
-                        generated_tokens: int, calls: int,
-                        unsupported_prompts: int) -> dict[str, Any]:
+                        parent_passed: list[str] | None,
+                        stats: dict[str, int], model) -> dict[str, Any]:
     passed_ids = sorted(row["id"] for row in results if row.get("passed"))
+    unsupported_ids = sorted(
+        row["id"] for row in results if row.get("status") == "unsupported_prompt")
     task_count = len(results)
+    unsupported_count = len(unsupported_ids)
     pass_at_1 = len(passed_ids) / task_count if task_count else 0.0
     cases_passed = sum(row.get("cases_passed", 0) for row in results)
     cases_total = sum(row.get("cases_total", 0) for row in results)
@@ -129,11 +148,22 @@ def _summary_from_tasks(results: list[dict[str, Any]], suite_id: str,
     for skill in sorted({row["skill"] for row in results}):
         rows = [row for row in results if row["skill"] == skill]
         skills[skill] = sum(bool(row.get("passed")) for row in rows) / len(rows)
-    retention = None
-    if parent_passed is not None:
+    if parent_passed is None:
+        retention = None
+        retention_defined = False
+        reference_solved = None
+    else:
         old = set(parent_passed)
         new = set(passed_ids)
-        retention = (len(old & new) / len(old)) if old else 1.0
+        reference_solved = len(old)
+        if reference_solved == 0:
+            retention = None
+            retention_defined = False
+        else:
+            retention = len(old & new) / reference_solved
+            retention_defined = True
+    processed_tokens = int(stats["processed_tokens"])
+    context_pair_units = int(stats["context_pair_units"])
     return {
         "suite_id": suite_id,
         "task_count": task_count,
@@ -145,10 +175,22 @@ def _summary_from_tasks(results: list[dict[str, Any]], suite_id: str,
         "skills": skills,
         "passed_ids": passed_ids,
         "retention": retention,
+        "retention_defined": retention_defined,
         "parent_task_retention": retention,
-        "generated_tokens": generated_tokens,
-        "calls": calls,
-        "unsupported_prompts": unsupported_prompts,
+        "reference_solved": reference_solved,
+        "selected_solved": len(passed_ids),
+        "prompt_coverage": ((task_count - unsupported_count) / task_count
+                            if task_count else 0.0),
+        "unsupported_task_count": unsupported_count,
+        "unsupported_task_ids": unsupported_ids,
+        "unsupported_prompts": int(stats["unsupported_prompts"]),
+        "generated_tokens": int(stats["generated_tokens"]),
+        "processed_tokens": processed_tokens,
+        "context_pair_units": context_pair_units,
+        "forward_calls": int(stats["forward_calls"]),
+        "calls": int(stats["calls"]),
+        "estimated_flops": forward_flops_proxy(
+            model, processed_tokens, context_pair_units),
     }
 
 
@@ -158,7 +200,7 @@ def evaluate_suite_report(model, tokenizer, protocol, suite_name: str, *,
     """Evaluate one suite; returns a detailed report (including compact summary)."""
     if verify:
         verify_suite_fingerprints(protocol)
-    start = time.monotonic()
+    start = time.perf_counter()
     if suite_name in ("development_functional", "audit_functional", "final_functional"):
         split = suite_name.split("_", 1)[0]
         tasks = suite_tasks(protocol, suite_name)
@@ -181,14 +223,12 @@ def evaluate_suite_report(model, tokenizer, protocol, suite_name: str, *,
         if parent is not None:
             parent_passed = parent.get("passed_ids")
             if parent_passed is None:
-                parent_passed = sorted(row["id"] for row in parent.get("tasks", []) if row.get("passed"))
-        summary = _summary_from_tasks(
-            results, suite_id, parent_passed, stats["generated_tokens"],
-            stats["calls"], stats["unsupported_prompts"])
+                parent_passed = sorted(
+                    row["id"] for row in parent.get("tasks", []) if row.get("passed"))
+        summary = _summary_from_tasks(results, suite_id, parent_passed, stats, model)
         summary.update({
             "purpose": purpose,
             "protocol": exam["protocol"],
-            "prompt_coverage": exam["prompt_coverage"],
             "qualified": exam["qualified"],
             "parent_comparable": exam["parent_comparable"],
             "parent_delta": exam["parent_delta"],
@@ -197,7 +237,7 @@ def evaluate_suite_report(model, tokenizer, protocol, suite_name: str, *,
         report = dict(exam)
         report["passed_ids"] = summary["passed_ids"]
         report["summary"] = summary
-        report["evaluation_wall_seconds"] = time.monotonic() - start
+        report["evaluation_wall_seconds"] = time.perf_counter() - start
         return report
 
     tasks = suite_tasks(protocol, suite_name)
@@ -214,23 +254,18 @@ def evaluate_suite_report(model, tokenizer, protocol, suite_name: str, *,
         else:
             row = score_task(task, completion)
         results.append(row)
-    parent_passed = None
-    if parent is not None:
-        parent_passed = parent.get("passed_ids")
-    summary = _summary_from_tasks(
-        results, suite_id, parent_passed, stats["generated_tokens"],
-        stats["calls"], stats["unsupported_prompts"])
+    parent_passed = parent.get("passed_ids") if parent is not None else None
+    summary = _summary_from_tasks(results, suite_id, parent_passed, stats, model)
     summary.update({
         "purpose": "audit",
         "protocol": _functional_protocol_string(protocol, suite_name),
-        "prompt_coverage": 1.0 - summary["unsupported_prompts"] / max(summary["calls"], 1),
     })
     return {
         "suite_id": suite_id,
         "passed_ids": summary["passed_ids"],
         "tasks": results,
         "summary": summary,
-        "evaluation_wall_seconds": time.monotonic() - start,
+        "evaluation_wall_seconds": time.perf_counter() - start,
     }
 
 
@@ -238,25 +273,29 @@ def evaluate_all_suites(model, tokenizer, protocol, *, parents: dict[str, dict[s
     verify_suite_fingerprints(protocol)
     reports: dict[str, dict[str, Any]] = {}
     summaries: dict[str, dict[str, Any]] = {}
-    generated_tokens = 0
-    calls = 0
-    wall_seconds = 0.0
+    totals = {
+        "generated_tokens": 0,
+        "processed_tokens": 0,
+        "context_pair_units": 0,
+        "forward_calls": 0,
+        "calls": 0,
+        "estimated_flops": 0.0,
+        "evaluation_wall_seconds": 0.0,
+    }
     for name in SUITE_NAMES:
         parent = parents.get(name) if parents is not None else None
         report = evaluate_suite_report(
             model, tokenizer, protocol, name, parent=parent, verify=False)
         reports[name] = report
         summaries[name] = report["summary"]
-        generated_tokens += report["summary"]["generated_tokens"]
-        calls += report["summary"]["calls"]
-        wall_seconds += report["evaluation_wall_seconds"]
-    return {
-        "suites": summaries,
-        "reports": reports,
-        "generated_tokens": generated_tokens,
-        "calls": calls,
-        "evaluation_wall_seconds": wall_seconds,
-    }
+        summary = report["summary"]
+        for key in ("generated_tokens", "processed_tokens", "context_pair_units",
+                    "forward_calls", "calls", "estimated_flops"):
+            totals[key] += summary[key]
+        totals["evaluation_wall_seconds"] += report["evaluation_wall_seconds"]
+    totals["reports"] = reports
+    totals["suites"] = summaries
+    return totals
 
 
 @torch.no_grad()
@@ -267,11 +306,22 @@ def evaluate_corpus_split(model, x: torch.Tensor, y: torch.Tensor, *,
         device = next(model.parameters()).device
     total_loss = 0.0
     correct = 0
-    count = 0
-    start = time.monotonic()
+    target_tokens = 0
+    processed_tokens = 0
+    context_pair_units = 0
+    forward_calls = 0
+    estimated_flops = 0.0
+    start = time.perf_counter()
     for index in range(0, len(x), batch_size):
         bx = x[index:index + batch_size].to(device)
         by = y[index:index + batch_size].to(device)
+        batch, length = int(bx.shape[0]), int(bx.shape[1])
+        tokens_now = batch * length
+        pair_units = batch * length * length
+        processed_tokens += tokens_now
+        context_pair_units += pair_units
+        forward_calls += 1
+        estimated_flops += forward_flops_proxy(model, tokens_now, pair_units)
         logits, _ = model(bx)
         loss_sum = F.cross_entropy(
             logits.reshape(-1, logits.size(-1)), by.reshape(-1),
@@ -280,10 +330,14 @@ def evaluate_corpus_split(model, x: torch.Tensor, y: torch.Tensor, *,
         total_loss += float(loss_sum.detach().cpu())
         predictions = logits.argmax(dim=-1)
         correct += int(((predictions == by) & (by != -100)).sum().item())
-        count += valid
+        target_tokens += valid
     return {
-        "loss": total_loss / max(count, 1),
-        "token_accuracy": correct / max(count, 1),
-        "tokens": count,
-        "wall_seconds": time.monotonic() - start,
+        "loss": total_loss / max(target_tokens, 1),
+        "token_accuracy": correct / max(target_tokens, 1),
+        "target_tokens": target_tokens,
+        "processed_tokens": processed_tokens,
+        "context_pair_units": context_pair_units,
+        "forward_calls": forward_calls,
+        "estimated_flops": estimated_flops,
+        "wall_seconds": time.perf_counter() - start,
     }

@@ -148,15 +148,48 @@ def model_memory_mb(model) -> float:
     return total / MIB
 
 
+def model_attention_info(model) -> tuple[int, int, int]:
+    """Return (parameter_count, transformer_block_layers, hidden_size) for FLOP proxies."""
+    config = getattr(model, "config", None)
+    if hasattr(model, "param_count"):
+        params = int(model.param_count())
+    else:
+        params = sum(p.numel() for p in model.parameters())
+    node_types = getattr(model, "_node_types", None)
+    if isinstance(node_types, dict):
+        layers = sum(kind == "transformer_block" for kind in node_types.values())
+    else:
+        layers = int(getattr(config, "num_layers", 0))
+    hidden = int(getattr(config, "hidden_size", 0))
+    return params, layers, hidden
+
+
+def forward_flops_proxy(model, processed_tokens: int,
+                        context_pair_units: float) -> float:
+    """Attention-aware forward proxy: 2*N*T + 4*L*H*sum(B*T^2)."""
+    params, layers, hidden = model_attention_info(model)
+    return (2.0 * params * float(processed_tokens)
+            + 4.0 * layers * hidden * float(context_pair_units))
+
+
+def training_flops_proxy(model, input_tokens: int,
+                         context_pair_units: float = 0.0) -> float:
+    """Attention-aware training proxy: 6*N*T + 12*L*H*sum(B*T^2)."""
+    params, layers, hidden = model_attention_info(model)
+    return (6.0 * params * float(input_tokens)
+            + 12.0 * layers * hidden * float(context_pair_units))
+
+
 class ResourceMonitor:
     """Tracks elapsed time, compute, memory and disk usage against a budget."""
 
     def __init__(self, budget: ResourceBudget | None = None, *, clock=None):
         self.budget = budget or ResourceBudget()
-        self._clock = clock or (lambda: time.monotonic())
+        self._clock = clock or (lambda: time.perf_counter())
         self._start = self._clock()
         self._elapsed_offset = 0.0
         self.tokens = 0
+        self.context_pair_units = 0.0
         self.parameter_tokens = 0.0
         self.estimated_flops = 0.0
         self.peak_memory_mb = 0.0
@@ -197,15 +230,18 @@ class ResourceMonitor:
             values.append(model_memory_mb(model))
         return max(values) if values else 0.0
 
-    def record_step(self, model, input_tokens: int) -> None:
+    def record_step(self, model, input_tokens: int, context_pair_units: float = 0.0) -> None:
         if isinstance(input_tokens, bool) or not isinstance(input_tokens, int) or input_tokens < 0:
             raise ValueError("input_tokens must be a non-negative integer")
-        params = model.param_count() if hasattr(model, "param_count") else sum(
-            p.numel() for p in model.parameters())
+        if context_pair_units < 0:
+            raise ValueError("context_pair_units must be non-negative")
+        params, _layers, _hidden = model_attention_info(model)
         self.tokens += input_tokens
+        self.context_pair_units += float(context_pair_units)
         self.parameter_tokens += float(params) * float(input_tokens)
-        # Rough training proxy: ~6 N T for forward+backward (not exact FLOPs).
-        self.estimated_flops += 6.0 * float(params) * float(input_tokens)
+        # Attention-aware training proxy: 6*N*T + 12*L*H*sum(B*T^2).
+        self.estimated_flops += training_flops_proxy(
+            model, input_tokens, context_pair_units)
 
     def disk_usage_mb(self, paths: Iterable[str | Path]) -> float:
         total = sum(directory_size_mb(path) for path in paths)
@@ -243,6 +279,7 @@ class ResourceMonitor:
         return {
             "elapsed_seconds": self.elapsed_seconds(),
             "tokens": self.tokens,
+            "context_pair_units": self.context_pair_units,
             "parameter_tokens": self.parameter_tokens,
             "estimated_flops": self.estimated_flops,
             "peak_memory_mb": self.peak_memory_mb,
@@ -254,6 +291,7 @@ class ResourceMonitor:
         return {
             "elapsed_seconds": self.elapsed_seconds(),
             "tokens": self.tokens,
+            "context_pair_units": self.context_pair_units,
             "parameter_tokens": self.parameter_tokens,
             "estimated_flops": self.estimated_flops,
             "peak_memory_mb": self.peak_memory_mb,
@@ -267,6 +305,7 @@ class ResourceMonitor:
         self._elapsed_offset = float(state.get("elapsed_seconds", 0.0))
         self._start = self._clock()
         self.tokens = int(state.get("tokens", 0))
+        self.context_pair_units = float(state.get("context_pair_units", 0.0))
         self.parameter_tokens = float(state.get("parameter_tokens", 0.0))
         self.estimated_flops = float(state.get("estimated_flops", 0.0))
         self.peak_memory_mb = float(state.get("peak_memory_mb", 0.0))

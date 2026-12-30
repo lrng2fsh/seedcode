@@ -514,7 +514,8 @@ class GraphIntervalTrainer:
         loss_value = float(loss.detach().cpu())
         self.losses.append(loss_value)
         self.global_step += 1
-        self.monitor.record_step(self.model, int(x.numel()))
+        context_pair_units = int(x.shape[0]) * int(x.shape[1]) * int(x.shape[1])
+        self.monitor.record_step(self.model, int(x.numel()), context_pair_units)
         self.monitor.check(model=self.model, paths=self._disk_paths, device=self.device)
         return loss_value
 

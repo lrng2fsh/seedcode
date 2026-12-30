@@ -20,8 +20,11 @@ ARM_DEFINITIONS: dict[str, dict[str, str]] = {
           "description": "TinyCodeModel at the base (small) topology fixed for the full budget."},
     "B": {"name": "fixed_large_transformer",
           "description": "TinyCodeModel at the final grown capacity fixed from initialization."},
-    "C": {"name": "config_evolution_inheritance",
-          "description": "TinyCodeModel config evolution (layer growth) with existing exact-shape weight inheritance."},
+    "C": {"name": "conventional_layer_growth_weight_inheritance",
+          "description": (
+              "Conventional TinyCodeModel layer-count growth with existing exact-shape "
+              "weight inheritance (controlled layer-growth baseline; NOT full SeedCode "
+              "population evolution, mutation/crossover/selection search).")},
     "D": {"name": "graph_growth_function_preserving",
           "description": "GraphCodeModel with function-preserving identity-block growth and optimizer migration."},
     "E": {"name": "graph_growth_random_init",
@@ -55,7 +58,7 @@ class AdaptiveGraphProtocol:
     seeds: tuple[int, ...] = (42, 43, 44)
     max_steps: int = 120
     interval_steps: int = 40
-    eval_every: int = 20
+    eval_every: int = 10
     context_length: int = 128
     batch_size: int = 8
     hidden_size: int = 64
@@ -92,6 +95,8 @@ class AdaptiveGraphProtocol:
     gate_zero_baseline_absolute_loss_reduction: float = 0.05
     gate_compute_cap_reference_arm: str = "B"
     gate_compute_cap_multiplier: float = 1.0
+    matched_compute_fractions: tuple[float, ...] = (0.2, 0.4, 0.6, 0.8, 1.0)
+    matched_compute_max_mismatch_fraction: float = 0.10
     growth_template: tuple[tuple[int, tuple[dict[str, Any], ...]], ...] = ()
     data_fingerprints: tuple[tuple[str, str], ...] = ()
     suite_fingerprints: tuple[tuple[str, str], ...] = ()
@@ -181,6 +186,17 @@ class AdaptiveGraphProtocol:
                         self.gate_zero_baseline_absolute_loss_reduction, nonnegative=True)
         if self.gate_compute_cap_reference_arm not in ARMS:
             raise ValueError("Unknown gate compute cap reference arm")
+        fractions = tuple(float(value) for value in self.matched_compute_fractions)
+        if (not fractions or any(value <= 0.0 or value > 1.0 for value in fractions)
+                or len(set(fractions)) != len(fractions)):
+            raise ValueError("matched_compute_fractions must be unique values in (0, 1]")
+        object.__setattr__(self, "matched_compute_fractions", tuple(sorted(fractions)))
+        tolerance = _require_finite(
+            "matched_compute_max_mismatch_fraction",
+            self.matched_compute_max_mismatch_fraction, nonnegative=True)
+        if tolerance > 1.0:
+            raise ValueError("matched_compute_max_mismatch_fraction must be <= 1")
+        object.__setattr__(self, "matched_compute_max_mismatch_fraction", tolerance)
         # Normalize frozen structures.
         growth = tuple(
             (int(boundary), tuple(dict(op) for op in ops))
@@ -257,6 +273,9 @@ class AdaptiveGraphProtocol:
                 self.gate_zero_baseline_absolute_loss_reduction,
             "gate_compute_cap_reference_arm": self.gate_compute_cap_reference_arm,
             "gate_compute_cap_multiplier": self.gate_compute_cap_multiplier,
+            "matched_compute_fractions": list(self.matched_compute_fractions),
+            "matched_compute_max_mismatch_fraction":
+                self.matched_compute_max_mismatch_fraction,
             "growth_template": [
                 [boundary, [dict(op) for op in ops]]
                 for boundary, ops in self.growth_template
@@ -324,6 +343,10 @@ class AdaptiveGraphProtocol:
                 "gate_zero_baseline_absolute_loss_reduction", 0.05),
             gate_compute_cap_reference_arm=payload.get("gate_compute_cap_reference_arm", "B"),
             gate_compute_cap_multiplier=payload.get("gate_compute_cap_multiplier", 1.0),
+            matched_compute_fractions=tuple(payload.get(
+                "matched_compute_fractions", (0.2, 0.4, 0.6, 0.8, 1.0))),
+            matched_compute_max_mismatch_fraction=payload.get(
+                "matched_compute_max_mismatch_fraction", 0.10),
             growth_template=growth,
             data_fingerprints=data_fps,
             suite_fingerprints=suite_fps,
