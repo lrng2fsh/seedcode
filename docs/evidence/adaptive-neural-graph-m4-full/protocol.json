@@ -1,0 +1,133 @@
+{
+  "schema_version": "adaptive-neural-graph-m4-protocol-v1",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "max_steps": 200,
+  "interval_steps": 40,
+  "eval_every": 10,
+  "context_length": 192,
+  "batch_size": 8,
+  "hidden_size": 64,
+  "num_layers": 2,
+  "num_heads": 4,
+  "growth_blocks": 2,
+  "max_parameters": 5000000,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "dropout": 0.0,
+  "warmup_steps": 10,
+  "min_lr": 0.0,
+  "tokenizer_type": "training_only_char",
+  "data_seed": 20261230,
+  "train_doc_count": 96,
+  "validation_doc_count": 24,
+  "development_doc_count": 12,
+  "audit_doc_count": 8,
+  "final_doc_count": 24,
+  "functional_variants": 8,
+  "functional_max_tokens": 64,
+  "composition_count": 16,
+  "deep_count": 16,
+  "development_suite_seed": 20260101,
+  "audit_suite_seed": 1498225317,
+  "final_suite_seed": 454276585,
+  "device": "cuda",
+  "budget": {
+    "max_wall_seconds": 14400.0,
+    "max_disk_mb": 4096.0,
+    "max_memory_mb": 4096.0,
+    "max_tokens": null,
+    "max_parameter_tokens": 1200000000000.0,
+    "max_estimated_flops": 50000000000000.0
+  },
+  "primary_metric": "matched_token_validation_loss",
+  "efficiency_metric": "validation_loss_reduction_per_billion_parameter_tokens",
+  "gate_min_relative_improvement": 0.05,
+  "gate_min_paired_seed_fraction": 0.6666666666666666,
+  "gate_max_retention_regression": 0.05,
+  "gate_zero_baseline_absolute_loss_reduction": 0.05,
+  "gate_compute_cap_reference_arm": "B",
+  "gate_compute_cap_multiplier": 1.0,
+  "matched_compute_fractions": [
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0
+  ],
+  "matched_compute_max_mismatch_fraction": 0.1,
+  "growth_template": [
+    [
+      40,
+      [
+        {
+          "operation": "insert_identity_block",
+          "edge_id": "e_cb2e96a6730e",
+          "seed": 0
+        }
+      ]
+    ],
+    [
+      80,
+      [
+        {
+          "operation": "insert_identity_block",
+          "edge_id": "e_e9ace28764c8",
+          "seed": 0
+        }
+      ]
+    ]
+  ],
+  "data_fingerprints": [
+    [
+      "batch_source_42",
+      "72c5696836aaa0f4396363c230b5b471d2c21ba33078549fae553aada20b1617"
+    ],
+    [
+      "batch_source_43",
+      "a4f1f80b4c21897ec0395e03a05e0b84988da06eb2a305759c80827c20f72082"
+    ],
+    [
+      "batch_source_44",
+      "9ae5c78622c756bc8bcae5438132cd575bd64fc07755497081e9cdd99c161948"
+    ],
+    [
+      "dataset",
+      "ce5092d8cc02eb7949cffb9f7aec0c2cdeb291f78f4d0cac54b5a5877bb2121d"
+    ],
+    [
+      "split",
+      "a4a35f4c0c314c6b1afdd6f406d8a7566998d21077023493832e00384837da33"
+    ],
+    [
+      "tokenizer",
+      "09385cea7cddbd822d96bf487ec6369cc1208836b1372d47d6c5bc734cb19618"
+    ]
+  ],
+  "suite_fingerprints": [
+    [
+      "audit_composition",
+      "96f3729007bfad57bdacaa57277c658c6b0eb9273555363ca3d853a6d4db6346"
+    ],
+    [
+      "audit_depth_three",
+      "40b056be95bb85d7029d0b4b223747ef01aae723d9e3daabba6e17603e6e9ca0"
+    ],
+    [
+      "audit_functional",
+      "9f8f8fa748a24b00875f0651a8a7bc90dd0061faf752ed3e05cfbb3ae867835c"
+    ],
+    [
+      "development_functional",
+      "82b6dd073ec89463310b319c624e92ad3a2c3353a81573c992686c1bb9babaa4"
+    ],
+    [
+      "final_functional",
+      "744e339d04a4a05342aa93ed14e12113cc50fdd8f4caeed054637ebd0e0371ed"
+    ]
+  ],
+  "protocol_sha256": "f0cf59eee6aba387253753c1a171f45247ced31481d174dbbf4d09aabb575d88"
+}
