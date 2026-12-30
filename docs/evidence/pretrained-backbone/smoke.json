@@ -1,0 +1,29 @@
+{
+  "cuda": "NVIDIA GeForce GTX 1060",
+  "dtype": "float16",
+  "load_seconds": 5.715535700088367,
+  "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "outputs": [
+    {
+      "output": "17",
+      "prompt": "What number comes next in the sequence: 2, 5, 8, 11, 14? Answer with only the number.",
+      "seconds": 2.5419141000602394
+    },
+    {
+      "output": "c",
+      "prompt": "What letter comes next in the repeating pattern: abcabcab? Answer with only the letter.",
+      "seconds": 0.14382430003024638
+    },
+    {
+      "output": "94",
+      "prompt": "Compute 17 * 6. Answer with only the number.",
+      "seconds": 0.17615490010939538
+    }
+  ],
+  "peak_cuda_mb": 953.79150390625,
+  "license": "Apache-2.0",
+  "transformers_version": "5.27.1",
+  "peft_version": "0.22.0",
+  "accelerate_version": "1.16.0",
+  "note": "Smoke inference only; no fine-tuning or benchmark evaluation."
+}
