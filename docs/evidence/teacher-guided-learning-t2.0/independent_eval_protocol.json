@@ -1,0 +1,28 @@
+{
+  "schema_version": "teacher-guided-eval-protocol-v1",
+  "frozen_before_teaching": true,
+  "suites": {
+    "audit_generalization": {
+      "seed": 731001,
+      "counts": {
+        "pattern": 16,
+        "sequence": 12
+      },
+      "arithmetic_seed": 731002,
+      "arithmetic_count_per_difficulty": 8,
+      "rule_composition_seed": 731003,
+      "rule_composition_count_per_difficulty": 8
+    },
+    "final_retention": {
+      "seed": 732001,
+      "counts": {
+        "pattern": 12,
+        "sequence": 8
+      },
+      "arithmetic_seed": 732002,
+      "arithmetic_count_per_difficulty": 5,
+      "rule_composition_seed": 732003,
+      "rule_composition_count_per_difficulty": 5
+    }
+  }
+}

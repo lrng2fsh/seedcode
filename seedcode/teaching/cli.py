@@ -30,7 +30,17 @@ def main(argv=None):
     p.add_argument("--family", required=True)
     p.add_argument("--prompt", required=True)
     p.add_argument("--answer", required=True)
-    p.add_argument("--verification", required=True)
+    p.add_argument("--note", default="")
+    p.add_argument("--device", default="cpu")
+
+    p = sub.add_parser("student-budget")
+    p.add_argument("workspace")
+    p.add_argument("--max-total-optimizer-updates", type=int, required=True)
+    p.add_argument("--max-total-parameter-tokens", type=float, required=True)
+    p.add_argument("--max-total-wall-seconds", type=float, required=True)
+    p.add_argument("--max-total-input-tokens", type=int, required=True)
+    p.add_argument("--max-disk-mb", type=float, required=True)
+    p.add_argument("--max-process-memory-mb", type=float, required=True)
     p.add_argument("--device", default="cpu")
 
     p = sub.add_parser("train")
@@ -97,8 +107,15 @@ def main(argv=None):
         _print(student.status())
     elif args.command == "lesson":
         _print(student.submit_lesson(family=args.family, prompt=args.prompt,
-                                     answer=args.answer,
-                                     verification=args.verification))
+                                     answer=args.answer, teacher_note=args.note))
+    elif args.command == "student-budget":
+        _print(student.set_student_budget(
+            max_total_optimizer_updates=args.max_total_optimizer_updates,
+            max_total_parameter_tokens=args.max_total_parameter_tokens,
+            max_total_wall_seconds=args.max_total_wall_seconds,
+            max_total_input_tokens=args.max_total_input_tokens,
+            max_disk_mb=args.max_disk_mb,
+            max_process_memory_mb=args.max_process_memory_mb))
     elif args.command == "train":
         _print(student.train(max_steps=args.steps,
                              max_parameter_tokens=args.max_parameter_tokens,

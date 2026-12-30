@@ -1,24 +1,47 @@
 import json
+from pathlib import Path
 
 import pytest
 
 from seedcode.teaching import PersistentStudent
+from seedcode.teaching.evaluator import main as evaluator_main
 from seedcode.teaching.student import AuditAccessError, BudgetError, StudentError
 
 
-def _lesson(student, prompt="SEQ: 2 4 6 8 -> NEXT: ", answer="10", family="sequence_prediction"):
+LESSON = ("sequence_prediction", "SEQ: 2 4 6 8 -> NEXT: ", "10")
+
+
+def _student(path, seed=7):
+    return PersistentStudent.initialize(path, seed=seed)
+
+
+def _lesson(student, prompt="SEQ: 2 4 6 8 -> NEXT: ", answer="10",
+            family="sequence_prediction"):
     return student.submit_lesson(family=family, prompt=prompt, answer=answer,
-                                 verification="deterministic arithmetic solver verified")
+                                 teacher_note="teacher authored")
+
+
+def _configure_budgets(student):
+    student.set_student_budget(
+        max_total_optimizer_updates=20,
+        max_total_parameter_tokens=10**12,
+        max_total_wall_seconds=120,
+        max_total_input_tokens=10**8,
+        max_disk_mb=1024,
+        max_process_memory_mb=4096)
+    student.set_teacher_budget(max_wall_seconds=120, max_experiments=10)
 
 
 def test_student_workspace_init_status_and_disabled_graph(tmp_path):
-    student = PersistentStudent.initialize(tmp_path / "student", seed=7)
+    student = _student(tmp_path / "student")
     status = student.status()
     assert status["active_branch"] == "main"
     assert status["capabilities"]["graph_growth"] is False
     assert status["capabilities"]["audit_final_access"] is False
     assert status["model_parameters"] > 100_000
-    assert (tmp_path / "student" / "tokenizer.json").exists()
+    assert status["mastery"]["training_memorization"] == {}
+    assert status["mastery"]["development_performance"] == {}
+    assert status["mastery"]["independent_mastery"] == {}
     with pytest.raises(NotImplementedError):
         student.propose_graph_growth()
     with pytest.raises(NotImplementedError):
@@ -29,74 +52,202 @@ def test_student_workspace_init_status_and_disabled_graph(tmp_path):
         student._evaluate_examples([], "audit")
 
 
-def test_student_lessons_budgets_hypotheses_and_mastery(tmp_path):
-    student = PersistentStudent.initialize(tmp_path / "student", seed=7)
+def test_lessons_require_independent_verification(tmp_path):
+    student = _student(tmp_path / "student")
     with pytest.raises(StudentError):
-        student.submit_lesson(family="sequence_prediction", prompt="SEQ: 1 2 -> NEXT: ",
-                              answer="3", verification="")
+        student.submit_lesson(family="sequence_prediction",
+                              prompt="SEQ: 2 4 6 8 -> NEXT: ",
+                              answer="11", teacher_note="arbitrary claim")
+    with pytest.raises(StudentError):
+        student.submit_lesson(family="unsupported", prompt="x", answer="1",
+                              teacher_note="not supported")
     lesson = _lesson(student)
-    assert lesson["verification"]
-    assert student.status()["lesson_count"] == 1
+    assert lesson["status"] == "independently_verified"
+    assert lesson["verification"]["independent"] is True
+    assert lesson["verification"]["method"].startswith("deterministic_solver:")
+    # Additional supported families use independent deterministic solvers.
+    arithmetic = student.submit_lesson(
+        family="arithmetic", prompt="CALC: 6 * 7 = ", answer="42",
+        teacher_note="arithmetic lesson")
+    assert arithmetic["verification"]["predicted"] == "42"
+
+
+def test_mastery_separates_memorization_development_and_independent(tmp_path):
+    student = _student(tmp_path / "student")
+    _lesson(student)
+    lesson_eval = student.evaluate_lessons()
+    assert lesson_eval["mastery_section"] == "training_memorization"
+    profile = student.mastery_profile()
+    assert "sequence_prediction" in profile["training_memorization"]
+    assert profile["development_performance"] == {}
+    assert profile["independent_mastery"] == {}
+    dev_eval = student.evaluate_development()
+    assert dev_eval["mastery_section"] == "development_performance"
+    profile = student.mastery_profile()
+    assert profile["development_performance"]["sequence_prediction"]["evidence_checkpoint"]
+    assert profile["development_performance"]["sequence_prediction"]["branch"] == "main"
+    assert profile["independent_mastery"] == {}
+
+
+def test_fresh_development_tasks_and_evaluation_exclusion(tmp_path):
+    student = _student(tmp_path / "student")
+    first = student.evaluate_development()
+    second = student.evaluate_development()
+    assert first["diagnostic_seed"] != second["diagnostic_seed"]
+    reserved = student.state["reserved_evaluation_prompts"]
+    assert len(reserved) > 0
+    # A prompt from a fresh development diagnostic cannot become a lesson.
+    example_prompt = first["failures"][0]["prompt"] if first["failures"] else None
+    if example_prompt:
+        with pytest.raises(StudentError):
+            student.submit_lesson(family="sequence_prediction", prompt=example_prompt,
+                                  answer="1", teacher_note="leaked evaluation prompt")
+
+
+def test_checkpoint_integrity_and_lineage_verification(tmp_path):
+    student = _student(tmp_path / "student")
+    head = student.status()["head"]
+    assert student.verify_checkpoint(head)["version_id"] == head
+    lineage_path = tmp_path / "student" / "checkpoints" / head / "lineage.json"
+    lineage = json.loads(lineage_path.read_text())
+    lineage["parent_version"] = "v999999"
+    lineage_path.write_text(json.dumps(lineage))
+    with pytest.raises(StudentError):
+        student.verify_checkpoint(head)
+    with pytest.raises(StudentError):
+        student.restore(head)
+
+
+def test_checkpoint_file_hash_tamper_is_rejected(tmp_path):
+    student = _student(tmp_path / "student")
+    head = student.status()["head"]
+    model_path = tmp_path / "student" / "checkpoints" / head / "model.pt"
+    model_path.write_bytes(model_path.read_bytes() + b"tampered")
+    with pytest.raises(StudentError):
+        student.verify_checkpoint(head)
+
+
+def test_workspace_lock_and_transactional_checkpoint_cleanup(tmp_path, monkeypatch):
+    student = _student(tmp_path / "student")
+    _lesson(student)
+    lock = tmp_path / "student" / ".workspace.lock"
+    lock.write_text("other-writer")
+    with pytest.raises(StudentError):
+        student.save_checkpoint("should_fail")
+    lock.unlink()
+    import seedcode.teaching.student as student_module
+    original_replace = student_module.os.replace
+    def fail_replace(src, dst):
+        raise OSError("simulated publish failure")
+    monkeypatch.setattr(student_module.os, "replace", fail_replace)
+    with pytest.raises(OSError):
+        student.save_checkpoint("simulated_failure")
+    monkeypatch.setattr(student_module.os, "replace", original_replace)
+    checkpoints = tmp_path / "student" / "checkpoints"
+    assert not list(checkpoints.glob(".staging-*"))
+    # Original head remains loadable and unchanged after failed publication.
+    assert student.status()["head"] == "v000001"
+
+
+def test_projected_and_cumulative_student_budgets(tmp_path):
+    student = _student(tmp_path / "student")
+    _lesson(student)
+    with pytest.raises(BudgetError):
+        student.train(max_steps=1, max_parameter_tokens=10**12, max_wall_seconds=10)
+    student.set_student_budget(
+        max_total_optimizer_updates=2,
+        max_total_parameter_tokens=10**12,
+        max_total_wall_seconds=120,
+        max_total_input_tokens=10**8,
+        max_disk_mb=1024,
+        max_process_memory_mb=4096)
+    first = student.train(max_steps=1, max_parameter_tokens=10**12,
+                          max_wall_seconds=30, batch_size=1)
+    second = student.train(max_steps=1, max_parameter_tokens=10**12,
+                           max_wall_seconds=30, batch_size=1)
+    assert first["steps"] == 1 and second["steps"] == 1
+    with pytest.raises(BudgetError):
+        student.train(max_steps=1, max_parameter_tokens=10**12,
+                      max_wall_seconds=30, batch_size=1)
+    # Separate workspace: projected single update exceeds cumulative param budget.
+    student2 = _student(tmp_path / "student2")
+    _lesson(student2)
+    student2.set_student_budget(
+        max_total_optimizer_updates=10,
+        max_total_parameter_tokens=1000.0,
+        max_total_wall_seconds=120,
+        max_total_input_tokens=10**8,
+        max_disk_mb=1024,
+        max_process_memory_mb=4096)
+    with pytest.raises(BudgetError):
+        student2.train(max_steps=1, max_parameter_tokens=10**12,
+                       max_wall_seconds=30, batch_size=1)
+
+
+def test_teacher_budget_cannot_reset_and_hypotheses_stay_unverified(tmp_path):
+    student = _student(tmp_path / "student")
     with pytest.raises(BudgetError):
         student.record_hypothesis("unbudgeted claim")
-    student.set_teacher_budget(max_wall_seconds=60, max_experiments=2)
-    event = student.record_hypothesis("structured rules may generalize",
-                                      expected_effect="higher dev accuracy")
-    assert event["status"] == "unverified"
-    student.record_hypothesis_outcome(event["hypothesis_id"], outcome="pending")
-    profile = student.mastery_profile()
-    assert profile["demonstrated"] == {}
-    assert len(profile["unverified_claims"]) == 1
-    eval_result = student.evaluate_lessons()
-    assert eval_result["total"] == 1
-    profile = student.mastery_profile()
-    assert "sequence_prediction" in profile["demonstrated"]
-    assert profile["unverified_claims"][0]["status"] == "unverified"
+    student.set_teacher_budget(max_wall_seconds=60, max_experiments=1)
+    event = student.record_hypothesis("structured rules may generalize")
     with pytest.raises(StudentError):
-        student.submit_lesson(family="sequence_prediction", prompt="SEQ: 1 -> NEXT: ",
-                              answer="2", verification="proof",
-                              lesson_id=lesson["lesson_id"])
-
-
-def test_student_training_gradients_persistence_and_budgets(tmp_path):
-    workspace = tmp_path / "student"
-    student = PersistentStudent.initialize(workspace, seed=7)
-    _lesson(student)
-    _lesson(student, prompt="SEQ: 4 8 12 16 -> NEXT: ", answer="20")
+        student.set_teacher_budget(max_wall_seconds=60, max_experiments=1)
     with pytest.raises(BudgetError):
-        student.train(max_steps=0, max_parameter_tokens=1, max_wall_seconds=1)
+        student.record_hypothesis("second over budget")
+    result = student.record_hypothesis_outcome(event["hypothesis_id"], outcome="pending")
+    assert result["hypothesis_id"] == event["hypothesis_id"]
+    profile = student.mastery_profile()
+    assert profile["unverified_claims"][0]["status"] == "outcome_recorded"
+    assert "sequence_prediction" not in profile["independent_mastery"]
+
+
+def test_branch_restore_optimizer_persistence_and_gradients(tmp_path):
+    student = _student(tmp_path / "student")
+    _lesson(student)
+    _configure_budgets(student)
     grad = student.inspect_gradients()
     assert grad["total_grad_norm"] > 0
     assert grad["missing_grads"] == []
-    session = student.train(max_steps=2, max_parameter_tokens=10**12,
-                            max_wall_seconds=30, batch_size=2)
-    assert session["steps"] == 2
-    assert len(session["losses"]) == 2
-    assert session["checkpoint_version"] is not None
-    assert (workspace / "checkpoints" / session["checkpoint_version"] / "optimizer.pt").exists()
-    assert (workspace / "checkpoints" / session["checkpoint_version"] / "rng.pt").exists()
-    assert len(student.learning_curves()) == 1
-    lineage = student.lineage()
-    assert lineage["parent_version"] is not None
-    assert lineage["lesson_ids"]
-
-
-def test_student_branch_restore_and_continued_optimizer_state(tmp_path):
-    workspace = tmp_path / "student"
-    student = PersistentStudent.initialize(workspace, seed=7)
-    _lesson(student)
-    first = student.train(max_steps=1, max_parameter_tokens=10**12, max_wall_seconds=30)
+    first = student.train(max_steps=1, max_parameter_tokens=10**12,
+                          max_wall_seconds=30, batch_size=1)
     main_head = student.status()["head"]
     student.branch("experiment")
     branch_session = student.train(max_steps=1, max_parameter_tokens=10**12,
-                                   max_wall_seconds=30)
-    assert student.status()["active_branch"] == "experiment"
+                                   max_wall_seconds=30, batch_size=1)
     assert branch_session["started_from"] == main_head
-    assert student.lineage(branch_session["checkpoint_version"])["parent_version"] == main_head
-    restored = student.restore(main_head, branch="main")
-    assert restored["head"] == main_head
+    restore = student.restore(main_head, branch="main")
+    assert restore["head"] == first["checkpoint_version"]
     assert student.status()["active_branch"] == "main"
-    continued = student.train(max_steps=1, max_parameter_tokens=10**12,
-                              max_wall_seconds=30)
-    assert continued["started_from"] == main_head
-    assert continued["checkpoint_version"] != branch_session["checkpoint_version"]
+    assert (tmp_path / "student" / "checkpoints" / main_head / "optimizer.pt").exists()
+    assert (tmp_path / "student" / "checkpoints" / main_head / "rng.pt").exists()
+
+
+def test_separate_evaluator_process_smoke(tmp_path):
+    workspace = tmp_path / "student"
+    student = _student(workspace)
+    _lesson(student)
+    protocol = {
+        "schema_version": "teacher-guided-eval-protocol-v1",
+        "suites": {
+            "audit_probe": {
+                "seed": 9091,
+                "counts": {"pattern": 1, "sequence": 1},
+                "arithmetic_seed": 9092,
+                "arithmetic_count_per_difficulty": 1,
+                "rule_composition_seed": 9093,
+                "rule_composition_count_per_difficulty": 1,
+            }
+        },
+    }
+    protocol_path = tmp_path / "eval_protocol.json"
+    output_path = tmp_path / "eval_output.json"
+    protocol_path.write_text(json.dumps(protocol))
+    evaluator_main(["--workspace", str(workspace),
+                    "--protocol", str(protocol_path),
+                    "--output", str(output_path),
+                    "--device", "cpu"])
+    result = json.loads(output_path.read_text())
+    assert result["evaluated_checkpoint"] == student.status()["head"]
+    assert result["evaluated_branch"] == "main"
+    assert result["suites"]["audit_probe"]["total"] > 0
+    assert result["tokenizer_sha256"] == student.status()["tokenizer_sha256"]

@@ -2,7 +2,7 @@
 
 Date: 2026-12-30
 Branch: `research/adaptive-neural-graph`
-Status: T0 complete; T1 persistent teacher interface implemented and smoke-tested; T2 design documented but **not executed**. Historical research/evidence preserved. No full teacher effectiveness experiment, graph growth, U1–U4, M5, or `main` merge.
+Status: T0 complete; T1 persistent teacher interface implemented; T1.1 integrity corrections complete; T2.0 interactive teaching pilot executed and independently evaluated. Historical research/evidence preserved. No full A/B/C teacher effectiveness experiment, graph growth, U1–U4, M5, or `main` merge.
 
 Read [specification](teacher-guided-learning-spec.md) and [architecture](teacher-guided-learning-architecture.md).
 
@@ -26,9 +26,30 @@ Read [specification](teacher-guided-learning-spec.md) and [architecture](teacher
 - Audit/final access explicitly rejected; graph growth/pruning/selective freezing disabled with explicit proposal errors.
 - T2 A/B/C controlled experiment design documented, including matched student budgets, separate teacher cost accounting, paired initialization, fresh independent evaluation and metrics (mastery, generalization, retention, compute-to-mastery, teaching effectiveness). T2 not executed.
 
+## T1.1 integrity corrections (completed 2026-12-30)
+
+- Lessons now require independent deterministic solver verification for supported families; arbitrary claim strings are ignored/rejected.
+- Mastery profile separates training memorization, development performance and independent mastery; evidence is tagged with checkpoint version and branch.
+- Checkpoint publication is staged and atomically published; manifests, model/optimizer/RNG hashes and parent lineage are verified before load/restore.
+- Workspace writer lock prevents concurrent writes; cumulative student budgets enforce projected per-update and total updates/input tokens/parameter tokens/wall/disk/memory; teacher budget resets are forbidden.
+- Fresh development diagnostics are generated per examination with reserved prompt hashes; independent audit/final evaluation runs in a separate process using an external frozen protocol.
+- Regression tests added in `tests/test_teacher_student.py` (11 tests).
+
+## T2.0 interactive teaching pilot (completed 2026-12-30)
+
+- One persistent 117,952-parameter student, seed 52, no reinitialization or structural growth.
+- Limits: 20 sessions / 1,000 updates per session / 20,000 total updates; cumulative parameter-token, input-token, wall, disk and memory budgets configured.
+- Result: 9 sessions, 4,900 updates, 311 verified lessons, cumulative student wall 49.61 s, peak CUDA 49.45 MB. Every session and hypothesis/outcome retained.
+- Development exact accuracy progressed from `0.0000` to `0.3333` (mostly pattern recognition; training losses reached near zero).
+- Independent frozen evaluation (separate evaluator process, checkpoint `v000011`, protocol `5d6a917b...`):
+  - audit generalization `0.3779` overall: pattern `0.734`, sequence `0.200`, arithmetic `0.083`, rule composition `0.167`; no family mastered.
+  - final retention `0.3644` overall: pattern `0.750`, sequence `0.125`, arithmetic `0.000`, rule composition `0.133`; no family mastered.
+  - transfer regimes unseen symbols, unseen operands, unseen step sizes, extrapolation and quadratic rule composition all `0.0`.
+- Evidence: `docs/evidence/teacher-guided-learning-t2.0/` (`pilot_evidence.json`, `independent_eval.json`, `independent_eval_protocol.json`, `findings.md`). Checkpoints remain local/uncommitted.
+
 ## Verification evidence
 
-- Focused tests: `tests/test_teacher_student.py` (`4 passed`) covering initialization, capabilities, disabled graph, lesson/budget/hypothesis/mastery integrity, gradient inspection, training, optimizer/RNG/checkpoint persistence, branching/restoring, and audit isolation.
+- Focused tests: `tests/test_teacher_student.py` (`11 passed`) covering initialization, capabilities, disabled graph, solver-verified lessons, separated mastery evidence, fresh diagnostics/evaluation exclusion, checkpoint tamper/lineage checks, locking and transactional staging, projected/cumulative budgets, teacher budget non-reset, gradient inspection, optimizer/RNG persistence, branching/restoring and separate-process evaluator smoke.
 - GTX 1060 CUDA smoke (workspace `outputs/t1-teacher-smoke`, compact report `docs/evidence/teacher-guided-learning-t1-smoke.json`):
   - initialized `117,952`-parameter fixed student on CUDA;
   - submitted/verified 3 lessons; inspected gradients (`total_grad_norm 9.52`, no missing grads);
@@ -36,7 +57,7 @@ Read [specification](teacher-guided-learning-spec.md) and [architecture](teacher
   - evaluated lessons (`0.333`) and development (`0.014`), diagnosed failures;
   - created branch `smoke_branch`, restored `main` head, saved checkpoint, recorded hypothesis;
   - workspace artifacts include model/optimizer/RNG/lineage files and history.
-- Full regression suite: `251 passed in 103.92s`.
+- Full regression suite: `258 passed in 114.79s`.
 
 ## Limitations / review notes
 
