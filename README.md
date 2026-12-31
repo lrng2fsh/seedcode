@@ -107,3 +107,6 @@ Matched V2.5-style, prefix, procedural, and execution-informed curriculum arms w
 
 ### V4 hierarchical skill-plan learning (experimental)
 Learned mode and postfix operation selection, persistent training-only skill evidence, trace-informed supervision and paired V3 controls with fresh two- and three-operation audits. See [V4 protocol and GPU commands](docs/hierarchical-learning-v4.md). No automatic promotion or RSI claim.
+
+### MeshConcept — distributed micro-model intelligence (Phase 1, experimental)
+Independent 552-parameter micro-models that own their weights, communicate through an explicit vector contract and execute inside deterministic DAGs. Phase 1 covers M0 (independent primitives), M1 (model communication), M2 (compositional generalization), a five-old/five-new retention test and mandatory baselines (monolithic, symbolic, conventional modular). Learned routing, dynamic allocation, NCM, full continual learning and large-scale sparse activation are deferred. See [protocol](docs/meshconcept/protocol.md), [repository audit](docs/meshconcept/repo-audit.md) and [progress/handoff](docs/meshconcept/progress.md). Commands: `seedcode mesh init|train|evaluate|benchmark|inspect|report`. No automatic promotion or RSI claim.

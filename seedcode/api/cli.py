@@ -310,6 +310,14 @@ def cmd_lineage(args: argparse.Namespace) -> None:
         print(json.dumps(tracker.summary(), indent=2))
 
 
+def cmd_mesh(args: argparse.Namespace) -> None:
+    """Dispatch MeshConcept research commands (`seedcode mesh ...`)."""
+    from seedcode.meshconcept.cli import run_mesh_cli
+    code = run_mesh_cli(args)
+    if code:
+        raise SystemExit(code)
+
+
 def cmd_report(args: argparse.Namespace) -> None:
     """Generate summary report."""
     path = Path(args.path)
@@ -708,6 +716,10 @@ def main() -> None:
     p_distill.add_argument("--teacher", type=str, required=True, help="Path to teacher checkpoint")
     p_distill.add_argument("--output", type=str, default="outputs/distill")
 
+    # MeshConcept Phase 1 research commands (additive; existing commands unchanged)
+    from seedcode.meshconcept.cli import add_mesh_commands
+    add_mesh_commands(sub)
+
     args = parser.parse_args()
     setup_logging()
 
@@ -738,6 +750,7 @@ def main() -> None:
         "meta-rollback": cmd_meta_rollback,
         "meta-stage-code": cmd_meta_stage_code,
         "lineage": cmd_lineage,
+        "mesh": cmd_mesh,
         "report": cmd_report,
         "dashboard": cmd_dashboard,
         "dag": cmd_dag,

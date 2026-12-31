@@ -13,6 +13,7 @@ import torch.nn as nn
 from torch.utils.data import DataLoader
 
 from seedcode.core.config import TrainingConfig, ModelConfig, EarlyStopConfig
+from seedcode.core.runtime import get_device, set_seed
 from seedcode.models.transformer import TinyCodeModel
 from seedcode.training.early_stop import EarlyStopChecker
 
@@ -30,25 +31,6 @@ class TrainMetrics:
     elapsed_seconds: float = 0.0
     tokens_per_sec: float = 0.0
     early_stopped: bool = False
-
-
-def set_seed(seed: int) -> None:
-    import random, numpy as np
-    random.seed(seed)
-    np.random.seed(seed)
-    torch.manual_seed(seed)
-    if torch.cuda.is_available():
-        torch.cuda.manual_seed_all(seed)
-
-
-def get_device(requested: str = "auto") -> torch.device:
-    if requested == "auto":
-        return torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    if requested not in ("cpu", "cuda"):
-        raise ValueError("device must be auto, cpu or cuda")
-    if requested == "cuda" and not torch.cuda.is_available():
-        raise RuntimeError("CUDA requested but unavailable; install a CUDA-enabled PyTorch build")
-    return torch.device(requested)
 
 
 class Trainer:

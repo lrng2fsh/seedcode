@@ -1,0 +1,10 @@
+{
+  "name": "meshconcept-smoke",
+  "seeds": [42],
+  "device": "cpu",
+  "steps": 50,
+  "composition_steps": 10,
+  "batch_size": 64,
+  "eval_every": 25,
+  "matched_examples_multiplier": 2
+}
