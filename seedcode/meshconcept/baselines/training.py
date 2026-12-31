@@ -31,6 +31,9 @@ class _Pool:
     def __len__(self) -> int:
         return int(self.x.shape[0])
 
+    def to(self, device: torch.device) -> "_Pool":
+        return _Pool(self.x.to(device), self.y.to(device), self.op_ids.to(device))
+
 
 def _op_index(op_name: str) -> int:
     return PRIMITIVE_OPS.index(op_name)
@@ -116,10 +119,12 @@ def train_dense_primitive_stage(
         model.load_state_dict({k: v.to(target_device) for k, v in initial_state.items()},
                               strict=True)
     optimizer = _make_optimizer(model, train_config)
-    new_train = _make_pool(datasets, op_names, "train")
-    new_val = _make_pool(datasets, op_names, "val")
-    replay_train = _make_pool(datasets, replay_op_names, "train") if replay_op_names else None
-    replay_val = _make_pool(datasets, replay_op_names, "val") if replay_op_names else None
+    new_train = _make_pool(datasets, op_names, "train").to(target_device)
+    new_val = _make_pool(datasets, op_names, "val").to(target_device)
+    replay_train = (_make_pool(datasets, replay_op_names, "train").to(target_device)
+                    if replay_op_names else None)
+    replay_val = (_make_pool(datasets, replay_op_names, "val").to(target_device)
+                  if replay_op_names else None)
     eval_train = new_train
     eval_val = new_val
     if replay_train is not None:
