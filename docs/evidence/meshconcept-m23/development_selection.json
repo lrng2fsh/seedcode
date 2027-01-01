@@ -1,0 +1,1407 @@
+{
+  "base_config": {
+    "activation": "relu",
+    "batch_size": 1024,
+    "eval_every": 20,
+    "hidden_dim": 24,
+    "learning_rate": 0.01,
+    "mastery_threshold": 0.99,
+    "min_steps_before_mastery": 20,
+    "num_hidden_layers": 2,
+    "steps": 140,
+    "stop_on_mastery": false
+  },
+  "baseline_A_summary": {
+    "boundary_initial_state_accuracy": 0.7966666666666666,
+    "extrapolation_initial_state_accuracy": 0.22333333333333333,
+    "heldout_composition_mean": 0.9193333333333333,
+    "individual_boundary": 0.97975,
+    "individual_extrapolation": 0.45675,
+    "individual_id": 1.0,
+    "individual_ood": 0.717,
+    "individual_role_substitution": 1.0,
+    "individual_structural": 1.0,
+    "ood_initial_state_accuracy": 0.4033333333333333,
+    "seq1": 1.0,
+    "seq10": 0.9166666666666666,
+    "seq15": 0.84,
+    "seq20": 0.86,
+    "seq5": 0.9366666666666666,
+    "structural_initial_state_accuracy": 0.9966666666666667
+  },
+  "conventional_modular_role_aware_summary": {
+    "boundary_initial_state_accuracy": 0.9466666666666667,
+    "extrapolation_initial_state_accuracy": 0.8166666666666667,
+    "heldout_composition_mean": 0.983,
+    "individual_boundary": 0.99225,
+    "individual_extrapolation": 0.92425,
+    "individual_id": 1.0,
+    "individual_ood": 0.9682,
+    "individual_role_substitution": null,
+    "individual_structural": 1.0,
+    "ood_initial_state_accuracy": 0.9,
+    "seq1": 1.0,
+    "seq10": 0.9866666666666667,
+    "seq15": 0.965,
+    "seq20": 0.96,
+    "seq5": 0.9833333333333333,
+    "structural_initial_state_accuracy": 1.0
+  },
+  "conventional_modular_summary": {
+    "boundary_initial_state_accuracy": 0.9766666666666667,
+    "extrapolation_initial_state_accuracy": 0.8466666666666667,
+    "heldout_composition_mean": 0.994,
+    "individual_boundary": 0.9975,
+    "individual_extrapolation": 0.9465,
+    "individual_id": 1.0,
+    "individual_ood": 0.9786,
+    "individual_role_substitution": null,
+    "individual_structural": 1.0,
+    "ood_initial_state_accuracy": 0.9433333333333334,
+    "seq1": 1.0,
+    "seq10": 0.9933333333333333,
+    "seq15": 0.99,
+    "seq20": 0.99,
+    "seq5": 0.9966666666666667,
+    "structural_initial_state_accuracy": 0.9966666666666667
+  },
+  "conventional_monolithic_summary": {
+    "boundary_initial_state_accuracy": 0.83,
+    "extrapolation_initial_state_accuracy": 0.47,
+    "heldout_composition_mean": 0.8893333333333333,
+    "individual_boundary": 0.97025,
+    "individual_extrapolation": 0.71675,
+    "individual_id": 0.9999166666666667,
+    "individual_ood": 0.8648,
+    "individual_role_substitution": null,
+    "individual_structural": 1.0,
+    "ood_initial_state_accuracy": 0.6666666666666666,
+    "seq1": 1.0,
+    "seq10": 0.87,
+    "seq15": 0.8,
+    "seq20": 0.77,
+    "seq5": 0.92,
+    "structural_initial_state_accuracy": 0.9533333333333334
+  },
+  "dense_dev_comparisons": {
+    "conventional_modular": {
+      "architecture": {
+        "activation": "relu",
+        "capped_by_resource_budget": false,
+        "head_hidden": 37,
+        "param_count": 14910,
+        "relative_deviation": -0.0006702412868632708,
+        "resource_param_cap": 100000,
+        "target_params": 14920,
+        "target_params_requested": 14920,
+        "trunk_hidden": 30,
+        "trunk_layers": 2
+      },
+      "cost": {
+        "active_params_per_call": 3219,
+        "architecture": {
+          "activation": "relu",
+          "capped_by_resource_budget": false,
+          "head_hidden": 37,
+          "param_count": 14910,
+          "relative_deviation": -0.0006702412868632708,
+          "resource_param_cap": 100000,
+          "target_params": 14920,
+          "target_params_requested": 14920,
+          "trunk_hidden": 30,
+          "trunk_layers": 2
+        },
+        "estimated_training_flops": 27688550400.0,
+        "kind": "modular",
+        "param_count_total": 14910,
+        "prep_seconds": 0.0,
+        "representation": "flat",
+        "rollout_flops_proxy": 0.0,
+        "total_seconds": 14.469976800028235,
+        "train_seconds": 14.469976800028235,
+        "training_examples_total": 1433600
+      },
+      "metrics": {
+        "boundary_initial_state_accuracy": 0.9766666666666667,
+        "extrapolation_initial_state_accuracy": 0.8466666666666667,
+        "heldout_composition_mean": 0.994,
+        "individual_boundary": 0.9975,
+        "individual_extrapolation": 0.9465,
+        "individual_id": 1.0,
+        "individual_ood": 0.9786,
+        "individual_role_substitution": null,
+        "individual_structural": 1.0,
+        "ood_initial_state_accuracy": 0.9433333333333334,
+        "seq1": 1.0,
+        "seq10": 0.9933333333333333,
+        "seq15": 0.99,
+        "seq20": 0.99,
+        "seq5": 0.9966666666666667,
+        "structural_initial_state_accuracy": 0.9966666666666667
+      },
+      "score_min_gate_margin": 1.049122807017544
+    },
+    "conventional_modular_role_aware": {
+      "architecture": {
+        "activation": "relu",
+        "capped_by_resource_budget": false,
+        "head_hidden": 27,
+        "param_count": 14914,
+        "relative_deviation": -0.00040214477211796245,
+        "resource_param_cap": 100000,
+        "target_params": 14920,
+        "target_params_requested": 14920,
+        "trunk_hidden": 42,
+        "trunk_layers": 2
+      },
+      "cost": {
+        "active_params_per_call": 3457,
+        "architecture": {
+          "activation": "relu",
+          "capped_by_resource_budget": false,
+          "head_hidden": 27,
+          "param_count": 14914,
+          "relative_deviation": -0.00040214477211796245,
+          "resource_param_cap": 100000,
+          "target_params": 14920,
+          "target_params_requested": 14920,
+          "trunk_hidden": 42,
+          "trunk_layers": 2
+        },
+        "estimated_training_flops": 29735731200.0,
+        "kind": "modular",
+        "param_count_total": 14914,
+        "prep_seconds": 0.0,
+        "representation": "local_role",
+        "rollout_flops_proxy": 0.0,
+        "total_seconds": 22.985071699833497,
+        "train_seconds": 22.985071699833497,
+        "training_examples_total": 1433600
+      },
+      "metrics": {
+        "boundary_initial_state_accuracy": 0.9466666666666667,
+        "extrapolation_initial_state_accuracy": 0.8166666666666667,
+        "heldout_composition_mean": 0.983,
+        "individual_boundary": 0.99225,
+        "individual_extrapolation": 0.92425,
+        "individual_id": 1.0,
+        "individual_ood": 0.9682,
+        "individual_role_substitution": null,
+        "individual_structural": 1.0,
+        "ood_initial_state_accuracy": 0.9,
+        "seq1": 1.0,
+        "seq10": 0.9866666666666667,
+        "seq15": 0.965,
+        "seq20": 0.96,
+        "seq5": 0.9833333333333333,
+        "structural_initial_state_accuracy": 1.0
+      },
+      "score_min_gate_margin": 1.0350877192982455
+    },
+    "conventional_monolithic": {
+      "architecture": {
+        "activation": "relu",
+        "capped_by_resource_budget": false,
+        "hidden_dim": 90,
+        "num_hidden_layers": 2,
+        "param_count": 14972,
+        "relative_deviation": 0.003485254691689008,
+        "resource_param_cap": 100000,
+        "target_params": 14920,
+        "target_params_requested": 14920
+      },
+      "cost": {
+        "active_params_per_call": 14972,
+        "architecture": {
+          "activation": "relu",
+          "capped_by_resource_budget": false,
+          "hidden_dim": 90,
+          "num_hidden_layers": 2,
+          "param_count": 14972,
+          "relative_deviation": 0.003485254691689008,
+          "resource_param_cap": 100000,
+          "target_params": 14920,
+          "target_params_requested": 14920
+        },
+        "estimated_training_flops": 128783155200.0,
+        "kind": "monolithic",
+        "param_count_total": 14972,
+        "prep_seconds": 0.0,
+        "representation": "flat",
+        "rollout_flops_proxy": 0.0,
+        "total_seconds": 18.17579529993236,
+        "train_seconds": 18.17579529993236,
+        "training_examples_total": 1433600
+      },
+      "metrics": {
+        "boundary_initial_state_accuracy": 0.83,
+        "extrapolation_initial_state_accuracy": 0.47,
+        "heldout_composition_mean": 0.8893333333333333,
+        "individual_boundary": 0.97025,
+        "individual_extrapolation": 0.71675,
+        "individual_id": 0.9999166666666667,
+        "individual_ood": 0.8648,
+        "individual_role_substitution": null,
+        "individual_structural": 1.0,
+        "ood_initial_state_accuracy": 0.6666666666666666,
+        "seq1": 1.0,
+        "seq10": 0.87,
+        "seq15": 0.8,
+        "seq20": 0.77,
+        "seq5": 0.92,
+        "structural_initial_state_accuracy": 0.9533333333333334
+      },
+      "score_min_gate_margin": 0.8333333333333333
+    }
+  },
+  "dev_dataset_seed": 20290101,
+  "dev_model_seed": 42,
+  "development_variants": {
+    "B1_boundary_mixture": {
+      "cost": {
+        "active_params_per_call": 1492,
+        "arm_name": "original_m22_mesh",
+        "composition_training": "none",
+        "coverage": "boundary_mixture",
+        "curriculum_used": false,
+        "estimated_training_flops": 12833587200.0,
+        "kind": "mesh",
+        "mastered_fraction": 1.0,
+        "model_config": {
+          "activation": "relu",
+          "hidden_dim": 24,
+          "num_hidden_layers": 2
+        },
+        "model_estimated_training_flops": 12833587200.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 14920,
+        "prep_seconds": 0.0,
+        "representation": "flat",
+        "rollout_flops_proxy": 0.0,
+        "total_seconds": 3.5025946993846446,
+        "train_seconds": 3.5025946993846446,
+        "training_examples_total": 1433600,
+        "wall_seconds_including_build_and_checks": 3.5961182999890298
+      },
+      "extra": {
+        "arm_config": {
+          "composition_training": "none",
+          "coverage": "boundary_mixture",
+          "kind": "mesh",
+          "model_config": {
+            "activation": "relu",
+            "hidden_dim": 24,
+            "num_hidden_layers": 2
+          },
+          "name": "original_m22_mesh",
+          "representation": "flat"
+        }
+      },
+      "metrics": {
+        "boundary_initial_state_accuracy": 1.0,
+        "extrapolation_initial_state_accuracy": 0.99,
+        "heldout_composition_mean": 1.0,
+        "individual_boundary": 1.0,
+        "individual_extrapolation": 0.99875,
+        "individual_id": 1.0,
+        "individual_ood": 1.0,
+        "individual_role_substitution": 1.0,
+        "individual_structural": 1.0,
+        "ood_initial_state_accuracy": 1.0,
+        "seq1": 1.0,
+        "seq10": 1.0,
+        "seq15": 1.0,
+        "seq20": 1.0,
+        "seq5": 1.0,
+        "structural_initial_state_accuracy": 1.0
+      },
+      "score_min_gate_margin": 1.0526315789473684
+    },
+    "B1_curriculum": {
+      "cost": {
+        "active_params_per_call": 1492,
+        "arm_name": "original_m22_mesh",
+        "composition_training": "none",
+        "coverage": "standard",
+        "curriculum_used": true,
+        "estimated_training_flops": 12833587200.0,
+        "kind": "mesh",
+        "mastered_fraction": 1.0,
+        "model_config": {
+          "activation": "relu",
+          "hidden_dim": 24,
+          "num_hidden_layers": 2
+        },
+        "model_estimated_training_flops": 12833587200.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 14920,
+        "prep_seconds": 0.0,
+        "representation": "flat",
+        "rollout_flops_proxy": 0.0,
+        "total_seconds": 3.500282200286165,
+        "train_seconds": 3.500282200286165,
+        "training_examples_total": 1433600,
+        "wall_seconds_including_build_and_checks": 3.6194665001239628
+      },
+      "extra": {
+        "arm_config": {
+          "composition_training": "none",
+          "coverage": "standard",
+          "kind": "mesh",
+          "model_config": {
+            "activation": "relu",
+            "hidden_dim": 24,
+            "num_hidden_layers": 2
+          },
+          "name": "original_m22_mesh",
+          "representation": "flat"
+        }
+      },
+      "metrics": {
+        "boundary_initial_state_accuracy": 0.9966666666666667,
+        "extrapolation_initial_state_accuracy": 0.35333333333333333,
+        "heldout_composition_mean": 1.0,
+        "individual_boundary": 1.0,
+        "individual_extrapolation": 0.58925,
+        "individual_id": 1.0,
+        "individual_ood": 0.9348,
+        "individual_role_substitution": 1.0,
+        "individual_structural": 1.0,
+        "ood_initial_state_accuracy": 0.8166666666666667,
+        "seq1": 1.0,
+        "seq10": 1.0,
+        "seq15": 1.0,
+        "seq20": 1.0,
+        "seq5": 1.0,
+        "structural_initial_state_accuracy": 1.0
+      },
+      "score_min_gate_margin": 1.0208333333333333
+    },
+    "B1_stratified": {
+      "cost": {
+        "active_params_per_call": 1492,
+        "arm_name": "original_m22_mesh",
+        "composition_training": "none",
+        "coverage": "stratified",
+        "curriculum_used": false,
+        "estimated_training_flops": 12833587200.0,
+        "kind": "mesh",
+        "mastered_fraction": 1.0,
+        "model_config": {
+          "activation": "relu",
+          "hidden_dim": 24,
+          "num_hidden_layers": 2
+        },
+        "model_estimated_training_flops": 12833587200.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 14920,
+        "prep_seconds": 0.0,
+        "representation": "flat",
+        "rollout_flops_proxy": 0.0,
+        "total_seconds": 3.598074800334871,
+        "train_seconds": 3.598074800334871,
+        "training_examples_total": 1433600,
+        "wall_seconds_including_build_and_checks": 3.6965782998595387
+      },
+      "extra": {
+        "arm_config": {
+          "composition_training": "none",
+          "coverage": "stratified",
+          "kind": "mesh",
+          "model_config": {
+            "activation": "relu",
+            "hidden_dim": 24,
+            "num_hidden_layers": 2
+          },
+          "name": "original_m22_mesh",
+          "representation": "flat"
+        }
+      },
+      "metrics": {
+        "boundary_initial_state_accuracy": 1.0,
+        "extrapolation_initial_state_accuracy": 1.0,
+        "heldout_composition_mean": 1.0,
+        "individual_boundary": 1.0,
+        "individual_extrapolation": 1.0,
+        "individual_id": 1.0,
+        "individual_ood": 1.0,
+        "individual_role_substitution": 1.0,
+        "individual_structural": 1.0,
+        "ood_initial_state_accuracy": 1.0,
+        "seq1": 1.0,
+        "seq10": 1.0,
+        "seq15": 1.0,
+        "seq20": 1.0,
+        "seq5": 1.0,
+        "structural_initial_state_accuracy": 1.0
+      },
+      "score_min_gate_margin": 1.0526315789473684
+    },
+    "B2_canonical_all": {
+      "cost": {
+        "active_params_per_call": 1492,
+        "arm_name": "original_m22_mesh",
+        "composition_training": "none",
+        "coverage": "standard",
+        "curriculum_used": false,
+        "estimated_training_flops": 12833587200.0,
+        "kind": "mesh",
+        "mastered_fraction": 1.0,
+        "model_config": {
+          "activation": "relu",
+          "hidden_dim": 24,
+          "num_hidden_layers": 2
+        },
+        "model_estimated_training_flops": 12833587200.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 14920,
+        "prep_seconds": 0.0,
+        "representation": "canonical_all",
+        "rollout_flops_proxy": 0.0,
+        "total_seconds": 3.5067448001354933,
+        "train_seconds": 3.5067448001354933,
+        "training_examples_total": 1433600,
+        "wall_seconds_including_build_and_checks": 3.595489100087434
+      },
+      "extra": {
+        "arm_config": {
+          "composition_training": "none",
+          "coverage": "standard",
+          "kind": "mesh",
+          "model_config": {
+            "activation": "relu",
+            "hidden_dim": 24,
+            "num_hidden_layers": 2
+          },
+          "name": "original_m22_mesh",
+          "representation": "canonical_all"
+        }
+      },
+      "metrics": {
+        "boundary_initial_state_accuracy": 0.85,
+        "extrapolation_initial_state_accuracy": 0.18,
+        "heldout_composition_mean": 0.9556666666666667,
+        "individual_boundary": 0.99175,
+        "individual_extrapolation": 0.44275,
+        "individual_id": 1.0,
+        "individual_ood": 0.7266,
+        "individual_role_substitution": 1.0,
+        "individual_structural": 1.0,
+        "ood_initial_state_accuracy": 0.4066666666666667,
+        "seq1": 1.0,
+        "seq10": 0.95,
+        "seq15": 0.905,
+        "seq20": 0.9,
+        "seq5": 0.9733333333333334,
+        "structural_initial_state_accuracy": 1.0
+      },
+      "score_min_gate_margin": 0.5083333333333333
+    },
+    "B2_local_relative": {
+      "cost": {
+        "active_params_per_call": 1523,
+        "arm_name": "original_m22_mesh",
+        "composition_training": "none",
+        "coverage": "standard",
+        "curriculum_used": false,
+        "estimated_training_flops": 13100236800.0,
+        "kind": "mesh",
+        "mastered_fraction": 1.0,
+        "model_config": {
+          "activation": "relu",
+          "hidden_dim": 31,
+          "num_hidden_layers": 2
+        },
+        "model_estimated_training_flops": 13100236800.0,
+        "param_count_per_model": 1523,
+        "param_count_total": 15230,
+        "prep_seconds": 0.0,
+        "representation": "local_relative",
+        "rollout_flops_proxy": 0.0,
+        "total_seconds": 3.542593999998644,
+        "train_seconds": 3.542593999998644,
+        "training_examples_total": 1433600,
+        "wall_seconds_including_build_and_checks": 3.619925200007856
+      },
+      "extra": {
+        "arm_config": {
+          "composition_training": "none",
+          "coverage": "standard",
+          "kind": "mesh",
+          "model_config": {
+            "activation": "relu",
+            "hidden_dim": 31,
+            "num_hidden_layers": 2
+          },
+          "name": "original_m22_mesh",
+          "representation": "local_relative"
+        }
+      },
+      "metrics": {
+        "boundary_initial_state_accuracy": 0.8733333333333333,
+        "extrapolation_initial_state_accuracy": 0.43666666666666665,
+        "heldout_composition_mean": 0.9496666666666667,
+        "individual_boundary": 0.97875,
+        "individual_extrapolation": 0.72875,
+        "individual_id": 1.0,
+        "individual_ood": 0.8822,
+        "individual_role_substitution": 1.0,
+        "individual_structural": 1.0,
+        "ood_initial_state_accuracy": 0.64,
+        "seq1": 1.0,
+        "seq10": 0.95,
+        "seq15": 0.905,
+        "seq20": 0.88,
+        "seq5": 0.9633333333333334,
+        "structural_initial_state_accuracy": 1.0
+      },
+      "score_min_gate_margin": 0.7999999999999999
+    },
+    "B2_local_role": {
+      "cost": {
+        "active_params_per_call": 1476,
+        "arm_name": "original_m22_mesh",
+        "composition_training": "none",
+        "coverage": "standard",
+        "curriculum_used": false,
+        "estimated_training_flops": 12695961600.0,
+        "kind": "mesh",
+        "mastered_fraction": 1.0,
+        "model_config": {
+          "activation": "relu",
+          "hidden_dim": 32,
+          "num_hidden_layers": 2
+        },
+        "model_estimated_training_flops": 12695961600.0,
+        "param_count_per_model": 1476,
+        "param_count_total": 14760,
+        "prep_seconds": 0.0,
+        "representation": "local_role",
+        "rollout_flops_proxy": 0.0,
+        "total_seconds": 3.6903422998730093,
+        "train_seconds": 3.6903422998730093,
+        "training_examples_total": 1433600,
+        "wall_seconds_including_build_and_checks": 3.7676804999355227
+      },
+      "extra": {
+        "arm_config": {
+          "composition_training": "none",
+          "coverage": "standard",
+          "kind": "mesh",
+          "model_config": {
+            "activation": "relu",
+            "hidden_dim": 32,
+            "num_hidden_layers": 2
+          },
+          "name": "original_m22_mesh",
+          "representation": "local_role"
+        }
+      },
+      "metrics": {
+        "boundary_initial_state_accuracy": 0.9433333333333334,
+        "extrapolation_initial_state_accuracy": 0.6833333333333333,
+        "heldout_composition_mean": 0.9696666666666666,
+        "individual_boundary": 0.991,
+        "individual_extrapolation": 0.884,
+        "individual_id": 1.0,
+        "individual_ood": 0.9492,
+        "individual_role_substitution": 1.0,
+        "individual_structural": 1.0,
+        "ood_initial_state_accuracy": 0.8333333333333334,
+        "seq1": 1.0,
+        "seq10": 0.9666666666666667,
+        "seq15": 0.935,
+        "seq20": 0.925,
+        "seq5": 0.9833333333333333,
+        "structural_initial_state_accuracy": 1.0
+      },
+      "score_min_gate_margin": 1.0350877192982455
+    },
+    "B3_error_augmentation": {
+      "cost": {
+        "active_params_per_call": 1492,
+        "arm_name": "original_m22_mesh",
+        "composition_training": "none",
+        "coverage": "standard",
+        "curriculum_used": false,
+        "estimated_training_flops": 12833611200.0,
+        "kind": "mesh",
+        "mastered_fraction": 1.0,
+        "model_config": {
+          "activation": "relu",
+          "hidden_dim": 24,
+          "num_hidden_layers": 2
+        },
+        "model_estimated_training_flops": 12833587200.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 14920,
+        "prep_seconds": 0.11037150002084672,
+        "representation": "flat",
+        "rollout_flops_proxy": 24000.0,
+        "total_seconds": 3.80945839965716,
+        "train_seconds": 3.6990868996363133,
+        "training_examples_total": 1433600,
+        "wall_seconds_including_build_and_checks": 3.931301100179553
+      },
+      "extra": {
+        "arm_config": {
+          "composition_training": "none",
+          "coverage": "standard",
+          "kind": "mesh",
+          "model_config": {
+            "activation": "relu",
+            "hidden_dim": 24,
+            "num_hidden_layers": 2
+          },
+          "name": "original_m22_mesh",
+          "representation": "flat"
+        }
+      },
+      "metrics": {
+        "boundary_initial_state_accuracy": 1.0,
+        "extrapolation_initial_state_accuracy": 1.0,
+        "heldout_composition_mean": 1.0,
+        "individual_boundary": 1.0,
+        "individual_extrapolation": 1.0,
+        "individual_id": 1.0,
+        "individual_ood": 1.0,
+        "individual_role_substitution": 1.0,
+        "individual_structural": 1.0,
+        "ood_initial_state_accuracy": 1.0,
+        "seq1": 1.0,
+        "seq10": 1.0,
+        "seq15": 1.0,
+        "seq20": 1.0,
+        "seq5": 1.0,
+        "structural_initial_state_accuracy": 1.0
+      },
+      "score_min_gate_margin": 1.0526315789473684
+    },
+    "B3_local_corrective": {
+      "cost": {
+        "active_params_per_call": 1492,
+        "arm_name": "original_m22_mesh",
+        "composition_training": "none",
+        "coverage": "standard",
+        "curriculum_used": false,
+        "estimated_training_flops": 12878347200.0,
+        "kind": "mesh",
+        "mastered_fraction": 1.0,
+        "model_config": {
+          "activation": "relu",
+          "hidden_dim": 24,
+          "num_hidden_layers": 2
+        },
+        "model_estimated_training_flops": 12833587200.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 14920,
+        "prep_seconds": 0.10145479999482632,
+        "representation": "flat",
+        "rollout_flops_proxy": 44760000.0,
+        "total_seconds": 3.601220100186765,
+        "train_seconds": 3.499765300191939,
+        "training_examples_total": 1433600,
+        "wall_seconds_including_build_and_checks": 3.6835757999215275
+      },
+      "extra": {
+        "arm_config": {
+          "composition_training": "none",
+          "coverage": "standard",
+          "kind": "mesh",
+          "model_config": {
+            "activation": "relu",
+            "hidden_dim": 24,
+            "num_hidden_layers": 2
+          },
+          "name": "original_m22_mesh",
+          "representation": "flat"
+        }
+      },
+      "metrics": {
+        "boundary_initial_state_accuracy": 1.0,
+        "extrapolation_initial_state_accuracy": 0.8333333333333334,
+        "heldout_composition_mean": 1.0,
+        "individual_boundary": 1.0,
+        "individual_extrapolation": 0.96,
+        "individual_id": 1.0,
+        "individual_ood": 0.988,
+        "individual_role_substitution": 1.0,
+        "individual_structural": 1.0,
+        "ood_initial_state_accuracy": 0.9666666666666667,
+        "seq1": 1.0,
+        "seq10": 1.0,
+        "seq15": 1.0,
+        "seq20": 1.0,
+        "seq5": 1.0,
+        "structural_initial_state_accuracy": 1.0
+      },
+      "score_min_gate_margin": 1.0526315789473684
+    },
+    "B3_rollout_exact": {
+      "cost": {
+        "active_params_per_call": 1492,
+        "arm_name": "original_m22_mesh",
+        "composition_training": "rollout",
+        "coverage": "standard",
+        "curriculum_used": false,
+        "estimated_training_flops": 12833707200.0,
+        "kind": "mesh",
+        "mastered_fraction": 1.0,
+        "model_config": {
+          "activation": "relu",
+          "hidden_dim": 24,
+          "num_hidden_layers": 2
+        },
+        "model_estimated_training_flops": 12833587200.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 14920,
+        "prep_seconds": 0.03655970003455877,
+        "representation": "flat",
+        "rollout_flops_proxy": 120000.0,
+        "total_seconds": 3.5552364005707204,
+        "train_seconds": 3.5186767005361617,
+        "training_examples_total": 1433600,
+        "wall_seconds_including_build_and_checks": 3.6697126999497414
+      },
+      "extra": {
+        "arm_config": {
+          "composition_training": "rollout",
+          "coverage": "standard",
+          "kind": "mesh",
+          "model_config": {
+            "activation": "relu",
+            "hidden_dim": 24,
+            "num_hidden_layers": 2
+          },
+          "name": "original_m22_mesh",
+          "representation": "flat"
+        }
+      },
+      "metrics": {
+        "boundary_initial_state_accuracy": 1.0,
+        "extrapolation_initial_state_accuracy": 0.9266666666666666,
+        "heldout_composition_mean": 1.0,
+        "individual_boundary": 1.0,
+        "individual_extrapolation": 0.97875,
+        "individual_id": 1.0,
+        "individual_ood": 0.997,
+        "individual_role_substitution": 1.0,
+        "individual_structural": 1.0,
+        "ood_initial_state_accuracy": 0.9933333333333333,
+        "seq1": 1.0,
+        "seq10": 1.0,
+        "seq15": 1.0,
+        "seq20": 1.0,
+        "seq5": 1.0,
+        "structural_initial_state_accuracy": 1.0
+      },
+      "score_min_gate_margin": 1.0526315789473684
+    },
+    "B3_rollout_length10": {
+      "cost": {
+        "active_params_per_call": 1492,
+        "arm_name": "original_m22_mesh",
+        "composition_training": "none",
+        "coverage": "standard",
+        "curriculum_used": false,
+        "estimated_training_flops": 12833827200.0,
+        "kind": "mesh",
+        "mastered_fraction": 1.0,
+        "model_config": {
+          "activation": "relu",
+          "hidden_dim": 24,
+          "num_hidden_layers": 2
+        },
+        "model_estimated_training_flops": 12833587200.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 14920,
+        "prep_seconds": 0.12681170017458498,
+        "representation": "flat",
+        "rollout_flops_proxy": 240000.0,
+        "total_seconds": 4.16903549968265,
+        "train_seconds": 4.042223799508065,
+        "training_examples_total": 1433600,
+        "wall_seconds_including_build_and_checks": 4.293239900143817
+      },
+      "extra": {
+        "arm_config": {
+          "composition_training": "none",
+          "coverage": "standard",
+          "kind": "mesh",
+          "model_config": {
+            "activation": "relu",
+            "hidden_dim": 24,
+            "num_hidden_layers": 2
+          },
+          "name": "original_m22_mesh",
+          "representation": "flat"
+        }
+      },
+      "metrics": {
+        "boundary_initial_state_accuracy": 1.0,
+        "extrapolation_initial_state_accuracy": 0.9466666666666667,
+        "heldout_composition_mean": 1.0,
+        "individual_boundary": 1.0,
+        "individual_extrapolation": 0.9805,
+        "individual_id": 1.0,
+        "individual_ood": 0.9974,
+        "individual_role_substitution": 1.0,
+        "individual_structural": 1.0,
+        "ood_initial_state_accuracy": 0.9933333333333333,
+        "seq1": 1.0,
+        "seq10": 1.0,
+        "seq15": 1.0,
+        "seq20": 1.0,
+        "seq5": 1.0,
+        "structural_initial_state_accuracy": 1.0
+      },
+      "score_min_gate_margin": 1.0526315789473684
+    },
+    "B3_scheduled_exposure": {
+      "cost": {
+        "active_params_per_call": 1492,
+        "arm_name": "original_m22_mesh",
+        "composition_training": "none",
+        "coverage": "standard",
+        "curriculum_used": true,
+        "estimated_training_flops": 12833707200.0,
+        "kind": "mesh",
+        "mastered_fraction": 1.0,
+        "model_config": {
+          "activation": "relu",
+          "hidden_dim": 24,
+          "num_hidden_layers": 2
+        },
+        "model_estimated_training_flops": 12833587200.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 14920,
+        "prep_seconds": 0.035355000058189034,
+        "representation": "flat",
+        "rollout_flops_proxy": 120000.0,
+        "total_seconds": 3.7105681002140045,
+        "train_seconds": 3.6752131001558155,
+        "training_examples_total": 1433600,
+        "wall_seconds_including_build_and_checks": 3.850970600033179
+      },
+      "extra": {
+        "arm_config": {
+          "composition_training": "none",
+          "coverage": "standard",
+          "kind": "mesh",
+          "model_config": {
+            "activation": "relu",
+            "hidden_dim": 24,
+            "num_hidden_layers": 2
+          },
+          "name": "original_m22_mesh",
+          "representation": "flat"
+        }
+      },
+      "metrics": {
+        "boundary_initial_state_accuracy": 1.0,
+        "extrapolation_initial_state_accuracy": 0.4266666666666667,
+        "heldout_composition_mean": 1.0,
+        "individual_boundary": 1.0,
+        "individual_extrapolation": 0.70625,
+        "individual_id": 1.0,
+        "individual_ood": 0.9436,
+        "individual_role_substitution": 1.0,
+        "individual_structural": 1.0,
+        "ood_initial_state_accuracy": 0.8666666666666667,
+        "seq1": 1.0,
+        "seq10": 1.0,
+        "seq15": 1.0,
+        "seq20": 1.0,
+        "seq5": 1.0,
+        "structural_initial_state_accuracy": 1.0
+      },
+      "score_min_gate_margin": 1.0526315789473684
+    },
+    "B3_self_rollout": {
+      "cost": {
+        "active_params_per_call": 1492,
+        "arm_name": "original_m22_mesh",
+        "composition_training": "none",
+        "coverage": "standard",
+        "curriculum_used": false,
+        "estimated_training_flops": 12878347200.0,
+        "kind": "mesh",
+        "mastered_fraction": 1.0,
+        "model_config": {
+          "activation": "relu",
+          "hidden_dim": 24,
+          "num_hidden_layers": 2
+        },
+        "model_estimated_training_flops": 12833587200.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 14920,
+        "prep_seconds": 0.10145479999482632,
+        "representation": "flat",
+        "rollout_flops_proxy": 44760000.0,
+        "total_seconds": 4.073359499685466,
+        "train_seconds": 3.97190469969064,
+        "training_examples_total": 1433600,
+        "wall_seconds_including_build_and_checks": 4.191449400037527
+      },
+      "extra": {
+        "arm_config": {
+          "composition_training": "none",
+          "coverage": "standard",
+          "kind": "mesh",
+          "model_config": {
+            "activation": "relu",
+            "hidden_dim": 24,
+            "num_hidden_layers": 2
+          },
+          "name": "original_m22_mesh",
+          "representation": "flat"
+        }
+      },
+      "metrics": {
+        "boundary_initial_state_accuracy": 1.0,
+        "extrapolation_initial_state_accuracy": 0.8833333333333333,
+        "heldout_composition_mean": 1.0,
+        "individual_boundary": 1.0,
+        "individual_extrapolation": 0.9715,
+        "individual_id": 1.0,
+        "individual_ood": 0.9958,
+        "individual_role_substitution": 1.0,
+        "individual_structural": 1.0,
+        "ood_initial_state_accuracy": 0.99,
+        "seq1": 1.0,
+        "seq10": 1.0,
+        "seq15": 1.0,
+        "seq20": 1.0,
+        "seq5": 1.0,
+        "structural_initial_state_accuracy": 1.0
+      },
+      "score_min_gate_margin": 1.0526315789473684
+    },
+    "B4_shared_hybrid": {
+      "cost": {
+        "active_params_per_call": 1908,
+        "arm_name": "mesh_shared_representation",
+        "estimated_training_flops": 17891328000.0,
+        "kind": "shared_hybrid",
+        "model_estimated_training_flops": 17891328000.0,
+        "param_count_total": 11880,
+        "prep_seconds": 0.0,
+        "representation": "flat",
+        "rollout_flops_proxy": 0.0,
+        "total_seconds": 18.81568429991603,
+        "train_seconds": 18.81568429991603,
+        "training_examples_total": 2867200
+      },
+      "extra": {
+        "arm_config": {
+          "coverage": "standard",
+          "encoder_config": {
+            "activation": "relu",
+            "head_hidden": 8,
+            "trunk_hidden": 16,
+            "trunk_layers": 2
+          },
+          "head_config": {
+            "activation": "relu",
+            "hidden_dim": 24,
+            "num_hidden_layers": 2
+          },
+          "kind": "shared_hybrid",
+          "name": "mesh_shared_representation",
+          "representation": "flat"
+        }
+      },
+      "metrics": {
+        "boundary_initial_state_accuracy": 0.8266666666666667,
+        "extrapolation_initial_state_accuracy": 0.6,
+        "heldout_composition_mean": 0.905,
+        "individual_boundary": 0.97375,
+        "individual_extrapolation": 0.815,
+        "individual_id": 0.9985,
+        "individual_ood": 0.9162,
+        "individual_role_substitution": null,
+        "individual_structural": 1.0,
+        "ood_initial_state_accuracy": 0.7733333333333333,
+        "seq1": 1.0,
+        "seq10": 0.8966666666666666,
+        "seq15": 0.805,
+        "seq20": 0.855,
+        "seq5": 0.9233333333333333,
+        "structural_initial_state_accuracy": 0.95
+      },
+      "score_min_gate_margin": 0.8944444444444445
+    },
+    "H1_coverage_composition": {
+      "cost": {
+        "active_params_per_call": 1492,
+        "arm_name": "H1_coverage_composition",
+        "composition_training": "rollout",
+        "coverage": "boundary_mixture",
+        "curriculum_used": false,
+        "estimated_training_flops": 12833707200.0,
+        "kind": "mesh",
+        "mastered_fraction": 1.0,
+        "model_config": {
+          "activation": "relu",
+          "hidden_dim": 24,
+          "num_hidden_layers": 2
+        },
+        "model_estimated_training_flops": 12833587200.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 14920,
+        "prep_seconds": 0.0338106001727283,
+        "representation": "flat",
+        "rollout_flops_proxy": 120000.0,
+        "total_seconds": 3.593086900189519,
+        "train_seconds": 3.5592763000167906,
+        "training_examples_total": 1433600,
+        "wall_seconds_including_build_and_checks": 3.7053660000674427
+      },
+      "extra": {
+        "arm_config": {
+          "composition_training": "rollout",
+          "coverage": "boundary_mixture",
+          "kind": "mesh",
+          "model_config": {
+            "activation": "relu",
+            "hidden_dim": 24,
+            "num_hidden_layers": 2
+          },
+          "name": "H1_coverage_composition",
+          "representation": "flat"
+        }
+      },
+      "metrics": {
+        "boundary_initial_state_accuracy": 1.0,
+        "extrapolation_initial_state_accuracy": 1.0,
+        "heldout_composition_mean": 1.0,
+        "individual_boundary": 1.0,
+        "individual_extrapolation": 1.0,
+        "individual_id": 1.0,
+        "individual_ood": 1.0,
+        "individual_role_substitution": 1.0,
+        "individual_structural": 1.0,
+        "ood_initial_state_accuracy": 1.0,
+        "seq1": 1.0,
+        "seq10": 1.0,
+        "seq15": 1.0,
+        "seq20": 1.0,
+        "seq5": 1.0,
+        "structural_initial_state_accuracy": 1.0
+      },
+      "score_min_gate_margin": 1.0526315789473684
+    },
+    "H2_coverage_representation": {
+      "cost": {
+        "active_params_per_call": 1476,
+        "arm_name": "H2_coverage_representation",
+        "composition_training": "none",
+        "coverage": "boundary_mixture",
+        "curriculum_used": false,
+        "estimated_training_flops": 12695961600.0,
+        "kind": "mesh",
+        "mastered_fraction": 1.0,
+        "model_config": {
+          "activation": "relu",
+          "hidden_dim": 32,
+          "num_hidden_layers": 2
+        },
+        "model_estimated_training_flops": 12695961600.0,
+        "param_count_per_model": 1476,
+        "param_count_total": 14760,
+        "prep_seconds": 0.0,
+        "representation": "local_role",
+        "rollout_flops_proxy": 0.0,
+        "total_seconds": 3.703517699846998,
+        "train_seconds": 3.703517699846998,
+        "training_examples_total": 1433600,
+        "wall_seconds_including_build_and_checks": 3.7695573000237346
+      },
+      "extra": {
+        "arm_config": {
+          "composition_training": "none",
+          "coverage": "boundary_mixture",
+          "kind": "mesh",
+          "model_config": {
+            "activation": "relu",
+            "hidden_dim": 32,
+            "num_hidden_layers": 2
+          },
+          "name": "H2_coverage_representation",
+          "representation": "local_role"
+        }
+      },
+      "metrics": {
+        "boundary_initial_state_accuracy": 1.0,
+        "extrapolation_initial_state_accuracy": 1.0,
+        "heldout_composition_mean": 1.0,
+        "individual_boundary": 1.0,
+        "individual_extrapolation": 1.0,
+        "individual_id": 1.0,
+        "individual_ood": 1.0,
+        "individual_role_substitution": 1.0,
+        "individual_structural": 1.0,
+        "ood_initial_state_accuracy": 1.0,
+        "seq1": 1.0,
+        "seq10": 1.0,
+        "seq15": 1.0,
+        "seq20": 1.0,
+        "seq5": 1.0,
+        "structural_initial_state_accuracy": 1.0
+      },
+      "score_min_gate_margin": 1.0526315789473684
+    },
+    "H3_all_three": {
+      "cost": {
+        "active_params_per_call": 1476,
+        "arm_name": "H3_all_three",
+        "composition_training": "rollout",
+        "coverage": "boundary_mixture",
+        "curriculum_used": false,
+        "estimated_training_flops": 12696081600.0,
+        "kind": "mesh",
+        "mastered_fraction": 1.0,
+        "model_config": {
+          "activation": "relu",
+          "hidden_dim": 32,
+          "num_hidden_layers": 2
+        },
+        "model_estimated_training_flops": 12695961600.0,
+        "param_count_per_model": 1476,
+        "param_count_total": 14760,
+        "prep_seconds": 0.035178299993276596,
+        "representation": "local_role",
+        "rollout_flops_proxy": 120000.0,
+        "total_seconds": 3.536546400282532,
+        "train_seconds": 3.5013681002892554,
+        "training_examples_total": 1433600,
+        "wall_seconds_including_build_and_checks": 3.6097105001099408
+      },
+      "extra": {
+        "arm_config": {
+          "composition_training": "rollout",
+          "coverage": "boundary_mixture",
+          "kind": "mesh",
+          "model_config": {
+            "activation": "relu",
+            "hidden_dim": 32,
+            "num_hidden_layers": 2
+          },
+          "name": "H3_all_three",
+          "representation": "local_role"
+        }
+      },
+      "metrics": {
+        "boundary_initial_state_accuracy": 1.0,
+        "extrapolation_initial_state_accuracy": 1.0,
+        "heldout_composition_mean": 1.0,
+        "individual_boundary": 1.0,
+        "individual_extrapolation": 1.0,
+        "individual_id": 1.0,
+        "individual_ood": 1.0,
+        "individual_role_substitution": 1.0,
+        "individual_structural": 1.0,
+        "ood_initial_state_accuracy": 1.0,
+        "seq1": 1.0,
+        "seq10": 1.0,
+        "seq15": 1.0,
+        "seq20": 1.0,
+        "seq5": 1.0,
+        "structural_initial_state_accuracy": 1.0
+      },
+      "score_min_gate_margin": 1.0526315789473684
+    },
+    "baseline_A_original": {
+      "cost": {
+        "active_params_per_call": 1492,
+        "arm_name": "original_m22_mesh",
+        "composition_training": "none",
+        "coverage": "standard",
+        "curriculum_used": false,
+        "estimated_training_flops": 12833587200.0,
+        "kind": "mesh",
+        "mastered_fraction": 1.0,
+        "model_config": {
+          "activation": "relu",
+          "hidden_dim": 24,
+          "num_hidden_layers": 2
+        },
+        "model_estimated_training_flops": 12833587200.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 14920,
+        "prep_seconds": 0.0,
+        "representation": "flat",
+        "rollout_flops_proxy": 0.0,
+        "total_seconds": 3.9979723999276757,
+        "train_seconds": 3.9979723999276757,
+        "training_examples_total": 1433600,
+        "wall_seconds_including_build_and_checks": 8.473850300069898
+      },
+      "extra": {
+        "arm_config": {
+          "composition_training": "none",
+          "coverage": "standard",
+          "kind": "mesh",
+          "model_config": {
+            "activation": "relu",
+            "hidden_dim": 24,
+            "num_hidden_layers": 2
+          },
+          "name": "original_m22_mesh",
+          "representation": "flat"
+        }
+      },
+      "metrics": {
+        "boundary_initial_state_accuracy": 0.7966666666666666,
+        "extrapolation_initial_state_accuracy": 0.22333333333333333,
+        "heldout_composition_mean": 0.9193333333333333,
+        "individual_boundary": 0.97975,
+        "individual_extrapolation": 0.45675,
+        "individual_id": 1.0,
+        "individual_ood": 0.717,
+        "individual_role_substitution": 1.0,
+        "individual_structural": 1.0,
+        "ood_initial_state_accuracy": 0.4033333333333333,
+        "seq1": 1.0,
+        "seq10": 0.9166666666666666,
+        "seq15": 0.84,
+        "seq20": 0.86,
+        "seq5": 0.9366666666666666,
+        "structural_initial_state_accuracy": 0.9966666666666667
+      },
+      "score_min_gate_margin": 0.5041666666666667
+    }
+  },
+  "notes": "Development-only screening on dev dataset seed; confirmation datasets were not used for any selection. Thresholds remain as pre-registered.",
+  "primary_candidate_arm": "H",
+  "root_cause_file": "outputs\\meshconcept\\m23\\stage_a_root_cause_dev.json",
+  "schema_version": "meshconcept-m23-development-selection-v1",
+  "selected_B1": "B1_boundary_mixture",
+  "selected_B2": "B2_local_role",
+  "selected_B3": "B3_rollout_exact",
+  "selected_H_candidate": "H3_all_three",
+  "selected_arms": {
+    "A": {
+      "composition_training": "none",
+      "coverage": "standard",
+      "kind": "mesh",
+      "model_config": {
+        "activation": "relu",
+        "hidden_dim": 24,
+        "num_hidden_layers": 2
+      },
+      "name": "original_m22_mesh",
+      "representation": "flat"
+    },
+    "B": {
+      "coverage": "standard",
+      "kind": "monolithic",
+      "name": "conventional_monolithic",
+      "representation": "flat"
+    },
+    "C": {
+      "coverage": "standard",
+      "kind": "modular",
+      "name": "conventional_modular",
+      "representation": "flat"
+    },
+    "C_role": {
+      "coverage": "standard",
+      "is_conventional_baseline": true,
+      "kind": "modular",
+      "name": "conventional_modular_role_aware",
+      "representation": "local_role",
+      "role_aware_baseline": true
+    },
+    "D": {
+      "composition_training": "none",
+      "coverage": "boundary_mixture",
+      "kind": "mesh",
+      "model_config": {
+        "activation": "relu",
+        "hidden_dim": 24,
+        "num_hidden_layers": 2
+      },
+      "name": "mesh_coverage",
+      "representation": "flat"
+    },
+    "E": {
+      "composition_training": "none",
+      "coverage": "standard",
+      "kind": "mesh",
+      "model_config": {
+        "activation": "relu",
+        "hidden_dim": 32,
+        "num_hidden_layers": 2
+      },
+      "name": "mesh_abstraction",
+      "representation": "local_role"
+    },
+    "F": {
+      "composition_training": "rollout",
+      "coverage": "standard",
+      "kind": "mesh",
+      "model_config": {
+        "activation": "relu",
+        "hidden_dim": 24,
+        "num_hidden_layers": 2
+      },
+      "name": "mesh_composition_training",
+      "representation": "flat"
+    },
+    "G": {
+      "coverage": "standard",
+      "encoder_config": {
+        "activation": "relu",
+        "head_hidden": 8,
+        "trunk_hidden": 16,
+        "trunk_layers": 2
+      },
+      "head_config": {
+        "activation": "relu",
+        "hidden_dim": 24,
+        "num_hidden_layers": 2
+      },
+      "kind": "shared_hybrid",
+      "name": "mesh_shared_representation",
+      "representation": "flat"
+    },
+    "H": {
+      "composition_training": "rollout",
+      "coverage": "boundary_mixture",
+      "kind": "mesh",
+      "model_config": {
+        "activation": "relu",
+        "hidden_dim": 32,
+        "num_hidden_layers": 2
+      },
+      "name": "mesh_best_combination",
+      "representation": "local_role"
+    },
+    "symbolic": {
+      "counted_as_learned": false,
+      "kind": "symbolic",
+      "name": "symbolic_reference"
+    }
+  },
+  "selection_rules": {
+    "B1": "highest minimum Gate B normalized margin across OOD initial-state, heldout mean, seq5/10/15; ties lower total seconds then FLOPs",
+    "B2": "same Gate B margin score; ties lower cost then fewer parameters",
+    "B3_confirmation_feasible": "same score among confirmation-feasible pools: exact rollout, error augmentation, scheduled exposure, length-10 rollout; self-rollout and local corrective screened as exploratory",
+    "H": "best justified combination of at least two selected interventions by same score then lower cost"
+  },
+  "smoke": false,
+  "transfer_config": {
+    "batch_size": 1024,
+    "dense_batch_size": 512,
+    "dense_eval_every": 200,
+    "dense_learning_rate": 0.005,
+    "dense_matched_steps": 2800,
+    "distill_temperature": 1.0,
+    "distill_weight": 0.5,
+    "eval_every": 5,
+    "learning_rate": 0.01,
+    "min_steps_before_mastery": 5,
+    "new_steps": 80
+  }
+}
