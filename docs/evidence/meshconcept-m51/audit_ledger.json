@@ -101,6 +101,19 @@
     "affected_research_gates": ["B", "D", "H"],
     "proposed_correction": "Use Wilson intervals for binary outcomes and cluster-aware methods for dependent scenarios.",
     "regression_test": "tests/meshconcept/test_m51_audit.py::test_binary_success_interval_is_not_certain_for_finite_all_successes",
-    "resolution_status": "PARTIAL", "remaining_uncertainty": "Wilson is implemented for binary lists, but scenario-family dependence and inferential effect comparisons remain unaddressed."
+    "resolution_status": "PARTIAL", "remaining_uncertainty": "Wilson and exact Clopper-Pearson intervals are implemented; cluster-aware bootstrap is available and was applied to confirmation results, but formal inferential effect comparisons remain limited by small samples."
+  },
+  {
+    "finding_id": "M51-I", "severity": "HIGH",
+    "source_file_line_range": "seedcode/meshconcept/m5/acquisition_loop.py:344-439; seedcode/meshconcept/m4/investigator.py categorical investigation path",
+    "original_research_claim": "Unidentifiable relationships trigger correct abstention (Gate F/Gate B negative control).",
+    "actual_implementation_behavior": "On one fresh unidentifiable confirmation scenario (seed 1076217618), M4 returned a spurious validated switch hypothesis; M5 promotion rejected it with NO_PROMOTION and created no concept, but the trace did not abstain.",
+    "reproduction_procedure": "Run frozen M5.1 confirmation: .venv/Scripts/python.exe -m seedcode.meshconcept.m51.confirmation --freeze docs/evidence/meshconcept-m51/freeze_manifest.json --manifest docs/evidence/meshconcept-m51/confirmation_seed_manifest.json --output-dir <dir> --max-experiments 120; inspect docs/evidence/meshconcept-m51/confirmation_results.json",
+    "expected_behavior": "Unidentifiable scenario should be recognized as unidentifiable/abstain with zero concepts created.",
+    "observed_behavior": "1 of 5 fresh unidentifiable seeds produced NO_PROMOTION after a spurious hypothesis (independent_validation accuracy 0.9167, failed promotion); 0 false promotions. 4 of 5 abstained.",
+    "affected_research_gates": ["B", "F"],
+    "proposed_correction": "Improve M4/M5 unidentifiability recognition and abstention without weakening promotion; then return to development, freeze a new implementation version and generate new untouched confirmation seeds.",
+    "regression_test": "Adversarial unidentifiable_relationship family in tests/meshconcept/test_m51_audit.py and frozen confirmation suite.",
+    "resolution_status": "OPEN_CONFIRMATION_DEFECT", "remaining_uncertainty": "Do not tune on the confirmation seeds; a new freeze and fresh confirmation suite are required. The defect did not promote a false concept, but it violated the predeclared abstention criterion."
   }
 ]

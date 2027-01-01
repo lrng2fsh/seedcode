@@ -1,0 +1,115 @@
+{
+  "cluster_bootstrap": {
+    "ci95": [
+      0.8,
+      1.0
+    ],
+    "mean": 0.9333333333333333,
+    "method": "cluster-aware percentile bootstrap",
+    "n": 15,
+    "n_boot": 5000,
+    "n_clusters": 5,
+    "per_cluster": {
+      "1": {
+        "mean": 0.6666666666666666,
+        "n": 3
+      },
+      "2": {
+        "mean": 1.0,
+        "n": 3
+      },
+      "3": {
+        "mean": 1.0,
+        "n": 3
+      },
+      "4": {
+        "mean": 1.0,
+        "n": 3
+      },
+      "5": {
+        "mean": 1.0,
+        "n": 3
+      }
+    }
+  },
+  "cluster_key": "paired_seed_index (5 clusters of 3 families)",
+  "note": "post-freeze statistical analysis using frozen statistical_analysis module; no implementation change",
+  "rows": [
+    {
+      "family": "1",
+      "scenario_family": "unfamiliar_variables",
+      "success": true
+    },
+    {
+      "family": "1",
+      "scenario_family": "misleading_correlation",
+      "success": true
+    },
+    {
+      "family": "1",
+      "scenario_family": "unidentifiable_relationship",
+      "success": false
+    },
+    {
+      "family": "2",
+      "scenario_family": "unfamiliar_variables",
+      "success": true
+    },
+    {
+      "family": "2",
+      "scenario_family": "misleading_correlation",
+      "success": true
+    },
+    {
+      "family": "2",
+      "scenario_family": "unidentifiable_relationship",
+      "success": true
+    },
+    {
+      "family": "3",
+      "scenario_family": "unfamiliar_variables",
+      "success": true
+    },
+    {
+      "family": "3",
+      "scenario_family": "misleading_correlation",
+      "success": true
+    },
+    {
+      "family": "3",
+      "scenario_family": "unidentifiable_relationship",
+      "success": true
+    },
+    {
+      "family": "4",
+      "scenario_family": "unfamiliar_variables",
+      "success": true
+    },
+    {
+      "family": "4",
+      "scenario_family": "misleading_correlation",
+      "success": true
+    },
+    {
+      "family": "4",
+      "scenario_family": "unidentifiable_relationship",
+      "success": true
+    },
+    {
+      "family": "5",
+      "scenario_family": "unfamiliar_variables",
+      "success": true
+    },
+    {
+      "family": "5",
+      "scenario_family": "misleading_correlation",
+      "success": true
+    },
+    {
+      "family": "5",
+      "scenario_family": "unidentifiable_relationship",
+      "success": true
+    }
+  ],
+  "source": "docs/evidence/meshconcept-m51/confirmation_results.json"
+}

@@ -16,14 +16,18 @@
 - Applied the validator to the preserved M5 CPU smoke baseline matrix: it rejected the matrix with 26 missing-coverage or missing-measurement findings (`resource_audit_historical.json`). This is a structural audit of smoke evidence, not a formal cost comparison.
 - Added a post-promotion development probe: one promoted concept was correct on four unique fresh external inputs, an intentionally false control failed, and a defective concept was quarantined after an actual contradictory observation. Gate F remains unresolved because this does not meet the new coverage requirement.
 - Located the repository CUDA environment: `.venv/Scripts/python.exe`, PyTorch 2.7.1+cu118, GTX 1060 6 GB. The system Python uses CPU-only PyTorch.
+- Added corrected statistical analysis (Wilson, exact Clopper-Pearson, paired and cluster-aware bootstrap) and recomputed the historical M5 all-success intervals; see `statistical_audit.json` and `confirmation_statistical_analysis.json`.
+- Added permitted-field, public-command and misleading-metadata leakage canaries; all canaries pass, but same-identity filesystem reads of hidden source remain possible (`permission_isolation_proven=false`).
+- Added fresh adversarial benchmark families (unfamiliar names, permuted roles, irrelevant columns, decoy confounders, misleading metadata, hidden intermediate fields, changing/unidentifiable/no-relation/outside-language/multiple/composition scenarios) and ran one-seed development coverage; see `adversarial_dev/adversarial_benchmarks.json`.
+- Extended targeted historical foundation checks for M2.3, M3 and M4 and recorded passing targeted test runs (M2.3 10/10, M3 10/10, M4 17/17). These are source checks and test runs, not formal reproduction.
+- Froze implementation commit `e1899462137e75296b4566e4ac7b2ecf456ae83c` in `freeze_manifest.json`, generated 15 fresh confirmation seeds in a separate evaluator process after freeze (`confirmation_seed_manifest.json`), and ran formal adversarial confirmation (5 paired seeds x 3 families): 14/15 expected behaviors satisfied, 0 false promotions, 1 unidentifiable seed produced NO_PROMOTION instead of ABSTAINED. This records defect M51-I; confirmation seeds must not be used to tune the implementation.
 
 ## Outstanding
 
-- Full independent evaluator isolation, leakage canaries and adversarial benchmark expansion.
-- Independent false-concept promotion evaluation and real-observation rollback.
-- Executable environmental planning interface and negative controls.
-- Matched transfer arms, eleven fair architectural baselines and comparable resource accounting.
-- M2.3, M3 and M4 reproduction beyond the targeted source review.
-- Corrected formal freeze, untouched confirmation seeds and statistical inference.
+- OS-level hidden-ground-truth permission isolation and a genuine separate evaluator identity.
+- Fix M51-I (unidentifiable abstention) in development, freeze a new implementation version, and generate a new untouched confirmation suite.
+- Independent false-concept promotion evaluation across enough concepts and environment families; multi-family formal confirmation of external planning and real-observation rollback.
+- Eleven fair architectural baselines and a complete measured cold/warm resource matrix; current strict validator rejects the historical smoke matrix.
+- Independent end-to-end reproduction of M2.3, M3 and M4 formal results beyond source checks and test runs.
 
-These are substantive scientific gaps. Historical PASS flags do not fill them.
+These are substantive scientific gaps. Historical PASS flags do not fill them, and M6 is not justified.

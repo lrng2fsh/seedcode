@@ -1,24 +1,30 @@
 {
   "decision": "REVISE",
   "audit_code_and_evidence_commit": "8a1e0bde78f81f4c8e34c964c25d68655b411887",
-  "formal_confirmation_complete": false,
+  "implementation_freeze_commit": "e1899462137e75296b4566e4ac7b2ecf456ae83c",
+  "freeze_manifest_sha256": "ed99359f597a503f99fc074056a3cc1b95a05fd474d2255499a0b3454325748e",
+  "confirmation_seed_manifest_sha256": "434795fac30e63bc4ce73fa2de9e76cfafe5182e9be0a916c7191a7f0f700b60",
+  "formal_confirmation_complete": true,
+  "formal_confirmation_scope": "fresh post-freeze adversarial acquisition/abstention confirmation: 5 paired seeds x 3 families = 15 episodes; not the historical M5 suite",
+  "formal_confirmation_result": "14/15 expected-behavior satisfied (Wilson 95% 0.702-0.988, exact 0.681-0.998, cluster bootstrap 0.80-1.00); 0 false promotions; 1 unidentifiable seed yielded NO_PROMOTION instead of ABSTAINED",
   "historical_m5_decision_preserved": "PROCEED",
   "basis": [
     "Original M5 CPU smoke behavior reproduced from fd2192e; smoke is not formal confirmation.",
     "Confirmed post-event prediction leakage and false external planning verification.",
     "Original architecture cost pass compared an arbitrary proxy with experiment counts.",
-    "Original binary all-success confidence intervals collapsed to 100%-100%; Wilson correction is present but cluster-aware inference is pending.",
+    "Original binary all-success confidence intervals collapsed to 100%-100%; Wilson, exact Clopper-Pearson and cluster-aware bootstrap corrections are now implemented and reported.",
     "Corrected CPU smoke makes Gates B, F, I and J fail closed due to absent independent evidence.",
     "Neural related-weight overwrite is a confirmed defect but its path was not called by M5 acquisition.",
-    "A five-seed single-family development comparison found no related-initialization extrapolation benefit."
+    "A five-seed single-family development comparison found no related-initialization extrapolation benefit.",
+    "Fresh post-freeze adversarial confirmation satisfied 14/15 expected behaviors with zero false promotions; one unidentifiable scenario produced NO_PROMOTION rather than abstention, recording a new defect M51-I."
   ],
   "unresolved": [
-    "independent hidden-ground-truth isolation and leakage canaries",
+    "OS-level hidden-ground-truth permission isolation (same-identity reads remain possible; canaries pass)",
+    "M51-I unidentifiable abstention defect; requires development fix, new freeze and new untouched confirmation seeds",
     "independent false-promotion correctness across enough concepts and environment families",
     "multi-family formal confirmation of external plan execution and failure controls",
-    "eleven matched baselines and cumulative resource accounting",
-    "fresh post-freeze confirmation across at least two families and five paired seeds",
-    "targeted retrospective reproduction of M2.3, M3 and M4"
+    "eleven matched baselines and measured cold/warm cumulative resource accounting",
+    "targeted retrospective reproduction of M2.3, M3 and M4 formal results beyond source checks and test runs"
   ],
   "m6_justified": false
 }
