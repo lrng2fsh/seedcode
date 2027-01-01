@@ -14,9 +14,12 @@ from seedcode.meshconcept.m4 import experiments as EXP
 
 
 def _ci(values: Sequence[Any]) -> dict[str, Any]:
-    clean = [float(v) for v in values
-             if isinstance(v, (int, float)) and not isinstance(v, bool) and
-             math.isfinite(float(v))]
+    clean = []
+    for v in values:
+        if isinstance(v, bool):
+            clean.append(1.0 if v else 0.0)
+        elif isinstance(v, (int, float)) and math.isfinite(float(v)):
+            clean.append(float(v))
     if not clean:
         return {"n": 0, "mean": None, "std": None, "ci95": [None, None], "values": []}
     mean = float(np.mean(clean))
