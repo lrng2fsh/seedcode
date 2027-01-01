@@ -301,7 +301,7 @@ def run_env_b_and_c(
         # Derive the matched-example step budget from the frozen concept budget so the
         # joint baseline consumes the same expected number of examples per concept.
         dense_steps = int(round(
-            concept_steps * concept_batch * len(base) / dense_batch))
+            concept_steps * concept_batch * 10 / dense_batch))
         dense_eval_every = int(tcfg.get("dense_eval_every", 200))
         transfer_steps = int(tcfg["new_steps"])
         smoke_mode = False
