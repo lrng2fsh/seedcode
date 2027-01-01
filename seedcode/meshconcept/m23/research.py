@@ -542,6 +542,8 @@ def run_research_m23(
         }
     if protocol is None:
         raise FileNotFoundError("frozen protocol required for audit/confirmation")
+    if development_selection is None and (output_dir / "development_selection.json").exists():
+        development_selection = read_json(output_dir / "development_selection.json")
     audit_stage = None
     if stage in ("audit", "all"):
         audit_stage = _run_m23_audit(
@@ -552,6 +554,8 @@ def run_research_m23(
                 "protocol_sha256": protocol.get("protocol_sha256"),
                 "runs": len(audit_stage.get("runs", [])),
                 "resource_totals": tracker.summary().get("totals")}
+    if audit_stage is None and (output_dir / "stages" / "audit.json").exists():
+        audit_stage = read_json(output_dir / "stages" / "audit.json")
     confirmation_stage = _run_m23_confirmation(
         output_dir, protocol=protocol, device=target_device, tracker=tracker,
         progress=progress, smoke=smoke, force=force)
