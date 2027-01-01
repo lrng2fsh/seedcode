@@ -1,0 +1,786 @@
+{
+  "case_id": "b_known_solvable_numerical_33020001",
+  "competing_hypotheses": [],
+  "discovered_relations": [
+    {
+      "complexity": 2,
+      "description": "-0.272259 + -0.950658*x3 + 1.51472*x4",
+      "hypothesis_id": "h_b725f51f663577f3",
+      "language": "meshconcept-m4-hypothesis-language-v1",
+      "metadata": {
+        "adapted_from": "h_b63bd4e81145cd63",
+        "bic": -1094.1742062748,
+        "k": 3,
+        "n": 40,
+        "prior_adapted": true,
+        "prior_hypothesis_id": "h_b63bd4e81145cd63",
+        "train_mse": 8.673618097542356e-31,
+        "validation_evidence": [
+          "num_1104934240_29",
+          "num_1104934240_30",
+          "num_1104934240_31",
+          "num_1104934240_32"
+        ]
+      },
+      "spec": {
+        "input_vars": [
+          "x3",
+          "x4"
+        ],
+        "kind": "numeric",
+        "output": "y1",
+        "params": {
+          "a": -0.2722593909109185,
+          "b": {
+            "x3": -0.9506579450802652,
+            "x4": 1.5147243490090663
+          }
+        },
+        "template": "linear"
+      }
+    }
+  ],
+  "discovery_success": true,
+  "environment": "numerical",
+  "evidence_update": {
+    "initial_repeat_check": {
+      "absolute_differences": {
+        "x0": 0.0,
+        "x1": 0.0,
+        "x2": 0.0,
+        "x3": 0.0,
+        "x4": 0.0,
+        "x5": 0.0,
+        "y0": 0.0,
+        "y1": 0.0
+      },
+      "action": {
+        "x0": 0.40415802699126546,
+        "x1": 0.5866630182227492,
+        "x2": -0.924948332174437,
+        "x3": -0.5380457816780637,
+        "x4": -0.0693626211574514,
+        "x5": -0.20256786497246027
+      },
+      "observation_ids": [
+        "num_33020001_29",
+        "num_33020001_30",
+        "num_33020001_31",
+        "num_33020001_32",
+        "num_33020001_33",
+        "num_33020001_34",
+        "num_33020001_35",
+        "num_33020001_36",
+        "num_33020001_37"
+      ],
+      "ranges": {
+        "x0": 0.0,
+        "x1": 0.0,
+        "x2": 0.0,
+        "x3": 0.0,
+        "x4": 0.0,
+        "x5": 0.0,
+        "y0": 0.0,
+        "y1": 0.0
+      },
+      "trials": 9,
+      "values": {
+        "x0": [
+          0.40415802699126546,
+          0.40415802699126546,
+          0.40415802699126546,
+          0.40415802699126546,
+          0.40415802699126546,
+          0.40415802699126546,
+          0.40415802699126546,
+          0.40415802699126546,
+          0.40415802699126546
+        ],
+        "x1": [
+          0.5866630182227492,
+          0.5866630182227492,
+          0.5866630182227492,
+          0.5866630182227492,
+          0.5866630182227492,
+          0.5866630182227492,
+          0.5866630182227492,
+          0.5866630182227492,
+          0.5866630182227492
+        ],
+        "x2": [
+          -0.924948332174437,
+          -0.924948332174437,
+          -0.924948332174437,
+          -0.924948332174437,
+          -0.924948332174437,
+          -0.924948332174437,
+          -0.924948332174437,
+          -0.924948332174437,
+          -0.924948332174437
+        ],
+        "x3": [
+          -0.5380457816780637,
+          -0.5380457816780637,
+          -0.5380457816780637,
+          -0.5380457816780637,
+          -0.5380457816780637,
+          -0.5380457816780637,
+          -0.5380457816780637,
+          -0.5380457816780637,
+          -0.5380457816780637
+        ],
+        "x4": [
+          -0.0693626211574514,
+          -0.0693626211574514,
+          -0.0693626211574514,
+          -0.0693626211574514,
+          -0.0693626211574514,
+          -0.0693626211574514,
+          -0.0693626211574514,
+          -0.0693626211574514,
+          -0.0693626211574514
+        ],
+        "x5": [
+          -0.20256786497246027,
+          -0.20256786497246027,
+          -0.20256786497246027,
+          -0.20256786497246027,
+          -0.20256786497246027,
+          -0.20256786497246027,
+          -0.20256786497246027,
+          -0.20256786497246027,
+          -0.20256786497246027
+        ],
+        "y0": [
+          -0.08024278803401533,
+          -0.08024278803401533,
+          -0.08024278803401533,
+          -0.08024278803401533,
+          -0.08024278803401533,
+          -0.08024278803401533,
+          -0.08024278803401533,
+          -0.08024278803401533,
+          -0.08024278803401533
+        ],
+        "y1": [
+          0.13417285507997204,
+          0.13417285507997204,
+          0.13417285507997204,
+          0.13417285507997204,
+          0.13417285507997204,
+          0.13417285507997204,
+          0.13417285507997204,
+          0.13417285507997204,
+          0.13417285507997204
+        ]
+      }
+    }
+  },
+  "existing_prediction": {
+    "accuracy": 0.125,
+    "description": "predict every public variable remains at its first observed value",
+    "prior_predictions": [
+      {
+        "accuracy": 1.0,
+        "evaluated": 28,
+        "expression": "-0.272259 + -0.950658*x3 + 1.51472*x4",
+        "fully_consistent": true,
+        "hypothesis_id": "h_b63bd4e81145cd63",
+        "memory_entry_id": null,
+        "mismatches": 0,
+        "output": "y1",
+        "provenance": "supplied_prior",
+        "sample_predictions": [
+          {
+            "correct": true,
+            "observation_id": "num_33020001_1",
+            "observed": -0.8464411829327739,
+            "predicted": -0.8464411829327739
+          },
+          {
+            "correct": true,
+            "observation_id": "num_33020001_2",
+            "observed": -0.43722765447296713,
+            "predicted": -0.43722765447296713
+          },
+          {
+            "correct": true,
+            "observation_id": "num_33020001_3",
+            "observed": 3.9109176537117536,
+            "predicted": 3.9109176537117536
+          },
+          {
+            "correct": true,
+            "observation_id": "num_33020001_4",
+            "observed": 0.6308596232638244,
+            "predicted": 0.6308596232638244
+          },
+          {
+            "correct": true,
+            "observation_id": "num_33020001_5",
+            "observed": -3.1698414082405537,
+            "predicted": -3.1698414082405537
+          },
+          {
+            "correct": true,
+            "observation_id": "num_33020001_6",
+            "observed": -2.6295435786006234,
+            "predicted": -2.6295435786006234
+          },
+          {
+            "correct": true,
+            "observation_id": "num_33020001_7",
+            "observed": 1.5770752036815572,
+            "predicted": 1.5770752036815572
+          },
+          {
+            "correct": true,
+            "observation_id": "num_33020001_8",
+            "observed": -1.7372408111061268,
+            "predicted": -1.7372408111061268
+          }
+        ],
+        "spec": {
+          "input_vars": [
+            "x3",
+            "x4"
+          ],
+          "kind": "numeric",
+          "output": "y1",
+          "params": {
+            "a": -0.2722593909109179,
+            "b": {
+              "x3": -0.9506579450802652,
+              "x4": 1.514724349009067
+            }
+          },
+          "template": "linear"
+        }
+      }
+    ],
+    "source": "scientific_memory_or_prior"
+  },
+  "experiments": {
+    "main": 12,
+    "total": 16,
+    "validation": 4
+  },
+  "final_discovered_relationship": {
+    "expressions": [
+      "-0.272259 + -0.950658*x3 + 1.51472*x4"
+    ],
+    "no_relation": false,
+    "outside_language": false,
+    "relations": [
+      {
+        "complexity": 2,
+        "description": "-0.272259 + -0.950658*x3 + 1.51472*x4",
+        "hypothesis_id": "h_b725f51f663577f3",
+        "language": "meshconcept-m4-hypothesis-language-v1",
+        "metadata": {
+          "adapted_from": "h_b63bd4e81145cd63",
+          "bic": -1094.1742062748,
+          "k": 3,
+          "n": 40,
+          "prior_adapted": true,
+          "prior_hypothesis_id": "h_b63bd4e81145cd63",
+          "train_mse": 8.673618097542356e-31,
+          "validation_evidence": [
+            "num_1104934240_29",
+            "num_1104934240_30",
+            "num_1104934240_31",
+            "num_1104934240_32"
+          ]
+        },
+        "spec": {
+          "input_vars": [
+            "x3",
+            "x4"
+          ],
+          "kind": "numeric",
+          "output": "y1",
+          "params": {
+            "a": -0.2722593909109185,
+            "b": {
+              "x3": -0.9506579450802652,
+              "x4": 1.5147243490090663
+            }
+          },
+          "template": "linear"
+        }
+      }
+    ],
+    "status": "VALIDATED",
+    "unidentifiable": false
+  },
+  "independent_validation": [
+    {
+      "accuracy": 1.0,
+      "action_keys": [
+        "{\"x0\":-2.0,\"x1\":-2.0,\"x2\":-2.0,\"x3\":-2.0,\"x4\":-2.0,\"x5\":-2.0}",
+        "{\"x0\":2.0,\"x1\":2.0,\"x2\":2.0,\"x3\":2.0,\"x4\":2.0,\"x5\":2.0}",
+        "{\"x0\":0.0,\"x1\":0.0,\"x2\":0.0,\"x3\":0.0,\"x4\":0.0,\"x5\":0.0}",
+        "{\"x0\":0.42918492866970137,\"x1\":-1.401808255913798,\"x2\":1.4027515333242562,\"x3\":-0.8769952110052746,\"x4\":0.24298562992639772,\"x5\":-0.5640438133360401}"
+      ],
+      "evidence_ids": [
+        "num_1104934240_29",
+        "num_1104934240_30",
+        "num_1104934240_31",
+        "num_1104934240_32"
+      ],
+      "hypothesis_id": "h_b725f51f663577f3",
+      "independent_environment_instance": true,
+      "kind": "numeric",
+      "max_abs_error": 1.7763568394002505e-15,
+      "n_actions": 4,
+      "n_mismatches": 0,
+      "output": "y1",
+      "passed": true,
+      "rmse": 1.0695804724124398e-15,
+      "rows": [
+        {
+          "abs_error": 6.661338147750939e-16,
+          "action": {
+            "x0": -2.0,
+            "x1": -2.0,
+            "x2": -2.0,
+            "x3": -2.0,
+            "x4": -2.0,
+            "x5": -2.0
+          },
+          "correct": true,
+          "observation_id": "num_1104934240_29",
+          "observed": -1.4003921987685213,
+          "predicted": -1.4003921987685206
+        },
+        {
+          "abs_error": 1.7763568394002505e-15,
+          "action": {
+            "x0": 2.0,
+            "x1": 2.0,
+            "x2": 2.0,
+            "x3": 2.0,
+            "x4": 2.0,
+            "x5": 2.0
+          },
+          "correct": true,
+          "observation_id": "num_1104934240_30",
+          "observed": 0.8558734169466855,
+          "predicted": 0.8558734169466837
+        },
+        {
+          "abs_error": 6.106226635438361e-16,
+          "action": {
+            "x0": 0.0,
+            "x1": 0.0,
+            "x2": 0.0,
+            "x3": 0.0,
+            "x4": 0.0,
+            "x5": 0.0
+          },
+          "correct": true,
+          "observation_id": "num_1104934240_31",
+          "observed": -0.2722593909109179,
+          "predicted": -0.2722593909109185
+        },
+        {
+          "abs_error": 7.771561172376096e-16,
+          "action": {
+            "x0": 0.42918492866970137,
+            "x1": -1.401808255913798,
+            "x2": 1.4027515333242562,
+            "x3": -0.8769952110052746,
+            "x4": 0.24298562992639772,
+            "x5": -0.5640438133360401
+          },
+          "correct": true,
+          "observation_id": "num_1104934240_32",
+          "observed": 0.9295193243374108,
+          "predicted": 0.92951932433741
+        }
+      ],
+      "tolerance": 0.03,
+      "validation_sampling_seed": 1104934240,
+      "validation_scenario_seed": 33020001
+    }
+  ],
+  "initial_observation": {
+    "count": 28,
+    "interventions": "none (passive initial batch)",
+    "observation_ids": [
+      "num_33020001_1",
+      "num_33020001_2",
+      "num_33020001_3",
+      "num_33020001_4",
+      "num_33020001_5",
+      "num_33020001_6",
+      "num_33020001_7",
+      "num_33020001_8",
+      "num_33020001_9",
+      "num_33020001_10",
+      "num_33020001_11",
+      "num_33020001_12",
+      "num_33020001_13",
+      "num_33020001_14",
+      "num_33020001_15",
+      "num_33020001_16",
+      "num_33020001_17",
+      "num_33020001_18",
+      "num_33020001_19",
+      "num_33020001_20",
+      "num_33020001_21",
+      "num_33020001_22",
+      "num_33020001_23",
+      "num_33020001_24",
+      "num_33020001_25",
+      "num_33020001_26",
+      "num_33020001_27",
+      "num_33020001_28"
+    ],
+    "sample_rows": [
+      {
+        "intervention": {},
+        "metadata": {},
+        "observation_id": "num_33020001_1",
+        "source": "external",
+        "step": 0,
+        "variables": {
+          "x0": -1.8073294055281899,
+          "x1": -0.35837727105121164,
+          "x2": 0.7105443650003234,
+          "x3": 0.10570184208566946,
+          "x4": -0.3127271944518397,
+          "x5": -1.2531364784884258,
+          "y0": -0.08024278803401533,
+          "y1": -0.8464411829327739
+        }
+      },
+      {
+        "intervention": {},
+        "metadata": {},
+        "observation_id": "num_33020001_2",
+        "source": "external",
+        "step": 0,
+        "variables": {
+          "x0": 1.5163325265593488,
+          "x1": 1.5726600002444262,
+          "x2": -1.0393736200412316,
+          "x3": -0.25222694575012783,
+          "x4": -0.2672102113942545,
+          "x5": -0.4642113585899077,
+          "y0": -0.08024278803401533,
+          "y1": -0.43722765447296713
+        }
+      },
+      {
+        "intervention": {},
+        "metadata": {},
+        "observation_id": "num_33020001_3",
+        "source": "external",
+        "step": 0,
+        "variables": {
+          "x0": -1.9860654965422055,
+          "x1": 1.1001939981409676,
+          "x2": 1.596857237256346,
+          "x3": -1.389014923809548,
+          "x4": 1.8899141440096634,
+          "x5": -1.4752957383028686,
+          "y0": -0.08024278803401533,
+          "y1": 3.9109176537117536
+        }
+      }
+    ],
+    "source": "external",
+    "variables": [
+      "x0",
+      "x1",
+      "x2",
+      "x3",
+      "x4",
+      "x5",
+      "y0",
+      "y1"
+    ]
+  },
+  "internal_simulation": {
+    "independent_evidence": false,
+    "predictions": [
+      {
+        "action": {
+          "x0": -2.0,
+          "x1": -2.0,
+          "x2": -2.0,
+          "x3": -2.0,
+          "x4": -2.0,
+          "x5": -2.0
+        },
+        "hypothesis_id": "h_b725f51f663577f3",
+        "metadata": {
+          "not_evidence": true,
+          "simulator": "deterministic_hypothesis_execution"
+        },
+        "source": "internal",
+        "values": {
+          "y1": -1.4003921987685206
+        }
+      },
+      {
+        "action": {
+          "x0": 2.0,
+          "x1": 2.0,
+          "x2": 2.0,
+          "x3": 2.0,
+          "x4": 2.0,
+          "x5": 2.0
+        },
+        "hypothesis_id": "h_b725f51f663577f3",
+        "metadata": {
+          "not_evidence": true,
+          "simulator": "deterministic_hypothesis_execution"
+        },
+        "source": "internal",
+        "values": {
+          "y1": 0.8558734169466837
+        }
+      },
+      {
+        "action": {
+          "x0": 0.0,
+          "x1": 0.0,
+          "x2": 0.0,
+          "x3": 0.0,
+          "x4": 0.0,
+          "x5": 0.0
+        },
+        "hypothesis_id": "h_b725f51f663577f3",
+        "metadata": {
+          "not_evidence": true,
+          "simulator": "deterministic_hypothesis_execution"
+        },
+        "source": "internal",
+        "values": {
+          "y1": -0.2722593909109185
+        }
+      }
+    ],
+    "source": "internal"
+  },
+  "observed_result": {
+    "observation_id": "num_1104934240_29",
+    "prediction": -1.4003921987685206,
+    "variables": {
+      "y1": -1.4003921987685213
+    }
+  },
+  "prediction_failure": {
+    "evaluated_predictions": 216,
+    "failed": true,
+    "failure_type": "genuine_unexplained_signal_pending_investigation",
+    "mismatches": 189
+  },
+  "profile": "linear",
+  "rejected_explanations": [],
+  "score": {
+    "abstention_correct": false,
+    "abstention_expected": false,
+    "discovered_count": 1,
+    "discovery_success": true,
+    "environment": "numerical",
+    "experiments_used": 12,
+    "false_discovery": false,
+    "false_validation": false,
+    "identifiable": true,
+    "initial_observations": 28,
+    "no_relation_correct": false,
+    "outputs_match": true,
+    "physics_metrics": null,
+    "policy": "adaptive",
+    "profile": "linear",
+    "recommended_abstention": null,
+    "relation_matches": [
+      {
+        "discovered": {
+          "complexity": 2,
+          "description": "-0.272259 + -0.950658*x3 + 1.51472*x4",
+          "hypothesis_id": "h_b725f51f663577f3",
+          "language": "meshconcept-m4-hypothesis-language-v1",
+          "spec": {
+            "input_vars": [
+              "x3",
+              "x4"
+            ],
+            "kind": "numeric",
+            "output": "y1",
+            "params": {
+              "a": -0.2722593909109185,
+              "b": {
+                "x3": -0.9506579450802652,
+                "x4": 1.5147243490090663
+              }
+            },
+            "template": "linear"
+          }
+        },
+        "discovered_input_vars": [
+          "x3",
+          "x4"
+        ],
+        "equivalent": true,
+        "max_abs_error": 2.220446049250313e-15,
+        "n_validation_points": 163,
+        "output": "y1",
+        "present": true,
+        "rmse": 1.0244335211671768e-15,
+        "truth": {
+          "input_vars": [
+            "x3",
+            "x4"
+          ],
+          "kind": "numeric",
+          "output": "y1",
+          "params": {
+            "a": -0.2722593909109179,
+            "b": {
+              "x3": -0.9506579450802652,
+              "x4": 1.514724349009067
+            }
+          },
+          "template": "linear"
+        },
+        "truth_input_vars": [
+          "x3",
+          "x4"
+        ],
+        "variable_f1": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 2
+        }
+      }
+    ],
+    "relevant_variable_f1": 1.0,
+    "relevant_variable_metrics": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 2
+    },
+    "seed": 33020001,
+    "status": "VALIDATED",
+    "status_boundary": "DISCOVERY",
+    "total_experiments": 16,
+    "total_queries_including_initial": 44,
+    "trace_has_required_fields": true,
+    "validation_experiments": 4,
+    "validation_passed": true,
+    "wall_seconds": 0.40258170012384653
+  },
+  "seed": 33020001,
+  "selected_experiment": {
+    "action": {},
+    "phase": "prior_adapted_direct_validation",
+    "policy": "related_prior_adaptation"
+  },
+  "status": "VALIDATED",
+  "target_statuses": {
+    "y0": "NO_RELATIONSHIP_NO_EFFECT",
+    "y1": "VALIDATED"
+  },
+  "trace_id": "trace_3",
+  "validation_reports": [
+    {
+      "accuracy": 1.0,
+      "action_keys": [
+        "{\"x0\":-2.0,\"x1\":-2.0,\"x2\":-2.0,\"x3\":-2.0,\"x4\":-2.0,\"x5\":-2.0}",
+        "{\"x0\":2.0,\"x1\":2.0,\"x2\":2.0,\"x3\":2.0,\"x4\":2.0,\"x5\":2.0}",
+        "{\"x0\":0.0,\"x1\":0.0,\"x2\":0.0,\"x3\":0.0,\"x4\":0.0,\"x5\":0.0}",
+        "{\"x0\":0.42918492866970137,\"x1\":-1.401808255913798,\"x2\":1.4027515333242562,\"x3\":-0.8769952110052746,\"x4\":0.24298562992639772,\"x5\":-0.5640438133360401}"
+      ],
+      "evidence_ids": [
+        "num_1104934240_29",
+        "num_1104934240_30",
+        "num_1104934240_31",
+        "num_1104934240_32"
+      ],
+      "hypothesis_id": "h_b725f51f663577f3",
+      "independent_environment_instance": true,
+      "kind": "numeric",
+      "max_abs_error": 1.7763568394002505e-15,
+      "n_actions": 4,
+      "n_mismatches": 0,
+      "output": "y1",
+      "passed": true,
+      "rmse": 1.0695804724124398e-15,
+      "rows": [
+        {
+          "abs_error": 6.661338147750939e-16,
+          "action": {
+            "x0": -2.0,
+            "x1": -2.0,
+            "x2": -2.0,
+            "x3": -2.0,
+            "x4": -2.0,
+            "x5": -2.0
+          },
+          "correct": true,
+          "observation_id": "num_1104934240_29",
+          "observed": -1.4003921987685213,
+          "predicted": -1.4003921987685206
+        },
+        {
+          "abs_error": 1.7763568394002505e-15,
+          "action": {
+            "x0": 2.0,
+            "x1": 2.0,
+            "x2": 2.0,
+            "x3": 2.0,
+            "x4": 2.0,
+            "x5": 2.0
+          },
+          "correct": true,
+          "observation_id": "num_1104934240_30",
+          "observed": 0.8558734169466855,
+          "predicted": 0.8558734169466837
+        },
+        {
+          "abs_error": 6.106226635438361e-16,
+          "action": {
+            "x0": 0.0,
+            "x1": 0.0,
+            "x2": 0.0,
+            "x3": 0.0,
+            "x4": 0.0,
+            "x5": 0.0
+          },
+          "correct": true,
+          "observation_id": "num_1104934240_31",
+          "observed": -0.2722593909109179,
+          "predicted": -0.2722593909109185
+        },
+        {
+          "abs_error": 7.771561172376096e-16,
+          "action": {
+            "x0": 0.42918492866970137,
+            "x1": -1.401808255913798,
+            "x2": 1.4027515333242562,
+            "x3": -0.8769952110052746,
+            "x4": 0.24298562992639772,
+            "x5": -0.5640438133360401
+          },
+          "correct": true,
+          "observation_id": "num_1104934240_32",
+          "observed": 0.9295193243374108,
+          "predicted": 0.92951932433741
+        }
+      ],
+      "tolerance": 0.03,
+      "validation_sampling_seed": 1104934240,
+      "validation_scenario_seed": 33020001
+    }
+  ]
+}

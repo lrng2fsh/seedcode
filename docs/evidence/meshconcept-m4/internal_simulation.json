@@ -1,0 +1,54 @@
+{
+  "all_checks_passed": true,
+  "audit": {
+    "all_checks_passed": true,
+    "checks": {
+      "external_observation_count_excludes_internal": true,
+      "internal_prediction_marked_internal": true,
+      "internal_prediction_rejected_as_evidence": true,
+      "simulated_prediction_rejects_external_source_label": true,
+      "validation_evidence_only_external": true
+    },
+    "evidence_summary": {
+      "evidence_updates": 0,
+      "external_observations": 1,
+      "internal_predictions_separate": 1,
+      "observation_ids": [
+        "ext1"
+      ],
+      "provenance_rule": "Only source='external' observations enter validation evidence; internal predictions are never independent evidence."
+    },
+    "example_prediction": {
+      "action": {
+        "v0": 2
+      },
+      "hypothesis_id": "h_71c76ae904c0cb4e",
+      "metadata": {
+        "not_evidence": true,
+        "simulator": "deterministic_hypothesis_execution"
+      },
+      "source": "internal",
+      "values": {
+        "v1": 3
+      }
+    }
+  },
+  "checks": {
+    "external_observation_count_excludes_internal": true,
+    "external_observations_recorded": true,
+    "internal_prediction_marked_internal": true,
+    "internal_prediction_rejected_as_evidence": true,
+    "internal_predictions_never_used_as_validation_evidence": true,
+    "internal_simulations_recorded_separately": true,
+    "no_provenance_violations_across_results": true,
+    "simulated_prediction_rejects_external_source_label": true,
+    "validation_evidence_only_external": true,
+    "validation_uses_independent_environment_instances": true
+  },
+  "external_observations_total": 21416,
+  "internal_predictions_total": 969,
+  "note": "Internal simulated outcomes are stored separately (source='internal') and are never admitted to external evidence or independent validation.",
+  "provenance_violations": [],
+  "stage": "stage_e_internal_external_separation",
+  "validation_reports": 331
+}

@@ -35,3 +35,13 @@ The artifact stores total external observations, total internal predictions kept
 separate store, validation report count, provenance violations (must be empty), and the
 full audit checks.  Passing this audit is a prerequisite for credible Stage F false
 validation claims.
+
+
+## Confirmation results
+
+- All separation checks passed: **yes**
+- External observations total: 21416
+- Internal predictions stored separately: 969
+- Validation reports checked: 331
+- Provenance violations: 0
+- Checks: `{"external_observation_count_excludes_internal": true, "external_observations_recorded": true, "internal_prediction_marked_internal": true, "internal_prediction_rejected_as_evidence": true, "internal_predictions_never_used_as_validation_evidence": true, "internal_simulations_recorded_separately": true, "no_provenance_violations_across_results": true, "simulated_prediction_rejects_external_source_label": true, "validation_evidence_only_external": true, "validation_uses_independent_environment_instances": true}`

@@ -1,0 +1,77 @@
+{
+  "audit": {
+    "artifact": "stages/audit.json",
+    "extra": {},
+    "key": "b56fe441188e3227ce2ac5c25370ccac609414d101dc55cac6eac21bc018a7d7"
+  },
+  "baseline": {
+    "artifact": "stages/baseline_comparison.json",
+    "extra": {},
+    "key": "2c6727a8cf1678bb45dd269e25ec5d7592885782d2571b1e803ce48f19420a7d"
+  },
+  "confirmation_1_stage_b": {
+    "artifact": "stages/confirmation_1_stage_b.json",
+    "extra": {},
+    "key": "b3b347f3bed91097745bef357aeefd4c4e8118e2ae8b4cb8ed41aec88c3d6aa1"
+  },
+  "confirmation_1_stage_c": {
+    "artifact": "stages/confirmation_1_stage_c.json",
+    "extra": {},
+    "key": "198d3dd02404690b50bc3f968c3e12505a1e95b8f1c5f94f78b62986cb5bb963"
+  },
+  "confirmation_1_stage_d": {
+    "artifact": "stages/confirmation_1_stage_d.json",
+    "extra": {},
+    "key": "a1af6c84c48346aaf457a9d81077f9ef4b55acb689daaed1184fa6808fe1192c"
+  },
+  "confirmation_1_stage_f": {
+    "artifact": "stages/confirmation_1_stage_f.json",
+    "extra": {},
+    "key": "9b47eed7988fb0dae16c8ed0ab028451d7aa0ac7504bddb19e6b5676a1832ff4"
+  },
+  "confirmation_1_stage_g": {
+    "artifact": "stages/confirmation_1_stage_g.json",
+    "extra": {},
+    "key": "9c558e7d0829904dda53055eba86ea6afb55a7b15db1d6042508ab0124b8a675"
+  },
+  "confirmation_1_stage_h": {
+    "artifact": "stages/confirmation_1_stage_h.json",
+    "extra": {},
+    "key": "1e5062e952845945d1f1671c58aaa756c057029426f932f29e8f86368761d8e7"
+  },
+  "confirmation_2_stage_b": {
+    "artifact": "stages/confirmation_2_stage_b.json",
+    "extra": {},
+    "key": "b372bcb69181bf86ec9a4c96568d3575cc114f2dcf66b27ecbb471e2e47d754b"
+  },
+  "confirmation_2_stage_c": {
+    "artifact": "stages/confirmation_2_stage_c.json",
+    "extra": {},
+    "key": "2a26f83d7b6fdd36ab2176938fecb143f4ef7867f46ae4c50f065fe027c9bcb6"
+  },
+  "confirmation_2_stage_d": {
+    "artifact": "stages/confirmation_2_stage_d.json",
+    "extra": {},
+    "key": "58e5c21ce76e2b0c3328b951f5a8b5e05109e55109e8054eea26921bed57c8cf"
+  },
+  "confirmation_2_stage_f": {
+    "artifact": "stages/confirmation_2_stage_f.json",
+    "extra": {},
+    "key": "0f7d48337d661b46052aa9f2d8e004759b906ab9f26c516d6767b94b12132f10"
+  },
+  "confirmation_2_stage_g": {
+    "artifact": "stages/confirmation_2_stage_g.json",
+    "extra": {},
+    "key": "61d4ad4710770d6efa2a8861966118d5a35dfc8d8f01b8b1d1716a57ff587e69"
+  },
+  "confirmation_2_stage_h": {
+    "artifact": "stages/confirmation_2_stage_h.json",
+    "extra": {},
+    "key": "e864cf6f352f115bc366952c9060b5bbde214986e9268fc6321f1ed61c172995"
+  },
+  "stage_a": {
+    "artifact": "stages/stage_a.json",
+    "extra": {},
+    "key": "d182960e48e994e05fe22e335f77c0612ee3380bcbb4a55a86b11e36cba4e801"
+  }
+}

@@ -50,3 +50,14 @@ A fresh normal-mode worker is launched and probed over JSON-lines:
 The actual per-check observed values and public payload audit are stored in the copied
 `isolation_audit.json` evidence artifact.  Any failing isolation/leakage check makes the
 decision rule emit `BLOCKED` rather than a positive research decision.
+
+
+## Confirmation observation
+
+- All isolation checks passed: **yes**
+- Static agent import audit passed: yes
+- Runtime checks: `{"client_budget_enforced": true, "client_holds_no_hidden_spec_attribute": true, "client_whitelist_rejects_ground_truth": true, "describe_does_not_expose_profiles_or_hidden_fields": true, "describe_public_keys_only": true, "ground_truth_command_rejected": true, "hidden_command_rejected": true, "initial_observations_public_only": true, "invalid_request_error_is_generic": true, "public_state_has_no_hidden_keys": true, "static_agent_import_audit": true, "worker_pid_is_separate_process": true}`
+- Forbidden public keys found: `[]`
+- Frozen M3 protocol preserved: yes
+- M3 reproduction accuracy: 1.0000
+- M3 reference checkpoints unchanged: yes

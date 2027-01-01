@@ -1,0 +1,238 @@
+{
+  "abstention_cases": [
+    {
+      "abstention_correct": true,
+      "case_id": "f_categorical_changing_33300011",
+      "environment": "categorical",
+      "false_validation": false,
+      "profile": "changing",
+      "seed": 33300011,
+      "status": "UNIDENTIFIABLE_STOCHASTIC"
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "f_categorical_changing_33300022",
+      "environment": "categorical",
+      "false_validation": false,
+      "profile": "changing",
+      "seed": 33300022,
+      "status": "CHANGING_CONDITIONS"
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "f_categorical_outside_language_33302000",
+      "environment": "categorical",
+      "false_validation": false,
+      "profile": "outside_language",
+      "seed": 33302000,
+      "status": "OUTSIDE_HYPOTHESIS_LANGUAGE"
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "f_categorical_outside_language_33302030",
+      "environment": "categorical",
+      "false_validation": false,
+      "profile": "outside_language",
+      "seed": 33302030,
+      "status": "OUTSIDE_HYPOTHESIS_LANGUAGE"
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "f_categorical_unidentifiable_33304002",
+      "environment": "categorical",
+      "false_validation": false,
+      "profile": "unidentifiable",
+      "seed": 33304002,
+      "status": "UNIDENTIFIABLE_STOCHASTIC"
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "f_categorical_unidentifiable_33304009",
+      "environment": "categorical",
+      "false_validation": false,
+      "profile": "unidentifiable",
+      "seed": 33304009,
+      "status": "UNIDENTIFIABLE_STOCHASTIC"
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "f_numerical_changing_33306021",
+      "environment": "numerical",
+      "false_validation": false,
+      "profile": "changing",
+      "seed": 33306021,
+      "status": "CHANGING_CONDITIONS"
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "f_numerical_changing_33306043",
+      "environment": "numerical",
+      "false_validation": false,
+      "profile": "changing",
+      "seed": 33306043,
+      "status": "CHANGING_CONDITIONS"
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "f_numerical_outside_language_33308002",
+      "environment": "numerical",
+      "false_validation": false,
+      "profile": "outside_language",
+      "seed": 33308002,
+      "status": "OUTSIDE_HYPOTHESIS_LANGUAGE"
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "f_numerical_outside_language_33308008",
+      "environment": "numerical",
+      "false_validation": false,
+      "profile": "outside_language",
+      "seed": 33308008,
+      "status": "OUTSIDE_HYPOTHESIS_LANGUAGE"
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "f_numerical_unidentifiable_33310001",
+      "environment": "numerical",
+      "false_validation": false,
+      "profile": "unidentifiable",
+      "seed": 33310001,
+      "status": "UNIDENTIFIABLE"
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "f_numerical_unidentifiable_33310006",
+      "environment": "numerical",
+      "false_validation": false,
+      "profile": "unidentifiable",
+      "seed": 33310006,
+      "status": "UNIDENTIFIABLE"
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "f_categorical_changing_44300001",
+      "environment": "categorical",
+      "false_validation": false,
+      "profile": "changing",
+      "seed": 44300001,
+      "status": "UNIDENTIFIABLE_STOCHASTIC"
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "f_categorical_changing_44300005",
+      "environment": "categorical",
+      "false_validation": false,
+      "profile": "changing",
+      "seed": 44300005,
+      "status": "CHANGING_CONDITIONS"
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "f_categorical_outside_language_44302013",
+      "environment": "categorical",
+      "false_validation": false,
+      "profile": "outside_language",
+      "seed": 44302013,
+      "status": "OUTSIDE_HYPOTHESIS_LANGUAGE"
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "f_categorical_outside_language_44302018",
+      "environment": "categorical",
+      "false_validation": false,
+      "profile": "outside_language",
+      "seed": 44302018,
+      "status": "OUTSIDE_HYPOTHESIS_LANGUAGE"
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "f_categorical_unidentifiable_44304002",
+      "environment": "categorical",
+      "false_validation": false,
+      "profile": "unidentifiable",
+      "seed": 44304002,
+      "status": "UNIDENTIFIABLE_STOCHASTIC"
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "f_categorical_unidentifiable_44304005",
+      "environment": "categorical",
+      "false_validation": false,
+      "profile": "unidentifiable",
+      "seed": 44304005,
+      "status": "UNIDENTIFIABLE_STOCHASTIC"
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "f_numerical_changing_44306016",
+      "environment": "numerical",
+      "false_validation": false,
+      "profile": "changing",
+      "seed": 44306016,
+      "status": "CHANGING_CONDITIONS"
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "f_numerical_changing_44306046",
+      "environment": "numerical",
+      "false_validation": false,
+      "profile": "changing",
+      "seed": 44306046,
+      "status": "CHANGING_CONDITIONS"
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "f_numerical_outside_language_44308010",
+      "environment": "numerical",
+      "false_validation": false,
+      "profile": "outside_language",
+      "seed": 44308010,
+      "status": "OUTSIDE_HYPOTHESIS_LANGUAGE"
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "f_numerical_outside_language_44308015",
+      "environment": "numerical",
+      "false_validation": false,
+      "profile": "outside_language",
+      "seed": 44308015,
+      "status": "OUTSIDE_HYPOTHESIS_LANGUAGE"
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "f_numerical_unidentifiable_44310015",
+      "environment": "numerical",
+      "false_validation": false,
+      "profile": "unidentifiable",
+      "seed": 44310015,
+      "status": "UNIDENTIFIABLE"
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "f_numerical_unidentifiable_44310026",
+      "environment": "numerical",
+      "false_validation": false,
+      "profile": "unidentifiable",
+      "seed": 44310026,
+      "status": "UNIDENTIFIABLE"
+    }
+  ],
+  "gate_b_metrics": {
+    "false_discovery_rate_on_solvable_known": 0.0,
+    "false_negatives": 0,
+    "false_positives": 0,
+    "genuine_precision": 1.0,
+    "genuine_recall": 1.0,
+    "labels_breakdown": {
+      "EXPLAINED->EXPLAINED": 16,
+      "GENUINE_UNEXPLAINED->GENUINE_UNEXPLAINED": 20,
+      "SEARCH_EXHAUSTED->SEARCH_EXHAUSTED": 12,
+      "UNIDENTIFIABLE->UNIDENTIFIABLE": 8
+    },
+    "n_cases": 56,
+    "search_exhaustion_vs_missing_knowledge_accuracy": 1.0,
+    "true_positives": 20
+  },
+  "stage_f_false_validation_count": 0,
+  "stage_h_false_validation_count": 0
+}

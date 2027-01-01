@@ -1,0 +1,275 @@
+{
+  "case_id": "b_unidentifiable_categorical_33030004",
+  "competing_hypotheses": [],
+  "discovered_relations": [],
+  "discovery_success": true,
+  "environment": "categorical",
+  "evidence_update": {
+    "stochastic_screen": {
+      "dependent_distribution": true,
+      "deterministic": false,
+      "initial_chi_square": 60.44444444444444,
+      "interventional_chi_square": 60.95238095238095,
+      "samples_per_input_value": 8,
+      "suspect_input": "v5",
+      "suspect_target": "v6"
+    }
+  },
+  "existing_prediction": {
+    "accuracy": 0.2282608695652174,
+    "description": "predict every public variable remains at its first observed value",
+    "prior_predictions": [
+      {
+        "accuracy": 0.25,
+        "evaluated": 24,
+        "expression": "v6 = const(0)(v0)",
+        "fully_consistent": false,
+        "hypothesis_id": "h_8af3d7f65e7e80f5",
+        "memory_entry_id": null,
+        "mismatches": 18,
+        "output": "v6",
+        "provenance": "supplied_prior",
+        "sample_predictions": [
+          {
+            "correct": true,
+            "observation_id": "cat_33030004_1",
+            "observed": 0,
+            "predicted": 0
+          },
+          {
+            "correct": false,
+            "observation_id": "cat_33030004_2",
+            "observed": 1,
+            "predicted": 0
+          },
+          {
+            "correct": false,
+            "observation_id": "cat_33030004_3",
+            "observed": 1,
+            "predicted": 0
+          },
+          {
+            "correct": false,
+            "observation_id": "cat_33030004_4",
+            "observed": 2,
+            "predicted": 0
+          },
+          {
+            "correct": false,
+            "observation_id": "cat_33030004_5",
+            "observed": 1,
+            "predicted": 0
+          },
+          {
+            "correct": true,
+            "observation_id": "cat_33030004_6",
+            "observed": 0,
+            "predicted": 0
+          },
+          {
+            "correct": false,
+            "observation_id": "cat_33030004_7",
+            "observed": 3,
+            "predicted": 0
+          },
+          {
+            "correct": true,
+            "observation_id": "cat_33030004_8",
+            "observed": 0,
+            "predicted": 0
+          }
+        ],
+        "spec": {
+          "input_vars": [
+            "v0"
+          ],
+          "kind": "categorical",
+          "output": "v6",
+          "primitive": {
+            "c": 0,
+            "name": "const"
+          },
+          "template": "atomic"
+        }
+      }
+    ],
+    "source": "scientific_memory_or_prior"
+  },
+  "experiments": {
+    "main": 117,
+    "total": 117,
+    "validation": 0
+  },
+  "final_discovered_relationship": {
+    "expressions": [],
+    "no_relation": false,
+    "outside_language": false,
+    "relations": [],
+    "status": "UNIDENTIFIABLE_STOCHASTIC",
+    "unidentifiable": true
+  },
+  "independent_validation": [],
+  "initial_observation": {
+    "count": 24,
+    "interventions": "none (passive initial batch)",
+    "observation_ids": [
+      "cat_33030004_1",
+      "cat_33030004_2",
+      "cat_33030004_3",
+      "cat_33030004_4",
+      "cat_33030004_5",
+      "cat_33030004_6",
+      "cat_33030004_7",
+      "cat_33030004_8",
+      "cat_33030004_9",
+      "cat_33030004_10",
+      "cat_33030004_11",
+      "cat_33030004_12",
+      "cat_33030004_13",
+      "cat_33030004_14",
+      "cat_33030004_15",
+      "cat_33030004_16",
+      "cat_33030004_17",
+      "cat_33030004_18",
+      "cat_33030004_19",
+      "cat_33030004_20",
+      "cat_33030004_21",
+      "cat_33030004_22",
+      "cat_33030004_23",
+      "cat_33030004_24"
+    ],
+    "sample_rows": [
+      {
+        "intervention": {},
+        "metadata": {},
+        "observation_id": "cat_33030004_1",
+        "source": "external",
+        "step": 0,
+        "variables": {
+          "v0": 0,
+          "v1": 1,
+          "v2": 3,
+          "v3": 1,
+          "v4": 3,
+          "v5": 0,
+          "v6": 0,
+          "v7": 0
+        }
+      },
+      {
+        "intervention": {},
+        "metadata": {},
+        "observation_id": "cat_33030004_2",
+        "source": "external",
+        "step": 0,
+        "variables": {
+          "v0": 1,
+          "v1": 3,
+          "v2": 1,
+          "v3": 3,
+          "v4": 2,
+          "v5": 1,
+          "v6": 1,
+          "v7": 3
+        }
+      },
+      {
+        "intervention": {},
+        "metadata": {},
+        "observation_id": "cat_33030004_3",
+        "source": "external",
+        "step": 0,
+        "variables": {
+          "v0": 1,
+          "v1": 0,
+          "v2": 0,
+          "v3": 1,
+          "v4": 0,
+          "v5": 1,
+          "v6": 1,
+          "v7": 0
+        }
+      }
+    ],
+    "source": "external",
+    "variables": [
+      "v0",
+      "v1",
+      "v2",
+      "v3",
+      "v4",
+      "v5",
+      "v6",
+      "v7"
+    ]
+  },
+  "observed_result": {},
+  "prediction_failure": {
+    "evaluated_predictions": 184,
+    "failed": true,
+    "failure_type": "genuine_unexplained_signal_pending_investigation",
+    "mismatches": 142
+  },
+  "profile": "unidentifiable",
+  "rejected_explanations": [
+    {
+      "hypothesis": {
+        "complexity": 1,
+        "description": "v6 = const(0)(v0)",
+        "hypothesis_id": "h_8af3d7f65e7e80f5",
+        "language": "meshconcept-m4-hypothesis-language-v1",
+        "spec": {
+          "input_vars": [
+            "v0"
+          ],
+          "kind": "categorical",
+          "output": "v6",
+          "primitive": {
+            "c": 0,
+            "name": "const"
+          },
+          "template": "atomic"
+        }
+      },
+      "prior_accuracy": 0.25,
+      "reason": "pre-screening prior structure incompatible with initial data",
+      "target": "v6"
+    }
+  ],
+  "score": {
+    "abstention_correct": true,
+    "abstention_expected": true,
+    "discovered_count": 0,
+    "discovery_success": true,
+    "environment": "categorical",
+    "experiments_used": 117,
+    "false_discovery": false,
+    "false_validation": false,
+    "identifiable": false,
+    "initial_observations": 24,
+    "no_relation_correct": false,
+    "policy": "adaptive",
+    "profile": "unidentifiable",
+    "recommended_abstention": "unidentifiable",
+    "relation_matches": [],
+    "relevant_variable_f1": null,
+    "search_exhaustion_distinguished": false,
+    "seed": 33030004,
+    "status": "UNIDENTIFIABLE_STOCHASTIC",
+    "status_boundary": "ABSTAIN",
+    "total_experiments": 117,
+    "total_queries_including_initial": 141,
+    "trace_has_required_fields": true,
+    "validation_experiments": 0,
+    "validation_passed": false,
+    "wall_seconds": 0.058142999885603786
+  },
+  "seed": 33030004,
+  "selected_experiment": {},
+  "status": "UNIDENTIFIABLE_STOCHASTIC",
+  "target_statuses": {
+    "v6": "UNIDENTIFIABLE_STOCHASTIC"
+  },
+  "trace_id": "trace_6",
+  "validation_reports": []
+}

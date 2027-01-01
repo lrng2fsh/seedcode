@@ -1,0 +1,195 @@
+{
+  "failures": [
+    {
+      "arm": "related_plus_memory",
+      "environment": "numerical",
+      "experiments_total": 89,
+      "failure_type": "negative_transfer",
+      "pair_index": 6,
+      "profile": "linear",
+      "scratch_experiments": 18,
+      "stage": "knowledge_reuse"
+    },
+    {
+      "arm": "unrelated_concept_init",
+      "environment": "numerical",
+      "experiments_total": 22,
+      "failure_type": "negative_transfer",
+      "pair_index": 6,
+      "profile": "linear",
+      "scratch_experiments": 18,
+      "stage": "knowledge_reuse"
+    },
+    {
+      "arm": "related_plus_memory",
+      "environment": "numerical",
+      "experiments_total": 89,
+      "failure_type": "negative_transfer",
+      "pair_index": 7,
+      "profile": "linear",
+      "scratch_experiments": 18,
+      "stage": "knowledge_reuse"
+    },
+    {
+      "arm": "related_plus_memory",
+      "environment": "numerical",
+      "experiments_total": 89,
+      "failure_type": "negative_transfer",
+      "pair_index": 6,
+      "profile": "linear",
+      "scratch_experiments": 18,
+      "stage": "knowledge_reuse"
+    },
+    {
+      "arm": "unrelated_concept_init",
+      "environment": "numerical",
+      "experiments_total": 22,
+      "failure_type": "negative_transfer",
+      "pair_index": 6,
+      "profile": "linear",
+      "scratch_experiments": 18,
+      "stage": "knowledge_reuse"
+    },
+    {
+      "arm": "related_plus_memory",
+      "environment": "numerical",
+      "experiments_total": 89,
+      "failure_type": "negative_transfer",
+      "pair_index": 7,
+      "profile": "linear",
+      "scratch_experiments": 18,
+      "stage": "knowledge_reuse"
+    },
+    {
+      "baseline": "relevant_causal_dependency_baseline",
+      "environment": "numerical",
+      "failure_type": "baseline_failed_or_imperfect",
+      "profile": "threshold_relu",
+      "seed": 33122005,
+      "stage": "baseline_comparison"
+    },
+    {
+      "baseline": "relevant_causal_dependency_baseline",
+      "environment": "numerical",
+      "failure_type": "baseline_failed_or_imperfect",
+      "profile": "conditional_linear",
+      "seed": 33110000,
+      "stage": "baseline_comparison"
+    },
+    {
+      "baseline": "relevant_causal_dependency_baseline",
+      "environment": "physics",
+      "failure_type": "baseline_failed_or_imperfect",
+      "profile": "physics",
+      "seed": 33124000,
+      "stage": "baseline_comparison"
+    },
+    {
+      "baseline": "small_neural_predictor",
+      "environment": "numerical",
+      "failure_type": "baseline_failed_or_imperfect",
+      "profile": "linear",
+      "seed": 33114000,
+      "stage": "baseline_comparison"
+    },
+    {
+      "baseline": "small_neural_predictor",
+      "environment": "numerical",
+      "failure_type": "baseline_failed_or_imperfect",
+      "profile": "linear",
+      "seed": 33114000,
+      "stage": "baseline_comparison"
+    },
+    {
+      "baseline": "small_neural_predictor",
+      "environment": "numerical",
+      "failure_type": "baseline_failed_or_imperfect",
+      "profile": "linear",
+      "seed": 33114000,
+      "stage": "baseline_comparison"
+    },
+    {
+      "baseline": "small_neural_predictor",
+      "environment": "numerical",
+      "failure_type": "baseline_failed_or_imperfect",
+      "profile": "linear",
+      "seed": 33114000,
+      "stage": "baseline_comparison"
+    },
+    {
+      "baseline": "small_neural_predictor",
+      "environment": "numerical",
+      "failure_type": "baseline_failed_or_imperfect",
+      "profile": "linear",
+      "seed": 33114000,
+      "stage": "baseline_comparison"
+    },
+    {
+      "baseline": "small_neural_predictor",
+      "environment": "numerical",
+      "failure_type": "baseline_failed_or_imperfect",
+      "profile": "threshold_relu",
+      "seed": 33122005,
+      "stage": "baseline_comparison"
+    },
+    {
+      "baseline": "small_neural_predictor",
+      "environment": "numerical",
+      "failure_type": "baseline_failed_or_imperfect",
+      "profile": "conditional_linear",
+      "seed": 33110000,
+      "stage": "baseline_comparison"
+    },
+    {
+      "baseline": "small_neural_predictor",
+      "environment": "numerical",
+      "failure_type": "baseline_failed_or_imperfect",
+      "profile": "interaction",
+      "seed": 33112020,
+      "stage": "baseline_comparison"
+    },
+    {
+      "baseline": "small_neural_predictor",
+      "environment": "physics",
+      "failure_type": "baseline_failed_or_imperfect",
+      "profile": "physics",
+      "seed": 33124000,
+      "stage": "baseline_comparison"
+    },
+    {
+      "baseline": "symbolic_regression",
+      "environment": "numerical",
+      "failure_type": "baseline_failed_or_imperfect",
+      "profile": "threshold_relu",
+      "seed": 33122005,
+      "stage": "baseline_comparison"
+    },
+    {
+      "baseline": "symbolic_regression",
+      "environment": "numerical",
+      "failure_type": "baseline_failed_or_imperfect",
+      "profile": "conditional_linear",
+      "seed": 33110000,
+      "stage": "baseline_comparison"
+    },
+    {
+      "baseline": "symbolic_regression",
+      "environment": "numerical",
+      "failure_type": "baseline_failed_or_imperfect",
+      "profile": "interaction",
+      "seed": 33112020,
+      "stage": "baseline_comparison"
+    },
+    {
+      "baseline": "symbolic_regression",
+      "environment": "physics",
+      "failure_type": "baseline_failed_or_imperfect",
+      "profile": "physics",
+      "seed": 33124000,
+      "stage": "baseline_comparison"
+    }
+  ],
+  "note": "Failed cases, imperfect policy configurations, negative-transfer arms and baseline failures are retained rather than filtered out.",
+  "schema_version": "meshconcept-m4-failed-experiments-v1",
+  "total_failures_or_imperfect_configs": 22
+}

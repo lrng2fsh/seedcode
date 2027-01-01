@@ -1,0 +1,2622 @@
+{
+  "accounting": {
+    "experiments_main": 1386,
+    "experiments_validation": 336,
+    "hypotheses_generated": 2681,
+    "hypothesis_generations": 56,
+    "internal_simulations": 168,
+    "memory_reads": 16,
+    "memory_writes": 44,
+    "validation_checks": 56
+  },
+  "aggregate": {
+    "complete_mesh_investigator": {
+      "discovery_success_rate": 1.0,
+      "experiments_used": {
+        "mean": 30.75,
+        "n": 8,
+        "std": 21.076391667320234,
+        "values": [
+          31.0,
+          64.0,
+          64.0,
+          18.0,
+          18.0,
+          18.0,
+          18.0,
+          15.0
+        ]
+      },
+      "failed_or_imperfect_records": 0,
+      "n_applicable": 8,
+      "n_records": 8,
+      "predictive_success_rate": 1.0,
+      "relevant_variable_f1": {
+        "mean": 1.0,
+        "n": 8,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "mean": 0.439058699994348,
+        "n": 8,
+        "std": 0.033738014642303256,
+        "values": [
+          0.4098549000918865,
+          0.4054966000840068,
+          0.41584879998117685,
+          0.46367029985412955,
+          0.47859069984406233,
+          0.4669757999945432,
+          0.4712541000917554,
+          0.4007784000132233
+        ]
+      }
+    },
+    "conventional_active_learning_uncertainty": {
+      "discovery_success_rate": 1.0,
+      "experiments_used": {
+        "mean": 30.75,
+        "n": 8,
+        "std": 21.076391667320234,
+        "values": [
+          31.0,
+          64.0,
+          64.0,
+          18.0,
+          18.0,
+          18.0,
+          18.0,
+          15.0
+        ]
+      },
+      "failed_or_imperfect_records": 0,
+      "n_applicable": 8,
+      "n_records": 8,
+      "predictive_success_rate": 1.0,
+      "relevant_variable_f1": {
+        "mean": 1.0,
+        "n": 8,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "mean": 0.43847299995832145,
+        "n": 8,
+        "std": 0.03227153054369313,
+        "values": [
+          0.41372579988092184,
+          0.4098547000903636,
+          0.41660310002043843,
+          0.4589394999202341,
+          0.470237199915573,
+          0.47170739993453026,
+          0.47074629995040596,
+          0.3959699999541044
+        ]
+      }
+    },
+    "coverage_exploration": {
+      "discovery_success_rate": 1.0,
+      "experiments_used": {
+        "mean": 30.75,
+        "n": 8,
+        "std": 21.076391667320234,
+        "values": [
+          31.0,
+          64.0,
+          64.0,
+          18.0,
+          18.0,
+          18.0,
+          18.0,
+          15.0
+        ]
+      },
+      "failed_or_imperfect_records": 0,
+      "n_applicable": 8,
+      "n_records": 8,
+      "predictive_success_rate": 1.0,
+      "relevant_variable_f1": {
+        "mean": 1.0,
+        "n": 8,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "mean": 0.439067812578287,
+        "n": 8,
+        "std": 0.03186018489530081,
+        "values": [
+          0.41534790000878274,
+          0.41837690002284944,
+          0.4086846001446247,
+          0.46731869992800057,
+          0.46817220002412796,
+          0.4590087002143264,
+          0.4774757002014667,
+          0.3981578000821173
+        ]
+      }
+    },
+    "exhaustive_hypothesis_search_same_language": {
+      "discovery_success_rate": 1.0,
+      "experiments_used": {
+        "mean": 30.75,
+        "n": 8,
+        "std": 21.076391667320234,
+        "values": [
+          31.0,
+          64.0,
+          64.0,
+          18.0,
+          18.0,
+          18.0,
+          18.0,
+          15.0
+        ]
+      },
+      "failed_or_imperfect_records": 0,
+      "n_applicable": 8,
+      "n_records": 8,
+      "predictive_success_rate": 1.0,
+      "relevant_variable_f1": {
+        "mean": 1.0,
+        "n": 8,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "mean": 0.4487290499964729,
+        "n": 8,
+        "std": 0.039829841023250934,
+        "values": [
+          0.41785109997726977,
+          0.4138541000429541,
+          0.42227300000377,
+          0.4643208999186754,
+          0.5155752999708056,
+          0.4770237999036908,
+          0.47518540010787547,
+          0.40374880004674196
+        ]
+      }
+    },
+    "mesh_without_memory": {
+      "discovery_success_rate": 1.0,
+      "experiments_used": {
+        "mean": 30.75,
+        "n": 8,
+        "std": 21.076391667320234,
+        "values": [
+          31.0,
+          64.0,
+          64.0,
+          18.0,
+          18.0,
+          18.0,
+          18.0,
+          15.0
+        ]
+      },
+      "failed_or_imperfect_records": 0,
+      "n_applicable": 8,
+      "n_records": 8,
+      "predictive_success_rate": 1.0,
+      "relevant_variable_f1": {
+        "mean": 1.0,
+        "n": 8,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "mean": 0.44223249997594394,
+        "n": 8,
+        "std": 0.03312222066573761,
+        "values": [
+          0.4147528000175953,
+          0.42505680001340806,
+          0.41511969990096986,
+          0.4647295998875052,
+          0.4688562999945134,
+          0.47111580008640885,
+          0.4828506000339985,
+          0.3953783998731524
+        ]
+      }
+    },
+    "mesh_without_reuse": {
+      "discovery_success_rate": 1.0,
+      "experiments_used": {
+        "mean": 30.75,
+        "n": 8,
+        "std": 21.076391667320234,
+        "values": [
+          31.0,
+          64.0,
+          64.0,
+          18.0,
+          18.0,
+          18.0,
+          18.0,
+          15.0
+        ]
+      },
+      "failed_or_imperfect_records": 0,
+      "n_applicable": 8,
+      "n_records": 8,
+      "predictive_success_rate": 1.0,
+      "relevant_variable_f1": {
+        "mean": 1.0,
+        "n": 8,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "mean": 0.4413487000274472,
+        "n": 8,
+        "std": 0.036496607193922156,
+        "values": [
+          0.41455699992366135,
+          0.4025687000248581,
+          0.41146430000662804,
+          0.4727008999325335,
+          0.47067020018585026,
+          0.4721164000220597,
+          0.4846588000655174,
+          0.4020533000584692
+        ]
+      }
+    },
+    "random_experimentation": {
+      "discovery_success_rate": 1.0,
+      "experiments_used": {
+        "mean": 30.75,
+        "n": 8,
+        "std": 21.076391667320234,
+        "values": [
+          31.0,
+          64.0,
+          64.0,
+          18.0,
+          18.0,
+          18.0,
+          18.0,
+          15.0
+        ]
+      },
+      "failed_or_imperfect_records": 0,
+      "n_applicable": 8,
+      "n_records": 8,
+      "predictive_success_rate": 1.0,
+      "relevant_variable_f1": {
+        "mean": 1.0,
+        "n": 8,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "mean": 0.4416980250098277,
+        "n": 8,
+        "std": 0.0331297612134353,
+        "values": [
+          0.406381499953568,
+          0.41443499992601573,
+          0.4144725000951439,
+          0.4640685000922531,
+          0.47620199993252754,
+          0.46714660013094544,
+          0.4813884999603033,
+          0.4094895999878645
+        ]
+      }
+    },
+    "relevant_causal_dependency_baseline": {
+      "discovery_success_rate": 0.4,
+      "experiments_used": {
+        "mean": 24.0,
+        "n": 5,
+        "std": 0.0,
+        "values": [
+          24.0,
+          24.0,
+          24.0,
+          24.0,
+          24.0
+        ]
+      },
+      "failed_or_imperfect_records": 3,
+      "n_applicable": 5,
+      "n_records": 8,
+      "predictive_success_rate": 0.4,
+      "relevant_variable_f1": {
+        "mean": 0.9,
+        "n": 5,
+        "std": 0.22360679774997896,
+        "values": [
+          1.0,
+          1.0,
+          0.5,
+          1.0,
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "mean": 0.01231823991984129,
+        "n": 5,
+        "std": 0.0018006783408036867,
+        "values": [
+          0.01283629983663559,
+          0.013490799814462662,
+          0.012295200023800135,
+          0.013713299995288253,
+          0.009255599929019809
+        ]
+      }
+    },
+    "small_neural_predictor": {
+      "discovery_success_rate": 0.0,
+      "experiments_used": {
+        "mean": 16.0,
+        "n": 9,
+        "std": 0.0,
+        "values": [
+          16.0,
+          16.0,
+          16.0,
+          16.0,
+          16.0,
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ]
+      },
+      "failed_or_imperfect_records": 9,
+      "n_applicable": 9,
+      "n_records": 12,
+      "predictive_success_rate": 0.0,
+      "relevant_variable_f1": {
+        "mean": 1.0,
+        "n": 9,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "mean": 0.3753022444434464,
+        "n": 9,
+        "std": 0.013906752071443177,
+        "values": [
+          0.4037060998380184,
+          0.3722535998094827,
+          0.39460789994336665,
+          0.36947949999012053,
+          0.3691906000021845,
+          0.3686654001940042,
+          0.3689761001151055,
+          0.3673926000483334,
+          0.3634484000504017
+        ]
+      }
+    },
+    "symbolic_regression": {
+      "discovery_success_rate": 0.2,
+      "experiments_used": {
+        "mean": 24.0,
+        "n": 5,
+        "std": 0.0,
+        "values": [
+          24.0,
+          24.0,
+          24.0,
+          24.0,
+          24.0
+        ]
+      },
+      "failed_or_imperfect_records": 4,
+      "n_applicable": 5,
+      "n_records": 8,
+      "predictive_success_rate": 0.2,
+      "relevant_variable_f1": {
+        "mean": 1.0,
+        "n": 5,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "mean": 0.08968702000565827,
+        "n": 5,
+        "std": 0.019807157161479096,
+        "values": [
+          0.09982679993845522,
+          0.09135990007780492,
+          0.1041349999140948,
+          0.0978888999670744,
+          0.055224500130862
+        ]
+      }
+    }
+  },
+  "baseline_records": {
+    "complete_mesh_investigator": [
+      {
+        "discovery_success": true,
+        "environment": "categorical",
+        "experiments_used": 25,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "in_language_atomic",
+        "relevant_variable_f1": 1.0,
+        "seed": 33102005,
+        "status": "VALIDATED",
+        "total_experiments": 31,
+        "validation_experiments": 6,
+        "wall_seconds": 0.4098549000918865
+      },
+      {
+        "discovery_success": true,
+        "environment": "categorical",
+        "experiments_used": 58,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "in_language_conjunction",
+        "relevant_variable_f1": 1.0,
+        "seed": 33104001,
+        "status": "VALIDATED",
+        "total_experiments": 64,
+        "validation_experiments": 6,
+        "wall_seconds": 0.4054966000840068
+      },
+      {
+        "discovery_success": true,
+        "environment": "categorical",
+        "experiments_used": 58,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "in_language_switch",
+        "relevant_variable_f1": 1.0,
+        "seed": 33106020,
+        "status": "VALIDATED",
+        "total_experiments": 64,
+        "validation_experiments": 6,
+        "wall_seconds": 0.41584879998117685
+      },
+      {
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 12,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "linear",
+        "relevant_variable_f1": 1.0,
+        "seed": 33114000,
+        "status": "VALIDATED",
+        "total_experiments": 18,
+        "validation_experiments": 6,
+        "wall_seconds": 0.46367029985412955
+      },
+      {
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 12,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "threshold_relu",
+        "relevant_variable_f1": 1.0,
+        "seed": 33122005,
+        "status": "VALIDATED",
+        "total_experiments": 18,
+        "validation_experiments": 6,
+        "wall_seconds": 0.47859069984406233
+      },
+      {
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 12,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "conditional_linear",
+        "relevant_variable_f1": 1.0,
+        "seed": 33110000,
+        "status": "VALIDATED",
+        "total_experiments": 18,
+        "validation_experiments": 6,
+        "wall_seconds": 0.4669757999945432
+      },
+      {
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 12,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "interaction",
+        "relevant_variable_f1": 1.0,
+        "seed": 33112020,
+        "status": "VALIDATED",
+        "total_experiments": 18,
+        "validation_experiments": 6,
+        "wall_seconds": 0.4712541000917554
+      },
+      {
+        "discovery_success": true,
+        "environment": "physics",
+        "experiments_used": 9,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "physics",
+        "relevant_variable_f1": 1.0,
+        "seed": 33124000,
+        "status": "VALIDATED",
+        "total_experiments": 15,
+        "validation_experiments": 6,
+        "wall_seconds": 0.4007784000132233
+      }
+    ],
+    "conventional_active_learning_uncertainty": [
+      {
+        "discovery_success": true,
+        "environment": "categorical",
+        "experiments_used": 25,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "in_language_atomic",
+        "relevant_variable_f1": 1.0,
+        "seed": 33102005,
+        "status": "VALIDATED",
+        "total_experiments": 31,
+        "validation_experiments": 6,
+        "wall_seconds": 0.41372579988092184
+      },
+      {
+        "discovery_success": true,
+        "environment": "categorical",
+        "experiments_used": 58,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "in_language_conjunction",
+        "relevant_variable_f1": 1.0,
+        "seed": 33104001,
+        "status": "VALIDATED",
+        "total_experiments": 64,
+        "validation_experiments": 6,
+        "wall_seconds": 0.4098547000903636
+      },
+      {
+        "discovery_success": true,
+        "environment": "categorical",
+        "experiments_used": 58,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "in_language_switch",
+        "relevant_variable_f1": 1.0,
+        "seed": 33106020,
+        "status": "VALIDATED",
+        "total_experiments": 64,
+        "validation_experiments": 6,
+        "wall_seconds": 0.41660310002043843
+      },
+      {
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 12,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "linear",
+        "relevant_variable_f1": 1.0,
+        "seed": 33114000,
+        "status": "VALIDATED",
+        "total_experiments": 18,
+        "validation_experiments": 6,
+        "wall_seconds": 0.4589394999202341
+      },
+      {
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 12,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "threshold_relu",
+        "relevant_variable_f1": 1.0,
+        "seed": 33122005,
+        "status": "VALIDATED",
+        "total_experiments": 18,
+        "validation_experiments": 6,
+        "wall_seconds": 0.470237199915573
+      },
+      {
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 12,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "conditional_linear",
+        "relevant_variable_f1": 1.0,
+        "seed": 33110000,
+        "status": "VALIDATED",
+        "total_experiments": 18,
+        "validation_experiments": 6,
+        "wall_seconds": 0.47170739993453026
+      },
+      {
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 12,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "interaction",
+        "relevant_variable_f1": 1.0,
+        "seed": 33112020,
+        "status": "VALIDATED",
+        "total_experiments": 18,
+        "validation_experiments": 6,
+        "wall_seconds": 0.47074629995040596
+      },
+      {
+        "discovery_success": true,
+        "environment": "physics",
+        "experiments_used": 9,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "physics",
+        "relevant_variable_f1": 1.0,
+        "seed": 33124000,
+        "status": "VALIDATED",
+        "total_experiments": 15,
+        "validation_experiments": 6,
+        "wall_seconds": 0.3959699999541044
+      }
+    ],
+    "coverage_exploration": [
+      {
+        "discovery_success": true,
+        "environment": "categorical",
+        "experiments_used": 25,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "in_language_atomic",
+        "relevant_variable_f1": 1.0,
+        "seed": 33102005,
+        "status": "VALIDATED",
+        "total_experiments": 31,
+        "validation_experiments": 6,
+        "wall_seconds": 0.41534790000878274
+      },
+      {
+        "discovery_success": true,
+        "environment": "categorical",
+        "experiments_used": 58,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "in_language_conjunction",
+        "relevant_variable_f1": 1.0,
+        "seed": 33104001,
+        "status": "VALIDATED",
+        "total_experiments": 64,
+        "validation_experiments": 6,
+        "wall_seconds": 0.41837690002284944
+      },
+      {
+        "discovery_success": true,
+        "environment": "categorical",
+        "experiments_used": 58,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "in_language_switch",
+        "relevant_variable_f1": 1.0,
+        "seed": 33106020,
+        "status": "VALIDATED",
+        "total_experiments": 64,
+        "validation_experiments": 6,
+        "wall_seconds": 0.4086846001446247
+      },
+      {
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 12,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "linear",
+        "relevant_variable_f1": 1.0,
+        "seed": 33114000,
+        "status": "VALIDATED",
+        "total_experiments": 18,
+        "validation_experiments": 6,
+        "wall_seconds": 0.46731869992800057
+      },
+      {
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 12,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "threshold_relu",
+        "relevant_variable_f1": 1.0,
+        "seed": 33122005,
+        "status": "VALIDATED",
+        "total_experiments": 18,
+        "validation_experiments": 6,
+        "wall_seconds": 0.46817220002412796
+      },
+      {
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 12,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "conditional_linear",
+        "relevant_variable_f1": 1.0,
+        "seed": 33110000,
+        "status": "VALIDATED",
+        "total_experiments": 18,
+        "validation_experiments": 6,
+        "wall_seconds": 0.4590087002143264
+      },
+      {
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 12,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "interaction",
+        "relevant_variable_f1": 1.0,
+        "seed": 33112020,
+        "status": "VALIDATED",
+        "total_experiments": 18,
+        "validation_experiments": 6,
+        "wall_seconds": 0.4774757002014667
+      },
+      {
+        "discovery_success": true,
+        "environment": "physics",
+        "experiments_used": 9,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "physics",
+        "relevant_variable_f1": 1.0,
+        "seed": 33124000,
+        "status": "VALIDATED",
+        "total_experiments": 15,
+        "validation_experiments": 6,
+        "wall_seconds": 0.3981578000821173
+      }
+    ],
+    "exhaustive_hypothesis_search_same_language": [
+      {
+        "discovery_success": true,
+        "environment": "categorical",
+        "experiments_used": 25,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "in_language_atomic",
+        "relevant_variable_f1": 1.0,
+        "seed": 33102005,
+        "status": "VALIDATED",
+        "total_experiments": 31,
+        "validation_experiments": 6,
+        "wall_seconds": 0.41785109997726977
+      },
+      {
+        "discovery_success": true,
+        "environment": "categorical",
+        "experiments_used": 58,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "in_language_conjunction",
+        "relevant_variable_f1": 1.0,
+        "seed": 33104001,
+        "status": "VALIDATED",
+        "total_experiments": 64,
+        "validation_experiments": 6,
+        "wall_seconds": 0.4138541000429541
+      },
+      {
+        "discovery_success": true,
+        "environment": "categorical",
+        "experiments_used": 58,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "in_language_switch",
+        "relevant_variable_f1": 1.0,
+        "seed": 33106020,
+        "status": "VALIDATED",
+        "total_experiments": 64,
+        "validation_experiments": 6,
+        "wall_seconds": 0.42227300000377
+      },
+      {
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 12,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "linear",
+        "relevant_variable_f1": 1.0,
+        "seed": 33114000,
+        "status": "VALIDATED",
+        "total_experiments": 18,
+        "validation_experiments": 6,
+        "wall_seconds": 0.4643208999186754
+      },
+      {
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 12,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "threshold_relu",
+        "relevant_variable_f1": 1.0,
+        "seed": 33122005,
+        "status": "VALIDATED",
+        "total_experiments": 18,
+        "validation_experiments": 6,
+        "wall_seconds": 0.5155752999708056
+      },
+      {
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 12,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "conditional_linear",
+        "relevant_variable_f1": 1.0,
+        "seed": 33110000,
+        "status": "VALIDATED",
+        "total_experiments": 18,
+        "validation_experiments": 6,
+        "wall_seconds": 0.4770237999036908
+      },
+      {
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 12,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "interaction",
+        "relevant_variable_f1": 1.0,
+        "seed": 33112020,
+        "status": "VALIDATED",
+        "total_experiments": 18,
+        "validation_experiments": 6,
+        "wall_seconds": 0.47518540010787547
+      },
+      {
+        "discovery_success": true,
+        "environment": "physics",
+        "experiments_used": 9,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "physics",
+        "relevant_variable_f1": 1.0,
+        "seed": 33124000,
+        "status": "VALIDATED",
+        "total_experiments": 15,
+        "validation_experiments": 6,
+        "wall_seconds": 0.40374880004674196
+      }
+    ],
+    "mesh_without_memory": [
+      {
+        "discovery_success": true,
+        "environment": "categorical",
+        "experiments_used": 25,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "in_language_atomic",
+        "relevant_variable_f1": 1.0,
+        "seed": 33102005,
+        "status": "VALIDATED",
+        "total_experiments": 31,
+        "validation_experiments": 6,
+        "wall_seconds": 0.4147528000175953
+      },
+      {
+        "discovery_success": true,
+        "environment": "categorical",
+        "experiments_used": 58,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "in_language_conjunction",
+        "relevant_variable_f1": 1.0,
+        "seed": 33104001,
+        "status": "VALIDATED",
+        "total_experiments": 64,
+        "validation_experiments": 6,
+        "wall_seconds": 0.42505680001340806
+      },
+      {
+        "discovery_success": true,
+        "environment": "categorical",
+        "experiments_used": 58,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "in_language_switch",
+        "relevant_variable_f1": 1.0,
+        "seed": 33106020,
+        "status": "VALIDATED",
+        "total_experiments": 64,
+        "validation_experiments": 6,
+        "wall_seconds": 0.41511969990096986
+      },
+      {
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 12,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "linear",
+        "relevant_variable_f1": 1.0,
+        "seed": 33114000,
+        "status": "VALIDATED",
+        "total_experiments": 18,
+        "validation_experiments": 6,
+        "wall_seconds": 0.4647295998875052
+      },
+      {
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 12,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "threshold_relu",
+        "relevant_variable_f1": 1.0,
+        "seed": 33122005,
+        "status": "VALIDATED",
+        "total_experiments": 18,
+        "validation_experiments": 6,
+        "wall_seconds": 0.4688562999945134
+      },
+      {
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 12,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "conditional_linear",
+        "relevant_variable_f1": 1.0,
+        "seed": 33110000,
+        "status": "VALIDATED",
+        "total_experiments": 18,
+        "validation_experiments": 6,
+        "wall_seconds": 0.47111580008640885
+      },
+      {
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 12,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "interaction",
+        "relevant_variable_f1": 1.0,
+        "seed": 33112020,
+        "status": "VALIDATED",
+        "total_experiments": 18,
+        "validation_experiments": 6,
+        "wall_seconds": 0.4828506000339985
+      },
+      {
+        "discovery_success": true,
+        "environment": "physics",
+        "experiments_used": 9,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "physics",
+        "relevant_variable_f1": 1.0,
+        "seed": 33124000,
+        "status": "VALIDATED",
+        "total_experiments": 15,
+        "validation_experiments": 6,
+        "wall_seconds": 0.3953783998731524
+      }
+    ],
+    "mesh_without_reuse": [
+      {
+        "discovery_success": true,
+        "environment": "categorical",
+        "experiments_used": 25,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "in_language_atomic",
+        "relevant_variable_f1": 1.0,
+        "seed": 33102005,
+        "status": "VALIDATED",
+        "total_experiments": 31,
+        "validation_experiments": 6,
+        "wall_seconds": 0.41455699992366135
+      },
+      {
+        "discovery_success": true,
+        "environment": "categorical",
+        "experiments_used": 58,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "in_language_conjunction",
+        "relevant_variable_f1": 1.0,
+        "seed": 33104001,
+        "status": "VALIDATED",
+        "total_experiments": 64,
+        "validation_experiments": 6,
+        "wall_seconds": 0.4025687000248581
+      },
+      {
+        "discovery_success": true,
+        "environment": "categorical",
+        "experiments_used": 58,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "in_language_switch",
+        "relevant_variable_f1": 1.0,
+        "seed": 33106020,
+        "status": "VALIDATED",
+        "total_experiments": 64,
+        "validation_experiments": 6,
+        "wall_seconds": 0.41146430000662804
+      },
+      {
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 12,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "linear",
+        "relevant_variable_f1": 1.0,
+        "seed": 33114000,
+        "status": "VALIDATED",
+        "total_experiments": 18,
+        "validation_experiments": 6,
+        "wall_seconds": 0.4727008999325335
+      },
+      {
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 12,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "threshold_relu",
+        "relevant_variable_f1": 1.0,
+        "seed": 33122005,
+        "status": "VALIDATED",
+        "total_experiments": 18,
+        "validation_experiments": 6,
+        "wall_seconds": 0.47067020018585026
+      },
+      {
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 12,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "conditional_linear",
+        "relevant_variable_f1": 1.0,
+        "seed": 33110000,
+        "status": "VALIDATED",
+        "total_experiments": 18,
+        "validation_experiments": 6,
+        "wall_seconds": 0.4721164000220597
+      },
+      {
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 12,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "interaction",
+        "relevant_variable_f1": 1.0,
+        "seed": 33112020,
+        "status": "VALIDATED",
+        "total_experiments": 18,
+        "validation_experiments": 6,
+        "wall_seconds": 0.4846588000655174
+      },
+      {
+        "discovery_success": true,
+        "environment": "physics",
+        "experiments_used": 9,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "physics",
+        "relevant_variable_f1": 1.0,
+        "seed": 33124000,
+        "status": "VALIDATED",
+        "total_experiments": 15,
+        "validation_experiments": 6,
+        "wall_seconds": 0.4020533000584692
+      }
+    ],
+    "random_experimentation": [
+      {
+        "discovery_success": true,
+        "environment": "categorical",
+        "experiments_used": 25,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "in_language_atomic",
+        "relevant_variable_f1": 1.0,
+        "seed": 33102005,
+        "status": "VALIDATED",
+        "total_experiments": 31,
+        "validation_experiments": 6,
+        "wall_seconds": 0.406381499953568
+      },
+      {
+        "discovery_success": true,
+        "environment": "categorical",
+        "experiments_used": 58,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "in_language_conjunction",
+        "relevant_variable_f1": 1.0,
+        "seed": 33104001,
+        "status": "VALIDATED",
+        "total_experiments": 64,
+        "validation_experiments": 6,
+        "wall_seconds": 0.41443499992601573
+      },
+      {
+        "discovery_success": true,
+        "environment": "categorical",
+        "experiments_used": 58,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "in_language_switch",
+        "relevant_variable_f1": 1.0,
+        "seed": 33106020,
+        "status": "VALIDATED",
+        "total_experiments": 64,
+        "validation_experiments": 6,
+        "wall_seconds": 0.4144725000951439
+      },
+      {
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 12,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "linear",
+        "relevant_variable_f1": 1.0,
+        "seed": 33114000,
+        "status": "VALIDATED",
+        "total_experiments": 18,
+        "validation_experiments": 6,
+        "wall_seconds": 0.4640685000922531
+      },
+      {
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 12,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "threshold_relu",
+        "relevant_variable_f1": 1.0,
+        "seed": 33122005,
+        "status": "VALIDATED",
+        "total_experiments": 18,
+        "validation_experiments": 6,
+        "wall_seconds": 0.47620199993252754
+      },
+      {
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 12,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "conditional_linear",
+        "relevant_variable_f1": 1.0,
+        "seed": 33110000,
+        "status": "VALIDATED",
+        "total_experiments": 18,
+        "validation_experiments": 6,
+        "wall_seconds": 0.46714660013094544
+      },
+      {
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 12,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "interaction",
+        "relevant_variable_f1": 1.0,
+        "seed": 33112020,
+        "status": "VALIDATED",
+        "total_experiments": 18,
+        "validation_experiments": 6,
+        "wall_seconds": 0.4813884999603033
+      },
+      {
+        "discovery_success": true,
+        "environment": "physics",
+        "experiments_used": 9,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "physics",
+        "relevant_variable_f1": 1.0,
+        "seed": 33124000,
+        "status": "VALIDATED",
+        "total_experiments": 15,
+        "validation_experiments": 6,
+        "wall_seconds": 0.4094895999878645
+      }
+    ],
+    "relevant_causal_dependency_baseline": [
+      {
+        "applicability": "not_applicable_categorical_schema",
+        "discovery_success": null,
+        "environment": "categorical",
+        "predictive_success": null,
+        "profile": "in_language_atomic",
+        "relevant_variable_f1": null,
+        "seed": 33102005,
+        "total_experiments": null
+      },
+      {
+        "applicability": "not_applicable_categorical_schema",
+        "discovery_success": null,
+        "environment": "categorical",
+        "predictive_success": null,
+        "profile": "in_language_conjunction",
+        "relevant_variable_f1": null,
+        "seed": 33104001,
+        "total_experiments": null
+      },
+      {
+        "applicability": "not_applicable_categorical_schema",
+        "discovery_success": null,
+        "environment": "categorical",
+        "predictive_success": null,
+        "profile": "in_language_switch",
+        "relevant_variable_f1": null,
+        "seed": 33106020,
+        "total_experiments": null
+      },
+      {
+        "details": {
+          "eval": {
+            "baseline_relevant_variables": {
+              "y0": [
+                "x2",
+                "x5",
+                "x3"
+              ],
+              "y1": []
+            },
+            "max_abs_error": 7.993605777301127e-15,
+            "predictive_success": true,
+            "relevant_variable_f1": 1.0,
+            "rmse_by_output": {
+              "y0": 2.832250738148547e-15
+            },
+            "truth_outputs": [
+              "y0"
+            ]
+          },
+          "model_state": {
+            "experiments_used": 24,
+            "model_type": "relevant_dependency_polynomial",
+            "outputs": {
+              "y0": {
+                "mse": 6.095038643250895e-30,
+                "selected_inputs": [
+                  "x2",
+                  "x5",
+                  "x3"
+                ]
+              },
+              "y1": {
+                "mse": null,
+                "selected_inputs": []
+              }
+            },
+            "training_examples": 52
+          }
+        },
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 24,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "linear",
+        "relevant_variable_f1": 1.0,
+        "seed": 33114000,
+        "total_experiments": 24,
+        "validation_experiments": 0,
+        "wall_seconds": 0.01283629983663559
+      },
+      {
+        "details": {
+          "eval": {
+            "baseline_relevant_variables": {
+              "y0": [],
+              "y1": [
+                "x2",
+                "x4",
+                "x3"
+              ]
+            },
+            "max_abs_error": 0.4182180572784384,
+            "predictive_success": false,
+            "relevant_variable_f1": 1.0,
+            "rmse_by_output": {
+              "y1": 0.12196049187875906
+            },
+            "truth_outputs": [
+              "y1"
+            ]
+          },
+          "model_state": {
+            "experiments_used": 24,
+            "model_type": "relevant_dependency_polynomial",
+            "outputs": {
+              "y0": {
+                "mse": null,
+                "selected_inputs": []
+              },
+              "y1": {
+                "mse": 0.0015596046701695995,
+                "selected_inputs": [
+                  "x2",
+                  "x4",
+                  "x3"
+                ]
+              }
+            },
+            "training_examples": 52
+          }
+        },
+        "discovery_success": false,
+        "environment": "numerical",
+        "experiments_used": 24,
+        "false_validation": false,
+        "predictive_success": false,
+        "profile": "threshold_relu",
+        "relevant_variable_f1": 1.0,
+        "seed": 33122005,
+        "total_experiments": 24,
+        "validation_experiments": 0,
+        "wall_seconds": 0.013490799814462662
+      },
+      {
+        "details": {
+          "eval": {
+            "baseline_relevant_variables": {
+              "y0": [],
+              "y1": [
+                "x2",
+                "x3",
+                "x4"
+              ]
+            },
+            "max_abs_error": 2.3676345739967664,
+            "predictive_success": false,
+            "relevant_variable_f1": 0.5,
+            "rmse_by_output": {
+              "y1": 0.9069444069226009
+            },
+            "truth_outputs": [
+              "y1"
+            ]
+          },
+          "model_state": {
+            "experiments_used": 24,
+            "model_type": "relevant_dependency_polynomial",
+            "outputs": {
+              "y0": {
+                "mse": null,
+                "selected_inputs": []
+              },
+              "y1": {
+                "mse": 0.34484621260653964,
+                "selected_inputs": [
+                  "x2",
+                  "x3",
+                  "x4"
+                ]
+              }
+            },
+            "training_examples": 52
+          }
+        },
+        "discovery_success": false,
+        "environment": "numerical",
+        "experiments_used": 24,
+        "false_validation": false,
+        "predictive_success": false,
+        "profile": "conditional_linear",
+        "relevant_variable_f1": 0.5,
+        "seed": 33110000,
+        "total_experiments": 24,
+        "validation_experiments": 0,
+        "wall_seconds": 0.012295200023800135
+      },
+      {
+        "details": {
+          "eval": {
+            "baseline_relevant_variables": {
+              "y0": [],
+              "y1": [
+                "x4",
+                "x3",
+                "x1"
+              ]
+            },
+            "max_abs_error": 5.551115123125783e-15,
+            "predictive_success": true,
+            "relevant_variable_f1": 1.0,
+            "rmse_by_output": {
+              "y1": 3.1025893203512757e-15
+            },
+            "truth_outputs": [
+              "y1"
+            ]
+          },
+          "model_state": {
+            "experiments_used": 24,
+            "model_type": "relevant_dependency_polynomial",
+            "outputs": {
+              "y0": {
+                "mse": null,
+                "selected_inputs": []
+              },
+              "y1": {
+                "mse": 1.1188986308832168e-29,
+                "selected_inputs": [
+                  "x4",
+                  "x3",
+                  "x1"
+                ]
+              }
+            },
+            "training_examples": 52
+          }
+        },
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 24,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "interaction",
+        "relevant_variable_f1": 1.0,
+        "seed": 33112020,
+        "total_experiments": 24,
+        "validation_experiments": 0,
+        "wall_seconds": 0.013713299995288253
+      },
+      {
+        "details": {
+          "eval": {
+            "baseline_relevant_variables": {
+              "y0": [
+                "x0",
+                "x1"
+              ]
+            },
+            "max_abs_error": 2.948166032514382,
+            "predictive_success": false,
+            "relevant_variable_f1": 1.0,
+            "rmse_by_output": {
+              "y0": 1.2368629162742268
+            },
+            "truth_outputs": [
+              "y0"
+            ]
+          },
+          "model_state": {
+            "experiments_used": 24,
+            "model_type": "relevant_dependency_polynomial",
+            "outputs": {
+              "y0": {
+                "mse": 1.4637507362513922,
+                "selected_inputs": [
+                  "x0",
+                  "x1"
+                ]
+              }
+            },
+            "training_examples": 48
+          }
+        },
+        "discovery_success": false,
+        "environment": "physics",
+        "experiments_used": 24,
+        "false_validation": false,
+        "predictive_success": false,
+        "profile": "physics",
+        "relevant_variable_f1": 1.0,
+        "seed": 33124000,
+        "total_experiments": 24,
+        "validation_experiments": 0,
+        "wall_seconds": 0.009255599929019809
+      }
+    ],
+    "small_neural_predictor": [
+      {
+        "applicability": "not_applicable_categorical_schema",
+        "discovery_success": null,
+        "environment": "categorical",
+        "predictive_success": null,
+        "profile": "in_language_atomic",
+        "relevant_variable_f1": null,
+        "seed": 33102005,
+        "total_experiments": null
+      },
+      {
+        "applicability": "not_applicable_categorical_schema",
+        "discovery_success": null,
+        "environment": "categorical",
+        "predictive_success": null,
+        "profile": "in_language_conjunction",
+        "relevant_variable_f1": null,
+        "seed": 33104001,
+        "total_experiments": null
+      },
+      {
+        "applicability": "not_applicable_categorical_schema",
+        "discovery_success": null,
+        "environment": "categorical",
+        "predictive_success": null,
+        "profile": "in_language_switch",
+        "relevant_variable_f1": null,
+        "seed": 33106020,
+        "total_experiments": null
+      },
+      {
+        "details": {
+          "eval": {
+            "baseline_relevant_variables": {
+              "y0": [
+                "x2",
+                "x1",
+                "x4",
+                "x3",
+                "x0",
+                "x5"
+              ],
+              "y1": [
+                "x2",
+                "x3",
+                "x5",
+                "x4",
+                "x0",
+                "x1"
+              ]
+            },
+            "max_abs_error": 0.9175703999456366,
+            "predictive_success": false,
+            "relevant_variable_f1": 1.0,
+            "rmse_by_output": {
+              "y0": 0.2311923581619329
+            },
+            "truth_outputs": [
+              "y0"
+            ]
+          },
+          "model_state": {
+            "experiments_used": 16,
+            "hidden_dim": 32,
+            "model_type": "small_mlp",
+            "parameters": 1346,
+            "permutation_importance": {
+              "y0": {
+                "x0": 0.002229908714070916,
+                "x1": 0.007357703521847725,
+                "x2": 2.112657070159912,
+                "x3": 0.0025934556033462286,
+                "x4": 0.0033023154828697443,
+                "x5": 0.0017912868643179536
+              },
+              "y1": {
+                "x0": 1.0578097317193169e-05,
+                "x1": 7.690540769544896e-06,
+                "x2": 5.313431756803766e-05,
+                "x3": 3.1055722502060235e-05,
+                "x4": 1.755427183525171e-05,
+                "x5": 2.2847612854093313e-05
+              }
+            },
+            "train_mse_normalized": 0.0006687547377480969,
+            "train_seconds": 0.34438570006750524,
+            "training_examples": 5120,
+            "training_steps": 160
+          }
+        },
+        "discovery_success": false,
+        "environment": "numerical",
+        "experiments_used": 16,
+        "false_validation": false,
+        "neural_seed": 42,
+        "predictive_success": false,
+        "profile": "linear",
+        "relevant_variable_f1": 1.0,
+        "seed": 33114000,
+        "total_experiments": 16,
+        "validation_experiments": 0,
+        "wall_seconds": 0.4037060998380184
+      },
+      {
+        "details": {
+          "eval": {
+            "baseline_relevant_variables": {
+              "y0": [
+                "x2",
+                "x5",
+                "x1",
+                "x0",
+                "x3",
+                "x4"
+              ],
+              "y1": [
+                "x2",
+                "x1",
+                "x4",
+                "x5",
+                "x0",
+                "x3"
+              ]
+            },
+            "max_abs_error": 0.6687035087660407,
+            "predictive_success": false,
+            "relevant_variable_f1": 1.0,
+            "rmse_by_output": {
+              "y0": 0.18387115199114146
+            },
+            "truth_outputs": [
+              "y0"
+            ]
+          },
+          "model_state": {
+            "experiments_used": 16,
+            "hidden_dim": 32,
+            "model_type": "small_mlp",
+            "parameters": 1346,
+            "permutation_importance": {
+              "y0": {
+                "x0": 0.006251707207411528,
+                "x1": 0.009843524545431137,
+                "x2": 2.2364821434020996,
+                "x3": 0.0052809943445026875,
+                "x4": 0.001832624082453549,
+                "x5": 0.010955175384879112
+              },
+              "y1": {
+                "x0": 1.6622530893073417e-05,
+                "x1": 2.4189288524212316e-05,
+                "x2": 7.612386252731085e-05,
+                "x3": 1.0120010301761795e-05,
+                "x4": 2.1598216335405596e-05,
+                "x5": 1.7485457647126168e-05
+              }
+            },
+            "train_mse_normalized": 0.0001619131553563115,
+            "train_seconds": 0.35008560004644096,
+            "training_examples": 5120,
+            "training_steps": 160
+          }
+        },
+        "discovery_success": false,
+        "environment": "numerical",
+        "experiments_used": 16,
+        "false_validation": false,
+        "neural_seed": 43,
+        "predictive_success": false,
+        "profile": "linear",
+        "relevant_variable_f1": 1.0,
+        "seed": 33114000,
+        "total_experiments": 16,
+        "validation_experiments": 0,
+        "wall_seconds": 0.3722535998094827
+      },
+      {
+        "details": {
+          "eval": {
+            "baseline_relevant_variables": {
+              "y0": [
+                "x2",
+                "x0",
+                "x1",
+                "x5",
+                "x4",
+                "x3"
+              ],
+              "y1": [
+                "x2",
+                "x4",
+                "x3",
+                "x1",
+                "x0",
+                "x5"
+              ]
+            },
+            "max_abs_error": 0.7464973336886804,
+            "predictive_success": false,
+            "relevant_variable_f1": 1.0,
+            "rmse_by_output": {
+              "y0": 0.22898970528276574
+            },
+            "truth_outputs": [
+              "y0"
+            ]
+          },
+          "model_state": {
+            "experiments_used": 16,
+            "hidden_dim": 32,
+            "model_type": "small_mlp",
+            "parameters": 1346,
+            "permutation_importance": {
+              "y0": {
+                "x0": 0.006847005803138018,
+                "x1": 0.006047275383025408,
+                "x2": 1.8327022790908813,
+                "x3": 0.0030661083292216063,
+                "x4": 0.0031255341600626707,
+                "x5": 0.0034001306630671024
+              },
+              "y1": {
+                "x0": 1.2031617188767996e-05,
+                "x1": 1.990212876989972e-05,
+                "x2": 7.284772436833009e-05,
+                "x3": 2.621647945488803e-05,
+                "x4": 3.9709702832624316e-05,
+                "x5": 6.125995696493192e-06
+              }
+            },
+            "train_mse_normalized": 0.0002464575317875235,
+            "train_seconds": 0.3726488999091089,
+            "training_examples": 5120,
+            "training_steps": 160
+          }
+        },
+        "discovery_success": false,
+        "environment": "numerical",
+        "experiments_used": 16,
+        "false_validation": false,
+        "neural_seed": 44,
+        "predictive_success": false,
+        "profile": "linear",
+        "relevant_variable_f1": 1.0,
+        "seed": 33114000,
+        "total_experiments": 16,
+        "validation_experiments": 0,
+        "wall_seconds": 0.39460789994336665
+      },
+      {
+        "details": {
+          "eval": {
+            "baseline_relevant_variables": {
+              "y0": [
+                "x2",
+                "x1",
+                "x5",
+                "x0",
+                "x4",
+                "x3"
+              ],
+              "y1": [
+                "x2",
+                "x0",
+                "x5",
+                "x3",
+                "x1",
+                "x4"
+              ]
+            },
+            "max_abs_error": 1.0055365306961968,
+            "predictive_success": false,
+            "relevant_variable_f1": 1.0,
+            "rmse_by_output": {
+              "y0": 0.2597835677850699
+            },
+            "truth_outputs": [
+              "y0"
+            ]
+          },
+          "model_state": {
+            "experiments_used": 16,
+            "hidden_dim": 32,
+            "model_type": "small_mlp",
+            "parameters": 1346,
+            "permutation_importance": {
+              "y0": {
+                "x0": 0.005828001070767641,
+                "x1": 0.006504394579678774,
+                "x2": 2.325666666030884,
+                "x3": 0.0031848137732595205,
+                "x4": 0.004269062541425228,
+                "x5": 0.006293965969234705
+              },
+              "y1": {
+                "x0": 2.587378185125999e-05,
+                "x1": 1.5842773791518994e-05,
+                "x2": 4.71900129923597e-05,
+                "x3": 2.0864608814008534e-05,
+                "x4": 6.651123385381652e-06,
+                "x5": 2.5274714062106796e-05
+              }
+            },
+            "train_mse_normalized": 0.0002042678623178229,
+            "train_seconds": 0.34735799999907613,
+            "training_examples": 5120,
+            "training_steps": 160
+          }
+        },
+        "discovery_success": false,
+        "environment": "numerical",
+        "experiments_used": 16,
+        "false_validation": false,
+        "neural_seed": 45,
+        "predictive_success": false,
+        "profile": "linear",
+        "relevant_variable_f1": 1.0,
+        "seed": 33114000,
+        "total_experiments": 16,
+        "validation_experiments": 0,
+        "wall_seconds": 0.36947949999012053
+      },
+      {
+        "details": {
+          "eval": {
+            "baseline_relevant_variables": {
+              "y0": [
+                "x2",
+                "x1",
+                "x4",
+                "x3",
+                "x5",
+                "x0"
+              ],
+              "y1": [
+                "x2",
+                "x3",
+                "x1",
+                "x0",
+                "x4",
+                "x5"
+              ]
+            },
+            "max_abs_error": 0.8120110530153593,
+            "predictive_success": false,
+            "relevant_variable_f1": 1.0,
+            "rmse_by_output": {
+              "y0": 0.24175681397633259
+            },
+            "truth_outputs": [
+              "y0"
+            ]
+          },
+          "model_state": {
+            "experiments_used": 16,
+            "hidden_dim": 32,
+            "model_type": "small_mlp",
+            "parameters": 1346,
+            "permutation_importance": {
+              "y0": {
+                "x0": 0.002189083257690072,
+                "x1": 0.009033849462866783,
+                "x2": 2.021674871444702,
+                "x3": 0.0037854486145079136,
+                "x4": 0.004068216308951378,
+                "x5": 0.0027685111854225397
+              },
+              "y1": {
+                "x0": 9.81664561550133e-06,
+                "x1": 1.0489871783647686e-05,
+                "x2": 1.6298499758704565e-05,
+                "x3": 1.0679662409529556e-05,
+                "x4": 6.677970304735936e-06,
+                "x5": 3.470980118436273e-06
+              }
+            },
+            "train_mse_normalized": 0.00038038528159050657,
+            "train_seconds": 0.3484098999761045,
+            "training_examples": 5120,
+            "training_steps": 160
+          }
+        },
+        "discovery_success": false,
+        "environment": "numerical",
+        "experiments_used": 16,
+        "false_validation": false,
+        "neural_seed": 46,
+        "predictive_success": false,
+        "profile": "linear",
+        "relevant_variable_f1": 1.0,
+        "seed": 33114000,
+        "total_experiments": 16,
+        "validation_experiments": 0,
+        "wall_seconds": 0.3691906000021845
+      },
+      {
+        "details": {
+          "eval": {
+            "baseline_relevant_variables": {
+              "y0": [
+                "x2",
+                "x5",
+                "x4",
+                "x0",
+                "x3",
+                "x1"
+              ],
+              "y1": [
+                "x2",
+                "x5",
+                "x1",
+                "x3",
+                "x4",
+                "x0"
+              ]
+            },
+            "max_abs_error": 0.2527036304339046,
+            "predictive_success": false,
+            "relevant_variable_f1": 1.0,
+            "rmse_by_output": {
+              "y1": 0.10525136507374487
+            },
+            "truth_outputs": [
+              "y1"
+            ]
+          },
+          "model_state": {
+            "experiments_used": 16,
+            "hidden_dim": 32,
+            "model_type": "small_mlp",
+            "parameters": 1346,
+            "permutation_importance": {
+              "y0": {
+                "x0": 2.473901076882612e-05,
+                "x1": 2.051087358267978e-05,
+                "x2": 7.519236532971263e-05,
+                "x3": 2.4095508706523106e-05,
+                "x4": 3.224480678909458e-05,
+                "x5": 6.551242404384539e-05
+              },
+              "y1": {
+                "x0": 0.004189413506537676,
+                "x1": 0.013109881430864334,
+                "x2": 2.084338665008545,
+                "x3": 0.012881478294730186,
+                "x4": 0.011373230256140232,
+                "x5": 0.015068448148667812
+              }
+            },
+            "train_mse_normalized": 0.0020702006374899067,
+            "train_seconds": 0.3477874998934567,
+            "training_examples": 5120,
+            "training_steps": 160
+          }
+        },
+        "discovery_success": false,
+        "environment": "numerical",
+        "experiments_used": 16,
+        "false_validation": false,
+        "neural_seed": 42,
+        "predictive_success": false,
+        "profile": "threshold_relu",
+        "relevant_variable_f1": 1.0,
+        "seed": 33122005,
+        "total_experiments": 16,
+        "validation_experiments": 0,
+        "wall_seconds": 0.3686654001940042
+      },
+      {
+        "details": {
+          "eval": {
+            "baseline_relevant_variables": {
+              "y0": [
+                "x5",
+                "x0",
+                "x4",
+                "x2",
+                "x3",
+                "x1"
+              ],
+              "y1": [
+                "x2",
+                "x0",
+                "x4",
+                "x3",
+                "x5",
+                "x1"
+              ]
+            },
+            "max_abs_error": 1.9197383432958288,
+            "predictive_success": false,
+            "relevant_variable_f1": 1.0,
+            "rmse_by_output": {
+              "y1": 0.6721707441272429
+            },
+            "truth_outputs": [
+              "y1"
+            ]
+          },
+          "model_state": {
+            "experiments_used": 16,
+            "hidden_dim": 32,
+            "model_type": "small_mlp",
+            "parameters": 1346,
+            "permutation_importance": {
+              "y0": {
+                "x0": 0.00010449002002133057,
+                "x1": 4.4297168642515317e-05,
+                "x2": 7.550883310614154e-05,
+                "x3": 7.341630407609046e-05,
+                "x4": 9.029977809404954e-05,
+                "x5": 0.00010602388647384942
+              },
+              "y1": {
+                "x0": 0.7511316537857056,
+                "x1": 0.16433942317962646,
+                "x2": 1.4200842380523682,
+                "x3": 0.22565017640590668,
+                "x4": 0.33488571643829346,
+                "x5": 0.19315695762634277
+              }
+            },
+            "train_mse_normalized": 0.001387640417612936,
+            "train_seconds": 0.3463544000405818,
+            "training_examples": 5120,
+            "training_steps": 160
+          }
+        },
+        "discovery_success": false,
+        "environment": "numerical",
+        "experiments_used": 16,
+        "false_validation": false,
+        "neural_seed": 42,
+        "predictive_success": false,
+        "profile": "conditional_linear",
+        "relevant_variable_f1": 1.0,
+        "seed": 33110000,
+        "total_experiments": 16,
+        "validation_experiments": 0,
+        "wall_seconds": 0.3689761001151055
+      },
+      {
+        "details": {
+          "eval": {
+            "baseline_relevant_variables": {
+              "y0": [
+                "x4",
+                "x0",
+                "x2",
+                "x3",
+                "x5",
+                "x1"
+              ],
+              "y1": [
+                "x4",
+                "x3",
+                "x2",
+                "x5",
+                "x1",
+                "x0"
+              ]
+            },
+            "max_abs_error": 1.3097663009056963,
+            "predictive_success": false,
+            "relevant_variable_f1": 1.0,
+            "rmse_by_output": {
+              "y1": 0.32807812343324494
+            },
+            "truth_outputs": [
+              "y1"
+            ]
+          },
+          "model_state": {
+            "experiments_used": 16,
+            "hidden_dim": 32,
+            "model_type": "small_mlp",
+            "parameters": 1346,
+            "permutation_importance": {
+              "y0": {
+                "x0": 4.065579560119659e-05,
+                "x1": 1.457773305446608e-05,
+                "x2": 3.3311382139800116e-05,
+                "x3": 3.1617000786354765e-05,
+                "x4": 0.00010058026964543387,
+                "x5": 2.4689432393643074e-05
+              },
+              "y1": {
+                "x0": 0.01999448798596859,
+                "x1": 0.02291145920753479,
+                "x2": 0.05391582101583481,
+                "x3": 1.036698341369629,
+                "x4": 1.5127437114715576,
+                "x5": 0.025871725752949715
+              }
+            },
+            "train_mse_normalized": 0.00474151281448781,
+            "train_seconds": 0.3461287999525666,
+            "training_examples": 5120,
+            "training_steps": 160
+          }
+        },
+        "discovery_success": false,
+        "environment": "numerical",
+        "experiments_used": 16,
+        "false_validation": false,
+        "neural_seed": 42,
+        "predictive_success": false,
+        "profile": "interaction",
+        "relevant_variable_f1": 1.0,
+        "seed": 33112020,
+        "total_experiments": 16,
+        "validation_experiments": 0,
+        "wall_seconds": 0.3673926000483334
+      },
+      {
+        "details": {
+          "eval": {
+            "baseline_relevant_variables": {
+              "y0": [
+                "x1",
+                "x0"
+              ]
+            },
+            "max_abs_error": 3.203567542905615,
+            "predictive_success": false,
+            "relevant_variable_f1": 1.0,
+            "rmse_by_output": {
+              "y0": 0.5327242754673129
+            },
+            "truth_outputs": [
+              "y0"
+            ]
+          },
+          "model_state": {
+            "experiments_used": 16,
+            "hidden_dim": 32,
+            "model_type": "small_mlp",
+            "parameters": 1185,
+            "permutation_importance": {
+              "y0": {
+                "x0": 0.8707140684127808,
+                "x1": 0.921898365020752
+              }
+            },
+            "train_mse_normalized": 0.011619149763349315,
+            "train_seconds": 0.34965300001204014,
+            "training_examples": 5120,
+            "training_steps": 160
+          }
+        },
+        "discovery_success": false,
+        "environment": "physics",
+        "experiments_used": 16,
+        "false_validation": false,
+        "neural_seed": 42,
+        "predictive_success": false,
+        "profile": "physics",
+        "relevant_variable_f1": 1.0,
+        "seed": 33124000,
+        "total_experiments": 16,
+        "validation_experiments": 0,
+        "wall_seconds": 0.3634484000504017
+      }
+    ],
+    "symbolic_regression": [
+      {
+        "applicability": "not_applicable_categorical_schema",
+        "discovery_success": null,
+        "environment": "categorical",
+        "predictive_success": null,
+        "profile": "in_language_atomic",
+        "relevant_variable_f1": null,
+        "seed": 33102005,
+        "total_experiments": null
+      },
+      {
+        "applicability": "not_applicable_categorical_schema",
+        "discovery_success": null,
+        "environment": "categorical",
+        "predictive_success": null,
+        "profile": "in_language_conjunction",
+        "relevant_variable_f1": null,
+        "seed": 33104001,
+        "total_experiments": null
+      },
+      {
+        "applicability": "not_applicable_categorical_schema",
+        "discovery_success": null,
+        "environment": "categorical",
+        "predictive_success": null,
+        "profile": "in_language_switch",
+        "relevant_variable_f1": null,
+        "seed": 33106020,
+        "total_experiments": null
+      },
+      {
+        "details": {
+          "eval": {
+            "baseline_relevant_variables": {
+              "y0": [
+                "x2"
+              ],
+              "y1": [
+                "x2"
+              ]
+            },
+            "max_abs_error": 8.881784197001252e-16,
+            "predictive_success": true,
+            "relevant_variable_f1": 1.0,
+            "rmse_by_output": {
+              "y0": 3.2093658210440136e-16
+            },
+            "truth_outputs": [
+              "y0"
+            ]
+          },
+          "model_state": {
+            "experiments_used": 24,
+            "model_type": "symbolic_regression_evolutionary",
+            "outputs": {
+              "y0": {
+                "expression": "0.037767 + -1.33023*(x2)",
+                "expression_variables": [
+                  "x2"
+                ],
+                "train_mse": 1.098736088813984e-31
+              },
+              "y1": {
+                "expression": "0.0377022 + -7.63186e-19*(x2)",
+                "expression_variables": [
+                  "x2"
+                ],
+                "train_mse": 4.81482486096809e-35
+              }
+            },
+            "training_examples": 52
+          }
+        },
+        "discovery_success": true,
+        "environment": "numerical",
+        "experiments_used": 24,
+        "false_validation": false,
+        "predictive_success": true,
+        "profile": "linear",
+        "relevant_variable_f1": 1.0,
+        "seed": 33114000,
+        "total_experiments": 24,
+        "validation_experiments": 0,
+        "wall_seconds": 0.09982679993845522
+      },
+      {
+        "details": {
+          "eval": {
+            "baseline_relevant_variables": {
+              "y0": [
+                "x1"
+              ],
+              "y1": [
+                "x2"
+              ]
+            },
+            "max_abs_error": 0.34429679906656174,
+            "predictive_success": false,
+            "relevant_variable_f1": 1.0,
+            "rmse_by_output": {
+              "y1": 0.15378347141919332
+            },
+            "truth_outputs": [
+              "y1"
+            ]
+          },
+          "model_state": {
+            "experiments_used": 24,
+            "model_type": "symbolic_regression_evolutionary",
+            "outputs": {
+              "y0": {
+                "expression": "0.292468 + -1.05472e-18*(x1)",
+                "expression_variables": [
+                  "x1"
+                ],
+                "train_mse": 3.0814879110195774e-33
+              },
+              "y1": {
+                "expression": "-0.75772 + -0.388876*(x2)",
+                "expression_variables": [
+                  "x2"
+                ],
+                "train_mse": 0.022299603154633602
+              }
+            },
+            "training_examples": 52
+          }
+        },
+        "discovery_success": false,
+        "environment": "numerical",
+        "experiments_used": 24,
+        "false_validation": false,
+        "predictive_success": false,
+        "profile": "threshold_relu",
+        "relevant_variable_f1": 1.0,
+        "seed": 33122005,
+        "total_experiments": 24,
+        "validation_experiments": 0,
+        "wall_seconds": 0.09135990007780492
+      },
+      {
+        "details": {
+          "eval": {
+            "baseline_relevant_variables": {
+              "y0": [
+                "x1"
+              ],
+              "y1": [
+                "x0",
+                "x2"
+              ]
+            },
+            "max_abs_error": 2.0713387051029155,
+            "predictive_success": false,
+            "relevant_variable_f1": 1.0,
+            "rmse_by_output": {
+              "y1": 0.7201086360535986
+            },
+            "truth_outputs": [
+              "y1"
+            ]
+          },
+          "model_state": {
+            "experiments_used": 24,
+            "model_type": "symbolic_regression_evolutionary",
+            "outputs": {
+              "y0": {
+                "expression": "-0.292748 + -3.3821e-17*(x1)",
+                "expression_variables": [
+                  "x1"
+                ],
+                "train_mse": 5.15556631266737e-33
+              },
+              "y1": {
+                "expression": "0.0880795 + -0.382999*((x0 mul x2))",
+                "expression_variables": [
+                  "x0",
+                  "x2"
+                ],
+                "train_mse": 0.4847927029709147
+              }
+            },
+            "training_examples": 52
+          }
+        },
+        "discovery_success": false,
+        "environment": "numerical",
+        "experiments_used": 24,
+        "false_validation": false,
+        "predictive_success": false,
+        "profile": "conditional_linear",
+        "relevant_variable_f1": 1.0,
+        "seed": 33110000,
+        "total_experiments": 24,
+        "validation_experiments": 0,
+        "wall_seconds": 0.1041349999140948
+      },
+      {
+        "details": {
+          "eval": {
+            "baseline_relevant_variables": {
+              "y0": [
+                "x1"
+              ],
+              "y1": [
+                "x3",
+                "x4"
+              ]
+            },
+            "max_abs_error": 0.822426871546597,
+            "predictive_success": false,
+            "relevant_variable_f1": 1.0,
+            "rmse_by_output": {
+              "y1": 0.34543415505469993
+            },
+            "truth_outputs": [
+              "y1"
+            ]
+          },
+          "model_state": {
+            "experiments_used": 24,
+            "model_type": "symbolic_regression_evolutionary",
+            "outputs": {
+              "y0": {
+                "expression": "0.233092 + 3.51716e-18*(x1)",
+                "expression_variables": [
+                  "x1"
+                ],
+                "train_mse": 3.0814879110195774e-33
+              },
+              "y1": {
+                "expression": "0.441411 + -0.490803*((x4 mul x3))",
+                "expression_variables": [
+                  "x3",
+                  "x4"
+                ],
+                "train_mse": 0.14658419454875052
+              }
+            },
+            "training_examples": 52
+          }
+        },
+        "discovery_success": false,
+        "environment": "numerical",
+        "experiments_used": 24,
+        "false_validation": false,
+        "predictive_success": false,
+        "profile": "interaction",
+        "relevant_variable_f1": 1.0,
+        "seed": 33112020,
+        "total_experiments": 24,
+        "validation_experiments": 0,
+        "wall_seconds": 0.0978888999670744
+      },
+      {
+        "details": {
+          "eval": {
+            "baseline_relevant_variables": {
+              "y0": [
+                "x0",
+                "x1"
+              ]
+            },
+            "max_abs_error": 2.5055030817007364,
+            "predictive_success": false,
+            "relevant_variable_f1": 1.0,
+            "rmse_by_output": {
+              "y0": 1.2523450440923685
+            },
+            "truth_outputs": [
+              "y0"
+            ]
+          },
+          "model_state": {
+            "experiments_used": 24,
+            "model_type": "symbolic_regression_evolutionary",
+            "outputs": {
+              "y0": {
+                "expression": "-0.15691 + 0.44732*((cos(x1) sub (x1 sub x0)))",
+                "expression_variables": [
+                  "x0",
+                  "x1"
+                ],
+                "train_mse": 0.9472140193790054
+              }
+            },
+            "training_examples": 48
+          }
+        },
+        "discovery_success": false,
+        "environment": "physics",
+        "experiments_used": 24,
+        "false_validation": false,
+        "predictive_success": false,
+        "profile": "physics",
+        "relevant_variable_f1": 1.0,
+        "seed": 33124000,
+        "total_experiments": 24,
+        "validation_experiments": 0,
+        "wall_seconds": 0.055224500130862
+      }
+    ]
+  },
+  "note": "Baselines receive only the isolated public interface. Symbolic regression/neural/dependency baselines apply to continuous schemas and are reported as not applicable for discrete categorical schemas.",
+  "scenarios": [
+    {
+      "environment": "categorical",
+      "profile": "in_language_atomic",
+      "seed": 33102005
+    },
+    {
+      "environment": "categorical",
+      "profile": "in_language_conjunction",
+      "seed": 33104001
+    },
+    {
+      "environment": "categorical",
+      "profile": "in_language_switch",
+      "seed": 33106020
+    },
+    {
+      "environment": "numerical",
+      "profile": "linear",
+      "seed": 33114000
+    },
+    {
+      "environment": "numerical",
+      "profile": "threshold_relu",
+      "seed": 33122005
+    },
+    {
+      "environment": "numerical",
+      "profile": "conditional_linear",
+      "seed": 33110000
+    },
+    {
+      "environment": "numerical",
+      "profile": "interaction",
+      "seed": 33112020
+    },
+    {
+      "environment": "physics",
+      "profile": "physics",
+      "seed": 33124000
+    }
+  ],
+  "split": "confirmation_1",
+  "stage": "baseline_comparison"
+}

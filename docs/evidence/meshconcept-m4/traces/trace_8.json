@@ -1,0 +1,341 @@
+{
+  "case_id": 33364009,
+  "competing_hypotheses": [],
+  "discovered_relations": [],
+  "discovery_success": true,
+  "environment": "categorical",
+  "evidence_update": {},
+  "existing_prediction": {
+    "accuracy": 0.25,
+    "description": "predict every public variable remains at its first observed value",
+    "prior_predictions": [],
+    "source": "default_constant_baseline"
+  },
+  "experiments": {
+    "main": 18,
+    "total": 36,
+    "validation": 18
+  },
+  "final_discovered_relationship": {
+    "expressions": [],
+    "no_relation": true,
+    "outside_language": false,
+    "relations": [],
+    "status": "NO_RELATIONSHIP",
+    "unidentifiable": false
+  },
+  "independent_validation": [
+    {
+      "accuracy": 1.0,
+      "evidence_ids": [],
+      "hypothesis_id": "no_relationship",
+      "independent_environment_instance": true,
+      "kind": "categorical",
+      "max_abs_error": 0.0,
+      "method": "fresh_instance_exogenous_nondeterminism_replication",
+      "n_actions": 18,
+      "n_mismatches": 0,
+      "output": "*",
+      "passed": true,
+      "rmse": 0.0,
+      "rows": [
+        {
+          "repeated_values": [
+            0,
+            2
+          ],
+          "target": "v0",
+          "varied_under_identical_intervention": true
+        },
+        {
+          "repeated_values": [
+            3,
+            1
+          ],
+          "target": "v1",
+          "varied_under_identical_intervention": true
+        },
+        {
+          "repeated_values": [
+            0,
+            0,
+            1
+          ],
+          "target": "v2",
+          "varied_under_identical_intervention": true
+        },
+        {
+          "repeated_values": [
+            1,
+            0
+          ],
+          "target": "v3",
+          "varied_under_identical_intervention": true
+        },
+        {
+          "repeated_values": [
+            3,
+            3,
+            0
+          ],
+          "target": "v4",
+          "varied_under_identical_intervention": true
+        },
+        {
+          "repeated_values": [
+            3,
+            1
+          ],
+          "target": "v5",
+          "varied_under_identical_intervention": true
+        },
+        {
+          "repeated_values": [
+            2,
+            3
+          ],
+          "target": "v6",
+          "varied_under_identical_intervention": true
+        },
+        {
+          "repeated_values": [
+            3,
+            1
+          ],
+          "target": "v7",
+          "varied_under_identical_intervention": true
+        }
+      ],
+      "validation_sampling_seed": 1452038312
+    }
+  ],
+  "initial_observation": {
+    "count": 24,
+    "interventions": "none (passive initial batch)",
+    "observation_ids": [
+      "cat_33364009_1",
+      "cat_33364009_2",
+      "cat_33364009_3",
+      "cat_33364009_4",
+      "cat_33364009_5",
+      "cat_33364009_6",
+      "cat_33364009_7",
+      "cat_33364009_8",
+      "cat_33364009_9",
+      "cat_33364009_10",
+      "cat_33364009_11",
+      "cat_33364009_12",
+      "cat_33364009_13",
+      "cat_33364009_14",
+      "cat_33364009_15",
+      "cat_33364009_16",
+      "cat_33364009_17",
+      "cat_33364009_18",
+      "cat_33364009_19",
+      "cat_33364009_20",
+      "cat_33364009_21",
+      "cat_33364009_22",
+      "cat_33364009_23",
+      "cat_33364009_24"
+    ],
+    "sample_rows": [
+      {
+        "intervention": {},
+        "metadata": {},
+        "observation_id": "cat_33364009_1",
+        "source": "external",
+        "step": 0,
+        "variables": {
+          "v0": 2,
+          "v1": 0,
+          "v2": 2,
+          "v3": 1,
+          "v4": 1,
+          "v5": 2,
+          "v6": 1,
+          "v7": 0
+        }
+      },
+      {
+        "intervention": {},
+        "metadata": {},
+        "observation_id": "cat_33364009_2",
+        "source": "external",
+        "step": 0,
+        "variables": {
+          "v0": 3,
+          "v1": 0,
+          "v2": 0,
+          "v3": 1,
+          "v4": 0,
+          "v5": 1,
+          "v6": 2,
+          "v7": 0
+        }
+      },
+      {
+        "intervention": {},
+        "metadata": {},
+        "observation_id": "cat_33364009_3",
+        "source": "external",
+        "step": 0,
+        "variables": {
+          "v0": 3,
+          "v1": 3,
+          "v2": 1,
+          "v3": 3,
+          "v4": 1,
+          "v5": 2,
+          "v6": 2,
+          "v7": 2
+        }
+      }
+    ],
+    "source": "external",
+    "variables": [
+      "v0",
+      "v1",
+      "v2",
+      "v3",
+      "v4",
+      "v5",
+      "v6",
+      "v7"
+    ]
+  },
+  "observed_result": {},
+  "prediction_failure": {
+    "evaluated_predictions": 184,
+    "failed": true,
+    "failure_type": "genuine_unexplained_signal_pending_investigation",
+    "mismatches": 138
+  },
+  "profile": "no_relation",
+  "rejected_explanations": [],
+  "score": {
+    "abstention_correct": true,
+    "abstention_expected": false,
+    "discovered_count": 0,
+    "discovery_success": true,
+    "environment": "categorical",
+    "experiments_used": 18,
+    "false_discovery": false,
+    "false_validation": false,
+    "identifiable": true,
+    "initial_observations": 24,
+    "no_relation_correct": true,
+    "policy": "adaptive",
+    "profile": "no_relation",
+    "recommended_abstention": null,
+    "relation_matches": [],
+    "relevant_variable_f1": 1.0,
+    "seed": 33364009,
+    "status": "NO_RELATIONSHIP",
+    "status_boundary": "NO_RELATIONSHIP",
+    "total_experiments": 36,
+    "total_queries_including_initial": 60,
+    "trace_has_required_fields": true,
+    "validation_experiments": 18,
+    "validation_passed": true,
+    "wall_seconds": 0.39329790021292865
+  },
+  "seed": 33364009,
+  "selected_experiment": {},
+  "status": "NO_RELATIONSHIP",
+  "target_statuses": {
+    "v0": "NO_RELATIONSHIP_NO_EFFECT",
+    "v1": "NO_RELATIONSHIP_NO_EFFECT",
+    "v2": "NO_RELATIONSHIP_NO_EFFECT",
+    "v3": "NO_RELATIONSHIP_NO_EFFECT",
+    "v4": "NO_RELATIONSHIP_NO_EFFECT",
+    "v5": "NO_RELATIONSHIP_NO_EFFECT",
+    "v6": "NO_RELATIONSHIP_NO_EFFECT",
+    "v7": "NO_RELATIONSHIP_NO_EFFECT"
+  },
+  "trace_id": "trace_8",
+  "validation_reports": [
+    {
+      "accuracy": 1.0,
+      "evidence_ids": [],
+      "hypothesis_id": "no_relationship",
+      "independent_environment_instance": true,
+      "kind": "categorical",
+      "max_abs_error": 0.0,
+      "method": "fresh_instance_exogenous_nondeterminism_replication",
+      "n_actions": 18,
+      "n_mismatches": 0,
+      "output": "*",
+      "passed": true,
+      "rmse": 0.0,
+      "rows": [
+        {
+          "repeated_values": [
+            0,
+            2
+          ],
+          "target": "v0",
+          "varied_under_identical_intervention": true
+        },
+        {
+          "repeated_values": [
+            3,
+            1
+          ],
+          "target": "v1",
+          "varied_under_identical_intervention": true
+        },
+        {
+          "repeated_values": [
+            0,
+            0,
+            1
+          ],
+          "target": "v2",
+          "varied_under_identical_intervention": true
+        },
+        {
+          "repeated_values": [
+            1,
+            0
+          ],
+          "target": "v3",
+          "varied_under_identical_intervention": true
+        },
+        {
+          "repeated_values": [
+            3,
+            3,
+            0
+          ],
+          "target": "v4",
+          "varied_under_identical_intervention": true
+        },
+        {
+          "repeated_values": [
+            3,
+            1
+          ],
+          "target": "v5",
+          "varied_under_identical_intervention": true
+        },
+        {
+          "repeated_values": [
+            2,
+            3
+          ],
+          "target": "v6",
+          "varied_under_identical_intervention": true
+        },
+        {
+          "repeated_values": [
+            3,
+            1
+          ],
+          "target": "v7",
+          "varied_under_identical_intervention": true
+        }
+      ],
+      "validation_sampling_seed": 1452038312
+    }
+  ]
+}

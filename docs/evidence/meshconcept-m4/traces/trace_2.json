@@ -1,0 +1,678 @@
+{
+  "case_id": "b_known_solvable_categorical_33016002",
+  "competing_hypotheses": [],
+  "discovered_relations": [
+    {
+      "complexity": 2,
+      "description": "v7 = gate_set(3,1)(v0) if v0>=1 and v6>=1 else v0",
+      "hypothesis_id": "h_d0fda12092412f00",
+      "language": "meshconcept-m4-hypothesis-language-v1",
+      "metadata": {
+        "adapted_from": "h_5cd89d522ea36acf",
+        "prior_adapted": true,
+        "prior_hypothesis_id": "h_5cd89d522ea36acf",
+        "target_prevalidated_before_screening": true,
+        "validation_evidence": [
+          "cat_1100899249_25",
+          "cat_1100899249_26",
+          "cat_1100899249_27",
+          "cat_1100899249_28"
+        ]
+      },
+      "spec": {
+        "fallback": "identity_on_first",
+        "gate_thresholds": {
+          "v0": 1,
+          "v6": 1
+        },
+        "input_vars": [
+          "v0",
+          "v6"
+        ],
+        "kind": "categorical",
+        "output": "v7",
+        "primitive": {
+          "name": "gate_set",
+          "t": 3,
+          "v": 1
+        },
+        "template": "conjunction_gated"
+      }
+    }
+  ],
+  "discovery_success": true,
+  "environment": "categorical",
+  "evidence_update": {
+    "prevalidated_target": "v7",
+    "prior_adaptation_validation_experiments": 4
+  },
+  "existing_prediction": {
+    "accuracy": 0.27717391304347827,
+    "description": "predict every public variable remains at its first observed value",
+    "prior_predictions": [
+      {
+        "accuracy": 1.0,
+        "evaluated": 24,
+        "expression": "v7 = gate_set(3,1)(v0) if v0>=2 and v6>=1 else v0",
+        "fully_consistent": true,
+        "hypothesis_id": "h_5cd89d522ea36acf",
+        "memory_entry_id": null,
+        "mismatches": 0,
+        "output": "v7",
+        "provenance": "supplied_prior",
+        "sample_predictions": [
+          {
+            "correct": true,
+            "observation_id": "cat_33016002_1",
+            "observed": 2,
+            "predicted": 2
+          },
+          {
+            "correct": true,
+            "observation_id": "cat_33016002_2",
+            "observed": 3,
+            "predicted": 3
+          },
+          {
+            "correct": true,
+            "observation_id": "cat_33016002_3",
+            "observed": 0,
+            "predicted": 0
+          },
+          {
+            "correct": true,
+            "observation_id": "cat_33016002_4",
+            "observed": 1,
+            "predicted": 1
+          },
+          {
+            "correct": true,
+            "observation_id": "cat_33016002_5",
+            "observed": 0,
+            "predicted": 0
+          },
+          {
+            "correct": true,
+            "observation_id": "cat_33016002_6",
+            "observed": 1,
+            "predicted": 1
+          },
+          {
+            "correct": true,
+            "observation_id": "cat_33016002_7",
+            "observed": 0,
+            "predicted": 0
+          },
+          {
+            "correct": true,
+            "observation_id": "cat_33016002_8",
+            "observed": 2,
+            "predicted": 2
+          }
+        ],
+        "spec": {
+          "fallback": "identity_on_first",
+          "gate_thresholds": {
+            "v0": 2,
+            "v6": 1
+          },
+          "input_vars": [
+            "v0",
+            "v6"
+          ],
+          "kind": "categorical",
+          "output": "v7",
+          "primitive": {
+            "name": "gate_set",
+            "t": 3,
+            "v": 1
+          },
+          "template": "conjunction_gated"
+        }
+      }
+    ],
+    "source": "scientific_memory_or_prior"
+  },
+  "experiments": {
+    "main": 17,
+    "total": 21,
+    "validation": 4
+  },
+  "final_discovered_relationship": {
+    "expressions": [
+      "v7 = gate_set(3,1)(v0) if v0>=1 and v6>=1 else v0"
+    ],
+    "no_relation": false,
+    "outside_language": false,
+    "relations": [
+      {
+        "complexity": 2,
+        "description": "v7 = gate_set(3,1)(v0) if v0>=1 and v6>=1 else v0",
+        "hypothesis_id": "h_d0fda12092412f00",
+        "language": "meshconcept-m4-hypothesis-language-v1",
+        "metadata": {
+          "adapted_from": "h_5cd89d522ea36acf",
+          "prior_adapted": true,
+          "prior_hypothesis_id": "h_5cd89d522ea36acf",
+          "target_prevalidated_before_screening": true,
+          "validation_evidence": [
+            "cat_1100899249_25",
+            "cat_1100899249_26",
+            "cat_1100899249_27",
+            "cat_1100899249_28"
+          ]
+        },
+        "spec": {
+          "fallback": "identity_on_first",
+          "gate_thresholds": {
+            "v0": 1,
+            "v6": 1
+          },
+          "input_vars": [
+            "v0",
+            "v6"
+          ],
+          "kind": "categorical",
+          "output": "v7",
+          "primitive": {
+            "name": "gate_set",
+            "t": 3,
+            "v": 1
+          },
+          "template": "conjunction_gated"
+        }
+      }
+    ],
+    "status": "VALIDATED",
+    "unidentifiable": false
+  },
+  "independent_validation": [
+    {
+      "accuracy": 1.0,
+      "action_keys": [
+        "{\"v0\":0,\"v1\":0,\"v2\":0,\"v3\":0,\"v4\":0,\"v5\":0,\"v6\":0}",
+        "{\"v0\":3,\"v1\":3,\"v2\":3,\"v3\":3,\"v4\":3,\"v5\":3,\"v6\":3}",
+        "{\"v0\":0,\"v1\":1,\"v2\":2,\"v3\":3,\"v4\":0,\"v5\":1,\"v6\":2}",
+        "{\"v0\":3,\"v1\":2,\"v2\":1,\"v3\":0,\"v4\":3,\"v5\":2,\"v6\":1}"
+      ],
+      "evidence_ids": [
+        "cat_1100899249_25",
+        "cat_1100899249_26",
+        "cat_1100899249_27",
+        "cat_1100899249_28"
+      ],
+      "hypothesis_id": "h_d0fda12092412f00",
+      "independent_environment_instance": true,
+      "kind": "categorical",
+      "max_abs_error": 0.0,
+      "n_actions": 4,
+      "n_mismatches": 0,
+      "output": "v7",
+      "passed": true,
+      "rmse": 0.0,
+      "rows": [
+        {
+          "abs_error": 0.0,
+          "action": {
+            "v0": 0,
+            "v1": 0,
+            "v2": 0,
+            "v3": 0,
+            "v4": 0,
+            "v5": 0,
+            "v6": 0
+          },
+          "correct": true,
+          "observation_id": "cat_1100899249_25",
+          "observed": 0,
+          "predicted": 0
+        },
+        {
+          "abs_error": 0.0,
+          "action": {
+            "v0": 3,
+            "v1": 3,
+            "v2": 3,
+            "v3": 3,
+            "v4": 3,
+            "v5": 3,
+            "v6": 3
+          },
+          "correct": true,
+          "observation_id": "cat_1100899249_26",
+          "observed": 1,
+          "predicted": 1
+        },
+        {
+          "abs_error": 0.0,
+          "action": {
+            "v0": 0,
+            "v1": 1,
+            "v2": 2,
+            "v3": 3,
+            "v4": 0,
+            "v5": 1,
+            "v6": 2
+          },
+          "correct": true,
+          "observation_id": "cat_1100899249_27",
+          "observed": 0,
+          "predicted": 0
+        },
+        {
+          "abs_error": 0.0,
+          "action": {
+            "v0": 3,
+            "v1": 2,
+            "v2": 1,
+            "v3": 0,
+            "v4": 3,
+            "v5": 2,
+            "v6": 1
+          },
+          "correct": true,
+          "observation_id": "cat_1100899249_28",
+          "observed": 1,
+          "predicted": 1
+        }
+      ],
+      "tolerance": 0.0,
+      "validation_sampling_seed": 1100899249,
+      "validation_scenario_seed": 33016002
+    }
+  ],
+  "initial_observation": {
+    "count": 24,
+    "interventions": "none (passive initial batch)",
+    "observation_ids": [
+      "cat_33016002_1",
+      "cat_33016002_2",
+      "cat_33016002_3",
+      "cat_33016002_4",
+      "cat_33016002_5",
+      "cat_33016002_6",
+      "cat_33016002_7",
+      "cat_33016002_8",
+      "cat_33016002_9",
+      "cat_33016002_10",
+      "cat_33016002_11",
+      "cat_33016002_12",
+      "cat_33016002_13",
+      "cat_33016002_14",
+      "cat_33016002_15",
+      "cat_33016002_16",
+      "cat_33016002_17",
+      "cat_33016002_18",
+      "cat_33016002_19",
+      "cat_33016002_20",
+      "cat_33016002_21",
+      "cat_33016002_22",
+      "cat_33016002_23",
+      "cat_33016002_24"
+    ],
+    "sample_rows": [
+      {
+        "intervention": {},
+        "metadata": {},
+        "observation_id": "cat_33016002_1",
+        "source": "external",
+        "step": 0,
+        "variables": {
+          "v0": 2,
+          "v1": 2,
+          "v2": 0,
+          "v3": 1,
+          "v4": 0,
+          "v5": 2,
+          "v6": 2,
+          "v7": 2
+        }
+      },
+      {
+        "intervention": {},
+        "metadata": {},
+        "observation_id": "cat_33016002_2",
+        "source": "external",
+        "step": 0,
+        "variables": {
+          "v0": 3,
+          "v1": 1,
+          "v2": 0,
+          "v3": 1,
+          "v4": 1,
+          "v5": 2,
+          "v6": 0,
+          "v7": 3
+        }
+      },
+      {
+        "intervention": {},
+        "metadata": {},
+        "observation_id": "cat_33016002_3",
+        "source": "external",
+        "step": 0,
+        "variables": {
+          "v0": 0,
+          "v1": 0,
+          "v2": 0,
+          "v3": 0,
+          "v4": 0,
+          "v5": 3,
+          "v6": 0,
+          "v7": 0
+        }
+      }
+    ],
+    "source": "external",
+    "variables": [
+      "v0",
+      "v1",
+      "v2",
+      "v3",
+      "v4",
+      "v5",
+      "v6",
+      "v7"
+    ]
+  },
+  "internal_simulation": {
+    "independent_evidence": false,
+    "predictions": [
+      {
+        "action": {
+          "v0": 0,
+          "v1": 0,
+          "v2": 0,
+          "v3": 0,
+          "v4": 0,
+          "v5": 0,
+          "v6": 0
+        },
+        "hypothesis_id": "h_d0fda12092412f00",
+        "metadata": {
+          "not_evidence": true,
+          "simulator": "deterministic_hypothesis_execution"
+        },
+        "source": "internal",
+        "values": {
+          "v7": 0
+        }
+      },
+      {
+        "action": {
+          "v0": 3,
+          "v1": 3,
+          "v2": 3,
+          "v3": 3,
+          "v4": 3,
+          "v5": 3,
+          "v6": 3
+        },
+        "hypothesis_id": "h_d0fda12092412f00",
+        "metadata": {
+          "not_evidence": true,
+          "simulator": "deterministic_hypothesis_execution"
+        },
+        "source": "internal",
+        "values": {
+          "v7": 1
+        }
+      },
+      {
+        "action": {
+          "v0": 0,
+          "v1": 1,
+          "v2": 2,
+          "v3": 3,
+          "v4": 0,
+          "v5": 1,
+          "v6": 2
+        },
+        "hypothesis_id": "h_d0fda12092412f00",
+        "metadata": {
+          "not_evidence": true,
+          "simulator": "deterministic_hypothesis_execution"
+        },
+        "source": "internal",
+        "values": {
+          "v7": 0
+        }
+      }
+    ],
+    "source": "internal"
+  },
+  "observed_result": {
+    "observation_id": "cat_1100899249_25",
+    "prediction": 0,
+    "variables": {
+      "v7": 0
+    }
+  },
+  "prediction_failure": {
+    "evaluated_predictions": 184,
+    "failed": true,
+    "failure_type": "genuine_unexplained_signal_pending_investigation",
+    "mismatches": 133
+  },
+  "profile": "in_language_conjunction",
+  "rejected_explanations": [],
+  "score": {
+    "abstention_correct": false,
+    "abstention_expected": false,
+    "discovered_count": 1,
+    "discovery_success": true,
+    "environment": "categorical",
+    "experiments_used": 17,
+    "false_discovery": false,
+    "false_validation": false,
+    "identifiable": true,
+    "initial_observations": 24,
+    "no_relation_correct": false,
+    "outputs_match": true,
+    "physics_metrics": null,
+    "policy": "adaptive",
+    "profile": "in_language_conjunction",
+    "recommended_abstention": null,
+    "relation_matches": [
+      {
+        "discovered": {
+          "complexity": 2,
+          "description": "v7 = gate_set(3,1)(v0) if v0>=1 and v6>=1 else v0",
+          "hypothesis_id": "h_d0fda12092412f00",
+          "language": "meshconcept-m4-hypothesis-language-v1",
+          "spec": {
+            "fallback": "identity_on_first",
+            "gate_thresholds": {
+              "v0": 1,
+              "v6": 1
+            },
+            "input_vars": [
+              "v0",
+              "v6"
+            ],
+            "kind": "categorical",
+            "output": "v7",
+            "primitive": {
+              "name": "gate_set",
+              "t": 3,
+              "v": 1
+            },
+            "template": "conjunction_gated"
+          }
+        },
+        "discovered_input_vars": [
+          "v0",
+          "v6"
+        ],
+        "equivalent": true,
+        "mismatches": 0,
+        "n_validation_points": 272,
+        "output": "v7",
+        "present": true,
+        "truth": {
+          "fallback": "identity_on_first",
+          "gate_thresholds": {
+            "v0": 2,
+            "v6": 1
+          },
+          "input_vars": [
+            "v0",
+            "v6"
+          ],
+          "kind": "categorical",
+          "output": "v7",
+          "primitive": {
+            "name": "gate_set",
+            "t": 3,
+            "v": 1
+          },
+          "template": "conjunction_gated"
+        },
+        "truth_input_vars": [
+          "v0",
+          "v6"
+        ],
+        "variable_f1": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 2
+        }
+      }
+    ],
+    "relevant_variable_f1": 1.0,
+    "relevant_variable_metrics": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 2
+    },
+    "seed": 33016002,
+    "status": "VALIDATED",
+    "status_boundary": "DISCOVERY",
+    "total_experiments": 21,
+    "total_queries_including_initial": 45,
+    "trace_has_required_fields": true,
+    "validation_experiments": 4,
+    "validation_passed": true,
+    "wall_seconds": 0.3853361001238227
+  },
+  "seed": 33016002,
+  "selected_experiment": {
+    "action": {
+      "v0": 0,
+      "v1": 0,
+      "v2": 0,
+      "v3": 0,
+      "v4": 0,
+      "v5": 0,
+      "v6": 0
+    },
+    "phase": "pre_screening_prior_validation",
+    "policy": "related_prior_adaptation"
+  },
+  "status": "VALIDATED",
+  "target_statuses": {
+    "v7": "VALIDATED"
+  },
+  "trace_id": "trace_2",
+  "validation_reports": [
+    {
+      "accuracy": 1.0,
+      "action_keys": [
+        "{\"v0\":0,\"v1\":0,\"v2\":0,\"v3\":0,\"v4\":0,\"v5\":0,\"v6\":0}",
+        "{\"v0\":3,\"v1\":3,\"v2\":3,\"v3\":3,\"v4\":3,\"v5\":3,\"v6\":3}",
+        "{\"v0\":0,\"v1\":1,\"v2\":2,\"v3\":3,\"v4\":0,\"v5\":1,\"v6\":2}",
+        "{\"v0\":3,\"v1\":2,\"v2\":1,\"v3\":0,\"v4\":3,\"v5\":2,\"v6\":1}"
+      ],
+      "evidence_ids": [
+        "cat_1100899249_25",
+        "cat_1100899249_26",
+        "cat_1100899249_27",
+        "cat_1100899249_28"
+      ],
+      "hypothesis_id": "h_d0fda12092412f00",
+      "independent_environment_instance": true,
+      "kind": "categorical",
+      "max_abs_error": 0.0,
+      "n_actions": 4,
+      "n_mismatches": 0,
+      "output": "v7",
+      "passed": true,
+      "rmse": 0.0,
+      "rows": [
+        {
+          "abs_error": 0.0,
+          "action": {
+            "v0": 0,
+            "v1": 0,
+            "v2": 0,
+            "v3": 0,
+            "v4": 0,
+            "v5": 0,
+            "v6": 0
+          },
+          "correct": true,
+          "observation_id": "cat_1100899249_25",
+          "observed": 0,
+          "predicted": 0
+        },
+        {
+          "abs_error": 0.0,
+          "action": {
+            "v0": 3,
+            "v1": 3,
+            "v2": 3,
+            "v3": 3,
+            "v4": 3,
+            "v5": 3,
+            "v6": 3
+          },
+          "correct": true,
+          "observation_id": "cat_1100899249_26",
+          "observed": 1,
+          "predicted": 1
+        },
+        {
+          "abs_error": 0.0,
+          "action": {
+            "v0": 0,
+            "v1": 1,
+            "v2": 2,
+            "v3": 3,
+            "v4": 0,
+            "v5": 1,
+            "v6": 2
+          },
+          "correct": true,
+          "observation_id": "cat_1100899249_27",
+          "observed": 0,
+          "predicted": 0
+        },
+        {
+          "abs_error": 0.0,
+          "action": {
+            "v0": 3,
+            "v1": 2,
+            "v2": 1,
+            "v3": 0,
+            "v4": 3,
+            "v5": 2,
+            "v6": 1
+          },
+          "correct": true,
+          "observation_id": "cat_1100899249_28",
+          "observed": 1,
+          "predicted": 1
+        }
+      ],
+      "tolerance": 0.0,
+      "validation_sampling_seed": 1100899249,
+      "validation_scenario_seed": 33016002
+    }
+  ]
+}

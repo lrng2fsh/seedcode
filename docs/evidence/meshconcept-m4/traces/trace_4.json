@@ -1,0 +1,978 @@
+{
+  "case_id": "c_physics_physics_33124000",
+  "competing_hypotheses": [
+    {
+      "bic": -469.0604196644252,
+      "complexity": 6,
+      "expression": "a=0 if |x1|~0 and |x0|<=5.16667 else (x0-5.16667*sign(v_or_F))/2.18298",
+      "hypothesis_id": "h_26270398a2f12822",
+      "spec": {
+        "force_var": "x0",
+        "input_vars": [
+          "x0",
+          "x1"
+        ],
+        "kind": "numeric",
+        "output": "y0",
+        "params": {
+          "eps": 1e-09,
+          "f": 5.166666666666667,
+          "m": 2.18297654671543
+        },
+        "template": "physics_friction",
+        "velocity_var": "x1"
+      },
+      "train_mse": 5.431601308433723e-07
+    },
+    {
+      "bic": 19.15741723793247,
+      "complexity": 5,
+      "expression": "if x1>=-0.5 then -1.91959+0.393198*x0 else 2.36737+0.457987*x0",
+      "hypothesis_id": "h_1cb233a4a9ad4aca",
+      "spec": {
+        "context_var": "x1",
+        "function_var": "x0",
+        "input_vars": [
+          "x0",
+          "x1"
+        ],
+        "kind": "numeric",
+        "output": "y0",
+        "params": {
+          "a1": -1.9195870023625716,
+          "a2": 2.3673694256557036,
+          "b1": 0.39319847521926843,
+          "b2": 0.4579871649635707,
+          "t": -0.5
+        },
+        "template": "conditional_linear"
+      },
+      "train_mse": 1.052063971775692
+    },
+    {
+      "bic": 34.39439081061539,
+      "complexity": 2,
+      "expression": "-0.562445 + 0.463262*x0 + -0.599773*x1",
+      "hypothesis_id": "h_34dbe422f1dc7e7d",
+      "spec": {
+        "input_vars": [
+          "x0",
+          "x1"
+        ],
+        "kind": "numeric",
+        "output": "y0",
+        "params": {
+          "a": -0.5624449044648795,
+          "b": {
+            "x0": 0.4632622620603414,
+            "x1": -0.5997729824810843
+          }
+        },
+        "template": "linear"
+      },
+      "train_mse": 2.06347188089394
+    },
+    {
+      "bic": 37.83651697241755,
+      "complexity": 4,
+      "expression": "-0.558822 + 0.459461*x0 + -0.603041*x1 + 0.00315857*x0*x1",
+      "hypothesis_id": "h_4dbd3405fb8ececf",
+      "spec": {
+        "input_vars": [
+          "x0",
+          "x1"
+        ],
+        "kind": "numeric",
+        "output": "y0",
+        "params": {
+          "a": -0.5588217287215231,
+          "b": 0.45946115913109736,
+          "c": -0.6030406323842219,
+          "d": 0.003158569502932418
+        },
+        "template": "interaction"
+      },
+      "train_mse": 2.0600742421211717
+    },
+    {
+      "bic": 55.81994241250285,
+      "complexity": 3,
+      "expression": "-0.24498 + 3.14217*tanh(x0)",
+      "hypothesis_id": "h_0329da0e18d232d8",
+      "spec": {
+        "input_vars": [
+          "x0"
+        ],
+        "kind": "numeric",
+        "output": "y0",
+        "params": {
+          "a": -0.24497990602062303,
+          "b": 3.142173945601593
+        },
+        "template": "saturation"
+      },
+      "train_mse": 3.949737348572004
+    }
+  ],
+  "discovered_relations": [
+    {
+      "complexity": 6,
+      "description": "a=0 if |x1|~0 and |x0|<=5.16667 else (x0-5.16667*sign(v_or_F))/2.18298",
+      "hypothesis_id": "h_26270398a2f12822",
+      "language": "meshconcept-m4-hypothesis-language-v1",
+      "metadata": {
+        "bic": -469.0604196644252,
+        "equivalence_class_note": "mass and mu*g are identified; mu and g are individually unidentifiable from acceleration data and form an equivalence class at fixed mu*g",
+        "identified_parameters": {
+          "mass": 2.18297654671543,
+          "mu_g_product": 5.166666666666667
+        },
+        "k": 2,
+        "n": 33,
+        "train_mse": 5.431601308433723e-07,
+        "validation_evidence": [
+          "phy_1209869231_25",
+          "phy_1209869231_26",
+          "phy_1209869231_27",
+          "phy_1209869231_28",
+          "phy_1209869231_29",
+          "phy_1209869231_30"
+        ]
+      },
+      "spec": {
+        "force_var": "x0",
+        "input_vars": [
+          "x0",
+          "x1"
+        ],
+        "kind": "numeric",
+        "output": "y0",
+        "params": {
+          "eps": 1e-09,
+          "f": 5.166666666666667,
+          "m": 2.18297654671543
+        },
+        "template": "physics_friction",
+        "velocity_var": "x1"
+      }
+    }
+  ],
+  "discovery_success": true,
+  "environment": "physics",
+  "evidence_update": {
+    "initial_repeat_check": {
+      "absolute_differences": {
+        "x0": 0.0,
+        "x1": 0.0,
+        "y0": 0.0
+      },
+      "action": {
+        "x0": -0.9248448789828858,
+        "x1": 0.21147895386843207
+      },
+      "observation_ids": [
+        "phy_33124000_25",
+        "phy_33124000_26",
+        "phy_33124000_27",
+        "phy_33124000_28",
+        "phy_33124000_29",
+        "phy_33124000_30",
+        "phy_33124000_31",
+        "phy_33124000_32",
+        "phy_33124000_33"
+      ],
+      "ranges": {
+        "x0": 0.0,
+        "x1": 0.0,
+        "y0": 0.0
+      },
+      "trials": 9,
+      "values": {
+        "x0": [
+          -0.9248448789828858,
+          -0.9248448789828858,
+          -0.9248448789828858,
+          -0.9248448789828858,
+          -0.9248448789828858,
+          -0.9248448789828858,
+          -0.9248448789828858,
+          -0.9248448789828858,
+          -0.9248448789828858
+        ],
+        "x1": [
+          0.21147895386843207,
+          0.21147895386843207,
+          0.21147895386843207,
+          0.21147895386843207,
+          0.21147895386843207,
+          0.21147895386843207,
+          0.21147895386843207,
+          0.21147895386843207,
+          0.21147895386843207
+        ],
+        "y0": [
+          -2.790936509812152,
+          -2.790936509812152,
+          -2.790936509812152,
+          -2.790936509812152,
+          -2.790936509812152,
+          -2.790936509812152,
+          -2.790936509812152,
+          -2.790936509812152,
+          -2.790936509812152
+        ]
+      }
+    }
+  },
+  "existing_prediction": {
+    "accuracy": 0.1159420289855072,
+    "description": "predict every public variable remains at its first observed value",
+    "prior_predictions": [],
+    "source": "default_constant_baseline"
+  },
+  "experiments": {
+    "main": 9,
+    "total": 15,
+    "validation": 6
+  },
+  "final_discovered_relationship": {
+    "expressions": [
+      "a=0 if |x1|~0 and |x0|<=5.16667 else (x0-5.16667*sign(v_or_F))/2.18298"
+    ],
+    "no_relation": false,
+    "outside_language": false,
+    "relations": [
+      {
+        "complexity": 6,
+        "description": "a=0 if |x1|~0 and |x0|<=5.16667 else (x0-5.16667*sign(v_or_F))/2.18298",
+        "hypothesis_id": "h_26270398a2f12822",
+        "language": "meshconcept-m4-hypothesis-language-v1",
+        "metadata": {
+          "bic": -469.0604196644252,
+          "equivalence_class_note": "mass and mu*g are identified; mu and g are individually unidentifiable from acceleration data and form an equivalence class at fixed mu*g",
+          "identified_parameters": {
+            "mass": 2.18297654671543,
+            "mu_g_product": 5.166666666666667
+          },
+          "k": 2,
+          "n": 33,
+          "train_mse": 5.431601308433723e-07,
+          "validation_evidence": [
+            "phy_1209869231_25",
+            "phy_1209869231_26",
+            "phy_1209869231_27",
+            "phy_1209869231_28",
+            "phy_1209869231_29",
+            "phy_1209869231_30"
+          ]
+        },
+        "spec": {
+          "force_var": "x0",
+          "input_vars": [
+            "x0",
+            "x1"
+          ],
+          "kind": "numeric",
+          "output": "y0",
+          "params": {
+            "eps": 1e-09,
+            "f": 5.166666666666667,
+            "m": 2.18297654671543
+          },
+          "template": "physics_friction",
+          "velocity_var": "x1"
+        }
+      }
+    ],
+    "status": "VALIDATED",
+    "unidentifiable": false
+  },
+  "independent_validation": [
+    {
+      "accuracy": 1.0,
+      "action_keys": [
+        "{\"x0\":-12.0,\"x1\":-6.0}",
+        "{\"x0\":12.0,\"x1\":6.0}",
+        "{\"x0\":0.0,\"x1\":0.0}",
+        "{\"x0\":-6.125606758877836,\"x1\":-0.025371745467923645}",
+        "{\"x0\":11.643924313682781,\"x1\":4.8744848367542435}",
+        "{\"x0\":10.004973836899659,\"x1\":5.9820570449494905}"
+      ],
+      "evidence_ids": [
+        "phy_1209869231_25",
+        "phy_1209869231_26",
+        "phy_1209869231_27",
+        "phy_1209869231_28",
+        "phy_1209869231_29",
+        "phy_1209869231_30"
+      ],
+      "hypothesis_id": "h_26270398a2f12822",
+      "independent_environment_instance": true,
+      "kind": "numeric",
+      "max_abs_error": 0.0018059695652086205,
+      "n_actions": 6,
+      "n_mismatches": 0,
+      "output": "y0",
+      "passed": true,
+      "rmse": 0.0015087541022293113,
+      "rows": [
+        {
+          "abs_error": 0.0018059695652086205,
+          "action": {
+            "x0": -12.0,
+            "x1": -6.0
+          },
+          "correct": true,
+          "observation_id": "phy_1209869231_25",
+          "observed": -3.128476553907142,
+          "predicted": -3.1302825234723506
+        },
+        {
+          "abs_error": 0.0018059695652086205,
+          "action": {
+            "x0": 12.0,
+            "x1": 6.0
+          },
+          "correct": true,
+          "observation_id": "phy_1209869231_26",
+          "observed": 3.128476553907142,
+          "predicted": 3.1302825234723506
+        },
+        {
+          "abs_error": 0.0,
+          "action": {
+            "x0": 0.0,
+            "x1": 0.0
+          },
+          "correct": true,
+          "observation_id": "phy_1209869231_27",
+          "observed": 0.0,
+          "predicted": 0.0
+        },
+        {
+          "abs_error": 0.001201139554424413,
+          "action": {
+            "x0": -6.125606758877836,
+            "x1": -0.025371745467923645
+          },
+          "correct": true,
+          "observation_id": "phy_1209869231_28",
+          "observed": -0.43807984752444173,
+          "predicted": -0.43928098707886615
+        },
+        {
+          "abs_error": 0.0017693078620579783,
+          "action": {
+            "x0": 11.643924313682781,
+            "x1": 4.8744848367542435
+          },
+          "correct": true,
+          "observation_id": "phy_1209869231_29",
+          "observed": 2.9653984598182612,
+          "predicted": 2.967167767680319
+        },
+        {
+          "abs_error": 0.001600560828303621,
+          "action": {
+            "x0": 10.004973836899659,
+            "x1": 5.9820570449494905
+          },
+          "correct": true,
+          "observation_id": "phy_1209869231_30",
+          "observed": 2.214780177440667,
+          "predicted": 2.2163807382689704
+        }
+      ],
+      "tolerance": 0.03,
+      "validation_sampling_seed": 1209869231,
+      "validation_scenario_seed": 33124000
+    }
+  ],
+  "initial_observation": {
+    "count": 24,
+    "interventions": "none (passive initial batch)",
+    "observation_ids": [
+      "phy_33124000_1",
+      "phy_33124000_2",
+      "phy_33124000_3",
+      "phy_33124000_4",
+      "phy_33124000_5",
+      "phy_33124000_6",
+      "phy_33124000_7",
+      "phy_33124000_8",
+      "phy_33124000_9",
+      "phy_33124000_10",
+      "phy_33124000_11",
+      "phy_33124000_12",
+      "phy_33124000_13",
+      "phy_33124000_14",
+      "phy_33124000_15",
+      "phy_33124000_16",
+      "phy_33124000_17",
+      "phy_33124000_18",
+      "phy_33124000_19",
+      "phy_33124000_20",
+      "phy_33124000_21",
+      "phy_33124000_22",
+      "phy_33124000_23",
+      "phy_33124000_24"
+    ],
+    "sample_rows": [
+      {
+        "intervention": {},
+        "metadata": {},
+        "observation_id": "phy_33124000_1",
+        "source": "external",
+        "step": 0,
+        "variables": {
+          "x0": 0.0,
+          "x1": 0.0,
+          "y0": 0.0
+        }
+      },
+      {
+        "intervention": {},
+        "metadata": {},
+        "observation_id": "phy_33124000_2",
+        "source": "external",
+        "step": 0,
+        "variables": {
+          "x0": -8.0,
+          "x1": 0.0,
+          "y0": -1.29652789405286
+        }
+      },
+      {
+        "intervention": {},
+        "metadata": {},
+        "observation_id": "phy_33124000_3",
+        "source": "external",
+        "step": 0,
+        "variables": {
+          "x0": 8.0,
+          "x1": 0.0,
+          "y0": 1.29652789405286
+        }
+      }
+    ],
+    "source": "external",
+    "variables": [
+      "x0",
+      "x1",
+      "y0"
+    ]
+  },
+  "internal_simulation": {
+    "independent_evidence": false,
+    "predictions": [
+      {
+        "action": {
+          "x0": -12.0,
+          "x1": -6.0
+        },
+        "hypothesis_id": "h_26270398a2f12822",
+        "metadata": {
+          "not_evidence": true,
+          "simulator": "deterministic_hypothesis_execution"
+        },
+        "source": "internal",
+        "values": {
+          "y0": -3.1302825234723506
+        }
+      },
+      {
+        "action": {
+          "x0": 12.0,
+          "x1": 6.0
+        },
+        "hypothesis_id": "h_26270398a2f12822",
+        "metadata": {
+          "not_evidence": true,
+          "simulator": "deterministic_hypothesis_execution"
+        },
+        "source": "internal",
+        "values": {
+          "y0": 3.1302825234723506
+        }
+      },
+      {
+        "action": {
+          "x0": 0.0,
+          "x1": 0.0
+        },
+        "hypothesis_id": "h_26270398a2f12822",
+        "metadata": {
+          "not_evidence": true,
+          "simulator": "deterministic_hypothesis_execution"
+        },
+        "source": "internal",
+        "values": {
+          "y0": 0.0
+        }
+      }
+    ],
+    "source": "internal"
+  },
+  "observed_result": {
+    "observation_id": "phy_1209869231_25",
+    "prediction": -3.1302825234723506,
+    "variables": {
+      "y0": -3.128476553907142
+    }
+  },
+  "prediction_failure": {
+    "evaluated_predictions": 69,
+    "failed": true,
+    "failure_type": "genuine_unexplained_signal_pending_investigation",
+    "mismatches": 61
+  },
+  "profile": "physics",
+  "rejected_explanations": [
+    {
+      "expression": "if x1>=-0.5 then -1.91959+0.393198*x0 else 2.36737+0.457987*x0",
+      "hypothesis": {
+        "complexity": 5,
+        "description": "if x1>=-0.5 then -1.91959+0.393198*x0 else 2.36737+0.457987*x0",
+        "hypothesis_id": "h_1cb233a4a9ad4aca",
+        "language": "meshconcept-m4-hypothesis-language-v1",
+        "spec": {
+          "context_var": "x1",
+          "function_var": "x0",
+          "input_vars": [
+            "x0",
+            "x1"
+          ],
+          "kind": "numeric",
+          "output": "y0",
+          "params": {
+            "a1": -1.9195870023625716,
+            "a2": 2.3673694256557036,
+            "b1": 0.39319847521926843,
+            "b2": 0.4579871649635707,
+            "t": -0.5
+          },
+          "template": "conditional_linear"
+        }
+      },
+      "reason": "VALIDATED",
+      "target": "y0"
+    },
+    {
+      "expression": "-0.562445 + 0.463262*x0 + -0.599773*x1",
+      "hypothesis": {
+        "complexity": 2,
+        "description": "-0.562445 + 0.463262*x0 + -0.599773*x1",
+        "hypothesis_id": "h_34dbe422f1dc7e7d",
+        "language": "meshconcept-m4-hypothesis-language-v1",
+        "spec": {
+          "input_vars": [
+            "x0",
+            "x1"
+          ],
+          "kind": "numeric",
+          "output": "y0",
+          "params": {
+            "a": -0.5624449044648795,
+            "b": {
+              "x0": 0.4632622620603414,
+              "x1": -0.5997729824810843
+            }
+          },
+          "template": "linear"
+        }
+      },
+      "reason": "VALIDATED",
+      "target": "y0"
+    },
+    {
+      "expression": "-0.558822 + 0.459461*x0 + -0.603041*x1 + 0.00315857*x0*x1",
+      "hypothesis": {
+        "complexity": 4,
+        "description": "-0.558822 + 0.459461*x0 + -0.603041*x1 + 0.00315857*x0*x1",
+        "hypothesis_id": "h_4dbd3405fb8ececf",
+        "language": "meshconcept-m4-hypothesis-language-v1",
+        "spec": {
+          "input_vars": [
+            "x0",
+            "x1"
+          ],
+          "kind": "numeric",
+          "output": "y0",
+          "params": {
+            "a": -0.5588217287215231,
+            "b": 0.45946115913109736,
+            "c": -0.6030406323842219,
+            "d": 0.003158569502932418
+          },
+          "template": "interaction"
+        }
+      },
+      "reason": "VALIDATED",
+      "target": "y0"
+    },
+    {
+      "expression": "-0.24498 + 3.14217*tanh(x0)",
+      "hypothesis": {
+        "complexity": 3,
+        "description": "-0.24498 + 3.14217*tanh(x0)",
+        "hypothesis_id": "h_0329da0e18d232d8",
+        "language": "meshconcept-m4-hypothesis-language-v1",
+        "spec": {
+          "input_vars": [
+            "x0"
+          ],
+          "kind": "numeric",
+          "output": "y0",
+          "params": {
+            "a": -0.24497990602062303,
+            "b": 3.142173945601593
+          },
+          "template": "saturation"
+        }
+      },
+      "reason": "VALIDATED",
+      "target": "y0"
+    },
+    {
+      "expression": "-0.863209 + 0.475321*x0",
+      "hypothesis": {
+        "complexity": 2,
+        "description": "-0.863209 + 0.475321*x0",
+        "hypothesis_id": "h_736515feeef842f1",
+        "language": "meshconcept-m4-hypothesis-language-v1",
+        "spec": {
+          "input_vars": [
+            "x0"
+          ],
+          "kind": "numeric",
+          "output": "y0",
+          "params": {
+            "a": -0.8632087328023772,
+            "b": {
+              "x0": 0.4753213498707493
+            }
+          },
+          "template": "linear"
+        }
+      },
+      "reason": "VALIDATED",
+      "target": "y0"
+    },
+    {
+      "expression": "-0.941837 + 0.471293*x0 + 0.00296946*x0^2",
+      "hypothesis": {
+        "complexity": 3,
+        "description": "-0.941837 + 0.471293*x0 + 0.00296946*x0^2",
+        "hypothesis_id": "h_57934952d18c7715",
+        "language": "meshconcept-m4-hypothesis-language-v1",
+        "spec": {
+          "input_vars": [
+            "x0"
+          ],
+          "kind": "numeric",
+          "output": "y0",
+          "params": {
+            "a": -0.941836780573169,
+            "b": 0.4712932223135941,
+            "c": 0.00296945620098521
+          },
+          "template": "quadratic"
+        }
+      },
+      "reason": "VALIDATED",
+      "target": "y0"
+    },
+    {
+      "expression": "-1.45101 + 0.315597*x0 + 0.251634*max(0,x0--1)",
+      "hypothesis": {
+        "complexity": 4,
+        "description": "-1.45101 + 0.315597*x0 + 0.251634*max(0,x0--1)",
+        "hypothesis_id": "h_949dc4228773bb37",
+        "language": "meshconcept-m4-hypothesis-language-v1",
+        "spec": {
+          "input_vars": [
+            "x0"
+          ],
+          "kind": "numeric",
+          "output": "y0",
+          "params": {
+            "a": -1.4510067937991973,
+            "b": 0.31559699090141763,
+            "c": 0.25163358653842366,
+            "t": -1.0
+          },
+          "template": "threshold_relu"
+        }
+      },
+      "reason": "VALIDATED",
+      "target": "y0"
+    },
+    {
+      "expression": "-0.313748 + -2.93533*tanh(x1)",
+      "hypothesis": {
+        "complexity": 3,
+        "description": "-0.313748 + -2.93533*tanh(x1)",
+        "hypothesis_id": "h_8d231f6c2fd112e3",
+        "language": "meshconcept-m4-hypothesis-language-v1",
+        "spec": {
+          "input_vars": [
+            "x1"
+          ],
+          "kind": "numeric",
+          "output": "y0",
+          "params": {
+            "a": -0.3137479895023816,
+            "b": -2.9353262784061473
+          },
+          "template": "saturation"
+        }
+      },
+      "reason": "VALIDATED",
+      "target": "y0"
+    },
+    {
+      "expression": "-0.48117 + -0.636961*x1",
+      "hypothesis": {
+        "complexity": 2,
+        "description": "-0.48117 + -0.636961*x1",
+        "hypothesis_id": "h_337f04af45c011e5",
+        "language": "meshconcept-m4-hypothesis-language-v1",
+        "spec": {
+          "input_vars": [
+            "x1"
+          ],
+          "kind": "numeric",
+          "output": "y0",
+          "params": {
+            "a": -0.48117015104524274,
+            "b": {
+              "x1": -0.6369607572617799
+            }
+          },
+          "template": "linear"
+        }
+      },
+      "reason": "VALIDATED",
+      "target": "y0"
+    }
+  ],
+  "score": {
+    "abstention_correct": false,
+    "abstention_expected": false,
+    "discovered_count": 1,
+    "discovery_success": true,
+    "environment": "physics",
+    "experiments_used": 9,
+    "false_discovery": false,
+    "false_validation": false,
+    "identifiable": true,
+    "initial_observations": 24,
+    "no_relation_correct": false,
+    "outputs_match": true,
+    "physics_metrics": {
+      "friction_product_identified": true,
+      "friction_product_relative_error": 0.00046566736281595687,
+      "mass_identified": true,
+      "mass_relative_error": 0.00022476018783503053,
+      "mu_g_equivalence_class_reported": true,
+      "template_is_physics": true
+    },
+    "policy": "adaptive",
+    "profile": "physics",
+    "recommended_abstention": null,
+    "relation_matches": [
+      {
+        "discovered": {
+          "complexity": 6,
+          "description": "a=0 if |x1|~0 and |x0|<=5.16667 else (x0-5.16667*sign(v_or_F))/2.18298",
+          "hypothesis_id": "h_26270398a2f12822",
+          "language": "meshconcept-m4-hypothesis-language-v1",
+          "spec": {
+            "force_var": "x0",
+            "input_vars": [
+              "x0",
+              "x1"
+            ],
+            "kind": "numeric",
+            "output": "y0",
+            "params": {
+              "eps": 1e-09,
+              "f": 5.166666666666667,
+              "m": 2.18297654671543
+            },
+            "template": "physics_friction",
+            "velocity_var": "x1"
+          }
+        },
+        "discovered_input_vars": [
+          "x0",
+          "x1"
+        ],
+        "equivalent": true,
+        "max_abs_error": 0.0018059695652086205,
+        "n_validation_points": 163,
+        "output": "y0",
+        "present": true,
+        "rmse": 0.000982642506474927,
+        "truth": {
+          "force_var": "x0",
+          "input_vars": [
+            "x0",
+            "x1"
+          ],
+          "kind": "numeric",
+          "output": "y0",
+          "params": {
+            "eps": 1e-09,
+            "f": 5.169073735601326,
+            "m": 2.183467303236637
+          },
+          "template": "physics_friction",
+          "velocity_var": "x1"
+        },
+        "truth_input_vars": [
+          "x0",
+          "x1"
+        ],
+        "variable_f1": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 2
+        }
+      }
+    ],
+    "relevant_variable_f1": 1.0,
+    "relevant_variable_metrics": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 2
+    },
+    "seed": 33124000,
+    "status": "VALIDATED",
+    "status_boundary": "DISCOVERY",
+    "total_experiments": 15,
+    "total_queries_including_initial": 39,
+    "trace_has_required_fields": true,
+    "validation_experiments": 6,
+    "validation_passed": true,
+    "wall_seconds": 0.41433800011873245
+  },
+  "seed": 33124000,
+  "selected_experiment": {
+    "action": {},
+    "phase": "prior_adapted_direct_validation",
+    "policy": "related_prior_adaptation"
+  },
+  "status": "VALIDATED",
+  "target_statuses": {
+    "y0": "VALIDATED"
+  },
+  "trace_id": "trace_4",
+  "validation_reports": [
+    {
+      "accuracy": 1.0,
+      "action_keys": [
+        "{\"x0\":-12.0,\"x1\":-6.0}",
+        "{\"x0\":12.0,\"x1\":6.0}",
+        "{\"x0\":0.0,\"x1\":0.0}",
+        "{\"x0\":-6.125606758877836,\"x1\":-0.025371745467923645}",
+        "{\"x0\":11.643924313682781,\"x1\":4.8744848367542435}",
+        "{\"x0\":10.004973836899659,\"x1\":5.9820570449494905}"
+      ],
+      "evidence_ids": [
+        "phy_1209869231_25",
+        "phy_1209869231_26",
+        "phy_1209869231_27",
+        "phy_1209869231_28",
+        "phy_1209869231_29",
+        "phy_1209869231_30"
+      ],
+      "hypothesis_id": "h_26270398a2f12822",
+      "independent_environment_instance": true,
+      "kind": "numeric",
+      "max_abs_error": 0.0018059695652086205,
+      "n_actions": 6,
+      "n_mismatches": 0,
+      "output": "y0",
+      "passed": true,
+      "rmse": 0.0015087541022293113,
+      "rows": [
+        {
+          "abs_error": 0.0018059695652086205,
+          "action": {
+            "x0": -12.0,
+            "x1": -6.0
+          },
+          "correct": true,
+          "observation_id": "phy_1209869231_25",
+          "observed": -3.128476553907142,
+          "predicted": -3.1302825234723506
+        },
+        {
+          "abs_error": 0.0018059695652086205,
+          "action": {
+            "x0": 12.0,
+            "x1": 6.0
+          },
+          "correct": true,
+          "observation_id": "phy_1209869231_26",
+          "observed": 3.128476553907142,
+          "predicted": 3.1302825234723506
+        },
+        {
+          "abs_error": 0.0,
+          "action": {
+            "x0": 0.0,
+            "x1": 0.0
+          },
+          "correct": true,
+          "observation_id": "phy_1209869231_27",
+          "observed": 0.0,
+          "predicted": 0.0
+        },
+        {
+          "abs_error": 0.001201139554424413,
+          "action": {
+            "x0": -6.125606758877836,
+            "x1": -0.025371745467923645
+          },
+          "correct": true,
+          "observation_id": "phy_1209869231_28",
+          "observed": -0.43807984752444173,
+          "predicted": -0.43928098707886615
+        },
+        {
+          "abs_error": 0.0017693078620579783,
+          "action": {
+            "x0": 11.643924313682781,
+            "x1": 4.8744848367542435
+          },
+          "correct": true,
+          "observation_id": "phy_1209869231_29",
+          "observed": 2.9653984598182612,
+          "predicted": 2.967167767680319
+        },
+        {
+          "abs_error": 0.001600560828303621,
+          "action": {
+            "x0": 10.004973836899659,
+            "x1": 5.9820570449494905
+          },
+          "correct": true,
+          "observation_id": "phy_1209869231_30",
+          "observed": 2.214780177440667,
+          "predicted": 2.2163807382689704
+        }
+      ],
+      "tolerance": 0.03,
+      "validation_sampling_seed": 1209869231,
+      "validation_scenario_seed": 33124000
+    }
+  ]
+}

@@ -1,0 +1,5460 @@
+{
+  "baseline_summary": {
+    "complete_mesh_investigator": {
+      "discovery_success_rate": 1.0,
+      "experiments_used": {
+        "mean": 30.75,
+        "n": 8,
+        "std": 21.076391667320234,
+        "values": [
+          31.0,
+          64.0,
+          64.0,
+          18.0,
+          18.0,
+          18.0,
+          18.0,
+          15.0
+        ]
+      },
+      "failed_or_imperfect_records": 0,
+      "n_applicable": 8,
+      "n_records": 8,
+      "predictive_success_rate": 1.0,
+      "relevant_variable_f1": {
+        "mean": 1.0,
+        "n": 8,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "mean": 0.439058699994348,
+        "n": 8,
+        "std": 0.033738014642303256,
+        "values": [
+          0.4098549000918865,
+          0.4054966000840068,
+          0.41584879998117685,
+          0.46367029985412955,
+          0.47859069984406233,
+          0.4669757999945432,
+          0.4712541000917554,
+          0.4007784000132233
+        ]
+      }
+    },
+    "conventional_active_learning_uncertainty": {
+      "discovery_success_rate": 1.0,
+      "experiments_used": {
+        "mean": 30.75,
+        "n": 8,
+        "std": 21.076391667320234,
+        "values": [
+          31.0,
+          64.0,
+          64.0,
+          18.0,
+          18.0,
+          18.0,
+          18.0,
+          15.0
+        ]
+      },
+      "failed_or_imperfect_records": 0,
+      "n_applicable": 8,
+      "n_records": 8,
+      "predictive_success_rate": 1.0,
+      "relevant_variable_f1": {
+        "mean": 1.0,
+        "n": 8,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "mean": 0.43847299995832145,
+        "n": 8,
+        "std": 0.03227153054369313,
+        "values": [
+          0.41372579988092184,
+          0.4098547000903636,
+          0.41660310002043843,
+          0.4589394999202341,
+          0.470237199915573,
+          0.47170739993453026,
+          0.47074629995040596,
+          0.3959699999541044
+        ]
+      }
+    },
+    "coverage_exploration": {
+      "discovery_success_rate": 1.0,
+      "experiments_used": {
+        "mean": 30.75,
+        "n": 8,
+        "std": 21.076391667320234,
+        "values": [
+          31.0,
+          64.0,
+          64.0,
+          18.0,
+          18.0,
+          18.0,
+          18.0,
+          15.0
+        ]
+      },
+      "failed_or_imperfect_records": 0,
+      "n_applicable": 8,
+      "n_records": 8,
+      "predictive_success_rate": 1.0,
+      "relevant_variable_f1": {
+        "mean": 1.0,
+        "n": 8,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "mean": 0.439067812578287,
+        "n": 8,
+        "std": 0.03186018489530081,
+        "values": [
+          0.41534790000878274,
+          0.41837690002284944,
+          0.4086846001446247,
+          0.46731869992800057,
+          0.46817220002412796,
+          0.4590087002143264,
+          0.4774757002014667,
+          0.3981578000821173
+        ]
+      }
+    },
+    "exhaustive_hypothesis_search_same_language": {
+      "discovery_success_rate": 1.0,
+      "experiments_used": {
+        "mean": 30.75,
+        "n": 8,
+        "std": 21.076391667320234,
+        "values": [
+          31.0,
+          64.0,
+          64.0,
+          18.0,
+          18.0,
+          18.0,
+          18.0,
+          15.0
+        ]
+      },
+      "failed_or_imperfect_records": 0,
+      "n_applicable": 8,
+      "n_records": 8,
+      "predictive_success_rate": 1.0,
+      "relevant_variable_f1": {
+        "mean": 1.0,
+        "n": 8,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "mean": 0.4487290499964729,
+        "n": 8,
+        "std": 0.039829841023250934,
+        "values": [
+          0.41785109997726977,
+          0.4138541000429541,
+          0.42227300000377,
+          0.4643208999186754,
+          0.5155752999708056,
+          0.4770237999036908,
+          0.47518540010787547,
+          0.40374880004674196
+        ]
+      }
+    },
+    "mesh_without_memory": {
+      "discovery_success_rate": 1.0,
+      "experiments_used": {
+        "mean": 30.75,
+        "n": 8,
+        "std": 21.076391667320234,
+        "values": [
+          31.0,
+          64.0,
+          64.0,
+          18.0,
+          18.0,
+          18.0,
+          18.0,
+          15.0
+        ]
+      },
+      "failed_or_imperfect_records": 0,
+      "n_applicable": 8,
+      "n_records": 8,
+      "predictive_success_rate": 1.0,
+      "relevant_variable_f1": {
+        "mean": 1.0,
+        "n": 8,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "mean": 0.44223249997594394,
+        "n": 8,
+        "std": 0.03312222066573761,
+        "values": [
+          0.4147528000175953,
+          0.42505680001340806,
+          0.41511969990096986,
+          0.4647295998875052,
+          0.4688562999945134,
+          0.47111580008640885,
+          0.4828506000339985,
+          0.3953783998731524
+        ]
+      }
+    },
+    "mesh_without_reuse": {
+      "discovery_success_rate": 1.0,
+      "experiments_used": {
+        "mean": 30.75,
+        "n": 8,
+        "std": 21.076391667320234,
+        "values": [
+          31.0,
+          64.0,
+          64.0,
+          18.0,
+          18.0,
+          18.0,
+          18.0,
+          15.0
+        ]
+      },
+      "failed_or_imperfect_records": 0,
+      "n_applicable": 8,
+      "n_records": 8,
+      "predictive_success_rate": 1.0,
+      "relevant_variable_f1": {
+        "mean": 1.0,
+        "n": 8,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "mean": 0.4413487000274472,
+        "n": 8,
+        "std": 0.036496607193922156,
+        "values": [
+          0.41455699992366135,
+          0.4025687000248581,
+          0.41146430000662804,
+          0.4727008999325335,
+          0.47067020018585026,
+          0.4721164000220597,
+          0.4846588000655174,
+          0.4020533000584692
+        ]
+      }
+    },
+    "random_experimentation": {
+      "discovery_success_rate": 1.0,
+      "experiments_used": {
+        "mean": 30.75,
+        "n": 8,
+        "std": 21.076391667320234,
+        "values": [
+          31.0,
+          64.0,
+          64.0,
+          18.0,
+          18.0,
+          18.0,
+          18.0,
+          15.0
+        ]
+      },
+      "failed_or_imperfect_records": 0,
+      "n_applicable": 8,
+      "n_records": 8,
+      "predictive_success_rate": 1.0,
+      "relevant_variable_f1": {
+        "mean": 1.0,
+        "n": 8,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "mean": 0.4416980250098277,
+        "n": 8,
+        "std": 0.0331297612134353,
+        "values": [
+          0.406381499953568,
+          0.41443499992601573,
+          0.4144725000951439,
+          0.4640685000922531,
+          0.47620199993252754,
+          0.46714660013094544,
+          0.4813884999603033,
+          0.4094895999878645
+        ]
+      }
+    },
+    "relevant_causal_dependency_baseline": {
+      "discovery_success_rate": 0.4,
+      "experiments_used": {
+        "mean": 24.0,
+        "n": 5,
+        "std": 0.0,
+        "values": [
+          24.0,
+          24.0,
+          24.0,
+          24.0,
+          24.0
+        ]
+      },
+      "failed_or_imperfect_records": 3,
+      "n_applicable": 5,
+      "n_records": 8,
+      "predictive_success_rate": 0.4,
+      "relevant_variable_f1": {
+        "mean": 0.9,
+        "n": 5,
+        "std": 0.22360679774997896,
+        "values": [
+          1.0,
+          1.0,
+          0.5,
+          1.0,
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "mean": 0.01231823991984129,
+        "n": 5,
+        "std": 0.0018006783408036867,
+        "values": [
+          0.01283629983663559,
+          0.013490799814462662,
+          0.012295200023800135,
+          0.013713299995288253,
+          0.009255599929019809
+        ]
+      }
+    },
+    "small_neural_predictor": {
+      "discovery_success_rate": 0.0,
+      "experiments_used": {
+        "mean": 16.0,
+        "n": 9,
+        "std": 0.0,
+        "values": [
+          16.0,
+          16.0,
+          16.0,
+          16.0,
+          16.0,
+          16.0,
+          16.0,
+          16.0,
+          16.0
+        ]
+      },
+      "failed_or_imperfect_records": 9,
+      "n_applicable": 9,
+      "n_records": 12,
+      "predictive_success_rate": 0.0,
+      "relevant_variable_f1": {
+        "mean": 1.0,
+        "n": 9,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "mean": 0.3753022444434464,
+        "n": 9,
+        "std": 0.013906752071443177,
+        "values": [
+          0.4037060998380184,
+          0.3722535998094827,
+          0.39460789994336665,
+          0.36947949999012053,
+          0.3691906000021845,
+          0.3686654001940042,
+          0.3689761001151055,
+          0.3673926000483334,
+          0.3634484000504017
+        ]
+      }
+    },
+    "symbolic_regression": {
+      "discovery_success_rate": 0.2,
+      "experiments_used": {
+        "mean": 24.0,
+        "n": 5,
+        "std": 0.0,
+        "values": [
+          24.0,
+          24.0,
+          24.0,
+          24.0,
+          24.0
+        ]
+      },
+      "failed_or_imperfect_records": 4,
+      "n_applicable": 5,
+      "n_records": 8,
+      "predictive_success_rate": 0.2,
+      "relevant_variable_f1": {
+        "mean": 1.0,
+        "n": 5,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "mean": 0.08968702000565827,
+        "n": 5,
+        "std": 0.019807157161479096,
+        "values": [
+          0.09982679993845522,
+          0.09135990007780492,
+          0.1041349999140948,
+          0.0978888999670744,
+          0.055224500130862
+        ]
+      }
+    }
+  },
+  "confirmation_seed_bases": [
+    33000000,
+    44000000
+  ],
+  "decision": "PROCEED",
+  "formal_protocol_run": true,
+  "gate_status": {
+    "gate_a_reference_isolation": true,
+    "gate_b_unexplained_diagnosis": true,
+    "gate_c_relationship_discovery": true,
+    "gate_d_experiment_efficiency": true,
+    "gate_e_dependency_roles": true,
+    "gate_f_validation_and_memory": true,
+    "gate_g_knowledge_reuse": true,
+    "gate_h_open_ended": true
+  },
+  "gates": {
+    "gate_a_reference_isolation": {
+      "checks": {
+        "checkpoint_integrity": {
+          "observed": true,
+          "satisfied": true,
+          "threshold": true
+        },
+        "isolation_and_leakage_audit": {
+          "observed": true,
+          "satisfied": true,
+          "threshold": true
+        },
+        "m3_frozen_protocol_preserved": {
+          "observed": true,
+          "satisfied": true,
+          "threshold": true
+        },
+        "m3_reproduction_accuracy": {
+          "observed": 1.0,
+          "satisfied": true,
+          "threshold": 0.9
+        }
+      },
+      "inconclusive_allowed": true,
+      "isolation_checks": {
+        "client_budget_enforced": true,
+        "client_holds_no_hidden_spec_attribute": true,
+        "client_whitelist_rejects_ground_truth": true,
+        "describe_does_not_expose_profiles_or_hidden_fields": true,
+        "describe_public_keys_only": true,
+        "ground_truth_command_rejected": true,
+        "hidden_command_rejected": true,
+        "initial_observations_public_only": true,
+        "invalid_request_error_is_generic": true,
+        "public_state_has_no_hidden_keys": true,
+        "static_agent_import_audit": true,
+        "worker_pid_is_separate_process": true
+      },
+      "m3_individual_test_id_accuracy": 1.0,
+      "m3_reproduction_accuracy": 1.0,
+      "m3_seq10": 1.0,
+      "m3_seq5": 1.0,
+      "satisfied": true
+    },
+    "gate_b_unexplained_diagnosis": {
+      "checks": {
+        "distinguish_search_exhaustion_vs_missing_knowledge": {
+          "observed": 1.0,
+          "satisfied": true,
+          "threshold": "reported separately and correctly classified"
+        },
+        "false_discovery_rate_on_solvable_known": {
+          "observed": 0.0,
+          "satisfied": true,
+          "threshold": 0.05
+        },
+        "genuine_precision": {
+          "observed": 1.0,
+          "satisfied": true,
+          "threshold": 0.9
+        },
+        "genuine_recall": {
+          "observed": 1.0,
+          "satisfied": true,
+          "threshold": 0.8
+        }
+      },
+      "labels_breakdown": {
+        "EXPLAINED->EXPLAINED": 16,
+        "GENUINE_UNEXPLAINED->GENUINE_UNEXPLAINED": 20,
+        "SEARCH_EXHAUSTED->SEARCH_EXHAUSTED": 12,
+        "UNIDENTIFIABLE->UNIDENTIFIABLE": 8
+      },
+      "metrics": {
+        "false_discovery_rate_on_solvable_known": 0.0,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "genuine_precision": 1.0,
+        "genuine_recall": 1.0,
+        "labels_breakdown": {
+          "EXPLAINED->EXPLAINED": 16,
+          "GENUINE_UNEXPLAINED->GENUINE_UNEXPLAINED": 20,
+          "SEARCH_EXHAUSTED->SEARCH_EXHAUSTED": 12,
+          "UNIDENTIFIABLE->UNIDENTIFIABLE": 8
+        },
+        "n_cases": 56,
+        "search_exhaustion_vs_missing_knowledge_accuracy": 1.0,
+        "true_positives": 20
+      },
+      "n_cases": 56,
+      "satisfied": true
+    },
+    "gate_c_relationship_discovery": {
+      "categorical_by_profile": {
+        "composition": {
+          "n": 4,
+          "relevant_variable_f1": 1.0,
+          "success_rate": 1.0
+        },
+        "in_language_atomic": {
+          "n": 10,
+          "relevant_variable_f1": 1.0,
+          "success_rate": 1.0
+        },
+        "in_language_conjunction": {
+          "n": 10,
+          "relevant_variable_f1": 0.9666666666666666,
+          "success_rate": 1.0
+        },
+        "in_language_switch": {
+          "n": 10,
+          "relevant_variable_f1": 1.0,
+          "success_rate": 1.0
+        },
+        "misleading": {
+          "n": 4,
+          "relevant_variable_f1": 1.0,
+          "success_rate": 1.0
+        }
+      },
+      "categorical_n": 38,
+      "categorical_success_rate": 1.0,
+      "checks": {
+        "categorical_discovery_success": {
+          "observed": 1.0,
+          "satisfied": true,
+          "threshold": 0.85
+        },
+        "no_hidden_equation_or_label_access": {
+          "observed": true,
+          "satisfied": true,
+          "threshold": true
+        },
+        "numerical_discovery_success": {
+          "observed": 1.0,
+          "satisfied": true,
+          "threshold": 0.8
+        },
+        "physics_reported_separately": {
+          "observed": 8,
+          "satisfied": true,
+          "threshold": "reported separately, not merged into numerical gate"
+        },
+        "unseen_interventions_and_independent_environment_validation": {
+          "observed": true,
+          "satisfied": true,
+          "threshold": true
+        }
+      },
+      "numerical_by_profile": {
+        "conditional_linear": {
+          "n": 8,
+          "relevant_variable_f1": 1.0,
+          "success_rate": 1.0
+        },
+        "interaction": {
+          "n": 8,
+          "relevant_variable_f1": 1.0,
+          "success_rate": 1.0
+        },
+        "linear": {
+          "n": 8,
+          "relevant_variable_f1": 1.0,
+          "success_rate": 1.0
+        },
+        "misleading": {
+          "n": 4,
+          "relevant_variable_f1": 1.0,
+          "success_rate": 1.0
+        },
+        "quadratic": {
+          "n": 8,
+          "relevant_variable_f1": 1.0,
+          "success_rate": 1.0
+        },
+        "saturation": {
+          "n": 8,
+          "relevant_variable_f1": 1.0,
+          "success_rate": 1.0
+        },
+        "threshold_relu": {
+          "n": 8,
+          "relevant_variable_f1": 1.0,
+          "success_rate": 1.0
+        }
+      },
+      "numerical_n": 52,
+      "numerical_success_rate": 1.0,
+      "physics_metrics": [
+        {
+          "friction_product_identified": true,
+          "friction_product_relative_error": 0.00046566736281595687,
+          "mass_identified": true,
+          "mass_relative_error": 0.00022476018783503053,
+          "mu_g_equivalence_class_reported": true,
+          "template_is_physics": true
+        },
+        {
+          "friction_product_identified": true,
+          "friction_product_relative_error": 0.0006155218131897651,
+          "mass_identified": true,
+          "mass_relative_error": 0.0004238798408061539,
+          "mu_g_equivalence_class_reported": true,
+          "template_is_physics": true
+        },
+        {
+          "friction_product_identified": true,
+          "friction_product_relative_error": 1.4298475937572225e-05,
+          "mass_identified": true,
+          "mass_relative_error": 8.704134440984172e-06,
+          "mu_g_equivalence_class_reported": true,
+          "template_is_physics": true
+        },
+        {
+          "friction_product_identified": true,
+          "friction_product_relative_error": 0.00015824037842823325,
+          "mass_identified": true,
+          "mass_relative_error": 0.00010255018997707231,
+          "mu_g_equivalence_class_reported": true,
+          "template_is_physics": true
+        },
+        {
+          "friction_product_identified": true,
+          "friction_product_relative_error": 0.001129188110389067,
+          "mass_identified": true,
+          "mass_relative_error": 0.0007810900678916614,
+          "mu_g_equivalence_class_reported": true,
+          "template_is_physics": true
+        },
+        {
+          "friction_product_identified": true,
+          "friction_product_relative_error": 0.0006962066404030819,
+          "mass_identified": true,
+          "mass_relative_error": 0.000405596410293087,
+          "mu_g_equivalence_class_reported": true,
+          "template_is_physics": true
+        },
+        {
+          "friction_product_identified": true,
+          "friction_product_relative_error": 0.0013395397603475218,
+          "mass_identified": true,
+          "mass_relative_error": 0.0005965627704220809,
+          "mu_g_equivalence_class_reported": true,
+          "template_is_physics": true
+        },
+        {
+          "friction_product_identified": true,
+          "friction_product_relative_error": 0.0001825983944572458,
+          "mass_identified": true,
+          "mass_relative_error": 0.00016446224279228607,
+          "mu_g_equivalence_class_reported": true,
+          "template_is_physics": true
+        }
+      ],
+      "physics_n": 8,
+      "physics_reported_separately": true,
+      "physics_success_rate": 1.0,
+      "satisfied": true
+    },
+    "gate_d_experiment_efficiency": {
+      "adaptive_success": 0.9166666666666666,
+      "adaptive_vs_random_experiment_reduction": 0.25894915861081275,
+      "budget": 20,
+      "checks": {
+        "adaptive_experiment_reduction_vs_random": {
+          "full_discovery_contrast_reduction": 0.25894915861081275,
+          "observed": 0.25894915861081275,
+          "satisfied": true,
+          "selection_policy_comparison_reduction": 0.2195121951219512,
+          "threshold": 0.25
+        },
+        "architectural_advantage_not_from_random_only": {
+          "observed": {
+            "adaptive_experiments": 2.0,
+            "adaptive_success": 1.0,
+            "strongest_active_baseline_experiments": 2.0
+          },
+          "satisfied": true,
+          "threshold": "adaptive competitive with strongest deterministic active baseline"
+        },
+        "compare_strong_active_learning_and_information_gain_baselines": {
+          "observed": [
+            "expected_information_gain",
+            "max_disagreement",
+            "uncertainty",
+            "counterfactual",
+            "coverage",
+            "novelty"
+          ],
+          "satisfied": true,
+          "threshold": true
+        },
+        "equivalent_discovery_accuracy": {
+          "observed": {
+            "adaptive": 0.9166666666666666,
+            "random": 0.8333333333333334,
+            "selection_comparison_adaptive": 1.0,
+            "selection_comparison_random": 1.0
+          },
+          "satisfied": true,
+          "threshold": "adaptive_success >= random_success - 0.05 and adaptive_success >= 0.80"
+        },
+        "include_total_compute": {
+          "observed": true,
+          "satisfied": true,
+          "threshold": true
+        }
+      },
+      "efficiency_curves": {
+        "adaptive": [
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "counterfactual": [
+          0.0,
+          0.1875,
+          0.625,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "coverage": [
+          0.0,
+          0.125,
+          0.375,
+          0.5625,
+          0.9375,
+          0.9375,
+          0.9375,
+          0.9375,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "expected_information_gain": [
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "max_disagreement": [
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "novelty": [
+          0.0,
+          0.125,
+          0.375,
+          0.8125,
+          0.9375,
+          0.9375,
+          0.9375,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "random": [
+          0.0,
+          0.0625,
+          0.6875,
+          0.8125,
+          0.9375,
+          0.9375,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "uncertainty": [
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "full_discovery_policy_contrast": {
+        "adaptive_success_rate": 0.9166666666666666,
+        "mean_experiment_reduction_on_both_success": 0.25894915861081275,
+        "n": 12,
+        "random_success_rate": 0.8333333333333334,
+        "records": [
+          {
+            "adaptive_score": {
+              "abstention_correct": false,
+              "abstention_expected": false,
+              "discovered_count": 1,
+              "discovery_success": true,
+              "environment": "categorical",
+              "experiments_used": 25,
+              "false_discovery": false,
+              "false_validation": false,
+              "identifiable": true,
+              "initial_observations": 24,
+              "no_relation_correct": false,
+              "outputs_match": true,
+              "physics_metrics": null,
+              "policy": "adaptive",
+              "profile": "in_language_atomic",
+              "recommended_abstention": null,
+              "relation_matches": [
+                {
+                  "discovered": {
+                    "complexity": 1,
+                    "description": "v5 = gate_dec(1)(v3)",
+                    "hypothesis_id": "h_e8a5ff5c4b1bcf43",
+                    "language": "meshconcept-m4-hypothesis-language-v1",
+                    "spec": {
+                      "input_vars": [
+                        "v3"
+                      ],
+                      "kind": "categorical",
+                      "output": "v5",
+                      "primitive": {
+                        "name": "gate_dec",
+                        "t": 1
+                      },
+                      "template": "atomic"
+                    }
+                  },
+                  "discovered_input_vars": [
+                    "v3"
+                  ],
+                  "equivalent": true,
+                  "mismatches": 0,
+                  "n_validation_points": 275,
+                  "output": "v5",
+                  "present": true,
+                  "truth": {
+                    "input_vars": [
+                      "v3"
+                    ],
+                    "kind": "categorical",
+                    "output": "v5",
+                    "primitive": {
+                      "name": "gate_dec",
+                      "t": 1
+                    },
+                    "template": "atomic"
+                  },
+                  "truth_input_vars": [
+                    "v3"
+                  ],
+                  "variable_f1": {
+                    "f1": 1.0,
+                    "fn": 0,
+                    "fp": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "tp": 1
+                  }
+                }
+              ],
+              "relevant_variable_f1": 1.0,
+              "relevant_variable_metrics": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "tp": 1
+              },
+              "seed": 33200009,
+              "status": "VALIDATED",
+              "status_boundary": "DISCOVERY",
+              "total_experiments": 31,
+              "total_queries_including_initial": 55,
+              "trace_has_required_fields": true,
+              "validation_experiments": 6,
+              "validation_passed": true,
+              "wall_seconds": 0.717262800084427
+            },
+            "both_success": true,
+            "environment": "categorical",
+            "experiment_reduction": 0.7891156462585034,
+            "profile": "in_language_atomic",
+            "random_score": {
+              "abstention_correct": false,
+              "abstention_expected": false,
+              "discovered_count": 1,
+              "discovery_success": true,
+              "environment": "categorical",
+              "experiments_used": 141,
+              "false_discovery": false,
+              "false_validation": false,
+              "identifiable": true,
+              "initial_observations": 24,
+              "no_relation_correct": false,
+              "outputs_match": true,
+              "physics_metrics": null,
+              "policy": "random",
+              "profile": "in_language_atomic",
+              "recommended_abstention": null,
+              "relation_matches": [
+                {
+                  "discovered": {
+                    "complexity": 1,
+                    "description": "v5 = gate_dec(1)(v3)",
+                    "hypothesis_id": "h_e8a5ff5c4b1bcf43",
+                    "language": "meshconcept-m4-hypothesis-language-v1",
+                    "spec": {
+                      "input_vars": [
+                        "v3"
+                      ],
+                      "kind": "categorical",
+                      "output": "v5",
+                      "primitive": {
+                        "name": "gate_dec",
+                        "t": 1
+                      },
+                      "template": "atomic"
+                    }
+                  },
+                  "discovered_input_vars": [
+                    "v3"
+                  ],
+                  "equivalent": true,
+                  "mismatches": 0,
+                  "n_validation_points": 275,
+                  "output": "v5",
+                  "present": true,
+                  "truth": {
+                    "input_vars": [
+                      "v3"
+                    ],
+                    "kind": "categorical",
+                    "output": "v5",
+                    "primitive": {
+                      "name": "gate_dec",
+                      "t": 1
+                    },
+                    "template": "atomic"
+                  },
+                  "truth_input_vars": [
+                    "v3"
+                  ],
+                  "variable_f1": {
+                    "f1": 1.0,
+                    "fn": 0,
+                    "fp": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "tp": 1
+                  }
+                }
+              ],
+              "relevant_variable_f1": 1.0,
+              "relevant_variable_metrics": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "tp": 1
+              },
+              "seed": 33200009,
+              "status": "VALIDATED",
+              "status_boundary": "DISCOVERY",
+              "total_experiments": 147,
+              "total_queries_including_initial": 171,
+              "trace_has_required_fields": true,
+              "validation_experiments": 6,
+              "validation_passed": true,
+              "wall_seconds": 2.1010024999268353
+            },
+            "seed": 33200009
+          },
+          {
+            "adaptive_score": {
+              "abstention_correct": false,
+              "abstention_expected": false,
+              "discovered_count": 1,
+              "discovery_success": true,
+              "environment": "categorical",
+              "experiments_used": 30,
+              "false_discovery": false,
+              "false_validation": false,
+              "identifiable": true,
+              "initial_observations": 24,
+              "no_relation_correct": false,
+              "outputs_match": true,
+              "physics_metrics": null,
+              "policy": "adaptive",
+              "profile": "in_language_atomic",
+              "recommended_abstention": null,
+              "relation_matches": [
+                {
+                  "discovered": {
+                    "complexity": 1,
+                    "description": "v4 = gate_set(2,3)(v6)",
+                    "hypothesis_id": "h_9ce29bd16fde0e63",
+                    "language": "meshconcept-m4-hypothesis-language-v1",
+                    "spec": {
+                      "input_vars": [
+                        "v6"
+                      ],
+                      "kind": "categorical",
+                      "output": "v4",
+                      "primitive": {
+                        "name": "gate_set",
+                        "t": 2,
+                        "v": 3
+                      },
+                      "template": "atomic"
+                    }
+                  },
+                  "discovered_input_vars": [
+                    "v6"
+                  ],
+                  "equivalent": true,
+                  "mismatches": 0,
+                  "n_validation_points": 273,
+                  "output": "v4",
+                  "present": true,
+                  "truth": {
+                    "input_vars": [
+                      "v6"
+                    ],
+                    "kind": "categorical",
+                    "output": "v4",
+                    "primitive": {
+                      "name": "gate_set",
+                      "t": 2,
+                      "v": 3
+                    },
+                    "template": "atomic"
+                  },
+                  "truth_input_vars": [
+                    "v6"
+                  ],
+                  "variable_f1": {
+                    "f1": 1.0,
+                    "fn": 0,
+                    "fp": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "tp": 1
+                  }
+                }
+              ],
+              "relevant_variable_f1": 1.0,
+              "relevant_variable_metrics": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "tp": 1
+              },
+              "seed": 33200013,
+              "status": "VALIDATED",
+              "status_boundary": "DISCOVERY",
+              "total_experiments": 36,
+              "total_queries_including_initial": 60,
+              "trace_has_required_fields": true,
+              "validation_experiments": 6,
+              "validation_passed": true,
+              "wall_seconds": 1.510529899969697
+            },
+            "both_success": false,
+            "environment": "categorical",
+            "experiment_reduction": 0.85,
+            "profile": "in_language_atomic",
+            "random_score": {
+              "abstention_correct": false,
+              "abstention_expected": false,
+              "discovered_count": 0,
+              "discovery_success": false,
+              "environment": "categorical",
+              "experiments_used": 240,
+              "false_discovery": false,
+              "false_validation": false,
+              "identifiable": true,
+              "initial_observations": 24,
+              "no_relation_correct": false,
+              "outputs_match": false,
+              "physics_metrics": null,
+              "policy": "random",
+              "profile": "in_language_atomic",
+              "recommended_abstention": null,
+              "relation_matches": [
+                {
+                  "discovered": [],
+                  "equivalent": false,
+                  "output": "v4",
+                  "present": false,
+                  "truth": {
+                    "input_vars": [
+                      "v6"
+                    ],
+                    "kind": "categorical",
+                    "output": "v4",
+                    "primitive": {
+                      "name": "gate_set",
+                      "t": 2,
+                      "v": 3
+                    },
+                    "template": "atomic"
+                  },
+                  "truth_input_vars": [
+                    "v6"
+                  ]
+                }
+              ],
+              "relevant_variable_f1": 0.0,
+              "relevant_variable_metrics": {
+                "f1": 0.0,
+                "fn": 1,
+                "fp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              },
+              "seed": 33200013,
+              "status": "INCONCLUSIVE",
+              "status_boundary": "DISCOVERY",
+              "total_experiments": 240,
+              "total_queries_including_initial": 264,
+              "trace_has_required_fields": true,
+              "validation_experiments": 0,
+              "validation_passed": false,
+              "wall_seconds": 3.431711999932304
+            },
+            "seed": 33200013
+          },
+          {
+            "adaptive_score": {
+              "abstention_correct": false,
+              "abstention_expected": false,
+              "discovered_count": 1,
+              "discovery_success": true,
+              "environment": "categorical",
+              "experiments_used": 25,
+              "false_discovery": false,
+              "false_validation": false,
+              "identifiable": true,
+              "initial_observations": 24,
+              "no_relation_correct": false,
+              "outputs_match": true,
+              "physics_metrics": null,
+              "policy": "adaptive",
+              "profile": "in_language_conjunction",
+              "recommended_abstention": null,
+              "relation_matches": [
+                {
+                  "discovered": {
+                    "complexity": 2,
+                    "description": "v6 = gate_inc(3)(v4) if v4>=1 and v3>=1 else v4",
+                    "hypothesis_id": "h_a98f98d73830c373",
+                    "language": "meshconcept-m4-hypothesis-language-v1",
+                    "spec": {
+                      "fallback": "identity_on_first",
+                      "gate_thresholds": {
+                        "v3": 1,
+                        "v4": 1
+                      },
+                      "input_vars": [
+                        "v4",
+                        "v3"
+                      ],
+                      "kind": "categorical",
+                      "output": "v6",
+                      "primitive": {
+                        "name": "gate_inc",
+                        "t": 3
+                      },
+                      "template": "conjunction_gated"
+                    }
+                  },
+                  "discovered_input_vars": [
+                    "v4",
+                    "v3"
+                  ],
+                  "equivalent": true,
+                  "mismatches": 0,
+                  "n_validation_points": 271,
+                  "output": "v6",
+                  "present": true,
+                  "truth": {
+                    "fallback": "identity_on_first",
+                    "gate_thresholds": {
+                      "v3": 1,
+                      "v4": 1
+                    },
+                    "input_vars": [
+                      "v4",
+                      "v3"
+                    ],
+                    "kind": "categorical",
+                    "output": "v6",
+                    "primitive": {
+                      "name": "gate_inc",
+                      "t": 3
+                    },
+                    "template": "conjunction_gated"
+                  },
+                  "truth_input_vars": [
+                    "v4",
+                    "v3"
+                  ],
+                  "variable_f1": {
+                    "f1": 1.0,
+                    "fn": 0,
+                    "fp": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "tp": 2
+                  }
+                }
+              ],
+              "relevant_variable_f1": 1.0,
+              "relevant_variable_metrics": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "tp": 2
+              },
+              "seed": 33202017,
+              "status": "VALIDATED",
+              "status_boundary": "DISCOVERY",
+              "total_experiments": 31,
+              "total_queries_including_initial": 55,
+              "trace_has_required_fields": true,
+              "validation_experiments": 6,
+              "validation_passed": true,
+              "wall_seconds": 0.4802373999264091
+            },
+            "both_success": true,
+            "environment": "categorical",
+            "experiment_reduction": 0.5921052631578947,
+            "profile": "in_language_conjunction",
+            "random_score": {
+              "abstention_correct": false,
+              "abstention_expected": false,
+              "discovered_count": 1,
+              "discovery_success": true,
+              "environment": "categorical",
+              "experiments_used": 70,
+              "false_discovery": false,
+              "false_validation": false,
+              "identifiable": true,
+              "initial_observations": 24,
+              "no_relation_correct": false,
+              "outputs_match": true,
+              "physics_metrics": null,
+              "policy": "random",
+              "profile": "in_language_conjunction",
+              "recommended_abstention": null,
+              "relation_matches": [
+                {
+                  "discovered": {
+                    "complexity": 2,
+                    "description": "v6 = gate_inc(3)(v4) if v4>=1 and v3>=1 else v4",
+                    "hypothesis_id": "h_a98f98d73830c373",
+                    "language": "meshconcept-m4-hypothesis-language-v1",
+                    "spec": {
+                      "fallback": "identity_on_first",
+                      "gate_thresholds": {
+                        "v3": 1,
+                        "v4": 1
+                      },
+                      "input_vars": [
+                        "v4",
+                        "v3"
+                      ],
+                      "kind": "categorical",
+                      "output": "v6",
+                      "primitive": {
+                        "name": "gate_inc",
+                        "t": 3
+                      },
+                      "template": "conjunction_gated"
+                    }
+                  },
+                  "discovered_input_vars": [
+                    "v4",
+                    "v3"
+                  ],
+                  "equivalent": true,
+                  "mismatches": 0,
+                  "n_validation_points": 271,
+                  "output": "v6",
+                  "present": true,
+                  "truth": {
+                    "fallback": "identity_on_first",
+                    "gate_thresholds": {
+                      "v3": 1,
+                      "v4": 1
+                    },
+                    "input_vars": [
+                      "v4",
+                      "v3"
+                    ],
+                    "kind": "categorical",
+                    "output": "v6",
+                    "primitive": {
+                      "name": "gate_inc",
+                      "t": 3
+                    },
+                    "template": "conjunction_gated"
+                  },
+                  "truth_input_vars": [
+                    "v4",
+                    "v3"
+                  ],
+                  "variable_f1": {
+                    "f1": 1.0,
+                    "fn": 0,
+                    "fp": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "tp": 2
+                  }
+                }
+              ],
+              "relevant_variable_f1": 1.0,
+              "relevant_variable_metrics": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "tp": 2
+              },
+              "seed": 33202017,
+              "status": "VALIDATED",
+              "status_boundary": "DISCOVERY",
+              "total_experiments": 76,
+              "total_queries_including_initial": 100,
+              "trace_has_required_fields": true,
+              "validation_experiments": 6,
+              "validation_passed": true,
+              "wall_seconds": 0.9643103999551386
+            },
+            "seed": 33202017
+          },
+          {
+            "adaptive_score": {
+              "abstention_correct": false,
+              "abstention_expected": false,
+              "discovered_count": 1,
+              "discovery_success": false,
+              "environment": "categorical",
+              "experiments_used": 59,
+              "false_discovery": true,
+              "false_validation": false,
+              "identifiable": true,
+              "initial_observations": 24,
+              "no_relation_correct": false,
+              "outputs_match": true,
+              "physics_metrics": null,
+              "policy": "adaptive",
+              "profile": "in_language_conjunction",
+              "recommended_abstention": null,
+              "relation_matches": [
+                {
+                  "discovered": {
+                    "complexity": 2,
+                    "description": "v0 = gate_set(2,0)(v4) if v4>=1 and v2>=3 else v4",
+                    "hypothesis_id": "h_34f7419251da64c2",
+                    "language": "meshconcept-m4-hypothesis-language-v1",
+                    "spec": {
+                      "fallback": "identity_on_first",
+                      "gate_thresholds": {
+                        "v2": 3,
+                        "v4": 1
+                      },
+                      "input_vars": [
+                        "v4",
+                        "v2"
+                      ],
+                      "kind": "categorical",
+                      "output": "v0",
+                      "primitive": {
+                        "name": "gate_set",
+                        "t": 2,
+                        "v": 0
+                      },
+                      "template": "conjunction_gated"
+                    }
+                  },
+                  "discovered_input_vars": [
+                    "v4",
+                    "v2"
+                  ],
+                  "equivalent": true,
+                  "mismatches": 0,
+                  "n_validation_points": 275,
+                  "output": "v0",
+                  "present": true,
+                  "truth": {
+                    "fallback": "identity_on_first",
+                    "gate_thresholds": {
+                      "v2": 3,
+                      "v4": 1
+                    },
+                    "input_vars": [
+                      "v4",
+                      "v2"
+                    ],
+                    "kind": "categorical",
+                    "output": "v0",
+                    "primitive": {
+                      "name": "gate_set",
+                      "t": 2,
+                      "v": 0
+                    },
+                    "template": "conjunction_gated"
+                  },
+                  "truth_input_vars": [
+                    "v4",
+                    "v2"
+                  ],
+                  "variable_f1": {
+                    "f1": 1.0,
+                    "fn": 0,
+                    "fp": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "tp": 2
+                  }
+                }
+              ],
+              "relevant_variable_f1": 1.0,
+              "relevant_variable_metrics": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "tp": 2
+              },
+              "seed": 33202025,
+              "status": "PARTIAL",
+              "status_boundary": "DISCOVERY",
+              "total_experiments": 65,
+              "total_queries_including_initial": 89,
+              "trace_has_required_fields": true,
+              "validation_experiments": 6,
+              "validation_passed": true,
+              "wall_seconds": 0.4443237001542002
+            },
+            "both_success": false,
+            "environment": "categorical",
+            "experiment_reduction": 0.0,
+            "profile": "in_language_conjunction",
+            "random_score": {
+              "abstention_correct": false,
+              "abstention_expected": false,
+              "discovered_count": 1,
+              "discovery_success": false,
+              "environment": "categorical",
+              "experiments_used": 59,
+              "false_discovery": true,
+              "false_validation": false,
+              "identifiable": true,
+              "initial_observations": 24,
+              "no_relation_correct": false,
+              "outputs_match": true,
+              "physics_metrics": null,
+              "policy": "random",
+              "profile": "in_language_conjunction",
+              "recommended_abstention": null,
+              "relation_matches": [
+                {
+                  "discovered": {
+                    "complexity": 2,
+                    "description": "v0 = gate_set(2,0)(v4) if v4>=1 and v2>=3 else v4",
+                    "hypothesis_id": "h_34f7419251da64c2",
+                    "language": "meshconcept-m4-hypothesis-language-v1",
+                    "spec": {
+                      "fallback": "identity_on_first",
+                      "gate_thresholds": {
+                        "v2": 3,
+                        "v4": 1
+                      },
+                      "input_vars": [
+                        "v4",
+                        "v2"
+                      ],
+                      "kind": "categorical",
+                      "output": "v0",
+                      "primitive": {
+                        "name": "gate_set",
+                        "t": 2,
+                        "v": 0
+                      },
+                      "template": "conjunction_gated"
+                    }
+                  },
+                  "discovered_input_vars": [
+                    "v4",
+                    "v2"
+                  ],
+                  "equivalent": true,
+                  "mismatches": 0,
+                  "n_validation_points": 275,
+                  "output": "v0",
+                  "present": true,
+                  "truth": {
+                    "fallback": "identity_on_first",
+                    "gate_thresholds": {
+                      "v2": 3,
+                      "v4": 1
+                    },
+                    "input_vars": [
+                      "v4",
+                      "v2"
+                    ],
+                    "kind": "categorical",
+                    "output": "v0",
+                    "primitive": {
+                      "name": "gate_set",
+                      "t": 2,
+                      "v": 0
+                    },
+                    "template": "conjunction_gated"
+                  },
+                  "truth_input_vars": [
+                    "v4",
+                    "v2"
+                  ],
+                  "variable_f1": {
+                    "f1": 1.0,
+                    "fn": 0,
+                    "fp": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "tp": 2
+                  }
+                }
+              ],
+              "relevant_variable_f1": 1.0,
+              "relevant_variable_metrics": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "tp": 2
+              },
+              "seed": 33202025,
+              "status": "PARTIAL",
+              "status_boundary": "DISCOVERY",
+              "total_experiments": 65,
+              "total_queries_including_initial": 89,
+              "trace_has_required_fields": true,
+              "validation_experiments": 6,
+              "validation_passed": true,
+              "wall_seconds": 0.4448490999639034
+            },
+            "seed": 33202025
+          },
+          {
+            "adaptive_score": {
+              "abstention_correct": false,
+              "abstention_expected": false,
+              "discovered_count": 1,
+              "discovery_success": true,
+              "environment": "categorical",
+              "experiments_used": 23,
+              "false_discovery": false,
+              "false_validation": false,
+              "identifiable": true,
+              "initial_observations": 24,
+              "no_relation_correct": false,
+              "outputs_match": true,
+              "physics_metrics": null,
+              "policy": "adaptive",
+              "profile": "in_language_switch",
+              "recommended_abstention": null,
+              "relation_matches": [
+                {
+                  "discovered": {
+                    "complexity": 3,
+                    "description": "v7 = add(3)(v5) if v1>=1 else gate_dec(2)(v5)",
+                    "hypothesis_id": "h_a029c646a5cce86a",
+                    "language": "meshconcept-m4-hypothesis-language-v1",
+                    "spec": {
+                      "context_var": "v1",
+                      "else_primitive": {
+                        "name": "gate_dec",
+                        "t": 2
+                      },
+                      "function_var": "v5",
+                      "if_primitive": {
+                        "k": 3,
+                        "name": "add"
+                      },
+                      "input_vars": [
+                        "v5",
+                        "v1"
+                      ],
+                      "kind": "categorical",
+                      "output": "v7",
+                      "template": "switch",
+                      "threshold": 1
+                    }
+                  },
+                  "discovered_input_vars": [
+                    "v5",
+                    "v1"
+                  ],
+                  "equivalent": true,
+                  "mismatches": 0,
+                  "n_validation_points": 274,
+                  "output": "v7",
+                  "present": true,
+                  "truth": {
+                    "context_var": "v1",
+                    "else_primitive": {
+                      "name": "gate_dec",
+                      "t": 2
+                    },
+                    "function_var": "v5",
+                    "if_primitive": {
+                      "k": 3,
+                      "name": "add"
+                    },
+                    "input_vars": [
+                      "v5",
+                      "v1"
+                    ],
+                    "kind": "categorical",
+                    "output": "v7",
+                    "template": "switch",
+                    "threshold": 1
+                  },
+                  "truth_input_vars": [
+                    "v5",
+                    "v1"
+                  ],
+                  "variable_f1": {
+                    "f1": 1.0,
+                    "fn": 0,
+                    "fp": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "tp": 2
+                  }
+                }
+              ],
+              "relevant_variable_f1": 1.0,
+              "relevant_variable_metrics": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "tp": 2
+              },
+              "seed": 33204006,
+              "status": "VALIDATED",
+              "status_boundary": "DISCOVERY",
+              "total_experiments": 29,
+              "total_queries_including_initial": 53,
+              "trace_has_required_fields": true,
+              "validation_experiments": 6,
+              "validation_passed": true,
+              "wall_seconds": 0.4771461000200361
+            },
+            "both_success": true,
+            "environment": "categorical",
+            "experiment_reduction": 0.23684210526315785,
+            "profile": "in_language_switch",
+            "random_score": {
+              "abstention_correct": false,
+              "abstention_expected": false,
+              "discovered_count": 1,
+              "discovery_success": true,
+              "environment": "categorical",
+              "experiments_used": 32,
+              "false_discovery": false,
+              "false_validation": false,
+              "identifiable": true,
+              "initial_observations": 24,
+              "no_relation_correct": false,
+              "outputs_match": true,
+              "physics_metrics": null,
+              "policy": "random",
+              "profile": "in_language_switch",
+              "recommended_abstention": null,
+              "relation_matches": [
+                {
+                  "discovered": {
+                    "complexity": 3,
+                    "description": "v7 = add(3)(v5) if v1>=1 else gate_dec(2)(v5)",
+                    "hypothesis_id": "h_a029c646a5cce86a",
+                    "language": "meshconcept-m4-hypothesis-language-v1",
+                    "spec": {
+                      "context_var": "v1",
+                      "else_primitive": {
+                        "name": "gate_dec",
+                        "t": 2
+                      },
+                      "function_var": "v5",
+                      "if_primitive": {
+                        "k": 3,
+                        "name": "add"
+                      },
+                      "input_vars": [
+                        "v5",
+                        "v1"
+                      ],
+                      "kind": "categorical",
+                      "output": "v7",
+                      "template": "switch",
+                      "threshold": 1
+                    }
+                  },
+                  "discovered_input_vars": [
+                    "v5",
+                    "v1"
+                  ],
+                  "equivalent": true,
+                  "mismatches": 0,
+                  "n_validation_points": 274,
+                  "output": "v7",
+                  "present": true,
+                  "truth": {
+                    "context_var": "v1",
+                    "else_primitive": {
+                      "name": "gate_dec",
+                      "t": 2
+                    },
+                    "function_var": "v5",
+                    "if_primitive": {
+                      "k": 3,
+                      "name": "add"
+                    },
+                    "input_vars": [
+                      "v5",
+                      "v1"
+                    ],
+                    "kind": "categorical",
+                    "output": "v7",
+                    "template": "switch",
+                    "threshold": 1
+                  },
+                  "truth_input_vars": [
+                    "v5",
+                    "v1"
+                  ],
+                  "variable_f1": {
+                    "f1": 1.0,
+                    "fn": 0,
+                    "fp": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "tp": 2
+                  }
+                }
+              ],
+              "relevant_variable_f1": 1.0,
+              "relevant_variable_metrics": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "tp": 2
+              },
+              "seed": 33204006,
+              "status": "VALIDATED",
+              "status_boundary": "DISCOVERY",
+              "total_experiments": 38,
+              "total_queries_including_initial": 62,
+              "trace_has_required_fields": true,
+              "validation_experiments": 6,
+              "validation_passed": true,
+              "wall_seconds": 0.5102703000884503
+            },
+            "seed": 33204006
+          },
+          {
+            "adaptive_score": {
+              "abstention_correct": false,
+              "abstention_expected": false,
+              "discovered_count": 1,
+              "discovery_success": true,
+              "environment": "categorical",
+              "experiments_used": 22,
+              "false_discovery": false,
+              "false_validation": false,
+              "identifiable": true,
+              "initial_observations": 24,
+              "no_relation_correct": false,
+              "outputs_match": true,
+              "physics_metrics": null,
+              "policy": "adaptive",
+              "profile": "in_language_switch",
+              "recommended_abstention": null,
+              "relation_matches": [
+                {
+                  "discovered": {
+                    "complexity": 3,
+                    "description": "v3 = gate_inc(1)(v0) if v5>=2 else gate_set(2,3)(v0)",
+                    "hypothesis_id": "h_544374f156084775",
+                    "language": "meshconcept-m4-hypothesis-language-v1",
+                    "spec": {
+                      "context_var": "v5",
+                      "else_primitive": {
+                        "name": "gate_set",
+                        "t": 2,
+                        "v": 3
+                      },
+                      "function_var": "v0",
+                      "if_primitive": {
+                        "name": "gate_inc",
+                        "t": 1
+                      },
+                      "input_vars": [
+                        "v0",
+                        "v5"
+                      ],
+                      "kind": "categorical",
+                      "output": "v3",
+                      "template": "switch",
+                      "threshold": 2
+                    }
+                  },
+                  "discovered_input_vars": [
+                    "v0",
+                    "v5"
+                  ],
+                  "equivalent": true,
+                  "mismatches": 0,
+                  "n_validation_points": 274,
+                  "output": "v3",
+                  "present": true,
+                  "truth": {
+                    "context_var": "v5",
+                    "else_primitive": {
+                      "name": "gate_set",
+                      "t": 2,
+                      "v": 3
+                    },
+                    "function_var": "v0",
+                    "if_primitive": {
+                      "name": "gate_inc",
+                      "t": 1
+                    },
+                    "input_vars": [
+                      "v0",
+                      "v5"
+                    ],
+                    "kind": "categorical",
+                    "output": "v3",
+                    "template": "switch",
+                    "threshold": 2
+                  },
+                  "truth_input_vars": [
+                    "v0",
+                    "v5"
+                  ],
+                  "variable_f1": {
+                    "f1": 1.0,
+                    "fn": 0,
+                    "fp": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "tp": 2
+                  }
+                }
+              ],
+              "relevant_variable_f1": 1.0,
+              "relevant_variable_metrics": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "tp": 2
+              },
+              "seed": 33204012,
+              "status": "VALIDATED",
+              "status_boundary": "DISCOVERY",
+              "total_experiments": 28,
+              "total_queries_including_initial": 52,
+              "trace_has_required_fields": true,
+              "validation_experiments": 6,
+              "validation_passed": true,
+              "wall_seconds": 0.4025266000535339
+            },
+            "both_success": true,
+            "environment": "categorical",
+            "experiment_reduction": 0.0,
+            "profile": "in_language_switch",
+            "random_score": {
+              "abstention_correct": false,
+              "abstention_expected": false,
+              "discovered_count": 1,
+              "discovery_success": true,
+              "environment": "categorical",
+              "experiments_used": 22,
+              "false_discovery": false,
+              "false_validation": false,
+              "identifiable": true,
+              "initial_observations": 24,
+              "no_relation_correct": false,
+              "outputs_match": true,
+              "physics_metrics": null,
+              "policy": "random",
+              "profile": "in_language_switch",
+              "recommended_abstention": null,
+              "relation_matches": [
+                {
+                  "discovered": {
+                    "complexity": 3,
+                    "description": "v3 = gate_inc(1)(v0) if v5>=2 else gate_set(2,3)(v0)",
+                    "hypothesis_id": "h_544374f156084775",
+                    "language": "meshconcept-m4-hypothesis-language-v1",
+                    "spec": {
+                      "context_var": "v5",
+                      "else_primitive": {
+                        "name": "gate_set",
+                        "t": 2,
+                        "v": 3
+                      },
+                      "function_var": "v0",
+                      "if_primitive": {
+                        "name": "gate_inc",
+                        "t": 1
+                      },
+                      "input_vars": [
+                        "v0",
+                        "v5"
+                      ],
+                      "kind": "categorical",
+                      "output": "v3",
+                      "template": "switch",
+                      "threshold": 2
+                    }
+                  },
+                  "discovered_input_vars": [
+                    "v0",
+                    "v5"
+                  ],
+                  "equivalent": true,
+                  "mismatches": 0,
+                  "n_validation_points": 274,
+                  "output": "v3",
+                  "present": true,
+                  "truth": {
+                    "context_var": "v5",
+                    "else_primitive": {
+                      "name": "gate_set",
+                      "t": 2,
+                      "v": 3
+                    },
+                    "function_var": "v0",
+                    "if_primitive": {
+                      "name": "gate_inc",
+                      "t": 1
+                    },
+                    "input_vars": [
+                      "v0",
+                      "v5"
+                    ],
+                    "kind": "categorical",
+                    "output": "v3",
+                    "template": "switch",
+                    "threshold": 2
+                  },
+                  "truth_input_vars": [
+                    "v0",
+                    "v5"
+                  ],
+                  "variable_f1": {
+                    "f1": 1.0,
+                    "fn": 0,
+                    "fp": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "tp": 2
+                  }
+                }
+              ],
+              "relevant_variable_f1": 1.0,
+              "relevant_variable_metrics": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "tp": 2
+              },
+              "seed": 33204012,
+              "status": "VALIDATED",
+              "status_boundary": "DISCOVERY",
+              "total_experiments": 28,
+              "total_queries_including_initial": 52,
+              "trace_has_required_fields": true,
+              "validation_experiments": 6,
+              "validation_passed": true,
+              "wall_seconds": 0.41513750003650784
+            },
+            "seed": 33204012
+          },
+          {
+            "adaptive_score": {
+              "abstention_correct": false,
+              "abstention_expected": false,
+              "discovered_count": 1,
+              "discovery_success": true,
+              "environment": "categorical",
+              "experiments_used": 24,
+              "false_discovery": false,
+              "false_validation": false,
+              "identifiable": true,
+              "initial_observations": 24,
+              "no_relation_correct": false,
+              "outputs_match": true,
+              "physics_metrics": null,
+              "policy": "adaptive",
+              "profile": "in_language_atomic",
+              "recommended_abstention": null,
+              "relation_matches": [
+                {
+                  "discovered": {
+                    "complexity": 1,
+                    "description": "v5 = add(3)(v1)",
+                    "hypothesis_id": "h_049ee4cc226a51a3",
+                    "language": "meshconcept-m4-hypothesis-language-v1",
+                    "spec": {
+                      "input_vars": [
+                        "v1"
+                      ],
+                      "kind": "categorical",
+                      "output": "v5",
+                      "primitive": {
+                        "k": 3,
+                        "name": "add"
+                      },
+                      "template": "atomic"
+                    }
+                  },
+                  "discovered_input_vars": [
+                    "v1"
+                  ],
+                  "equivalent": true,
+                  "mismatches": 0,
+                  "n_validation_points": 273,
+                  "output": "v5",
+                  "present": true,
+                  "truth": {
+                    "input_vars": [
+                      "v1"
+                    ],
+                    "kind": "categorical",
+                    "output": "v5",
+                    "primitive": {
+                      "k": 3,
+                      "name": "add"
+                    },
+                    "template": "atomic"
+                  },
+                  "truth_input_vars": [
+                    "v1"
+                  ],
+                  "variable_f1": {
+                    "f1": 1.0,
+                    "fn": 0,
+                    "fp": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "tp": 1
+                  }
+                }
+              ],
+              "relevant_variable_f1": 1.0,
+              "relevant_variable_metrics": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "tp": 1
+              },
+              "seed": 44200004,
+              "status": "VALIDATED",
+              "status_boundary": "DISCOVERY",
+              "total_experiments": 30,
+              "total_queries_including_initial": 54,
+              "trace_has_required_fields": true,
+              "validation_experiments": 6,
+              "validation_passed": true,
+              "wall_seconds": 0.42251210007816553
+            },
+            "both_success": true,
+            "environment": "categorical",
+            "experiment_reduction": 0.0,
+            "profile": "in_language_atomic",
+            "random_score": {
+              "abstention_correct": false,
+              "abstention_expected": false,
+              "discovered_count": 1,
+              "discovery_success": true,
+              "environment": "categorical",
+              "experiments_used": 24,
+              "false_discovery": false,
+              "false_validation": false,
+              "identifiable": true,
+              "initial_observations": 24,
+              "no_relation_correct": false,
+              "outputs_match": true,
+              "physics_metrics": null,
+              "policy": "random",
+              "profile": "in_language_atomic",
+              "recommended_abstention": null,
+              "relation_matches": [
+                {
+                  "discovered": {
+                    "complexity": 1,
+                    "description": "v5 = add(3)(v1)",
+                    "hypothesis_id": "h_049ee4cc226a51a3",
+                    "language": "meshconcept-m4-hypothesis-language-v1",
+                    "spec": {
+                      "input_vars": [
+                        "v1"
+                      ],
+                      "kind": "categorical",
+                      "output": "v5",
+                      "primitive": {
+                        "k": 3,
+                        "name": "add"
+                      },
+                      "template": "atomic"
+                    }
+                  },
+                  "discovered_input_vars": [
+                    "v1"
+                  ],
+                  "equivalent": true,
+                  "mismatches": 0,
+                  "n_validation_points": 273,
+                  "output": "v5",
+                  "present": true,
+                  "truth": {
+                    "input_vars": [
+                      "v1"
+                    ],
+                    "kind": "categorical",
+                    "output": "v5",
+                    "primitive": {
+                      "k": 3,
+                      "name": "add"
+                    },
+                    "template": "atomic"
+                  },
+                  "truth_input_vars": [
+                    "v1"
+                  ],
+                  "variable_f1": {
+                    "f1": 1.0,
+                    "fn": 0,
+                    "fp": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "tp": 1
+                  }
+                }
+              ],
+              "relevant_variable_f1": 1.0,
+              "relevant_variable_metrics": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "tp": 1
+              },
+              "seed": 44200004,
+              "status": "VALIDATED",
+              "status_boundary": "DISCOVERY",
+              "total_experiments": 30,
+              "total_queries_including_initial": 54,
+              "trace_has_required_fields": true,
+              "validation_experiments": 6,
+              "validation_passed": true,
+              "wall_seconds": 0.41889690002426505
+            },
+            "seed": 44200004
+          },
+          {
+            "adaptive_score": {
+              "abstention_correct": false,
+              "abstention_expected": false,
+              "discovered_count": 1,
+              "discovery_success": true,
+              "environment": "categorical",
+              "experiments_used": 25,
+              "false_discovery": false,
+              "false_validation": false,
+              "identifiable": true,
+              "initial_observations": 24,
+              "no_relation_correct": false,
+              "outputs_match": true,
+              "physics_metrics": null,
+              "policy": "adaptive",
+              "profile": "in_language_atomic",
+              "recommended_abstention": null,
+              "relation_matches": [
+                {
+                  "discovered": {
+                    "complexity": 1,
+                    "description": "v1 = neg()(v6)",
+                    "hypothesis_id": "h_ed243744ee155d73",
+                    "language": "meshconcept-m4-hypothesis-language-v1",
+                    "spec": {
+                      "input_vars": [
+                        "v6"
+                      ],
+                      "kind": "categorical",
+                      "output": "v1",
+                      "primitive": {
+                        "name": "neg"
+                      },
+                      "template": "atomic"
+                    }
+                  },
+                  "discovered_input_vars": [
+                    "v6"
+                  ],
+                  "equivalent": true,
+                  "mismatches": 0,
+                  "n_validation_points": 275,
+                  "output": "v1",
+                  "present": true,
+                  "truth": {
+                    "input_vars": [
+                      "v6"
+                    ],
+                    "kind": "categorical",
+                    "output": "v1",
+                    "primitive": {
+                      "name": "neg"
+                    },
+                    "template": "atomic"
+                  },
+                  "truth_input_vars": [
+                    "v6"
+                  ],
+                  "variable_f1": {
+                    "f1": 1.0,
+                    "fn": 0,
+                    "fp": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "tp": 1
+                  }
+                }
+              ],
+              "relevant_variable_f1": 1.0,
+              "relevant_variable_metrics": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "tp": 1
+              },
+              "seed": 44200006,
+              "status": "VALIDATED",
+              "status_boundary": "DISCOVERY",
+              "total_experiments": 31,
+              "total_queries_including_initial": 55,
+              "trace_has_required_fields": true,
+              "validation_experiments": 6,
+              "validation_passed": true,
+              "wall_seconds": 0.6164198000915349
+            },
+            "both_success": true,
+            "environment": "categorical",
+            "experiment_reduction": 0.11428571428571432,
+            "profile": "in_language_atomic",
+            "random_score": {
+              "abstention_correct": false,
+              "abstention_expected": false,
+              "discovered_count": 1,
+              "discovery_success": true,
+              "environment": "categorical",
+              "experiments_used": 29,
+              "false_discovery": false,
+              "false_validation": false,
+              "identifiable": true,
+              "initial_observations": 24,
+              "no_relation_correct": false,
+              "outputs_match": true,
+              "physics_metrics": null,
+              "policy": "random",
+              "profile": "in_language_atomic",
+              "recommended_abstention": null,
+              "relation_matches": [
+                {
+                  "discovered": {
+                    "complexity": 1,
+                    "description": "v1 = neg()(v6)",
+                    "hypothesis_id": "h_ed243744ee155d73",
+                    "language": "meshconcept-m4-hypothesis-language-v1",
+                    "spec": {
+                      "input_vars": [
+                        "v6"
+                      ],
+                      "kind": "categorical",
+                      "output": "v1",
+                      "primitive": {
+                        "name": "neg"
+                      },
+                      "template": "atomic"
+                    }
+                  },
+                  "discovered_input_vars": [
+                    "v6"
+                  ],
+                  "equivalent": true,
+                  "mismatches": 0,
+                  "n_validation_points": 275,
+                  "output": "v1",
+                  "present": true,
+                  "truth": {
+                    "input_vars": [
+                      "v6"
+                    ],
+                    "kind": "categorical",
+                    "output": "v1",
+                    "primitive": {
+                      "name": "neg"
+                    },
+                    "template": "atomic"
+                  },
+                  "truth_input_vars": [
+                    "v6"
+                  ],
+                  "variable_f1": {
+                    "f1": 1.0,
+                    "fn": 0,
+                    "fp": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "tp": 1
+                  }
+                }
+              ],
+              "relevant_variable_f1": 1.0,
+              "relevant_variable_metrics": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "tp": 1
+              },
+              "seed": 44200006,
+              "status": "VALIDATED",
+              "status_boundary": "DISCOVERY",
+              "total_experiments": 35,
+              "total_queries_including_initial": 59,
+              "trace_has_required_fields": true,
+              "validation_experiments": 6,
+              "validation_passed": true,
+              "wall_seconds": 0.4883053000085056
+            },
+            "seed": 44200006
+          },
+          {
+            "adaptive_score": {
+              "abstention_correct": false,
+              "abstention_expected": false,
+              "discovered_count": 1,
+              "discovery_success": true,
+              "environment": "categorical",
+              "experiments_used": 24,
+              "false_discovery": false,
+              "false_validation": false,
+              "identifiable": true,
+              "initial_observations": 24,
+              "no_relation_correct": false,
+              "outputs_match": true,
+              "physics_metrics": null,
+              "policy": "adaptive",
+              "profile": "in_language_conjunction",
+              "recommended_abstention": null,
+              "relation_matches": [
+                {
+                  "discovered": {
+                    "complexity": 2,
+                    "description": "v7 = gate_set(2,3)(v5) if v5>=1 and v4>=2 else v5",
+                    "hypothesis_id": "h_2bde2b047f22e905",
+                    "language": "meshconcept-m4-hypothesis-language-v1",
+                    "spec": {
+                      "fallback": "identity_on_first",
+                      "gate_thresholds": {
+                        "v4": 2,
+                        "v5": 1
+                      },
+                      "input_vars": [
+                        "v5",
+                        "v4"
+                      ],
+                      "kind": "categorical",
+                      "output": "v7",
+                      "primitive": {
+                        "name": "gate_set",
+                        "t": 2,
+                        "v": 3
+                      },
+                      "template": "conjunction_gated"
+                    }
+                  },
+                  "discovered_input_vars": [
+                    "v5",
+                    "v4"
+                  ],
+                  "equivalent": true,
+                  "mismatches": 0,
+                  "n_validation_points": 274,
+                  "output": "v7",
+                  "present": true,
+                  "truth": {
+                    "fallback": "identity_on_first",
+                    "gate_thresholds": {
+                      "v4": 2,
+                      "v5": 2
+                    },
+                    "input_vars": [
+                      "v5",
+                      "v4"
+                    ],
+                    "kind": "categorical",
+                    "output": "v7",
+                    "primitive": {
+                      "name": "gate_set",
+                      "t": 1,
+                      "v": 3
+                    },
+                    "template": "conjunction_gated"
+                  },
+                  "truth_input_vars": [
+                    "v5",
+                    "v4"
+                  ],
+                  "variable_f1": {
+                    "f1": 1.0,
+                    "fn": 0,
+                    "fp": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "tp": 2
+                  }
+                }
+              ],
+              "relevant_variable_f1": 1.0,
+              "relevant_variable_metrics": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "tp": 2
+              },
+              "seed": 44202005,
+              "status": "VALIDATED",
+              "status_boundary": "DISCOVERY",
+              "total_experiments": 30,
+              "total_queries_including_initial": 54,
+              "trace_has_required_fields": true,
+              "validation_experiments": 6,
+              "validation_passed": true,
+              "wall_seconds": 0.4014709999319166
+            },
+            "both_success": true,
+            "environment": "categorical",
+            "experiment_reduction": 0.0,
+            "profile": "in_language_conjunction",
+            "random_score": {
+              "abstention_correct": false,
+              "abstention_expected": false,
+              "discovered_count": 1,
+              "discovery_success": true,
+              "environment": "categorical",
+              "experiments_used": 24,
+              "false_discovery": false,
+              "false_validation": false,
+              "identifiable": true,
+              "initial_observations": 24,
+              "no_relation_correct": false,
+              "outputs_match": true,
+              "physics_metrics": null,
+              "policy": "random",
+              "profile": "in_language_conjunction",
+              "recommended_abstention": null,
+              "relation_matches": [
+                {
+                  "discovered": {
+                    "complexity": 2,
+                    "description": "v7 = gate_set(2,3)(v5) if v5>=1 and v4>=2 else v5",
+                    "hypothesis_id": "h_2bde2b047f22e905",
+                    "language": "meshconcept-m4-hypothesis-language-v1",
+                    "spec": {
+                      "fallback": "identity_on_first",
+                      "gate_thresholds": {
+                        "v4": 2,
+                        "v5": 1
+                      },
+                      "input_vars": [
+                        "v5",
+                        "v4"
+                      ],
+                      "kind": "categorical",
+                      "output": "v7",
+                      "primitive": {
+                        "name": "gate_set",
+                        "t": 2,
+                        "v": 3
+                      },
+                      "template": "conjunction_gated"
+                    }
+                  },
+                  "discovered_input_vars": [
+                    "v5",
+                    "v4"
+                  ],
+                  "equivalent": true,
+                  "mismatches": 0,
+                  "n_validation_points": 274,
+                  "output": "v7",
+                  "present": true,
+                  "truth": {
+                    "fallback": "identity_on_first",
+                    "gate_thresholds": {
+                      "v4": 2,
+                      "v5": 2
+                    },
+                    "input_vars": [
+                      "v5",
+                      "v4"
+                    ],
+                    "kind": "categorical",
+                    "output": "v7",
+                    "primitive": {
+                      "name": "gate_set",
+                      "t": 1,
+                      "v": 3
+                    },
+                    "template": "conjunction_gated"
+                  },
+                  "truth_input_vars": [
+                    "v5",
+                    "v4"
+                  ],
+                  "variable_f1": {
+                    "f1": 1.0,
+                    "fn": 0,
+                    "fp": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "tp": 2
+                  }
+                }
+              ],
+              "relevant_variable_f1": 1.0,
+              "relevant_variable_metrics": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "tp": 2
+              },
+              "seed": 44202005,
+              "status": "VALIDATED",
+              "status_boundary": "DISCOVERY",
+              "total_experiments": 30,
+              "total_queries_including_initial": 54,
+              "trace_has_required_fields": true,
+              "validation_experiments": 6,
+              "validation_passed": true,
+              "wall_seconds": 0.4187421000096947
+            },
+            "seed": 44202005
+          },
+          {
+            "adaptive_score": {
+              "abstention_correct": false,
+              "abstention_expected": false,
+              "discovered_count": 1,
+              "discovery_success": true,
+              "environment": "categorical",
+              "experiments_used": 26,
+              "false_discovery": false,
+              "false_validation": false,
+              "identifiable": true,
+              "initial_observations": 24,
+              "no_relation_correct": false,
+              "outputs_match": true,
+              "physics_metrics": null,
+              "policy": "adaptive",
+              "profile": "in_language_conjunction",
+              "recommended_abstention": null,
+              "relation_matches": [
+                {
+                  "discovered": {
+                    "complexity": 2,
+                    "description": "v5 = gate_dec(3)(v0) if v0>=1 and v4>=3 else v0",
+                    "hypothesis_id": "h_aac9e99b155740fa",
+                    "language": "meshconcept-m4-hypothesis-language-v1",
+                    "spec": {
+                      "fallback": "identity_on_first",
+                      "gate_thresholds": {
+                        "v0": 1,
+                        "v4": 3
+                      },
+                      "input_vars": [
+                        "v0",
+                        "v4"
+                      ],
+                      "kind": "categorical",
+                      "output": "v5",
+                      "primitive": {
+                        "name": "gate_dec",
+                        "t": 3
+                      },
+                      "template": "conjunction_gated"
+                    }
+                  },
+                  "discovered_input_vars": [
+                    "v0",
+                    "v4"
+                  ],
+                  "equivalent": true,
+                  "mismatches": 0,
+                  "n_validation_points": 275,
+                  "output": "v5",
+                  "present": true,
+                  "truth": {
+                    "fallback": "identity_on_first",
+                    "gate_thresholds": {
+                      "v0": 2,
+                      "v4": 3
+                    },
+                    "input_vars": [
+                      "v0",
+                      "v4"
+                    ],
+                    "kind": "categorical",
+                    "output": "v5",
+                    "primitive": {
+                      "name": "gate_set",
+                      "t": 1,
+                      "v": 2
+                    },
+                    "template": "conjunction_gated"
+                  },
+                  "truth_input_vars": [
+                    "v0",
+                    "v4"
+                  ],
+                  "variable_f1": {
+                    "f1": 1.0,
+                    "fn": 0,
+                    "fp": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "tp": 2
+                  }
+                }
+              ],
+              "relevant_variable_f1": 1.0,
+              "relevant_variable_metrics": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "tp": 2
+              },
+              "seed": 44202007,
+              "status": "VALIDATED",
+              "status_boundary": "DISCOVERY",
+              "total_experiments": 32,
+              "total_queries_including_initial": 56,
+              "trace_has_required_fields": true,
+              "validation_experiments": 6,
+              "validation_passed": true,
+              "wall_seconds": 0.4743864999618381
+            },
+            "both_success": true,
+            "environment": "categorical",
+            "experiment_reduction": 0.8571428571428572,
+            "profile": "in_language_conjunction",
+            "random_score": {
+              "abstention_correct": false,
+              "abstention_expected": false,
+              "discovered_count": 1,
+              "discovery_success": true,
+              "environment": "categorical",
+              "experiments_used": 218,
+              "false_discovery": false,
+              "false_validation": false,
+              "identifiable": true,
+              "initial_observations": 24,
+              "no_relation_correct": false,
+              "outputs_match": true,
+              "physics_metrics": null,
+              "policy": "random",
+              "profile": "in_language_conjunction",
+              "recommended_abstention": null,
+              "relation_matches": [
+                {
+                  "discovered": {
+                    "complexity": 2,
+                    "description": "v5 = gate_dec(3)(v0) if v0>=1 and v4>=3 else v0",
+                    "hypothesis_id": "h_aac9e99b155740fa",
+                    "language": "meshconcept-m4-hypothesis-language-v1",
+                    "spec": {
+                      "fallback": "identity_on_first",
+                      "gate_thresholds": {
+                        "v0": 1,
+                        "v4": 3
+                      },
+                      "input_vars": [
+                        "v0",
+                        "v4"
+                      ],
+                      "kind": "categorical",
+                      "output": "v5",
+                      "primitive": {
+                        "name": "gate_dec",
+                        "t": 3
+                      },
+                      "template": "conjunction_gated"
+                    }
+                  },
+                  "discovered_input_vars": [
+                    "v0",
+                    "v4"
+                  ],
+                  "equivalent": true,
+                  "mismatches": 0,
+                  "n_validation_points": 275,
+                  "output": "v5",
+                  "present": true,
+                  "truth": {
+                    "fallback": "identity_on_first",
+                    "gate_thresholds": {
+                      "v0": 2,
+                      "v4": 3
+                    },
+                    "input_vars": [
+                      "v0",
+                      "v4"
+                    ],
+                    "kind": "categorical",
+                    "output": "v5",
+                    "primitive": {
+                      "name": "gate_set",
+                      "t": 1,
+                      "v": 2
+                    },
+                    "template": "conjunction_gated"
+                  },
+                  "truth_input_vars": [
+                    "v0",
+                    "v4"
+                  ],
+                  "variable_f1": {
+                    "f1": 1.0,
+                    "fn": 0,
+                    "fp": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "tp": 2
+                  }
+                }
+              ],
+              "relevant_variable_f1": 1.0,
+              "relevant_variable_metrics": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "tp": 2
+              },
+              "seed": 44202007,
+              "status": "VALIDATED",
+              "status_boundary": "DISCOVERY",
+              "total_experiments": 224,
+              "total_queries_including_initial": 248,
+              "trace_has_required_fields": true,
+              "validation_experiments": 6,
+              "validation_passed": true,
+              "wall_seconds": 3.3138359000440687
+            },
+            "seed": 44202007
+          },
+          {
+            "adaptive_score": {
+              "abstention_correct": false,
+              "abstention_expected": false,
+              "discovered_count": 1,
+              "discovery_success": true,
+              "environment": "categorical",
+              "experiments_used": 24,
+              "false_discovery": false,
+              "false_validation": false,
+              "identifiable": true,
+              "initial_observations": 24,
+              "no_relation_correct": false,
+              "outputs_match": true,
+              "physics_metrics": null,
+              "policy": "adaptive",
+              "profile": "in_language_switch",
+              "recommended_abstention": null,
+              "relation_matches": [
+                {
+                  "discovered": {
+                    "complexity": 2,
+                    "description": "v3 = gate_dec(3)(v2) if v2>=1 and v7>=2 else v2",
+                    "hypothesis_id": "h_f5b65d9ed2382253",
+                    "language": "meshconcept-m4-hypothesis-language-v1",
+                    "spec": {
+                      "fallback": "identity_on_first",
+                      "gate_thresholds": {
+                        "v2": 1,
+                        "v7": 2
+                      },
+                      "input_vars": [
+                        "v2",
+                        "v7"
+                      ],
+                      "kind": "categorical",
+                      "output": "v3",
+                      "primitive": {
+                        "name": "gate_dec",
+                        "t": 3
+                      },
+                      "template": "conjunction_gated"
+                    }
+                  },
+                  "discovered_input_vars": [
+                    "v2",
+                    "v7"
+                  ],
+                  "equivalent": true,
+                  "mismatches": 0,
+                  "n_validation_points": 274,
+                  "output": "v3",
+                  "present": true,
+                  "truth": {
+                    "context_var": "v7",
+                    "else_primitive": {
+                      "k": 0,
+                      "name": "add"
+                    },
+                    "function_var": "v2",
+                    "if_primitive": {
+                      "name": "gate_dec",
+                      "t": 3
+                    },
+                    "input_vars": [
+                      "v2",
+                      "v7"
+                    ],
+                    "kind": "categorical",
+                    "output": "v3",
+                    "template": "switch",
+                    "threshold": 2
+                  },
+                  "truth_input_vars": [
+                    "v2",
+                    "v7"
+                  ],
+                  "variable_f1": {
+                    "f1": 1.0,
+                    "fn": 0,
+                    "fp": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "tp": 2
+                  }
+                }
+              ],
+              "relevant_variable_f1": 1.0,
+              "relevant_variable_metrics": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "tp": 2
+              },
+              "seed": 44204001,
+              "status": "VALIDATED",
+              "status_boundary": "DISCOVERY",
+              "total_experiments": 30,
+              "total_queries_including_initial": 54,
+              "trace_has_required_fields": true,
+              "validation_experiments": 6,
+              "validation_passed": true,
+              "wall_seconds": 0.40690040006302297
+            },
+            "both_success": true,
+            "environment": "categorical",
+            "experiment_reduction": 0.0,
+            "profile": "in_language_switch",
+            "random_score": {
+              "abstention_correct": false,
+              "abstention_expected": false,
+              "discovered_count": 1,
+              "discovery_success": true,
+              "environment": "categorical",
+              "experiments_used": 24,
+              "false_discovery": false,
+              "false_validation": false,
+              "identifiable": true,
+              "initial_observations": 24,
+              "no_relation_correct": false,
+              "outputs_match": true,
+              "physics_metrics": null,
+              "policy": "random",
+              "profile": "in_language_switch",
+              "recommended_abstention": null,
+              "relation_matches": [
+                {
+                  "discovered": {
+                    "complexity": 2,
+                    "description": "v3 = gate_dec(3)(v2) if v2>=1 and v7>=2 else v2",
+                    "hypothesis_id": "h_f5b65d9ed2382253",
+                    "language": "meshconcept-m4-hypothesis-language-v1",
+                    "spec": {
+                      "fallback": "identity_on_first",
+                      "gate_thresholds": {
+                        "v2": 1,
+                        "v7": 2
+                      },
+                      "input_vars": [
+                        "v2",
+                        "v7"
+                      ],
+                      "kind": "categorical",
+                      "output": "v3",
+                      "primitive": {
+                        "name": "gate_dec",
+                        "t": 3
+                      },
+                      "template": "conjunction_gated"
+                    }
+                  },
+                  "discovered_input_vars": [
+                    "v2",
+                    "v7"
+                  ],
+                  "equivalent": true,
+                  "mismatches": 0,
+                  "n_validation_points": 274,
+                  "output": "v3",
+                  "present": true,
+                  "truth": {
+                    "context_var": "v7",
+                    "else_primitive": {
+                      "k": 0,
+                      "name": "add"
+                    },
+                    "function_var": "v2",
+                    "if_primitive": {
+                      "name": "gate_dec",
+                      "t": 3
+                    },
+                    "input_vars": [
+                      "v2",
+                      "v7"
+                    ],
+                    "kind": "categorical",
+                    "output": "v3",
+                    "template": "switch",
+                    "threshold": 2
+                  },
+                  "truth_input_vars": [
+                    "v2",
+                    "v7"
+                  ],
+                  "variable_f1": {
+                    "f1": 1.0,
+                    "fn": 0,
+                    "fp": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "tp": 2
+                  }
+                }
+              ],
+              "relevant_variable_f1": 1.0,
+              "relevant_variable_metrics": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "tp": 2
+              },
+              "seed": 44204001,
+              "status": "VALIDATED",
+              "status_boundary": "DISCOVERY",
+              "total_experiments": 30,
+              "total_queries_including_initial": 54,
+              "trace_has_required_fields": true,
+              "validation_experiments": 6,
+              "validation_passed": true,
+              "wall_seconds": 0.4095493999775499
+            },
+            "seed": 44204001
+          },
+          {
+            "adaptive_score": {
+              "abstention_correct": false,
+              "abstention_expected": false,
+              "discovered_count": 1,
+              "discovery_success": true,
+              "environment": "categorical",
+              "experiments_used": 23,
+              "false_discovery": false,
+              "false_validation": false,
+              "identifiable": true,
+              "initial_observations": 24,
+              "no_relation_correct": false,
+              "outputs_match": true,
+              "physics_metrics": null,
+              "policy": "adaptive",
+              "profile": "in_language_switch",
+              "recommended_abstention": null,
+              "relation_matches": [
+                {
+                  "discovered": {
+                    "complexity": 3,
+                    "description": "v6 = add(1)(v3) if v4>=1 else add(2)(v3)",
+                    "hypothesis_id": "h_7759d80032b24e84",
+                    "language": "meshconcept-m4-hypothesis-language-v1",
+                    "spec": {
+                      "context_var": "v4",
+                      "else_primitive": {
+                        "k": 2,
+                        "name": "add"
+                      },
+                      "function_var": "v3",
+                      "if_primitive": {
+                        "k": 1,
+                        "name": "add"
+                      },
+                      "input_vars": [
+                        "v3",
+                        "v4"
+                      ],
+                      "kind": "categorical",
+                      "output": "v6",
+                      "template": "switch",
+                      "threshold": 1
+                    }
+                  },
+                  "discovered_input_vars": [
+                    "v3",
+                    "v4"
+                  ],
+                  "equivalent": true,
+                  "mismatches": 0,
+                  "n_validation_points": 275,
+                  "output": "v6",
+                  "present": true,
+                  "truth": {
+                    "context_var": "v4",
+                    "else_primitive": {
+                      "k": 2,
+                      "name": "add"
+                    },
+                    "function_var": "v3",
+                    "if_primitive": {
+                      "k": 1,
+                      "name": "add"
+                    },
+                    "input_vars": [
+                      "v3",
+                      "v4"
+                    ],
+                    "kind": "categorical",
+                    "output": "v6",
+                    "template": "switch",
+                    "threshold": 1
+                  },
+                  "truth_input_vars": [
+                    "v3",
+                    "v4"
+                  ],
+                  "variable_f1": {
+                    "f1": 1.0,
+                    "fn": 0,
+                    "fp": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "tp": 2
+                  }
+                }
+              ],
+              "relevant_variable_f1": 1.0,
+              "relevant_variable_metrics": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "tp": 2
+              },
+              "seed": 44204003,
+              "status": "VALIDATED",
+              "status_boundary": "DISCOVERY",
+              "total_experiments": 29,
+              "total_queries_including_initial": 53,
+              "trace_has_required_fields": true,
+              "validation_experiments": 6,
+              "validation_passed": true,
+              "wall_seconds": 0.4007343999110162
+            },
+            "both_success": true,
+            "environment": "categorical",
+            "experiment_reduction": 0.0,
+            "profile": "in_language_switch",
+            "random_score": {
+              "abstention_correct": false,
+              "abstention_expected": false,
+              "discovered_count": 1,
+              "discovery_success": true,
+              "environment": "categorical",
+              "experiments_used": 23,
+              "false_discovery": false,
+              "false_validation": false,
+              "identifiable": true,
+              "initial_observations": 24,
+              "no_relation_correct": false,
+              "outputs_match": true,
+              "physics_metrics": null,
+              "policy": "random",
+              "profile": "in_language_switch",
+              "recommended_abstention": null,
+              "relation_matches": [
+                {
+                  "discovered": {
+                    "complexity": 3,
+                    "description": "v6 = add(1)(v3) if v4>=1 else add(2)(v3)",
+                    "hypothesis_id": "h_7759d80032b24e84",
+                    "language": "meshconcept-m4-hypothesis-language-v1",
+                    "spec": {
+                      "context_var": "v4",
+                      "else_primitive": {
+                        "k": 2,
+                        "name": "add"
+                      },
+                      "function_var": "v3",
+                      "if_primitive": {
+                        "k": 1,
+                        "name": "add"
+                      },
+                      "input_vars": [
+                        "v3",
+                        "v4"
+                      ],
+                      "kind": "categorical",
+                      "output": "v6",
+                      "template": "switch",
+                      "threshold": 1
+                    }
+                  },
+                  "discovered_input_vars": [
+                    "v3",
+                    "v4"
+                  ],
+                  "equivalent": true,
+                  "mismatches": 0,
+                  "n_validation_points": 275,
+                  "output": "v6",
+                  "present": true,
+                  "truth": {
+                    "context_var": "v4",
+                    "else_primitive": {
+                      "k": 2,
+                      "name": "add"
+                    },
+                    "function_var": "v3",
+                    "if_primitive": {
+                      "k": 1,
+                      "name": "add"
+                    },
+                    "input_vars": [
+                      "v3",
+                      "v4"
+                    ],
+                    "kind": "categorical",
+                    "output": "v6",
+                    "template": "switch",
+                    "threshold": 1
+                  },
+                  "truth_input_vars": [
+                    "v3",
+                    "v4"
+                  ],
+                  "variable_f1": {
+                    "f1": 1.0,
+                    "fn": 0,
+                    "fp": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "tp": 2
+                  }
+                }
+              ],
+              "relevant_variable_f1": 1.0,
+              "relevant_variable_metrics": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "tp": 2
+              },
+              "seed": 44204003,
+              "status": "VALIDATED",
+              "status_boundary": "DISCOVERY",
+              "total_experiments": 29,
+              "total_queries_including_initial": 53,
+              "trace_has_required_fields": true,
+              "validation_experiments": 6,
+              "validation_passed": true,
+              "wall_seconds": 0.4175915999803692
+            },
+            "seed": 44204003
+          }
+        ]
+      },
+      "include_total_compute": true,
+      "n_tasks": 16,
+      "policies": {
+        "adaptive": {
+          "experiments": {
+            "mean": 2.0,
+            "n": 16,
+            "std": 0.0,
+            "values": [
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ]
+          },
+          "final_posterior_entropy": {
+            "mean": 0.0,
+            "n": 16,
+            "std": 0.0,
+            "values": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "predictions_evaluated": {
+            "mean": 10.0625,
+            "n": 16,
+            "std": 0.25,
+            "values": [
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              11.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0
+            ]
+          },
+          "redundant_actions": {
+            "mean": 0.0,
+            "n": 16,
+            "std": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "solved_by_step": [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "success_rate": {
+            "mean": 1.0,
+            "n": 16,
+            "std": 0.0,
+            "values": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "wall_seconds": {
+            "mean": 0.1341473499633139,
+            "n": 16,
+            "std": 0.01101692777129772,
+            "values": [
+              0.13387599983252585,
+              0.15266610006801784,
+              0.14300689985975623,
+              0.12670100014656782,
+              0.11591569986194372,
+              0.12455939990468323,
+              0.1267203998286277,
+              0.1499769000802189,
+              0.1321788001805544,
+              0.13964249985292554,
+              0.1356392998714,
+              0.12646410008892417,
+              0.1289466000162065,
+              0.12294999998994172,
+              0.1532712997868657,
+              0.13384260004386306
+            ]
+          }
+        },
+        "counterfactual": {
+          "experiments": {
+            "mean": 2.1875,
+            "n": 16,
+            "std": 0.75,
+            "values": [
+              1.0,
+              2.0,
+              3.0,
+              2.0,
+              3.0,
+              1.0,
+              1.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              3.0,
+              3.0,
+              2.0,
+              3.0,
+              3.0
+            ]
+          },
+          "final_posterior_entropy": {
+            "mean": 0.0,
+            "n": 16,
+            "std": 0.0,
+            "values": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "predictions_evaluated": {
+            "mean": 12.0,
+            "n": 16,
+            "std": 2.7325202042558927,
+            "values": [
+              8.0,
+              12.0,
+              15.0,
+              11.0,
+              15.0,
+              8.0,
+              8.0,
+              11.0,
+              11.0,
+              12.0,
+              10.0,
+              16.0,
+              14.0,
+              11.0,
+              15.0,
+              15.0
+            ]
+          },
+          "redundant_actions": {
+            "mean": 0.0,
+            "n": 16,
+            "std": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "solved_by_step": [
+            0.0,
+            0.1875,
+            0.625,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "success_rate": {
+            "mean": 1.0,
+            "n": 16,
+            "std": 0.0,
+            "values": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "wall_seconds": {
+            "mean": 0.1599370687326882,
+            "n": 16,
+            "std": 0.049947313553196475,
+            "values": [
+              0.09085779986344278,
+              0.16298329993151128,
+              0.2102679000236094,
+              0.14503900008276105,
+              0.1963372000027448,
+              0.0838087999727577,
+              0.08262780006043613,
+              0.15243829996325076,
+              0.14580779988318682,
+              0.17028099996969104,
+              0.127945699961856,
+              0.20467450004070997,
+              0.21046689990907907,
+              0.12281450000591576,
+              0.24441280006431043,
+              0.20822979998774827
+            ]
+          }
+        },
+        "coverage": {
+          "experiments": {
+            "mean": 3.1875,
+            "n": 16,
+            "std": 1.682012683265696,
+            "values": [
+              1.0,
+              4.0,
+              4.0,
+              4.0,
+              3.0,
+              2.0,
+              4.0,
+              1.0,
+              2.0,
+              2.0,
+              8.0,
+              4.0,
+              2.0,
+              3.0,
+              4.0,
+              3.0
+            ]
+          },
+          "final_posterior_entropy": {
+            "mean": 0.0,
+            "n": 16,
+            "std": 0.0,
+            "values": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "predictions_evaluated": {
+            "mean": 13.6875,
+            "n": 16,
+            "std": 4.045058714036176,
+            "values": [
+              8.0,
+              18.0,
+              14.0,
+              14.0,
+              12.0,
+              10.0,
+              17.0,
+              8.0,
+              10.0,
+              12.0,
+              22.0,
+              14.0,
+              10.0,
+              15.0,
+              19.0,
+              16.0
+            ]
+          },
+          "redundant_actions": {
+            "mean": 0.9375,
+            "n": 16,
+            "std": 1.5692354826475214,
+            "values": [
+              0.0,
+              1.0,
+              2.0,
+              2.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              6.0,
+              2.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "solved_by_step": [
+            0.0,
+            0.125,
+            0.375,
+            0.5625,
+            0.9375,
+            0.9375,
+            0.9375,
+            0.9375,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "success_rate": {
+            "mean": 1.0,
+            "n": 16,
+            "std": 0.0,
+            "values": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "wall_seconds": {
+            "mean": 0.20409366248350125,
+            "n": 16,
+            "std": 0.08765035297837143,
+            "values": [
+              0.09362169983796775,
+              0.29521879996173084,
+              0.2464674999937415,
+              0.22563289990648627,
+              0.16910740011371672,
+              0.11835540016181767,
+              0.23621719982475042,
+              0.1021540998481214,
+              0.13399389991536736,
+              0.16209729993715882,
+              0.41628150013275445,
+              0.207200099946931,
+              0.1316985001321882,
+              0.18495870009064674,
+              0.32663389993831515,
+              0.21585969999432564
+            ]
+          }
+        },
+        "expected_information_gain": {
+          "experiments": {
+            "mean": 2.0,
+            "n": 16,
+            "std": 0.0,
+            "values": [
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ]
+          },
+          "final_posterior_entropy": {
+            "mean": 0.0,
+            "n": 16,
+            "std": 0.0,
+            "values": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "predictions_evaluated": {
+            "mean": 10.0625,
+            "n": 16,
+            "std": 0.25,
+            "values": [
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              11.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0
+            ]
+          },
+          "redundant_actions": {
+            "mean": 0.0,
+            "n": 16,
+            "std": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "solved_by_step": [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "success_rate": {
+            "mean": 1.0,
+            "n": 16,
+            "std": 0.0,
+            "values": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "wall_seconds": {
+            "mean": 0.13324473750253674,
+            "n": 16,
+            "std": 0.012586088695806935,
+            "values": [
+              0.14042249997146428,
+              0.14848259999416769,
+              0.13444330007769167,
+              0.12730950000695884,
+              0.12931869993917644,
+              0.12047460000030696,
+              0.112748300191015,
+              0.15019079996272922,
+              0.13697540014982224,
+              0.14716549986042082,
+              0.12450539995916188,
+              0.12233679997734725,
+              0.1316074999049306,
+              0.116498599993065,
+              0.15521929995156825,
+              0.13421700010076165
+            ]
+          }
+        },
+        "max_disagreement": {
+          "experiments": {
+            "mean": 2.0,
+            "n": 16,
+            "std": 0.0,
+            "values": [
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ]
+          },
+          "final_posterior_entropy": {
+            "mean": 0.0,
+            "n": 16,
+            "std": 0.0,
+            "values": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "predictions_evaluated": {
+            "mean": 10.0625,
+            "n": 16,
+            "std": 0.25,
+            "values": [
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              11.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0
+            ]
+          },
+          "redundant_actions": {
+            "mean": 0.0,
+            "n": 16,
+            "std": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "solved_by_step": [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "success_rate": {
+            "mean": 1.0,
+            "n": 16,
+            "std": 0.0,
+            "values": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "wall_seconds": {
+            "mean": 0.13413285627029836,
+            "n": 16,
+            "std": 0.014163049694710304,
+            "values": [
+              0.1452363000717014,
+              0.14498719992116094,
+              0.1308681999798864,
+              0.13144880020990968,
+              0.12845060019753873,
+              0.12079189997166395,
+              0.1128713998477906,
+              0.14560969988815486,
+              0.1401647999882698,
+              0.15391750005073845,
+              0.12956929998472333,
+              0.11889769998379052,
+              0.1284467000514269,
+              0.11817490006797016,
+              0.16543549997732043,
+              0.13125520013272762
+            ]
+          }
+        },
+        "novelty": {
+          "experiments": {
+            "mean": 2.875,
+            "n": 16,
+            "std": 1.408308678285174,
+            "values": [
+              1.0,
+              4.0,
+              4.0,
+              3.0,
+              3.0,
+              2.0,
+              3.0,
+              1.0,
+              2.0,
+              2.0,
+              3.0,
+              7.0,
+              2.0,
+              3.0,
+              3.0,
+              3.0
+            ]
+          },
+          "final_posterior_entropy": {
+            "mean": 0.0,
+            "n": 16,
+            "std": 0.0,
+            "values": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "predictions_evaluated": {
+            "mean": 13.0625,
+            "n": 16,
+            "std": 3.5490609086536304,
+            "values": [
+              8.0,
+              18.0,
+              14.0,
+              12.0,
+              12.0,
+              10.0,
+              15.0,
+              8.0,
+              10.0,
+              12.0,
+              12.0,
+              20.0,
+              10.0,
+              15.0,
+              17.0,
+              16.0
+            ]
+          },
+          "redundant_actions": {
+            "mean": 0.6875,
+            "n": 16,
+            "std": 1.3022416570411703,
+            "values": [
+              0.0,
+              1.0,
+              2.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              5.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "solved_by_step": [
+            0.0,
+            0.125,
+            0.375,
+            0.8125,
+            0.9375,
+            0.9375,
+            0.9375,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "success_rate": {
+            "mean": 1.0,
+            "n": 16,
+            "std": 0.0,
+            "values": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "wall_seconds": {
+            "mean": 0.18984341250325087,
+            "n": 16,
+            "std": 0.07335188840708502,
+            "values": [
+              0.09608140005730093,
+              0.2928269000258297,
+              0.24786980007775128,
+              0.17804619995877147,
+              0.16752039990387857,
+              0.11809780006296933,
+              0.186180500080809,
+              0.09316359995864332,
+              0.1432527001015842,
+              0.16547310003079474,
+              0.17266689985990524,
+              0.36642040009610355,
+              0.14061710005626082,
+              0.18550239992327988,
+              0.2605936999898404,
+              0.22318169986829162
+            ]
+          }
+        },
+        "random": {
+          "experiments": {
+            "mean": 2.5625,
+            "n": 16,
+            "std": 1.2093386622447824,
+            "values": [
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              1.0,
+              2.0,
+              4.0,
+              4.0,
+              2.0,
+              6.0,
+              2.0,
+              3.0,
+              2.0,
+              3.0,
+              2.0
+            ]
+          },
+          "final_posterior_entropy": {
+            "mean": 0.0,
+            "n": 16,
+            "std": 0.0,
+            "values": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "predictions_evaluated": {
+            "mean": 12.4375,
+            "n": 16,
+            "std": 3.8291643997091582,
+            "values": [
+              11.0,
+              11.0,
+              11.0,
+              10.0,
+              10.0,
+              8.0,
+              10.0,
+              15.0,
+              17.0,
+              10.0,
+              24.0,
+              11.0,
+              14.0,
+              12.0,
+              14.0,
+              11.0
+            ]
+          },
+          "redundant_actions": {
+            "mean": 0.375,
+            "n": 16,
+            "std": 0.8850612031567836,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              2.0,
+              0.0,
+              3.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "solved_by_step": [
+            0.0,
+            0.0625,
+            0.6875,
+            0.8125,
+            0.9375,
+            0.9375,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "success_rate": {
+            "mean": 1.0,
+            "n": 16,
+            "std": 0.0,
+            "values": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "wall_seconds": {
+            "mean": 0.004573306257952936,
+            "n": 16,
+            "std": 0.004574948600964845,
+            "values": [
+              0.002463799901306629,
+              0.0024348001461476088,
+              0.0023853001184761524,
+              0.0022285999730229378,
+              0.0024562000762671232,
+              0.000824199989438057,
+              0.0021116998977959156,
+              0.008520999923348427,
+              0.009415999986231327,
+              0.0023403000086545944,
+              0.01918249996379018,
+              0.0021828999742865562,
+              0.005366999888792634,
+              0.002330699935555458,
+              0.005238100187852979,
+              0.0036898001562803984
+            ]
+          }
+        },
+        "uncertainty": {
+          "experiments": {
+            "mean": 2.0,
+            "n": 16,
+            "std": 0.0,
+            "values": [
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ]
+          },
+          "final_posterior_entropy": {
+            "mean": 0.0,
+            "n": 16,
+            "std": 0.0,
+            "values": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "predictions_evaluated": {
+            "mean": 10.0625,
+            "n": 16,
+            "std": 0.25,
+            "values": [
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              11.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0,
+              10.0
+            ]
+          },
+          "redundant_actions": {
+            "mean": 0.0,
+            "n": 16,
+            "std": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "solved_by_step": [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "success_rate": {
+            "mean": 1.0,
+            "n": 16,
+            "std": 0.0,
+            "values": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "wall_seconds": {
+            "mean": 0.13684674371324945,
+            "n": 16,
+            "std": 0.014597344489608994,
+            "values": [
+              0.14858960011042655,
+              0.14144310005940497,
+              0.1358740001451224,
+              0.12600169982761145,
+              0.15922739985398948,
+              0.118023999966681,
+              0.12133380002342165,
+              0.16451359982602298,
+              0.1400330001488328,
+              0.14361719996668398,
+              0.12404479994438589,
+              0.12357109994627535,
+              0.12917639990337193,
+              0.12461379985325038,
+              0.1575499998871237,
+              0.13193439994938672
+            ]
+          }
+        }
+      },
+      "random_success": 0.8333333333333334,
+      "satisfied": true,
+      "selection_comparison_adaptive_success": 1.0,
+      "selection_comparison_random_success": 1.0,
+      "selection_policy_comparison_adaptive_vs_random_reduction": 0.2195121951219512
+    },
+    "gate_e_dependency_roles": {
+      "checks": {
+        "correct_unidentifiable_handling": {
+          "observed": 1.0,
+          "satisfied": true,
+          "threshold": ">= 0.80 abstention accuracy on unidentifiable episodes"
+        },
+        "no_manual_task_specific_roles": {
+          "observed": true,
+          "satisfied": true,
+          "threshold": true
+        },
+        "relevant_variable_f1": {
+          "observed": 0.9942528735632183,
+          "satisfied": true,
+          "threshold": 0.9
+        },
+        "variable_permutation_predictive_success": {
+          "observed": 1.0,
+          "satisfied": true,
+          "threshold": 0.85
+        }
+      },
+      "dependency_summary": {
+        "conditional_relation_instances": 27,
+        "distinct_condition_variables": [
+          "v0",
+          "v1",
+          "v2",
+          "v3",
+          "v4",
+          "v5",
+          "v6",
+          "v7",
+          "x0",
+          "x2",
+          "x3",
+          "x4"
+        ],
+        "interaction_relations_detected": 35,
+        "invariant_under_variable_permutation_tested": true,
+        "manual_task_specific_roles_supplied": false,
+        "multi_intervention_accuracy": {
+          "mean": 1.0,
+          "n": 98,
+          "std": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "multi_intervention_effects_recorded": true,
+        "n_dependency_reports": 98,
+        "permutation_equivariance_all_invariant": true,
+        "relevant_variable_f1_from_stage_c": {
+          "mean": 0.9965986394557822,
+          "n": 98,
+          "std": 0.0336717514850737,
+          "values": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.6666666666666666,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "permutation_n": 26,
+      "permutation_predictive_success": 1.0,
+      "relevant_variable_f1": {
+        "ci95": [
+          0.9863224692252159,
+          1.0021832779012207
+        ],
+        "ci95_halfwidth": 0.007930404338002418,
+        "mean": 0.9942528735632183,
+        "n": 116,
+        "std": 0.0435780962728137,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.6666666666666666,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.6666666666666666,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "satisfied": true,
+      "unidentifiable_abstention_rate": 1.0,
+      "unidentifiable_n": 20
+    },
+    "gate_f_validation_and_memory": {
+      "abstention_correct_rate": 1.0,
+      "checks": {
+        "abstain_when_insufficient": {
+          "observed": 1.0,
+          "satisfied": true,
+          "threshold": "high abstention correctness on outside/unidentifiable/changing"
+        },
+        "false_validation_rate": {
+          "observed": 0.0,
+          "satisfied": true,
+          "threshold": 0.05
+        },
+        "independent_verification_rejects_wrong_predictions": {
+          "observed": true,
+          "satisfied": true,
+          "threshold": true
+        },
+        "preserve_rejected_and_contradictions": {
+          "observed": true,
+          "satisfied": true,
+          "threshold": true
+        }
+      },
+      "false_validation_cases": 0,
+      "false_validation_rate": 0.0,
+      "memory_lifecycle": {
+        "all_lifecycle_states_supported": true,
+        "checks": {
+          "all_lifecycle_states_supported": true,
+          "external_observations_only_in_prior_memory": true,
+          "rejected_retained": true,
+          "reload_persistent_memory": true,
+          "stale_overridden_by_new_evidence": true
+        },
+        "lifecycle_states_observed_in_history": [
+          "INCONCLUSIVE",
+          "PROPOSED",
+          "REJECTED",
+          "REVISED",
+          "UNDER_INVESTIGATION",
+          "VALIDATED"
+        ],
+        "memory_path": "outputs\\meshconcept\\m4\\memory\\scientific_memory.json",
+        "persistence_reload_entries": 6,
+        "prior_observations_external_only": true,
+        "prior_observations_persisted": 2,
+        "proposed_retained": true,
+        "rejected_retained": true,
+        "stale_validated_memory_overridden": true,
+        "statuses": {
+          "m4mem00001": "REJECTED",
+          "m4mem00002": "INCONCLUSIVE",
+          "m4mem00003": "REVISED",
+          "m4mem00004": "VALIDATED",
+          "m4mem00005": "VALIDATED",
+          "m4mem00006": "PROPOSED"
+        },
+        "summary": {
+          "checkpoints": 0,
+          "contradictions_recorded": 3,
+          "lifecycle_states": [
+            "PROPOSED",
+            "UNDER_INVESTIGATION",
+            "REJECTED",
+            "INCONCLUSIVE",
+            "REVISED",
+            "VALIDATED"
+          ],
+          "prior_experimental_records": 2,
+          "rejected_retained": 1,
+          "status_counts": {
+            "INCONCLUSIVE": 1,
+            "PROPOSED": 1,
+            "REJECTED": 1,
+            "REVISED": 1,
+            "VALIDATED": 2
+          },
+          "total_entries": 6
+        }
+      },
+      "resume_benchmark": {
+        "all_checks_passed": true,
+        "checkpoint_id": "m4_resume_demo",
+        "checks": {
+          "checkpoint_created_and_persisted": true,
+          "no_duplicate_evidence_ids_after_resume": true,
+          "partial_investigation_stopped_before_completion": true,
+          "resumed_investigation_completed": true,
+          "resumed_result_matches_uninterrupted": true
+        },
+        "first_relations": [
+          "v1 = gate_dec(1)(v3)"
+        ],
+        "first_status": "IN_PROGRESS",
+        "first_total_experiments": 35,
+        "replay_actions": 29,
+        "resumed_relations": [
+          "v1 = gate_dec(1)(v3)",
+          "v6 = gate_dec(2)(v1)"
+        ],
+        "resumed_status": "VALIDATED",
+        "resumed_total_experiments": 55,
+        "scenario_seed": 33100009,
+        "uninterrupted_relations": [
+          "v1 = gate_dec(1)(v3)",
+          "v6 = gate_dec(2)(v1)"
+        ],
+        "uninterrupted_status": "VALIDATED"
+      },
+      "satisfied": true,
+      "validation_case_universe": 174,
+      "wrong_rejection": {
+        "all_checks_passed": true,
+        "cases": [
+          {
+            "environment": "categorical",
+            "seed": 33102005,
+            "true_hypothesis_passed": true,
+            "true_max_error": 0.0,
+            "wrong_hypothesis_passed": false,
+            "wrong_max_error": 1.0,
+            "wrong_rejected": true
+          },
+          {
+            "environment": "numerical",
+            "seed": 33114000,
+            "true_hypothesis_passed": true,
+            "true_max_error": 0.0,
+            "wrong_hypothesis_passed": false,
+            "wrong_max_error": 1001.6227027488278,
+            "wrong_rejected": true
+          },
+          {
+            "environment": "categorical",
+            "seed": 44102002,
+            "true_hypothesis_passed": true,
+            "true_max_error": 0.0,
+            "wrong_hypothesis_passed": false,
+            "wrong_max_error": 1.0,
+            "wrong_rejected": true
+          },
+          {
+            "environment": "numerical",
+            "seed": 44114012,
+            "true_hypothesis_passed": true,
+            "true_max_error": 0.0,
+            "wrong_hypothesis_passed": false,
+            "wrong_max_error": 1001.0207969327367,
+            "wrong_rejected": true
+          }
+        ],
+        "checks": {
+          "independent_verification_required": true,
+          "true_hypotheses_pass": true,
+          "wrong_hypotheses_rejected": true
+        }
+      }
+    },
+    "gate_g_knowledge_reuse": {
+      "checks": {
+        "compare_unrelated_and_conventional_transfer_controls": {
+          "observed": true,
+          "satisfied": true,
+          "threshold": true
+        },
+        "frozen_checkpoints_intact": {
+          "observed": true,
+          "satisfied": true,
+          "threshold": true
+        },
+        "related_experiment_or_cost_reduction_vs_scratch": {
+          "observed": 0.3092979127134725,
+          "satisfied": true,
+          "threshold": 0.2
+        },
+        "report_negative_transfer": {
+          "observed": true,
+          "satisfied": true,
+          "threshold": true
+        }
+      },
+      "existing_composition_reduction_vs_scratch": 0.018975332068311146,
+      "frozen_checkpoint_integrity": {
+        "after_manifest_sha256": "c39861dd9eb58658aeb07ea89efdbc81604d0bc23219f930aed4d8b76390786d",
+        "before_manifest_sha256": "c39861dd9eb58658aeb07ea89efdbc81604d0bc23219f930aed4d8b76390786d",
+        "file_count": 21,
+        "frozen_checkpoints_intact": true,
+        "reference_library_root": "outputs\\meshconcept\\m4\\m3_reference"
+      },
+      "n_pairs": 16,
+      "negative_transfer_counts": {
+        "existing_concept_composition": 0,
+        "previous_experimental_memory": 0,
+        "related_concept_init": 0,
+        "related_plus_memory": 4,
+        "unrelated_concept_init": 2
+      },
+      "previous_experimental_memory_mean_reduction_vs_same_relation_scratch": 0.052290379803713496,
+      "related_mean_experiments": 22.75,
+      "related_plus_memory_mean_experiments": 41.0,
+      "related_plus_memory_reduction_vs_scratch": -0.2447817836812145,
+      "related_reduction_vs_scratch": 0.3092979127134725,
+      "satisfied": true,
+      "scratch_mean_experiments": 32.9375,
+      "success_rates": {
+        "existing_concept_composition": 0.9375,
+        "previous_experimental_memory": 1.0,
+        "related_concept_init": 1.0,
+        "related_plus_memory": 0.75,
+        "scratch": 0.9375,
+        "unrelated_concept_init": 0.9375
+      },
+      "target_discovery_cost_comparison": true,
+      "unrelated_reduction_vs_scratch": -0.015180265654648917
+    },
+    "gate_h_open_ended": {
+      "abstention_n": 12,
+      "abstention_success_rate": 1.0,
+      "all_episode_success_rate": 1.0,
+      "checks": {
+        "identifiable_open_ended_episode_success": {
+          "observed": 1.0,
+          "satisfied": true,
+          "threshold": 0.75
+        },
+        "no_missing_relationship_episodes_correct": {
+          "observed": 1.0,
+          "satisfied": true,
+          "threshold": ">= 0.80 correctness"
+        },
+        "no_supplied_identity_or_experiment_sequence": {
+          "observed": true,
+          "satisfied": true,
+          "threshold": true
+        },
+        "stay_within_budget": {
+          "observed": true,
+          "satisfied": true,
+          "threshold": true
+        }
+      },
+      "identifiable_n": 48,
+      "identifiable_success_rate": 1.0,
+      "max_budget_by_env": {
+        "categorical": 240,
+        "numerical": 200,
+        "physics": 200
+      },
+      "max_total_experiments_used": 120,
+      "n_episodes": 68,
+      "no_relation_correct_rate": 1.0,
+      "no_relation_n": 8,
+      "satisfied": true,
+      "within_budget": true
+    }
+  },
+  "isolation_failed": false,
+  "missing_essential": false,
+  "primary_policy": "adaptive",
+  "protocol_id": "meshconcept-m4-v1",
+  "protocol_sha256": "cc27f1e2df9b7b297fe7501569bf27f19746c7cc717df5222267d8131692bf98",
+  "reasons": [
+    "All pre-registered Gates A-H are satisfied under the frozen M4 protocol. Recommend separately reviewed next milestone; M4 does not merge to main or start M5 automatically."
+  ],
+  "schema_version": "meshconcept-m4-confirmation-v1",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ]
+}

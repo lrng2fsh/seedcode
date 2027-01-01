@@ -1,0 +1,693 @@
+{
+  "case_id": "b_known_solvable_categorical_33018003",
+  "competing_hypotheses": [],
+  "discovered_relations": [
+    {
+      "complexity": 3,
+      "description": "v3 = gate_set(2,3)(v6) if v1>=2 else gate_set(2,0)(v6)",
+      "hypothesis_id": "h_4a3f5f60308b3ca0",
+      "language": "meshconcept-m4-hypothesis-language-v1",
+      "metadata": {
+        "adapted_from": "h_4a3f5f60308b3ca0",
+        "prior_adapted": true,
+        "prior_hypothesis_id": "h_4a3f5f60308b3ca0",
+        "target_prevalidated_before_screening": true,
+        "validation_evidence": [
+          "cat_1102918258_25",
+          "cat_1102918258_26",
+          "cat_1102918258_27",
+          "cat_1102918258_28"
+        ]
+      },
+      "spec": {
+        "context_var": "v1",
+        "else_primitive": {
+          "name": "gate_set",
+          "t": 2,
+          "v": 0
+        },
+        "function_var": "v6",
+        "if_primitive": {
+          "name": "gate_set",
+          "t": 2,
+          "v": 3
+        },
+        "input_vars": [
+          "v6",
+          "v1"
+        ],
+        "kind": "categorical",
+        "output": "v3",
+        "template": "switch",
+        "threshold": 2
+      }
+    }
+  ],
+  "discovery_success": true,
+  "environment": "categorical",
+  "evidence_update": {
+    "prevalidated_target": "v3",
+    "prior_adaptation_validation_experiments": 4
+  },
+  "existing_prediction": {
+    "accuracy": 0.2282608695652174,
+    "description": "predict every public variable remains at its first observed value",
+    "prior_predictions": [
+      {
+        "accuracy": 1.0,
+        "evaluated": 24,
+        "expression": "v3 = gate_set(2,3)(v6) if v1>=2 else gate_set(2,0)(v6)",
+        "fully_consistent": true,
+        "hypothesis_id": "h_4a3f5f60308b3ca0",
+        "memory_entry_id": null,
+        "mismatches": 0,
+        "output": "v3",
+        "provenance": "supplied_prior",
+        "sample_predictions": [
+          {
+            "correct": true,
+            "observation_id": "cat_33018003_1",
+            "observed": 3,
+            "predicted": 3
+          },
+          {
+            "correct": true,
+            "observation_id": "cat_33018003_2",
+            "observed": 1,
+            "predicted": 1
+          },
+          {
+            "correct": true,
+            "observation_id": "cat_33018003_3",
+            "observed": 1,
+            "predicted": 1
+          },
+          {
+            "correct": true,
+            "observation_id": "cat_33018003_4",
+            "observed": 0,
+            "predicted": 0
+          },
+          {
+            "correct": true,
+            "observation_id": "cat_33018003_5",
+            "observed": 3,
+            "predicted": 3
+          },
+          {
+            "correct": true,
+            "observation_id": "cat_33018003_6",
+            "observed": 0,
+            "predicted": 0
+          },
+          {
+            "correct": true,
+            "observation_id": "cat_33018003_7",
+            "observed": 0,
+            "predicted": 0
+          },
+          {
+            "correct": true,
+            "observation_id": "cat_33018003_8",
+            "observed": 0,
+            "predicted": 0
+          }
+        ],
+        "spec": {
+          "context_var": "v1",
+          "else_primitive": {
+            "name": "gate_set",
+            "t": 2,
+            "v": 0
+          },
+          "function_var": "v6",
+          "if_primitive": {
+            "name": "gate_set",
+            "t": 2,
+            "v": 3
+          },
+          "input_vars": [
+            "v6",
+            "v1"
+          ],
+          "kind": "categorical",
+          "output": "v3",
+          "template": "switch",
+          "threshold": 2
+        }
+      }
+    ],
+    "source": "scientific_memory_or_prior"
+  },
+  "experiments": {
+    "main": 18,
+    "total": 22,
+    "validation": 4
+  },
+  "final_discovered_relationship": {
+    "expressions": [
+      "v3 = gate_set(2,3)(v6) if v1>=2 else gate_set(2,0)(v6)"
+    ],
+    "no_relation": false,
+    "outside_language": false,
+    "relations": [
+      {
+        "complexity": 3,
+        "description": "v3 = gate_set(2,3)(v6) if v1>=2 else gate_set(2,0)(v6)",
+        "hypothesis_id": "h_4a3f5f60308b3ca0",
+        "language": "meshconcept-m4-hypothesis-language-v1",
+        "metadata": {
+          "adapted_from": "h_4a3f5f60308b3ca0",
+          "prior_adapted": true,
+          "prior_hypothesis_id": "h_4a3f5f60308b3ca0",
+          "target_prevalidated_before_screening": true,
+          "validation_evidence": [
+            "cat_1102918258_25",
+            "cat_1102918258_26",
+            "cat_1102918258_27",
+            "cat_1102918258_28"
+          ]
+        },
+        "spec": {
+          "context_var": "v1",
+          "else_primitive": {
+            "name": "gate_set",
+            "t": 2,
+            "v": 0
+          },
+          "function_var": "v6",
+          "if_primitive": {
+            "name": "gate_set",
+            "t": 2,
+            "v": 3
+          },
+          "input_vars": [
+            "v6",
+            "v1"
+          ],
+          "kind": "categorical",
+          "output": "v3",
+          "template": "switch",
+          "threshold": 2
+        }
+      }
+    ],
+    "status": "VALIDATED",
+    "unidentifiable": false
+  },
+  "independent_validation": [
+    {
+      "accuracy": 1.0,
+      "action_keys": [
+        "{\"v0\":0,\"v1\":0,\"v2\":0,\"v4\":0,\"v5\":0,\"v6\":0,\"v7\":0}",
+        "{\"v0\":3,\"v1\":3,\"v2\":3,\"v4\":3,\"v5\":3,\"v6\":3,\"v7\":3}",
+        "{\"v0\":0,\"v1\":1,\"v2\":2,\"v4\":3,\"v5\":0,\"v6\":1,\"v7\":2}",
+        "{\"v0\":3,\"v1\":2,\"v2\":1,\"v4\":0,\"v5\":3,\"v6\":2,\"v7\":1}"
+      ],
+      "evidence_ids": [
+        "cat_1102918258_25",
+        "cat_1102918258_26",
+        "cat_1102918258_27",
+        "cat_1102918258_28"
+      ],
+      "hypothesis_id": "h_4a3f5f60308b3ca0",
+      "independent_environment_instance": true,
+      "kind": "categorical",
+      "max_abs_error": 0.0,
+      "n_actions": 4,
+      "n_mismatches": 0,
+      "output": "v3",
+      "passed": true,
+      "rmse": 0.0,
+      "rows": [
+        {
+          "abs_error": 0.0,
+          "action": {
+            "v0": 0,
+            "v1": 0,
+            "v2": 0,
+            "v4": 0,
+            "v5": 0,
+            "v6": 0,
+            "v7": 0
+          },
+          "correct": true,
+          "observation_id": "cat_1102918258_25",
+          "observed": 0,
+          "predicted": 0
+        },
+        {
+          "abs_error": 0.0,
+          "action": {
+            "v0": 3,
+            "v1": 3,
+            "v2": 3,
+            "v4": 3,
+            "v5": 3,
+            "v6": 3,
+            "v7": 3
+          },
+          "correct": true,
+          "observation_id": "cat_1102918258_26",
+          "observed": 3,
+          "predicted": 3
+        },
+        {
+          "abs_error": 0.0,
+          "action": {
+            "v0": 0,
+            "v1": 1,
+            "v2": 2,
+            "v4": 3,
+            "v5": 0,
+            "v6": 1,
+            "v7": 2
+          },
+          "correct": true,
+          "observation_id": "cat_1102918258_27",
+          "observed": 1,
+          "predicted": 1
+        },
+        {
+          "abs_error": 0.0,
+          "action": {
+            "v0": 3,
+            "v1": 2,
+            "v2": 1,
+            "v4": 0,
+            "v5": 3,
+            "v6": 2,
+            "v7": 1
+          },
+          "correct": true,
+          "observation_id": "cat_1102918258_28",
+          "observed": 3,
+          "predicted": 3
+        }
+      ],
+      "tolerance": 0.0,
+      "validation_sampling_seed": 1102918258,
+      "validation_scenario_seed": 33018003
+    }
+  ],
+  "initial_observation": {
+    "count": 24,
+    "interventions": "none (passive initial batch)",
+    "observation_ids": [
+      "cat_33018003_1",
+      "cat_33018003_2",
+      "cat_33018003_3",
+      "cat_33018003_4",
+      "cat_33018003_5",
+      "cat_33018003_6",
+      "cat_33018003_7",
+      "cat_33018003_8",
+      "cat_33018003_9",
+      "cat_33018003_10",
+      "cat_33018003_11",
+      "cat_33018003_12",
+      "cat_33018003_13",
+      "cat_33018003_14",
+      "cat_33018003_15",
+      "cat_33018003_16",
+      "cat_33018003_17",
+      "cat_33018003_18",
+      "cat_33018003_19",
+      "cat_33018003_20",
+      "cat_33018003_21",
+      "cat_33018003_22",
+      "cat_33018003_23",
+      "cat_33018003_24"
+    ],
+    "sample_rows": [
+      {
+        "intervention": {},
+        "metadata": {},
+        "observation_id": "cat_33018003_1",
+        "source": "external",
+        "step": 0,
+        "variables": {
+          "v0": 0,
+          "v1": 2,
+          "v2": 1,
+          "v3": 3,
+          "v4": 1,
+          "v5": 3,
+          "v6": 2,
+          "v7": 0
+        }
+      },
+      {
+        "intervention": {},
+        "metadata": {},
+        "observation_id": "cat_33018003_2",
+        "source": "external",
+        "step": 0,
+        "variables": {
+          "v0": 2,
+          "v1": 1,
+          "v2": 3,
+          "v3": 1,
+          "v4": 2,
+          "v5": 3,
+          "v6": 1,
+          "v7": 1
+        }
+      },
+      {
+        "intervention": {},
+        "metadata": {},
+        "observation_id": "cat_33018003_3",
+        "source": "external",
+        "step": 0,
+        "variables": {
+          "v0": 2,
+          "v1": 1,
+          "v2": 2,
+          "v3": 1,
+          "v4": 3,
+          "v5": 2,
+          "v6": 1,
+          "v7": 2
+        }
+      }
+    ],
+    "source": "external",
+    "variables": [
+      "v0",
+      "v1",
+      "v2",
+      "v3",
+      "v4",
+      "v5",
+      "v6",
+      "v7"
+    ]
+  },
+  "internal_simulation": {
+    "independent_evidence": false,
+    "predictions": [
+      {
+        "action": {
+          "v0": 0,
+          "v1": 0,
+          "v2": 0,
+          "v4": 0,
+          "v5": 0,
+          "v6": 0,
+          "v7": 0
+        },
+        "hypothesis_id": "h_4a3f5f60308b3ca0",
+        "metadata": {
+          "not_evidence": true,
+          "simulator": "deterministic_hypothesis_execution"
+        },
+        "source": "internal",
+        "values": {
+          "v3": 0
+        }
+      },
+      {
+        "action": {
+          "v0": 3,
+          "v1": 3,
+          "v2": 3,
+          "v4": 3,
+          "v5": 3,
+          "v6": 3,
+          "v7": 3
+        },
+        "hypothesis_id": "h_4a3f5f60308b3ca0",
+        "metadata": {
+          "not_evidence": true,
+          "simulator": "deterministic_hypothesis_execution"
+        },
+        "source": "internal",
+        "values": {
+          "v3": 3
+        }
+      },
+      {
+        "action": {
+          "v0": 0,
+          "v1": 1,
+          "v2": 2,
+          "v4": 3,
+          "v5": 0,
+          "v6": 1,
+          "v7": 2
+        },
+        "hypothesis_id": "h_4a3f5f60308b3ca0",
+        "metadata": {
+          "not_evidence": true,
+          "simulator": "deterministic_hypothesis_execution"
+        },
+        "source": "internal",
+        "values": {
+          "v3": 1
+        }
+      }
+    ],
+    "source": "internal"
+  },
+  "observed_result": {
+    "observation_id": "cat_1102918258_25",
+    "prediction": 0,
+    "variables": {
+      "v3": 0
+    }
+  },
+  "prediction_failure": {
+    "evaluated_predictions": 184,
+    "failed": true,
+    "failure_type": "genuine_unexplained_signal_pending_investigation",
+    "mismatches": 142
+  },
+  "profile": "in_language_switch",
+  "rejected_explanations": [],
+  "score": {
+    "abstention_correct": false,
+    "abstention_expected": false,
+    "discovered_count": 1,
+    "discovery_success": true,
+    "environment": "categorical",
+    "experiments_used": 18,
+    "false_discovery": false,
+    "false_validation": false,
+    "identifiable": true,
+    "initial_observations": 24,
+    "no_relation_correct": false,
+    "outputs_match": true,
+    "physics_metrics": null,
+    "policy": "adaptive",
+    "profile": "in_language_switch",
+    "recommended_abstention": null,
+    "relation_matches": [
+      {
+        "discovered": {
+          "complexity": 3,
+          "description": "v3 = gate_set(2,3)(v6) if v1>=2 else gate_set(2,0)(v6)",
+          "hypothesis_id": "h_4a3f5f60308b3ca0",
+          "language": "meshconcept-m4-hypothesis-language-v1",
+          "spec": {
+            "context_var": "v1",
+            "else_primitive": {
+              "name": "gate_set",
+              "t": 2,
+              "v": 0
+            },
+            "function_var": "v6",
+            "if_primitive": {
+              "name": "gate_set",
+              "t": 2,
+              "v": 3
+            },
+            "input_vars": [
+              "v6",
+              "v1"
+            ],
+            "kind": "categorical",
+            "output": "v3",
+            "template": "switch",
+            "threshold": 2
+          }
+        },
+        "discovered_input_vars": [
+          "v6",
+          "v1"
+        ],
+        "equivalent": true,
+        "mismatches": 0,
+        "n_validation_points": 272,
+        "output": "v3",
+        "present": true,
+        "truth": {
+          "context_var": "v1",
+          "else_primitive": {
+            "name": "gate_set",
+            "t": 2,
+            "v": 0
+          },
+          "function_var": "v6",
+          "if_primitive": {
+            "name": "gate_set",
+            "t": 2,
+            "v": 3
+          },
+          "input_vars": [
+            "v6",
+            "v1"
+          ],
+          "kind": "categorical",
+          "output": "v3",
+          "template": "switch",
+          "threshold": 2
+        },
+        "truth_input_vars": [
+          "v6",
+          "v1"
+        ],
+        "variable_f1": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 2
+        }
+      }
+    ],
+    "relevant_variable_f1": 1.0,
+    "relevant_variable_metrics": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 2
+    },
+    "seed": 33018003,
+    "status": "VALIDATED",
+    "status_boundary": "DISCOVERY",
+    "total_experiments": 22,
+    "total_queries_including_initial": 46,
+    "trace_has_required_fields": true,
+    "validation_experiments": 4,
+    "validation_passed": true,
+    "wall_seconds": 0.406607799930498
+  },
+  "seed": 33018003,
+  "selected_experiment": {
+    "action": {
+      "v0": 0,
+      "v1": 0,
+      "v2": 0,
+      "v4": 0,
+      "v5": 0,
+      "v6": 0,
+      "v7": 0
+    },
+    "phase": "pre_screening_prior_validation",
+    "policy": "related_prior_adaptation"
+  },
+  "status": "VALIDATED",
+  "target_statuses": {
+    "v3": "VALIDATED"
+  },
+  "trace_id": "trace_1",
+  "validation_reports": [
+    {
+      "accuracy": 1.0,
+      "action_keys": [
+        "{\"v0\":0,\"v1\":0,\"v2\":0,\"v4\":0,\"v5\":0,\"v6\":0,\"v7\":0}",
+        "{\"v0\":3,\"v1\":3,\"v2\":3,\"v4\":3,\"v5\":3,\"v6\":3,\"v7\":3}",
+        "{\"v0\":0,\"v1\":1,\"v2\":2,\"v4\":3,\"v5\":0,\"v6\":1,\"v7\":2}",
+        "{\"v0\":3,\"v1\":2,\"v2\":1,\"v4\":0,\"v5\":3,\"v6\":2,\"v7\":1}"
+      ],
+      "evidence_ids": [
+        "cat_1102918258_25",
+        "cat_1102918258_26",
+        "cat_1102918258_27",
+        "cat_1102918258_28"
+      ],
+      "hypothesis_id": "h_4a3f5f60308b3ca0",
+      "independent_environment_instance": true,
+      "kind": "categorical",
+      "max_abs_error": 0.0,
+      "n_actions": 4,
+      "n_mismatches": 0,
+      "output": "v3",
+      "passed": true,
+      "rmse": 0.0,
+      "rows": [
+        {
+          "abs_error": 0.0,
+          "action": {
+            "v0": 0,
+            "v1": 0,
+            "v2": 0,
+            "v4": 0,
+            "v5": 0,
+            "v6": 0,
+            "v7": 0
+          },
+          "correct": true,
+          "observation_id": "cat_1102918258_25",
+          "observed": 0,
+          "predicted": 0
+        },
+        {
+          "abs_error": 0.0,
+          "action": {
+            "v0": 3,
+            "v1": 3,
+            "v2": 3,
+            "v4": 3,
+            "v5": 3,
+            "v6": 3,
+            "v7": 3
+          },
+          "correct": true,
+          "observation_id": "cat_1102918258_26",
+          "observed": 3,
+          "predicted": 3
+        },
+        {
+          "abs_error": 0.0,
+          "action": {
+            "v0": 0,
+            "v1": 1,
+            "v2": 2,
+            "v4": 3,
+            "v5": 0,
+            "v6": 1,
+            "v7": 2
+          },
+          "correct": true,
+          "observation_id": "cat_1102918258_27",
+          "observed": 1,
+          "predicted": 1
+        },
+        {
+          "abs_error": 0.0,
+          "action": {
+            "v0": 3,
+            "v1": 2,
+            "v2": 1,
+            "v4": 0,
+            "v5": 3,
+            "v6": 2,
+            "v7": 1
+          },
+          "correct": true,
+          "observation_id": "cat_1102918258_28",
+          "observed": 3,
+          "predicted": 3
+        }
+      ],
+      "tolerance": 0.0,
+      "validation_sampling_seed": 1102918258,
+      "validation_scenario_seed": 33018003
+    }
+  ]
+}

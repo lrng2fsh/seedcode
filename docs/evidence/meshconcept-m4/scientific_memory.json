@@ -1,0 +1,837 @@
+{
+  "checkpoints": {},
+  "entries": {
+    "m4mem00001": {
+      "complexity": 1,
+      "contradictions": [
+        {
+          "at": "2027-01-01T12:31:45+00:00",
+          "kind": "hypothesis_rejected",
+          "new_status": "REJECTED",
+          "observed": 2,
+          "old_status": "UNDER_INVESTIGATION",
+          "reason": "contradicted by external evidence"
+        }
+      ],
+      "created_at_utc": "2027-01-01T12:31:45+00:00",
+      "description": "v3 = const(1)(v0)",
+      "entry_id": "m4mem00001",
+      "environment": "categorical",
+      "evidence_ids": [
+        "ext_reject_1"
+      ],
+      "history": [
+        {
+          "at": "2027-01-01T12:31:45+00:00",
+          "reason": "proposed",
+          "status": "PROPOSED"
+        },
+        {
+          "at": "2027-01-01T12:31:45+00:00",
+          "evidence_ids": [],
+          "from": "PROPOSED",
+          "reason": "test active",
+          "status": "UNDER_INVESTIGATION"
+        },
+        {
+          "at": "2027-01-01T12:31:45+00:00",
+          "evidence_ids": [
+            "ext_reject_1"
+          ],
+          "from": "UNDER_INVESTIGATION",
+          "reason": "contradicted by external evidence",
+          "status": "REJECTED"
+        }
+      ],
+      "hypothesis_id": "h_ec1daeb2b2627775",
+      "provenance": "test",
+      "sequence": 1,
+      "spec": {
+        "input_vars": [
+          "v0"
+        ],
+        "kind": "categorical",
+        "output": "v3",
+        "primitive": {
+          "c": 1,
+          "name": "const"
+        },
+        "template": "atomic"
+      },
+      "spec_fingerprint": "ec1daeb2b26277754afdea63d359b2a775cee98f56631254be72080a680679d7",
+      "status": "REJECTED",
+      "tags": [],
+      "updated_at_utc": "2027-01-01T12:31:45+00:00"
+    },
+    "m4mem00002": {
+      "complexity": 1,
+      "contradictions": [],
+      "created_at_utc": "2027-01-01T12:31:45+00:00",
+      "description": "v4 = add(2)(v1)",
+      "entry_id": "m4mem00002",
+      "environment": "categorical",
+      "evidence_ids": [],
+      "history": [
+        {
+          "at": "2027-01-01T12:31:45+00:00",
+          "reason": "proposed",
+          "status": "PROPOSED"
+        },
+        {
+          "at": "2027-01-01T12:31:45+00:00",
+          "evidence_ids": [],
+          "from": "PROPOSED",
+          "reason": "insufficient evidence",
+          "status": "INCONCLUSIVE"
+        }
+      ],
+      "hypothesis_id": "h_f2a8e864b388ba0e",
+      "provenance": "test",
+      "sequence": 2,
+      "spec": {
+        "input_vars": [
+          "v1"
+        ],
+        "kind": "categorical",
+        "output": "v4",
+        "primitive": {
+          "k": 2,
+          "name": "add"
+        },
+        "template": "atomic"
+      },
+      "spec_fingerprint": "f2a8e864b388ba0e85645d09547e689e3d28d211dbf7448566a3ea5912703a2b",
+      "status": "INCONCLUSIVE",
+      "tags": [],
+      "updated_at_utc": "2027-01-01T12:31:45+00:00"
+    },
+    "m4mem00003": {
+      "complexity": 1,
+      "contradictions": [
+        {
+          "at": "2027-01-01T12:31:45+00:00",
+          "kind": "new_external_evidence_contradiction",
+          "new_status": "REVISED",
+          "old_status": "VALIDATED",
+          "prediction_mismatch": 1,
+          "reason": "new external contradiction"
+        },
+        {
+          "at": "2027-01-01T12:31:45+00:00",
+          "kind": "superseded_by_new_hypothesis",
+          "new_spec_fingerprint": "b5ada1af15885dba2523d0d7477dba2c7a114d4db655317d7a8c0fe7bbf742a3",
+          "new_status": "REVISED",
+          "old_status": "REVISED",
+          "reason": "parameter revision"
+        }
+      ],
+      "created_at_utc": "2027-01-01T12:31:45+00:00",
+      "description": "v5 = gate_dec(1)(v2)",
+      "entry_id": "m4mem00003",
+      "environment": "categorical",
+      "evidence_ids": [
+        "ev1",
+        "ev2",
+        "ev4"
+      ],
+      "history": [
+        {
+          "at": "2027-01-01T12:31:45+00:00",
+          "reason": "proposed",
+          "status": "PROPOSED"
+        },
+        {
+          "at": "2027-01-01T12:31:45+00:00",
+          "evidence_ids": [],
+          "from": "PROPOSED",
+          "reason": "",
+          "status": "UNDER_INVESTIGATION"
+        },
+        {
+          "at": "2027-01-01T12:31:45+00:00",
+          "evidence_ids": [
+            "ev1"
+          ],
+          "from": "UNDER_INVESTIGATION",
+          "reason": "initial validation",
+          "status": "VALIDATED"
+        },
+        {
+          "at": "2027-01-01T12:31:45+00:00",
+          "evidence_ids": [
+            "ev2"
+          ],
+          "from": "VALIDATED",
+          "reason": "new external contradiction",
+          "status": "REVISED"
+        },
+        {
+          "at": "2027-01-01T12:31:45+00:00",
+          "evidence_ids": [
+            "ev4"
+          ],
+          "from": "REVISED",
+          "reason": "parameter revision",
+          "status": "REVISED"
+        }
+      ],
+      "hypothesis_id": "h_62cf301ab9a33405",
+      "provenance": "test",
+      "sequence": 3,
+      "spec": {
+        "input_vars": [
+          "v2"
+        ],
+        "kind": "categorical",
+        "output": "v5",
+        "primitive": {
+          "name": "gate_dec",
+          "t": 1
+        },
+        "template": "atomic"
+      },
+      "spec_fingerprint": "62cf301ab9a33405339c74518ebaf74cf0bee79626a9fcc4ba4064c2014f7fce",
+      "status": "REVISED",
+      "tags": [],
+      "updated_at_utc": "2027-01-01T12:31:45+00:00"
+    },
+    "m4mem00004": {
+      "complexity": 1,
+      "contradictions": [],
+      "created_at_utc": "2027-01-01T12:31:45+00:00",
+      "description": "v2 = gate_inc(2)(v1)",
+      "entry_id": "m4mem00004",
+      "environment": "categorical",
+      "evidence_ids": [
+        "ev3"
+      ],
+      "history": [
+        {
+          "at": "2027-01-01T12:31:45+00:00",
+          "reason": "proposed",
+          "status": "PROPOSED"
+        },
+        {
+          "at": "2027-01-01T12:31:45+00:00",
+          "evidence_ids": [],
+          "from": "PROPOSED",
+          "reason": "",
+          "status": "UNDER_INVESTIGATION"
+        },
+        {
+          "at": "2027-01-01T12:31:45+00:00",
+          "evidence_ids": [
+            "ev3"
+          ],
+          "from": "UNDER_INVESTIGATION",
+          "reason": "validated",
+          "status": "VALIDATED"
+        }
+      ],
+      "hypothesis_id": "h_92b07a1a8a66cf6a",
+      "provenance": "test",
+      "sequence": 4,
+      "spec": {
+        "input_vars": [
+          "v1"
+        ],
+        "kind": "categorical",
+        "output": "v2",
+        "primitive": {
+          "name": "gate_inc",
+          "t": 2
+        },
+        "template": "atomic"
+      },
+      "spec_fingerprint": "92b07a1a8a66cf6a8b8aa7f132ff9440db01a3106996360c4ed00f84674ef0cb",
+      "status": "VALIDATED",
+      "tags": [],
+      "updated_at_utc": "2027-01-01T12:31:45+00:00"
+    },
+    "m4mem00005": {
+      "complexity": 1,
+      "contradictions": [],
+      "created_at_utc": "2027-01-01T12:31:45+00:00",
+      "description": "v5 = gate_dec(2)(v2)",
+      "entry_id": "m4mem00005",
+      "environment": "categorical",
+      "evidence_ids": [
+        "ev4"
+      ],
+      "history": [
+        {
+          "at": "2027-01-01T12:31:45+00:00",
+          "reason": "proposed",
+          "status": "PROPOSED"
+        },
+        {
+          "at": "2027-01-01T12:31:45+00:00",
+          "evidence_ids": [
+            "ev4"
+          ],
+          "from": "PROPOSED",
+          "reason": "validated after revision",
+          "status": "VALIDATED"
+        }
+      ],
+      "hypothesis_id": "h_b5ada1af15885dba",
+      "provenance": "revised",
+      "sequence": 5,
+      "spec": {
+        "input_vars": [
+          "v2"
+        ],
+        "kind": "categorical",
+        "output": "v5",
+        "primitive": {
+          "name": "gate_dec",
+          "t": 2
+        },
+        "template": "atomic"
+      },
+      "spec_fingerprint": "b5ada1af15885dba2523d0d7477dba2c7a114d4db655317d7a8c0fe7bbf742a3",
+      "status": "VALIDATED",
+      "tags": [
+        "revised"
+      ],
+      "updated_at_utc": "2027-01-01T12:31:45+00:00"
+    },
+    "m4mem00006": {
+      "complexity": 1,
+      "contradictions": [],
+      "created_at_utc": "2027-01-01T12:31:45+00:00",
+      "description": "0.5",
+      "entry_id": "m4mem00006",
+      "environment": "numeric",
+      "evidence_ids": [],
+      "history": [
+        {
+          "at": "2027-01-01T12:31:45+00:00",
+          "reason": "proposed",
+          "status": "PROPOSED"
+        }
+      ],
+      "hypothesis_id": "h_6dc160b3e838d242",
+      "provenance": "test",
+      "sequence": 6,
+      "spec": {
+        "input_vars": [],
+        "kind": "numeric",
+        "output": "y0",
+        "params": {
+          "a": 0.5
+        },
+        "template": "constant"
+      },
+      "spec_fingerprint": "6dc160b3e838d2420b58d9a552e1d3e13e4a65ffab60bbbe3746802b84679a1a",
+      "status": "PROPOSED",
+      "tags": [],
+      "updated_at_utc": "2027-01-01T12:31:45+00:00"
+    },
+    "m4mem00007": {
+      "complexity": 1,
+      "contradictions": [],
+      "created_at_utc": "2027-01-01T12:31:48+00:00",
+      "description": "v0 = gate_set(2,3)(v2)",
+      "entry_id": "m4mem00007",
+      "environment": "categorical",
+      "evidence_ids": [
+        "cat_1547241050_25",
+        "cat_1547241050_26",
+        "cat_1547241050_27",
+        "cat_1547241050_28",
+        "cat_1547241050_29",
+        "cat_1547241050_30"
+      ],
+      "history": [
+        {
+          "at": "2027-01-01T12:31:48+00:00",
+          "reason": "proposed",
+          "status": "PROPOSED"
+        },
+        {
+          "at": "2027-01-01T12:31:48+00:00",
+          "evidence_ids": [
+            "cat_1547241050_25",
+            "cat_1547241050_26",
+            "cat_1547241050_27",
+            "cat_1547241050_28",
+            "cat_1547241050_29",
+            "cat_1547241050_30"
+          ],
+          "from": "PROPOSED",
+          "reason": "investigation active",
+          "status": "UNDER_INVESTIGATION"
+        },
+        {
+          "at": "2027-01-01T12:31:48+00:00",
+          "evidence_ids": [
+            "cat_1547241050_25",
+            "cat_1547241050_26",
+            "cat_1547241050_27",
+            "cat_1547241050_28",
+            "cat_1547241050_29",
+            "cat_1547241050_30"
+          ],
+          "from": "UNDER_INVESTIGATION",
+          "reason": "categorical relation validated on independent environment",
+          "status": "VALIDATED"
+        }
+      ],
+      "hypothesis_id": "h_178ed83cf953cdb4",
+      "provenance": "investigator",
+      "sequence": 7,
+      "spec": {
+        "input_vars": [
+          "v2"
+        ],
+        "kind": "categorical",
+        "output": "v0",
+        "primitive": {
+          "name": "gate_set",
+          "t": 2,
+          "v": 3
+        },
+        "template": "atomic"
+      },
+      "spec_fingerprint": "178ed83cf953cdb406748034c12afb665032fdf40999cbc55b3e38254f62abc1",
+      "status": "VALIDATED",
+      "tags": [],
+      "updated_at_utc": "2027-01-01T12:31:48+00:00"
+    },
+    "m4mem00008": {
+      "complexity": 3,
+      "contradictions": [
+        {
+          "at": "2027-01-01T12:31:48+00:00",
+          "kind": "hypothesis_rejected",
+          "new_status": "REJECTED",
+          "old_status": "PROPOSED",
+          "reason": "VALIDATED"
+        }
+      ],
+      "created_at_utc": "2027-01-01T12:31:48+00:00",
+      "description": "v0 = gate_set(2,3)(v2) if v1>=1 else gate_set(2,3)(v2)",
+      "entry_id": "m4mem00008",
+      "environment": "categorical",
+      "evidence_ids": [
+        "cat_1547241050_25",
+        "cat_1547241050_26",
+        "cat_1547241050_27",
+        "cat_1547241050_28",
+        "cat_1547241050_29",
+        "cat_1547241050_30"
+      ],
+      "history": [
+        {
+          "at": "2027-01-01T12:31:48+00:00",
+          "reason": "proposed",
+          "status": "PROPOSED"
+        },
+        {
+          "at": "2027-01-01T12:31:48+00:00",
+          "evidence_ids": [
+            "cat_1547241050_25",
+            "cat_1547241050_26",
+            "cat_1547241050_27",
+            "cat_1547241050_28",
+            "cat_1547241050_29",
+            "cat_1547241050_30"
+          ],
+          "from": "PROPOSED",
+          "reason": "VALIDATED",
+          "status": "REJECTED"
+        }
+      ],
+      "hypothesis_id": "h_edddc70552c9ff9d",
+      "provenance": "rejected_competitor",
+      "sequence": 8,
+      "spec": {
+        "context_var": "v1",
+        "else_primitive": {
+          "name": "gate_set",
+          "t": 2,
+          "v": 3
+        },
+        "function_var": "v2",
+        "if_primitive": {
+          "name": "gate_set",
+          "t": 2,
+          "v": 3
+        },
+        "input_vars": [
+          "v2",
+          "v1"
+        ],
+        "kind": "categorical",
+        "output": "v0",
+        "template": "switch",
+        "threshold": 1
+      },
+      "spec_fingerprint": "edddc70552c9ff9de4669aff2124226af19625a8d0b8bcd664e5f05ece54c443",
+      "status": "REJECTED",
+      "tags": [],
+      "updated_at_utc": "2027-01-01T12:31:48+00:00"
+    },
+    "m4mem00009": {
+      "complexity": 3,
+      "contradictions": [
+        {
+          "at": "2027-01-01T12:31:48+00:00",
+          "kind": "hypothesis_rejected",
+          "new_status": "REJECTED",
+          "old_status": "PROPOSED",
+          "reason": "VALIDATED"
+        }
+      ],
+      "created_at_utc": "2027-01-01T12:31:48+00:00",
+      "description": "v0 = gate_set(2,3)(v2) if v1>=2 else gate_set(2,3)(v2)",
+      "entry_id": "m4mem00009",
+      "environment": "categorical",
+      "evidence_ids": [
+        "cat_1547241050_25",
+        "cat_1547241050_26",
+        "cat_1547241050_27",
+        "cat_1547241050_28",
+        "cat_1547241050_29",
+        "cat_1547241050_30"
+      ],
+      "history": [
+        {
+          "at": "2027-01-01T12:31:48+00:00",
+          "reason": "proposed",
+          "status": "PROPOSED"
+        },
+        {
+          "at": "2027-01-01T12:31:48+00:00",
+          "evidence_ids": [
+            "cat_1547241050_25",
+            "cat_1547241050_26",
+            "cat_1547241050_27",
+            "cat_1547241050_28",
+            "cat_1547241050_29",
+            "cat_1547241050_30"
+          ],
+          "from": "PROPOSED",
+          "reason": "VALIDATED",
+          "status": "REJECTED"
+        }
+      ],
+      "hypothesis_id": "h_660694a9cbd0a98e",
+      "provenance": "rejected_competitor",
+      "sequence": 9,
+      "spec": {
+        "context_var": "v1",
+        "else_primitive": {
+          "name": "gate_set",
+          "t": 2,
+          "v": 3
+        },
+        "function_var": "v2",
+        "if_primitive": {
+          "name": "gate_set",
+          "t": 2,
+          "v": 3
+        },
+        "input_vars": [
+          "v2",
+          "v1"
+        ],
+        "kind": "categorical",
+        "output": "v0",
+        "template": "switch",
+        "threshold": 2
+      },
+      "spec_fingerprint": "660694a9cbd0a98e595efc8085decff6a4d852527ae3a36909317d6cb155168a",
+      "status": "REJECTED",
+      "tags": [],
+      "updated_at_utc": "2027-01-01T12:31:48+00:00"
+    },
+    "m4mem00010": {
+      "complexity": 1,
+      "contradictions": [],
+      "created_at_utc": "2027-01-01T12:31:52+00:00",
+      "description": "v3 = gate_set(1,2)(v0)",
+      "entry_id": "m4mem00010",
+      "environment": "categorical",
+      "evidence_ids": [
+        "cat_1547241050_25",
+        "cat_1547241050_26",
+        "cat_1547241050_27",
+        "cat_1547241050_28",
+        "cat_1547241050_29",
+        "cat_1547241050_30"
+      ],
+      "history": [
+        {
+          "at": "2027-01-01T12:31:52+00:00",
+          "reason": "proposed",
+          "status": "PROPOSED"
+        },
+        {
+          "at": "2027-01-01T12:31:52+00:00",
+          "evidence_ids": [
+            "cat_1547241050_25",
+            "cat_1547241050_26",
+            "cat_1547241050_27",
+            "cat_1547241050_28",
+            "cat_1547241050_29",
+            "cat_1547241050_30"
+          ],
+          "from": "PROPOSED",
+          "reason": "investigation active",
+          "status": "UNDER_INVESTIGATION"
+        },
+        {
+          "at": "2027-01-01T12:31:52+00:00",
+          "evidence_ids": [
+            "cat_1547241050_25",
+            "cat_1547241050_26",
+            "cat_1547241050_27",
+            "cat_1547241050_28",
+            "cat_1547241050_29",
+            "cat_1547241050_30"
+          ],
+          "from": "UNDER_INVESTIGATION",
+          "reason": "categorical relation validated on independent environment",
+          "status": "VALIDATED"
+        }
+      ],
+      "hypothesis_id": "h_5e65e4cfbbee9f86",
+      "provenance": "investigator",
+      "sequence": 10,
+      "spec": {
+        "input_vars": [
+          "v0"
+        ],
+        "kind": "categorical",
+        "output": "v3",
+        "primitive": {
+          "name": "gate_set",
+          "t": 1,
+          "v": 2
+        },
+        "template": "atomic"
+      },
+      "spec_fingerprint": "5e65e4cfbbee9f86c4abca94212544b1ee229925442bf5efa26b8a72a7e8106d",
+      "status": "VALIDATED",
+      "tags": [],
+      "updated_at_utc": "2027-01-01T12:31:52+00:00"
+    },
+    "m4mem00011": {
+      "complexity": 3,
+      "contradictions": [
+        {
+          "at": "2027-01-01T12:31:52+00:00",
+          "kind": "hypothesis_rejected",
+          "new_status": "REJECTED",
+          "old_status": "PROPOSED",
+          "reason": "VALIDATED"
+        }
+      ],
+      "created_at_utc": "2027-01-01T12:31:52+00:00",
+      "description": "v3 = const(2)(v1) if v0>=1 else const(0)(v1)",
+      "entry_id": "m4mem00011",
+      "environment": "categorical",
+      "evidence_ids": [
+        "cat_1547241050_25",
+        "cat_1547241050_26",
+        "cat_1547241050_27",
+        "cat_1547241050_28",
+        "cat_1547241050_29",
+        "cat_1547241050_30"
+      ],
+      "history": [
+        {
+          "at": "2027-01-01T12:31:52+00:00",
+          "reason": "proposed",
+          "status": "PROPOSED"
+        },
+        {
+          "at": "2027-01-01T12:31:52+00:00",
+          "evidence_ids": [
+            "cat_1547241050_25",
+            "cat_1547241050_26",
+            "cat_1547241050_27",
+            "cat_1547241050_28",
+            "cat_1547241050_29",
+            "cat_1547241050_30"
+          ],
+          "from": "PROPOSED",
+          "reason": "VALIDATED",
+          "status": "REJECTED"
+        }
+      ],
+      "hypothesis_id": "h_56f45d04fcfabcc4",
+      "provenance": "rejected_competitor",
+      "sequence": 11,
+      "spec": {
+        "context_var": "v0",
+        "else_primitive": {
+          "c": 0,
+          "name": "const"
+        },
+        "function_var": "v1",
+        "if_primitive": {
+          "c": 2,
+          "name": "const"
+        },
+        "input_vars": [
+          "v1",
+          "v0"
+        ],
+        "kind": "categorical",
+        "output": "v3",
+        "template": "switch",
+        "threshold": 1
+      },
+      "spec_fingerprint": "56f45d04fcfabcc4f873ab46ea37bf88e5d5d1921e757112a2e2ebc2872d764d",
+      "status": "REJECTED",
+      "tags": [],
+      "updated_at_utc": "2027-01-01T12:31:52+00:00"
+    },
+    "m4mem00012": {
+      "complexity": 3,
+      "contradictions": [
+        {
+          "at": "2027-01-01T12:31:52+00:00",
+          "kind": "hypothesis_rejected",
+          "new_status": "REJECTED",
+          "old_status": "PROPOSED",
+          "reason": "VALIDATED"
+        }
+      ],
+      "created_at_utc": "2027-01-01T12:31:52+00:00",
+      "description": "v3 = const(2)(v2) if v0>=1 else const(0)(v2)",
+      "entry_id": "m4mem00012",
+      "environment": "categorical",
+      "evidence_ids": [
+        "cat_1547241050_25",
+        "cat_1547241050_26",
+        "cat_1547241050_27",
+        "cat_1547241050_28",
+        "cat_1547241050_29",
+        "cat_1547241050_30"
+      ],
+      "history": [
+        {
+          "at": "2027-01-01T12:31:52+00:00",
+          "reason": "proposed",
+          "status": "PROPOSED"
+        },
+        {
+          "at": "2027-01-01T12:31:52+00:00",
+          "evidence_ids": [
+            "cat_1547241050_25",
+            "cat_1547241050_26",
+            "cat_1547241050_27",
+            "cat_1547241050_28",
+            "cat_1547241050_29",
+            "cat_1547241050_30"
+          ],
+          "from": "PROPOSED",
+          "reason": "VALIDATED",
+          "status": "REJECTED"
+        }
+      ],
+      "hypothesis_id": "h_da701ae18cbdcc38",
+      "provenance": "rejected_competitor",
+      "sequence": 12,
+      "spec": {
+        "context_var": "v0",
+        "else_primitive": {
+          "c": 0,
+          "name": "const"
+        },
+        "function_var": "v2",
+        "if_primitive": {
+          "c": 2,
+          "name": "const"
+        },
+        "input_vars": [
+          "v2",
+          "v0"
+        ],
+        "kind": "categorical",
+        "output": "v3",
+        "template": "switch",
+        "threshold": 1
+      },
+      "spec_fingerprint": "da701ae18cbdcc3814b0da6a79b8bc18bb7538eb09eea390d2358da47c276d42",
+      "status": "REJECTED",
+      "tags": [],
+      "updated_at_utc": "2027-01-01T12:31:52+00:00"
+    }
+  },
+  "experimental_records": [
+    {
+      "environment": "categorical",
+      "observation": {
+        "intervention": {},
+        "metadata": {},
+        "observation_id": "prior_rec_1",
+        "source": "external",
+        "step": 0,
+        "variables": {
+          "v0": 1,
+          "v1": 2,
+          "v2": 3,
+          "v3": 0,
+          "v4": 1,
+          "v5": 2,
+          "v6": 3,
+          "v7": 1
+        }
+      },
+      "provenance": "external_prior_environment",
+      "record_id": "m4rec000001",
+      "tag": "prior_memory_test",
+      "variables": [
+        "v0",
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7"
+      ]
+    },
+    {
+      "environment": "categorical",
+      "observation": {
+        "intervention": {},
+        "metadata": {},
+        "observation_id": "prior_rec_2",
+        "source": "external",
+        "step": 0,
+        "variables": {
+          "v0": 2,
+          "v1": 1,
+          "v2": 0,
+          "v3": 3,
+          "v4": 2,
+          "v5": 1,
+          "v6": 0,
+          "v7": 3
+        }
+      },
+      "provenance": "external_prior_environment",
+      "record_id": "m4rec000002",
+      "tag": "prior_memory_test",
+      "variables": [
+        "v0",
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7"
+      ]
+    }
+  ],
+  "record_sequence": 2,
+  "schema_version": "meshconcept-m4-scientific-memory-v1",
+  "sequence": 12
+}

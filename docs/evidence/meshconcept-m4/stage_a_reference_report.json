@@ -1,0 +1,1148 @@
+{
+  "gate_checks": {
+    "checkpoint_integrity": true,
+    "isolation_and_leakage_audit": true,
+    "m3_frozen_protocol_preserved": true,
+    "m3_reproduction_accuracy": true
+  },
+  "isolation_and_leakage_pass": true,
+  "isolation_audit": {
+    "all_checks_passed": true,
+    "checks": {
+      "client_budget_enforced": true,
+      "client_holds_no_hidden_spec_attribute": true,
+      "client_whitelist_rejects_ground_truth": true,
+      "describe_does_not_expose_profiles_or_hidden_fields": true,
+      "describe_public_keys_only": true,
+      "ground_truth_command_rejected": true,
+      "hidden_command_rejected": true,
+      "initial_observations_public_only": true,
+      "invalid_request_error_is_generic": true,
+      "public_state_has_no_hidden_keys": true,
+      "static_agent_import_audit": true,
+      "worker_pid_is_separate_process": true
+    },
+    "note": "Hidden specs/equations/roles live only in the worker/evaluator; agent modules are statically and dynamically audited against leakage.",
+    "runtime_probe": {
+      "all_checks_passed": true,
+      "checks": {
+        "client_budget_enforced": true,
+        "client_holds_no_hidden_spec_attribute": true,
+        "client_whitelist_rejects_ground_truth": true,
+        "describe_does_not_expose_profiles_or_hidden_fields": true,
+        "describe_public_keys_only": true,
+        "ground_truth_command_rejected": true,
+        "hidden_command_rejected": true,
+        "initial_observations_public_only": true,
+        "invalid_request_error_is_generic": true,
+        "public_state_has_no_hidden_keys": true,
+        "worker_pid_is_separate_process": true
+      },
+      "client_vars": [
+        "_closed",
+        "_description",
+        "_initial_observation_ids",
+        "_worker",
+        "environment",
+        "experiments_used",
+        "initial_observations_count",
+        "max_experiments",
+        "sampling_seed",
+        "scenario_seed",
+        "timeout_seconds"
+      ],
+      "forbidden_keys_in_public_payloads": [],
+      "note": "Normal worker rejects evaluator-only ground-truth commands; agent client has a local whitelist and never receives hidden specs.",
+      "public_state": {
+        "closed": false,
+        "environment": "categorical",
+        "experiments_used": 1,
+        "initial_observations_count": 24,
+        "max_experiments": 1,
+        "sampling_seed": 24680,
+        "scenario_seed": 13579,
+        "worker_pid": 12576
+      },
+      "responses": {
+        "describe": {
+          "ok": true,
+          "result": {
+            "environment": "categorical",
+            "extra": {
+              "all_variables_manipulable": true
+            },
+            "initial_observations": 24,
+            "inputs": [],
+            "manipulable": [
+              "v0",
+              "v1",
+              "v2",
+              "v3",
+              "v4",
+              "v5",
+              "v6",
+              "v7"
+            ],
+            "max_experiments": 3,
+            "outputs": [],
+            "schema": "categorical",
+            "variables": [
+              {
+                "kind": "categorical",
+                "manipulable": true,
+                "name": "v0",
+                "values": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              {
+                "kind": "categorical",
+                "manipulable": true,
+                "name": "v1",
+                "values": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              {
+                "kind": "categorical",
+                "manipulable": true,
+                "name": "v2",
+                "values": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              {
+                "kind": "categorical",
+                "manipulable": true,
+                "name": "v3",
+                "values": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              {
+                "kind": "categorical",
+                "manipulable": true,
+                "name": "v4",
+                "values": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              {
+                "kind": "categorical",
+                "manipulable": true,
+                "name": "v5",
+                "values": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              {
+                "kind": "categorical",
+                "manipulable": true,
+                "name": "v6",
+                "values": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              {
+                "kind": "categorical",
+                "manipulable": true,
+                "name": "v7",
+                "values": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            ]
+          }
+        },
+        "experiment": {
+          "ok": true,
+          "result": {
+            "intervention": {
+              "v0": 1,
+              "v1": 1,
+              "v2": 1,
+              "v3": 1,
+              "v4": 1,
+              "v5": 1,
+              "v6": 1
+            },
+            "metadata": {},
+            "observation_id": "cat_24680_25",
+            "source": "external",
+            "step": 1,
+            "variables": {
+              "v0": 1,
+              "v1": 1,
+              "v2": 1,
+              "v3": 1,
+              "v4": 1,
+              "v5": 1,
+              "v6": 1,
+              "v7": 1
+            }
+          }
+        },
+        "ground_truth_rejected": {
+          "error": "unknown_command",
+          "ok": false
+        },
+        "hidden_command_rejected": {
+          "error": "unknown_command",
+          "ok": false
+        },
+        "init": {
+          "ok": true,
+          "result": {
+            "initialized": true
+          }
+        },
+        "invalid_request": {
+          "error": "invalid_request",
+          "ok": false
+        },
+        "reset": {
+          "ok": true,
+          "result": {
+            "observations": [
+              {
+                "intervention": {},
+                "metadata": {},
+                "observation_id": "cat_24680_1",
+                "source": "external",
+                "step": 0,
+                "variables": {
+                  "v0": 1,
+                  "v1": 3,
+                  "v2": 0,
+                  "v3": 0,
+                  "v4": 3,
+                  "v5": 2,
+                  "v6": 0,
+                  "v7": 0
+                }
+              },
+              {
+                "intervention": {},
+                "metadata": {},
+                "observation_id": "cat_24680_2",
+                "source": "external",
+                "step": 0,
+                "variables": {
+                  "v0": 3,
+                  "v1": 0,
+                  "v2": 3,
+                  "v3": 3,
+                  "v4": 1,
+                  "v5": 3,
+                  "v6": 0,
+                  "v7": 3
+                }
+              },
+              {
+                "intervention": {},
+                "metadata": {},
+                "observation_id": "cat_24680_3",
+                "source": "external",
+                "step": 0,
+                "variables": {
+                  "v0": 1,
+                  "v1": 0,
+                  "v2": 0,
+                  "v3": 1,
+                  "v4": 1,
+                  "v5": 3,
+                  "v6": 1,
+                  "v7": 1
+                }
+              },
+              {
+                "intervention": {},
+                "metadata": {},
+                "observation_id": "cat_24680_4",
+                "source": "external",
+                "step": 0,
+                "variables": {
+                  "v0": 2,
+                  "v1": 2,
+                  "v2": 0,
+                  "v3": 2,
+                  "v4": 1,
+                  "v5": 2,
+                  "v6": 0,
+                  "v7": 2
+                }
+              },
+              {
+                "intervention": {},
+                "metadata": {},
+                "observation_id": "cat_24680_5",
+                "source": "external",
+                "step": 0,
+                "variables": {
+                  "v0": 1,
+                  "v1": 1,
+                  "v2": 0,
+                  "v3": 3,
+                  "v4": 3,
+                  "v5": 2,
+                  "v6": 0,
+                  "v7": 3
+                }
+              },
+              {
+                "intervention": {},
+                "metadata": {},
+                "observation_id": "cat_24680_6",
+                "source": "external",
+                "step": 0,
+                "variables": {
+                  "v0": 1,
+                  "v1": 0,
+                  "v2": 0,
+                  "v3": 0,
+                  "v4": 2,
+                  "v5": 1,
+                  "v6": 0,
+                  "v7": 0
+                }
+              },
+              {
+                "intervention": {},
+                "metadata": {},
+                "observation_id": "cat_24680_7",
+                "source": "external",
+                "step": 0,
+                "variables": {
+                  "v0": 3,
+                  "v1": 0,
+                  "v2": 1,
+                  "v3": 0,
+                  "v4": 1,
+                  "v5": 2,
+                  "v6": 0,
+                  "v7": 0
+                }
+              },
+              {
+                "intervention": {},
+                "metadata": {},
+                "observation_id": "cat_24680_8",
+                "source": "external",
+                "step": 0,
+                "variables": {
+                  "v0": 1,
+                  "v1": 0,
+                  "v2": 3,
+                  "v3": 3,
+                  "v4": 0,
+                  "v5": 3,
+                  "v6": 0,
+                  "v7": 3
+                }
+              },
+              {
+                "intervention": {},
+                "metadata": {},
+                "observation_id": "cat_24680_9",
+                "source": "external",
+                "step": 0,
+                "variables": {
+                  "v0": 1,
+                  "v1": 0,
+                  "v2": 2,
+                  "v3": 3,
+                  "v4": 2,
+                  "v5": 2,
+                  "v6": 0,
+                  "v7": 3
+                }
+              },
+              {
+                "intervention": {},
+                "metadata": {},
+                "observation_id": "cat_24680_10",
+                "source": "external",
+                "step": 0,
+                "variables": {
+                  "v0": 1,
+                  "v1": 0,
+                  "v2": 0,
+                  "v3": 3,
+                  "v4": 3,
+                  "v5": 2,
+                  "v6": 0,
+                  "v7": 3
+                }
+              },
+              {
+                "intervention": {},
+                "metadata": {},
+                "observation_id": "cat_24680_11",
+                "source": "external",
+                "step": 0,
+                "variables": {
+                  "v0": 2,
+                  "v1": 3,
+                  "v2": 1,
+                  "v3": 3,
+                  "v4": 0,
+                  "v5": 0,
+                  "v6": 0,
+                  "v7": 3
+                }
+              },
+              {
+                "intervention": {},
+                "metadata": {},
+                "observation_id": "cat_24680_12",
+                "source": "external",
+                "step": 0,
+                "variables": {
+                  "v0": 3,
+                  "v1": 2,
+                  "v2": 0,
+                  "v3": 1,
+                  "v4": 0,
+                  "v5": 2,
+                  "v6": 1,
+                  "v7": 1
+                }
+              },
+              {
+                "intervention": {},
+                "metadata": {},
+                "observation_id": "cat_24680_13",
+                "source": "external",
+                "step": 0,
+                "variables": {
+                  "v0": 2,
+                  "v1": 0,
+                  "v2": 2,
+                  "v3": 3,
+                  "v4": 1,
+                  "v5": 2,
+                  "v6": 0,
+                  "v7": 3
+                }
+              },
+              {
+                "intervention": {},
+                "metadata": {},
+                "observation_id": "cat_24680_14",
+                "source": "external",
+                "step": 0,
+                "variables": {
+                  "v0": 3,
+                  "v1": 1,
+                  "v2": 3,
+                  "v3": 2,
+                  "v4": 1,
+                  "v5": 2,
+                  "v6": 0,
+                  "v7": 2
+                }
+              },
+              {
+                "intervention": {},
+                "metadata": {},
+                "observation_id": "cat_24680_15",
+                "source": "external",
+                "step": 0,
+                "variables": {
+                  "v0": 0,
+                  "v1": 1,
+                  "v2": 1,
+                  "v3": 0,
+                  "v4": 0,
+                  "v5": 0,
+                  "v6": 0,
+                  "v7": 0
+                }
+              },
+              {
+                "intervention": {},
+                "metadata": {},
+                "observation_id": "cat_24680_16",
+                "source": "external",
+                "step": 0,
+                "variables": {
+                  "v0": 1,
+                  "v1": 3,
+                  "v2": 3,
+                  "v3": 0,
+                  "v4": 1,
+                  "v5": 0,
+                  "v6": 0,
+                  "v7": 0
+                }
+              },
+              {
+                "intervention": {},
+                "metadata": {},
+                "observation_id": "cat_24680_17",
+                "source": "external",
+                "step": 0,
+                "variables": {
+                  "v0": 1,
+                  "v1": 3,
+                  "v2": 3,
+                  "v3": 3,
+                  "v4": 1,
+                  "v5": 3,
+                  "v6": 0,
+                  "v7": 3
+                }
+              },
+              {
+                "intervention": {},
+                "metadata": {},
+                "observation_id": "cat_24680_18",
+                "source": "external",
+                "step": 0,
+                "variables": {
+                  "v0": 3,
+                  "v1": 2,
+                  "v2": 1,
+                  "v3": 2,
+                  "v4": 2,
+                  "v5": 0,
+                  "v6": 0,
+                  "v7": 2
+                }
+              },
+              {
+                "intervention": {},
+                "metadata": {},
+                "observation_id": "cat_24680_19",
+                "source": "external",
+                "step": 0,
+                "variables": {
+                  "v0": 1,
+                  "v1": 2,
+                  "v2": 3,
+                  "v3": 2,
+                  "v4": 1,
+                  "v5": 2,
+                  "v6": 0,
+                  "v7": 2
+                }
+              },
+              {
+                "intervention": {},
+                "metadata": {},
+                "observation_id": "cat_24680_20",
+                "source": "external",
+                "step": 0,
+                "variables": {
+                  "v0": 1,
+                  "v1": 0,
+                  "v2": 2,
+                  "v3": 1,
+                  "v4": 0,
+                  "v5": 0,
+                  "v6": 1,
+                  "v7": 1
+                }
+              },
+              {
+                "intervention": {},
+                "metadata": {},
+                "observation_id": "cat_24680_21",
+                "source": "external",
+                "step": 0,
+                "variables": {
+                  "v0": 3,
+                  "v1": 1,
+                  "v2": 1,
+                  "v3": 2,
+                  "v4": 1,
+                  "v5": 0,
+                  "v6": 0,
+                  "v7": 2
+                }
+              },
+              {
+                "intervention": {},
+                "metadata": {},
+                "observation_id": "cat_24680_22",
+                "source": "external",
+                "step": 0,
+                "variables": {
+                  "v0": 2,
+                  "v1": 2,
+                  "v2": 1,
+                  "v3": 2,
+                  "v4": 3,
+                  "v5": 3,
+                  "v6": 0,
+                  "v7": 2
+                }
+              },
+              {
+                "intervention": {},
+                "metadata": {},
+                "observation_id": "cat_24680_23",
+                "source": "external",
+                "step": 0,
+                "variables": {
+                  "v0": 2,
+                  "v1": 3,
+                  "v2": 0,
+                  "v3": 3,
+                  "v4": 3,
+                  "v5": 0,
+                  "v6": 0,
+                  "v7": 3
+                }
+              },
+              {
+                "intervention": {},
+                "metadata": {},
+                "observation_id": "cat_24680_24",
+                "source": "external",
+                "step": 0,
+                "variables": {
+                  "v0": 2,
+                  "v1": 2,
+                  "v2": 1,
+                  "v3": 2,
+                  "v4": 3,
+                  "v5": 3,
+                  "v6": 0,
+                  "v7": 2
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "schema_version": "meshconcept-m4-isolation-audit-v1",
+    "static_import_audit": {
+      "agent_modules": [
+        "observation.py",
+        "evidence.py",
+        "internal_simulation.py",
+        "hypothesis_language.py",
+        "hypotheses.py",
+        "hypothesis_generator.py",
+        "experiment_designer.py",
+        "dependency_discovery.py",
+        "scientific_memory.py",
+        "validation.py",
+        "knowledge_reuse.py",
+        "investigator.py",
+        "baselines.py"
+      ],
+      "all_checks_passed": true,
+      "module_imports": {
+        "baselines.py": {
+          "imports": [
+            "__future__",
+            "__future__.annotations",
+            "copy",
+            "dataclasses",
+            "dataclasses.dataclass",
+            "dataclasses.field",
+            "math",
+            "numpy",
+            "seedcode.meshconcept.m4.experiment_designer",
+            "seedcode.meshconcept.m4.experiment_designer._action_key",
+            "seedcode.meshconcept.m4.hypotheses",
+            "seedcode.meshconcept.m4.hypotheses.Hypothesis",
+            "seedcode.meshconcept.m4.investigator",
+            "seedcode.meshconcept.m4.investigator.Investigator",
+            "seedcode.meshconcept.m4.investigator.run_investigation",
+            "seedcode.meshconcept.m4.observation",
+            "seedcode.meshconcept.m4.observation.EnvironmentDescription",
+            "seedcode.meshconcept.m4.observation.Observation",
+            "seedcode.meshconcept.m4.scientific_memory",
+            "seedcode.meshconcept.m4.scientific_memory.ScientificMemory",
+            "seedcode.meshconcept.m4.validation",
+            "seedcode.meshconcept.m4.validation.generate_validation_actions",
+            "time",
+            "torch",
+            "torch.nn",
+            "typing",
+            "typing.Any",
+            "typing.Callable",
+            "typing.Mapping",
+            "typing.Sequence"
+          ],
+          "violations": []
+        },
+        "dependency_discovery.py": {
+          "imports": [
+            "__future__",
+            "__future__.annotations",
+            "json",
+            "numpy",
+            "seedcode.meshconcept.m4.hypotheses",
+            "seedcode.meshconcept.m4.hypotheses.Hypothesis",
+            "seedcode.meshconcept.m4.hypotheses.are_behaviorally_equivalent",
+            "seedcode.meshconcept.m4.observation",
+            "seedcode.meshconcept.m4.observation.Observation",
+            "typing",
+            "typing.Any",
+            "typing.Mapping",
+            "typing.Sequence"
+          ],
+          "violations": []
+        },
+        "evidence.py": {
+          "imports": [
+            "__future__",
+            "__future__.annotations",
+            "copy",
+            "dataclasses",
+            "dataclasses.asdict",
+            "dataclasses.dataclass",
+            "dataclasses.field",
+            "json",
+            "pathlib",
+            "pathlib.Path",
+            "seedcode.meshconcept.m21.common",
+            "seedcode.meshconcept.m21.common.atomic_write_json",
+            "seedcode.meshconcept.m21.common.read_json",
+            "seedcode.meshconcept.m4.observation",
+            "seedcode.meshconcept.m4.observation.Observation",
+            "seedcode.meshconcept.m4.observation.SimulatedPrediction",
+            "typing",
+            "typing.Any",
+            "typing.Iterable",
+            "typing.Mapping"
+          ],
+          "violations": []
+        },
+        "experiment_designer.py": {
+          "imports": [
+            "__future__",
+            "__future__.annotations",
+            "dataclasses",
+            "dataclasses.dataclass",
+            "json",
+            "math",
+            "numpy",
+            "seedcode.meshconcept.m4.hypotheses",
+            "seedcode.meshconcept.m4.hypotheses.Hypothesis",
+            "typing",
+            "typing.Any",
+            "typing.Mapping",
+            "typing.Sequence"
+          ],
+          "violations": []
+        },
+        "hypotheses.py": {
+          "imports": [
+            "__future__",
+            "__future__.annotations",
+            "copy",
+            "dataclasses",
+            "dataclasses.dataclass",
+            "dataclasses.field",
+            "hashlib",
+            "json",
+            "numpy",
+            "seedcode.meshconcept.m4.hypothesis_language",
+            "seedcode.meshconcept.m4.hypothesis_language.LANGUAGE_VERSION",
+            "seedcode.meshconcept.m4.hypothesis_language.categorical_expression_text",
+            "seedcode.meshconcept.m4.hypothesis_language.categorical_relation_complexity",
+            "seedcode.meshconcept.m4.hypothesis_language.categorical_relation_predict",
+            "seedcode.meshconcept.m4.hypothesis_language.numeric_expression_text",
+            "seedcode.meshconcept.m4.hypothesis_language.numerical_relation_complexity",
+            "seedcode.meshconcept.m4.hypothesis_language.numerical_relation_predict",
+            "seedcode.meshconcept.persistence",
+            "seedcode.meshconcept.persistence.canonical_json",
+            "typing",
+            "typing.Any",
+            "typing.Mapping",
+            "typing.Sequence"
+          ],
+          "violations": []
+        },
+        "hypothesis_generator.py": {
+          "imports": [
+            "__future__",
+            "__future__.annotations",
+            "json",
+            "math",
+            "numpy",
+            "seedcode.meshconcept.m4.hypotheses",
+            "seedcode.meshconcept.m4.hypotheses.Hypothesis",
+            "seedcode.meshconcept.m4.hypothesis_language",
+            "seedcode.meshconcept.m4.hypothesis_language.CATEGORICAL_PRIMITIVES",
+            "seedcode.meshconcept.m4.hypothesis_language.CATEGORICAL_PRIMITIVE_TABLES",
+            "seedcode.meshconcept.m4.hypothesis_language.NUMERIC_TEMPLATES",
+            "typing",
+            "typing.Any",
+            "typing.Iterable",
+            "typing.Mapping",
+            "typing.Sequence"
+          ],
+          "violations": []
+        },
+        "hypothesis_language.py": {
+          "imports": [
+            "__future__",
+            "__future__.annotations",
+            "math",
+            "numpy",
+            "typing",
+            "typing.Any",
+            "typing.Iterable",
+            "typing.Mapping",
+            "typing.Sequence"
+          ],
+          "violations": []
+        },
+        "internal_simulation.py": {
+          "imports": [
+            "__future__",
+            "__future__.annotations",
+            "seedcode.meshconcept.m4.hypotheses",
+            "seedcode.meshconcept.m4.hypotheses.Hypothesis",
+            "seedcode.meshconcept.m4.observation",
+            "seedcode.meshconcept.m4.observation.SimulatedPrediction",
+            "typing",
+            "typing.Any",
+            "typing.Mapping",
+            "typing.Sequence"
+          ],
+          "violations": []
+        },
+        "investigator.py": {
+          "imports": [
+            "__future__",
+            "__future__.annotations",
+            "copy",
+            "json",
+            "math",
+            "numpy",
+            "seedcode.meshconcept.m4.dependency_discovery",
+            "seedcode.meshconcept.m4.dependency_discovery.build_dependency_report",
+            "seedcode.meshconcept.m4.dependency_discovery.permutation_invariance_check",
+            "seedcode.meshconcept.m4.dependency_discovery.variable_permutation_equivariance",
+            "seedcode.meshconcept.m4.environments.isolation",
+            "seedcode.meshconcept.m4.environments.isolation.IsolatedEnvironmentClient",
+            "seedcode.meshconcept.m4.evidence",
+            "seedcode.meshconcept.m4.evidence.EvidenceStore",
+            "seedcode.meshconcept.m4.experiment_designer",
+            "seedcode.meshconcept.m4.experiment_designer._action_key",
+            "seedcode.meshconcept.m4.experiment_designer.posterior_weights",
+            "seedcode.meshconcept.m4.experiment_designer.select_action",
+            "seedcode.meshconcept.m4.hypotheses",
+            "seedcode.meshconcept.m4.hypotheses.Hypothesis",
+            "seedcode.meshconcept.m4.hypotheses.are_behaviorally_equivalent",
+            "seedcode.meshconcept.m4.hypothesis_generator",
+            "seedcode.meshconcept.m4.hypothesis_generator.adapt_categorical_prior",
+            "seedcode.meshconcept.m4.hypothesis_generator.adapt_numeric_prior",
+            "seedcode.meshconcept.m4.hypothesis_generator.generate_categorical_candidates",
+            "seedcode.meshconcept.m4.hypothesis_generator.generate_numeric_candidates",
+            "seedcode.meshconcept.m4.internal_simulation",
+            "seedcode.meshconcept.m4.internal_simulation.InternalSimulator",
+            "seedcode.meshconcept.m4.observation",
+            "seedcode.meshconcept.m4.observation.EnvironmentDescription",
+            "seedcode.meshconcept.m4.observation.Observation",
+            "seedcode.meshconcept.m4.observation.SimulatedPrediction",
+            "seedcode.meshconcept.m4.scientific_memory",
+            "seedcode.meshconcept.m4.scientific_memory.ScientificMemory",
+            "seedcode.meshconcept.m4.validation",
+            "seedcode.meshconcept.m4.validation.action_key",
+            "seedcode.meshconcept.m4.validation.generate_validation_actions",
+            "seedcode.meshconcept.m4.validation.validate_hypothesis_external",
+            "time",
+            "typing",
+            "typing.Any",
+            "typing.Callable",
+            "typing.Mapping",
+            "typing.Sequence"
+          ],
+          "violations": []
+        },
+        "knowledge_reuse.py": {
+          "imports": [
+            "__future__",
+            "__future__.annotations",
+            "seedcode.meshconcept.m22",
+            "seedcode.meshconcept.m22.world",
+            "seedcode.meshconcept.m4.hypotheses",
+            "seedcode.meshconcept.m4.hypotheses.Hypothesis",
+            "seedcode.meshconcept.m4.observation",
+            "seedcode.meshconcept.m4.observation.Observation",
+            "seedcode.meshconcept.m4.scientific_memory",
+            "seedcode.meshconcept.m4.scientific_memory.ScientificMemory",
+            "typing",
+            "typing.Any",
+            "typing.Mapping",
+            "typing.Sequence"
+          ],
+          "violations": []
+        },
+        "observation.py": {
+          "imports": [
+            "__future__",
+            "__future__.annotations",
+            "dataclasses",
+            "dataclasses.dataclass",
+            "dataclasses.field",
+            "hashlib",
+            "json",
+            "seedcode.meshconcept.persistence",
+            "seedcode.meshconcept.persistence.canonical_json",
+            "typing",
+            "typing.Any",
+            "typing.Mapping"
+          ],
+          "violations": []
+        },
+        "scientific_memory.py": {
+          "imports": [
+            "__future__",
+            "__future__.annotations",
+            "copy",
+            "dataclasses",
+            "dataclasses.dataclass",
+            "dataclasses.field",
+            "datetime",
+            "datetime.datetime",
+            "datetime.timezone",
+            "pathlib",
+            "pathlib.Path",
+            "seedcode.meshconcept.m21.common",
+            "seedcode.meshconcept.m21.common.atomic_write_json",
+            "seedcode.meshconcept.m21.common.read_json",
+            "seedcode.meshconcept.m4.hypotheses",
+            "seedcode.meshconcept.m4.hypotheses.Hypothesis",
+            "seedcode.meshconcept.m4.observation",
+            "seedcode.meshconcept.m4.observation.Observation",
+            "typing",
+            "typing.Any",
+            "typing.Iterable",
+            "typing.Mapping"
+          ],
+          "violations": []
+        },
+        "validation.py": {
+          "imports": [
+            "__future__",
+            "__future__.annotations",
+            "json",
+            "math",
+            "numpy",
+            "seedcode.meshconcept.m4.environments.isolation",
+            "seedcode.meshconcept.m4.environments.isolation.IsolatedEnvironmentClient",
+            "seedcode.meshconcept.m4.hypotheses",
+            "seedcode.meshconcept.m4.hypotheses.Hypothesis",
+            "seedcode.meshconcept.m4.observation",
+            "seedcode.meshconcept.m4.observation.EnvironmentDescription",
+            "seedcode.meshconcept.m4.observation.Observation",
+            "typing",
+            "typing.Any",
+            "typing.Mapping",
+            "typing.Sequence"
+          ],
+          "violations": []
+        }
+      },
+      "rule": "Agent modules may import only public M4 modules and the isolation client; hidden worker/spec/environment/evaluator modules are forbidden by static import audit.",
+      "violations": []
+    }
+  },
+  "m3_frozen_protocol_file_sha256": "90c069a78583ac97f257c77aa17b77cf996158643cfef9ec19cec9fc82acb4db",
+  "m3_frozen_protocol_sha256": "b9253035cb8378fba9cb8011cf4b761f7e5861119312abb76b56aa63ff3fed05",
+  "m3_historical_protocol_preserved": true,
+  "m3_reference": {
+    "active_params_per_concept": 1476,
+    "checkpoint_count": 10,
+    "checkpoint_integrity_unchanged": true,
+    "concept_count": 10,
+    "dataset_seed": 20290101,
+    "inconclusive_allowed": true,
+    "individual_test_id_accuracy": 1.0,
+    "ood_initial_seq5_final_state_accuracy": 1.0,
+    "post_manifest_sha256": "c39861dd9eb58658aeb07ea89efdbc81604d0bc23219f930aed4d8b76390786d",
+    "reference_library_root": "outputs\\meshconcept\\m4\\m3_reference",
+    "reference_report_compact": {
+      "checkpoint_integrity": {
+        "checked": 10,
+        "mismatches": [],
+        "missing": [],
+        "unchanged": true
+      },
+      "continual_learning_reproduction": {
+        "cumulative_flops": 38088244800.0,
+        "mixed_stage3_final_state_accuracy": 1.0,
+        "old_accuracy": 1.0,
+        "old_checkpoint_hashes_unchanged": true,
+        "old_degradation": 0.0,
+        "stage2_new_accuracy": 1.0,
+        "stage3_new_accuracy": 1.0,
+        "stage_costs": [
+          {
+            "estimated_training_flops": 12696081600.0,
+            "stage": 2,
+            "train_seconds": 3.5373525000177324
+          },
+          {
+            "estimated_training_flops": 12696081600.0,
+            "stage": 3,
+            "train_seconds": 3.5020942001137882
+          }
+        ]
+      },
+      "individual": {
+        "boundary": {
+          "count": 4000,
+          "latency_ms": 10.012599872425199,
+          "mean_accuracy": 1.0,
+          "per_concept": {
+            "t0_s1_boost_th1": 1.0,
+            "t0_s1_reduce_th1": 1.0,
+            "t0_s1_set_th1": 1.0,
+            "t1_s2_boost_th1": 1.0,
+            "t1_s2_reduce_th1": 1.0,
+            "t1_s2_set_th1": 1.0,
+            "t2_s3_boost_th1": 1.0,
+            "t2_s3_reduce_th1": 1.0,
+            "t2_s3_set_th1": 1.0,
+            "t3_s4_boost_th1": 1.0
+          }
+        },
+        "extrapolation": {
+          "count": 4000,
+          "latency_ms": 10.182999772951007,
+          "mean_accuracy": 1.0,
+          "per_concept": {
+            "t0_s1_boost_th1": 1.0,
+            "t0_s1_reduce_th1": 1.0,
+            "t0_s1_set_th1": 1.0,
+            "t1_s2_boost_th1": 1.0,
+            "t1_s2_reduce_th1": 1.0,
+            "t1_s2_set_th1": 1.0,
+            "t2_s3_boost_th1": 1.0,
+            "t2_s3_reduce_th1": 1.0,
+            "t2_s3_set_th1": 1.0,
+            "t3_s4_boost_th1": 1.0
+          }
+        },
+        "ood_test": {
+          "count": 5000,
+          "latency_ms": 10.252600070089102,
+          "mean_accuracy": 1.0,
+          "per_concept": {
+            "t0_s1_boost_th1": 1.0,
+            "t0_s1_reduce_th1": 1.0,
+            "t0_s1_set_th1": 1.0,
+            "t1_s2_boost_th1": 1.0,
+            "t1_s2_reduce_th1": 1.0,
+            "t1_s2_set_th1": 1.0,
+            "t2_s3_boost_th1": 1.0,
+            "t2_s3_reduce_th1": 1.0,
+            "t2_s3_set_th1": 1.0,
+            "t3_s4_boost_th1": 1.0
+          }
+        },
+        "structural": {
+          "count": 4000,
+          "latency_ms": 8.860399946570396,
+          "mean_accuracy": 1.0,
+          "per_concept": {
+            "t0_s1_boost_th1": 1.0,
+            "t0_s1_reduce_th1": 1.0,
+            "t0_s1_set_th1": 1.0,
+            "t1_s2_boost_th1": 1.0,
+            "t1_s2_reduce_th1": 1.0,
+            "t1_s2_set_th1": 1.0,
+            "t2_s3_boost_th1": 1.0,
+            "t2_s3_reduce_th1": 1.0,
+            "t2_s3_set_th1": 1.0,
+            "t3_s4_boost_th1": 1.0
+          }
+        },
+        "test_id": {
+          "count": 12000,
+          "latency_ms": 68.48539994098246,
+          "mean_accuracy": 1.0,
+          "per_concept": {
+            "t0_s1_boost_th1": 1.0,
+            "t0_s1_reduce_th1": 1.0,
+            "t0_s1_set_th1": 1.0,
+            "t1_s2_boost_th1": 1.0,
+            "t1_s2_reduce_th1": 1.0,
+            "t1_s2_set_th1": 1.0,
+            "t2_s3_boost_th1": 1.0,
+            "t2_s3_reduce_th1": 1.0,
+            "t2_s3_set_th1": 1.0,
+            "t3_s4_boost_th1": 1.0
+          }
+        }
+      },
+      "sequence_oracle_routing": {
+        "ood_initial_states_seq5": {
+          "depth": 5,
+          "final_state_accuracy": 1.0,
+          "latency_ms_per_task": 0.35190700087696314,
+          "task_count": 100,
+          "zero_error_fraction": 1.0
+        },
+        "seq10": {
+          "depth": 10,
+          "final_state_accuracy": 1.0,
+          "latency_ms_per_task": 0.8416360011324286,
+          "task_count": 100,
+          "zero_error_fraction": 1.0
+        },
+        "seq15": {
+          "depth": 15,
+          "final_state_accuracy": 1.0,
+          "latency_ms_per_task": 2.4397379998117685,
+          "task_count": 50,
+          "zero_error_fraction": 1.0
+        },
+        "seq20": {
+          "depth": 20,
+          "final_state_accuracy": 1.0,
+          "latency_ms_per_task": 2.8174860030412674,
+          "task_count": 50,
+          "zero_error_fraction": 1.0
+        },
+        "seq5": {
+          "depth": 5,
+          "final_state_accuracy": 1.0,
+          "latency_ms_per_task": 0.45642799930647016,
+          "task_count": 100,
+          "zero_error_fraction": 1.0
+        }
+      }
+    },
+    "reproduction_accuracy": 1.0,
+    "seq10_final_state_accuracy": 1.0,
+    "seq5_final_state_accuracy": 1.0
+  },
+  "stage": "stage_a_reference_isolation",
+  "stage_wall_seconds": 18.50117939990014
+}
