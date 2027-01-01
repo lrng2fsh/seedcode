@@ -1,0 +1,1511 @@
+{
+  "baseline_arms": {
+    "C": {
+      "flops": 47326003200.0,
+      "heldout": 0.9769999999999998,
+      "ood": 0.9159999999999998,
+      "passes_generalization_thresholds": true,
+      "seconds": 15.447422130033374
+    },
+    "C_role": {
+      "flops": 26819788800.0,
+      "heldout": 0.9730333333333334,
+      "ood": 0.8400000000000001,
+      "passes_generalization_thresholds": true,
+      "seconds": 24.402548450022003
+    },
+    "G": {
+      "flops": 17891328000.0,
+      "heldout": 0.9544666666666666,
+      "ood": 0.8786666666666667,
+      "passes_generalization_thresholds": true,
+      "seconds": 18.84529570005834
+    }
+  },
+  "best_baseline_arm": "C",
+  "confirmation_dataset_seeds": [
+    20290121,
+    20290131
+  ],
+  "decision": "PROCEED",
+  "formal_protocol_run": true,
+  "gate_status": {
+    "gate_a_diagnosis": true,
+    "gate_b_generalization": true,
+    "gate_c_continual": true,
+    "gate_d_transfer": true,
+    "gate_e_efficiency": true,
+    "gate_f_preservation": true
+  },
+  "gates": {
+    "gate_a_diagnosis": {
+      "checks": {
+        "diagnostic_controls_present": {
+          "observed_present": true,
+          "required": [
+            "fully_learned_composition",
+            "perfect_intermediate_inputs",
+            "one_learned_concept_oracle_rest",
+            "one_oracle_transition_learned_rest",
+            "controlled_state_perturbations",
+            "intermediate_state_evaluation",
+            "identical_training_coverage"
+          ],
+          "satisfied": true
+        },
+        "mesh_individual_id_reproduced": {
+          "observed": 1.0,
+          "satisfied": true,
+          "threshold": 0.98
+        },
+        "mesh_ood_failure_reproduced": {
+          "observed": 0.41500000000000004,
+          "satisfied": true,
+          "threshold_max": 0.85
+        },
+        "mesh_seq10_reproduced_within_tolerance": {
+          "observed": 0.882,
+          "observed_abs_difference": 0.008700000000000041,
+          "reference": 0.8907,
+          "satisfied": true,
+          "tolerance": 0.2
+        },
+        "modular_ood_contrast_reproduced": {
+          "observed": 0.9159999999999998,
+          "satisfied": true,
+          "threshold": 0.8
+        }
+      },
+      "root_cause_indicators": {
+        "boundary_to_ood_drop_pp": {
+          "ci95": [
+            26.966013166803197,
+            29.130986833196804
+          ],
+          "ci95_halfwidth": 1.082486833196803,
+          "mean": 28.0485,
+          "n": 10,
+          "std": 1.7464918010431965,
+          "values": [
+            27.425,
+            26.339999999999996,
+            28.810000000000002,
+            28.044999999999998,
+            27.310000000000002,
+            28.544999999999998,
+            28.159999999999997,
+            29.995000000000005,
+            31.004999999999995,
+            24.850000000000005
+          ]
+        },
+        "calibration_mesh_id_ece": {
+          "ci95": [
+            0.004180196329186214,
+            0.004931536643475433
+          ],
+          "ci95_halfwidth": 0.0003756701571446095,
+          "mean": 0.004555866486330823,
+          "n": 10,
+          "std": 0.0006061088497603792,
+          "values": [
+            0.005377109100421218,
+            0.003871323764324197,
+            0.004314440175890888,
+            0.005476510569453197,
+            0.005072518959641503,
+            0.004528246258695967,
+            0.004591078643997548,
+            0.004173607448736849,
+            0.004514840448896051,
+            0.0036389894932508104
+          ]
+        },
+        "calibration_mesh_ood_ece": {
+          "ci95": [
+            0.1970096448094675,
+            0.2436304725353888
+          ],
+          "ci95_halfwidth": 0.023310413862960642,
+          "mean": 0.22032005867242815,
+          "n": 10,
+          "std": 0.0376091841878162,
+          "values": [
+            0.18499968283772467,
+            0.22047715010643004,
+            0.2458456453561783,
+            0.22047574427127836,
+            0.18737095740437504,
+            0.21958550633192064,
+            0.24057213839292524,
+            0.2583334438025951,
+            0.2751222809135915,
+            0.1504180373072624
+          ]
+        },
+        "fraction_learned_states_outside_train_support_final_step": {
+          "ci95": [
+            0.2588690867185618,
+            0.27846424661477154
+          ],
+          "ci95_halfwidth": 0.009797579948104847,
+          "mean": 0.26866666666666666,
+          "n": 10,
+          "std": 0.01580748377224777,
+          "values": [
+            0.27,
+            0.2866666666666667,
+            0.25333333333333335,
+            0.29333333333333333,
+            0.2633333333333333,
+            0.24666666666666667,
+            0.27,
+            0.27,
+            0.2833333333333333,
+            0.25
+          ]
+        },
+        "in_distribution_near_perfect": {
+          "ci95": [
+            null,
+            null
+          ],
+          "ci95_halfwidth": null,
+          "mean": null,
+          "n": 0,
+          "std": null,
+          "values": []
+        },
+        "intermediate_state_error_drop_pp": {
+          "ci95": [
+            0.02746666666666797,
+            0.43253333333333466
+          ],
+          "ci95_halfwidth": 0.20253333333333334,
+          "mean": 0.23000000000000131,
+          "n": 10,
+          "std": 0.32676869155073257,
+          "values": [
+            0.13333333333332975,
+            0.4333333333333522,
+            0.033333333333340764,
+            0.76666666666666,
+            0.06666666666665932,
+            0.33333333333332993,
+            0.30000000000001137,
+            -0.2666666666666706,
+            0.6333333333333302,
+            -0.13333333333332975
+          ]
+        },
+        "mean_learned_step_target_accuracy": {
+          "ci95": [
+            0.9713401169683205,
+            0.9829265496983461
+          ],
+          "ci95_halfwidth": 0.005793216365012788,
+          "mean": 0.9771333333333333,
+          "n": 10,
+          "std": 0.009346815658980512,
+          "values": [
+            0.9816666666666667,
+            0.976,
+            0.9800000000000001,
+            0.9686666666666668,
+            0.9896666666666667,
+            0.9736666666666667,
+            0.9739999999999999,
+            0.9706666666666667,
+            0.9633333333333333,
+            0.9936666666666667
+          ]
+        },
+        "mean_oracle_step_target_accuracy": {
+          "ci95": [
+            0.9746007762360228,
+            0.9842658904306437
+          ],
+          "ci95_halfwidth": 0.004832557097310448,
+          "mean": 0.9794333333333333,
+          "n": 10,
+          "std": 0.0077968813011800924,
+          "values": [
+            0.983,
+            0.9803333333333335,
+            0.9803333333333335,
+            0.9763333333333334,
+            0.9903333333333333,
+            0.977,
+            0.977,
+            0.968,
+            0.9696666666666666,
+            0.9923333333333334
+          ]
+        },
+        "modular_ood_individual_degradation_pp": {
+          "ci95": [
+            1.3238433158400533,
+            3.132156684159946
+          ],
+          "ci95_halfwidth": 0.9041566841599464,
+          "mean": 2.2279999999999998,
+          "n": 10,
+          "std": 1.458772695719855,
+          "values": [
+            4.679999999999995,
+            2.2399999999999975,
+            1.1199999999999988,
+            0.8600000000000052,
+            1.739999999999997,
+            4.420000000000002,
+            1.7199999999999993,
+            2.4800000000000044,
+            0.16000000000000458,
+            2.859999999999996
+          ]
+        },
+        "ood_individual_degradation_pp": {
+          "ci95": [
+            29.05084683042882,
+            32.12115316957119
+          ],
+          "ci95_halfwidth": 1.5351531695711815,
+          "mean": 30.586000000000002,
+          "n": 10,
+          "std": 2.4768268229957284,
+          "values": [
+            29.600000000000005,
+            30.04,
+            31.96,
+            30.92,
+            28.459999999999997,
+            30.720000000000002,
+            31.259999999999998,
+            33.620000000000005,
+            33.879999999999995,
+            25.4
+          ]
+        },
+        "state_drift_mean_boundary_count_last_step": {
+          "ci95": [
+            1.0482768089175272,
+            1.0810565244158066
+          ],
+          "ci95_halfwidth": 0.016389857749139775,
+          "mean": 1.0646666666666669,
+          "n": 10,
+          "std": 0.026443510721144037,
+          "values": [
+            1.0433333333333332,
+            1.0766666666666667,
+            1.0466666666666666,
+            1.1033333333333333,
+            1.04,
+            1.05,
+            1.0833333333333333,
+            1.08,
+            1.0966666666666667,
+            1.0266666666666666
+          ]
+        }
+      },
+      "satisfied": true
+    },
+    "gate_b_generalization": {
+      "candidate_arm": "H",
+      "checks": {
+        "compared_with_strongest_modular": {
+          "candidate_heldout": 1.0,
+          "candidate_ood": 1.0,
+          "heldout_difference": 0.023000000000000242,
+          "max_regression": 0.01,
+          "satisfied": true,
+          "strongest_modular_arm": "C",
+          "strongest_modular_heldout": 0.9769999999999998,
+          "strongest_modular_ood": 0.9159999999999998
+        },
+        "heldout_composition_accuracy": {
+          "observed": 1.0,
+          "satisfied": true,
+          "threshold": 0.9
+        },
+        "ood_initial_state_accuracy": {
+          "observed": 1.0,
+          "satisfied": true,
+          "threshold": 0.8
+        },
+        "seq10_accuracy": {
+          "observed": 1.0,
+          "satisfied": true,
+          "threshold": 0.9
+        },
+        "seq15_accuracy": {
+          "observed": 1.0,
+          "satisfied": true,
+          "threshold": 0.9
+        },
+        "seq5_accuracy": {
+          "observed": 1.0,
+          "satisfied": true,
+          "threshold": 0.95
+        }
+      },
+      "satisfied": true,
+      "seq20_exploratory": 1.0,
+      "strongest_modular_arm": "C"
+    },
+    "gate_c_continual": {
+      "checks": {
+        "cumulative_flops_vs_best_replay": {
+          "comparator": "modular_replay",
+          "mesh_cumulative_flops": 38088244800.0,
+          "observed_ratio": 0.8914858091201276,
+          "replay_cumulative_flops": 42724454400.0,
+          "satisfied": true,
+          "threshold_max_ratio": 1.25
+        },
+        "mixed_old_new_sequence_accuracy": {
+          "observed": 1.0,
+          "satisfied": true,
+          "threshold": 0.9
+        },
+        "new_concept_accuracy": {
+          "observed": 1.0,
+          "satisfied": true,
+          "threshold": 0.95
+        },
+        "old_accuracy_degradation": {
+          "observed": 0.0,
+          "satisfied": true,
+          "threshold_max": 0.02
+        },
+        "old_checkpoints_unchanged": {
+          "observed": true,
+          "satisfied": true
+        }
+      },
+      "satisfied": true
+    },
+    "gate_d_transfer": {
+      "censored_note": "Censored outcomes use the frozen planned budget when validation mastery is not reached; successful mastery times are listed per concept in transfer runs.",
+      "checks": {
+        "conventional_transfer_baselines_reported": {
+          "observed": true,
+          "satisfied": true
+        },
+        "improvement_over_unrelated": {
+          "mean_examples_reduction": 0.44427192270295296,
+          "mean_flops_reduction": 0.44427192270295296,
+          "min_reduction": 0.25,
+          "satisfied": true
+        },
+        "old_knowledge_preserved": {
+          "observed": true,
+          "satisfied": true
+        },
+        "paired_seed_fraction": {
+          "observed": 1.0,
+          "satisfied": true,
+          "threshold": 0.8
+        },
+        "reduction_vs_scratch": {
+          "mean_examples_reduction": 0.41879004337158554,
+          "mean_flops_reduction": 0.41879004337158554,
+          "min_reduction": 0.25,
+          "satisfied": true
+        }
+      },
+      "conventional_baselines": {
+        "conventional_modular_transfer": {
+          "censored_examples_to_mastery": {
+            "ci95": [
+              819200.0,
+              819200.0
+            ],
+            "ci95_halfwidth": 0.0,
+            "mean": 819200.0,
+            "n": 10,
+            "std": 0.0,
+            "values": [
+              819200.0,
+              819200.0,
+              819200.0,
+              819200.0,
+              819200.0,
+              819200.0,
+              819200.0,
+              819200.0,
+              819200.0,
+              819200.0
+            ]
+          },
+          "censored_flops_to_mastery": {
+            "ci95": [
+              27043430400.0,
+              27043430400.0
+            ],
+            "ci95_halfwidth": 0.0,
+            "mean": 27043430400.0,
+            "n": 10,
+            "std": 0.0,
+            "values": [
+              27043430400.0,
+              27043430400.0,
+              27043430400.0,
+              27043430400.0,
+              27043430400.0,
+              27043430400.0,
+              27043430400.0,
+              27043430400.0,
+              27043430400.0,
+              27043430400.0
+            ]
+          },
+          "final_test_accuracy": {
+            "ci95": [
+              0.7880191160119563,
+              0.7935308839880437
+            ],
+            "ci95_halfwidth": 0.0027558839880436796,
+            "mean": 0.790775,
+            "n": 10,
+            "std": 0.004446362433370546,
+            "values": [
+              0.7889166666666667,
+              0.7835833333333333,
+              0.7851666666666667,
+              0.7876666666666666,
+              0.79025,
+              0.79675,
+              0.7930833333333334,
+              0.7945,
+              0.7920833333333334,
+              0.79575
+            ]
+          },
+          "mastered_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "ci95_halfwidth": 0.0,
+            "mean": 0.0,
+            "n": 10,
+            "std": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "method": "pretrained shared trunk + old heads frozen; new related head rows initialized from corresponding related-family old head weights; trainable new heads only",
+          "old_degradation": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "ci95_halfwidth": 0.0,
+            "mean": 0.0,
+            "n": 10,
+            "std": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "train_seconds": {
+            "ci95": [
+              9.992461346883875,
+              12.54115663310272
+            ],
+            "ci95_halfwidth": 1.2743476431094232,
+            "mean": 11.266808989993297,
+            "n": 10,
+            "std": 2.0560413689250794,
+            "values": [
+              14.34958739997819,
+              15.865381800103933,
+              10.277603900060058,
+              10.324727999977767,
+              10.312362799886614,
+              10.302198600023985,
+              10.284246100112796,
+              10.424010099843144,
+              10.243650399846956,
+              10.284320800099522
+            ]
+          }
+        },
+        "conventional_monolithic_transfer": {
+          "censored_examples_to_mastery": {
+            "ci95": [
+              195517.87581005346,
+              220226.12418994654
+            ],
+            "ci95_halfwidth": 12354.124189946539,
+            "mean": 207872.0,
+            "n": 10,
+            "std": 19932.230069802918,
+            "values": [
+              194560.0,
+              174080.0,
+              245760.0,
+              225280.0,
+              215040.0,
+              194560.0,
+              215040.0,
+              204800.0,
+              215040.0,
+              194560.0
+            ]
+          },
+          "censored_flops_to_mastery": {
+            "ci95": [
+              18308684926.605026,
+              20622414721.394974
+            ],
+            "ci95_halfwidth": 1156864897.3949738,
+            "mean": 19465549824.0,
+            "n": 10,
+            "std": 1866493888.1964846,
+            "values": [
+              18218987520.0,
+              16301199360.0,
+              23013457920.0,
+              21095669760.0,
+              20136775680.0,
+              18218987520.0,
+              20136775680.0,
+              19177881600.0,
+              20136775680.0,
+              18218987520.0
+            ]
+          },
+          "final_test_accuracy": {
+            "ci95": [
+              0.9903813895140297,
+              0.9923019438193037
+            ],
+            "ci95_halfwidth": 0.0009602771526369687,
+            "mean": 0.9913416666666667,
+            "n": 10,
+            "std": 0.0015493178506908098,
+            "values": [
+              0.99025,
+              0.9890833333333333,
+              0.9915833333333334,
+              0.991,
+              0.9911666666666666,
+              0.991,
+              0.9926666666666667,
+              0.9923333333333333,
+              0.9945,
+              0.9898333333333333
+            ]
+          },
+          "mastered_fraction": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "ci95_halfwidth": 0.0,
+            "mean": 1.0,
+            "n": 10,
+            "std": 0.0,
+            "values": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "method": "fine-tune monolithic base model initialized from base checkpoint with expanded concept one-hot weights; all weights trainable (no replay)",
+          "old_degradation": {
+            "ci95": [
+              0.13976576631828122,
+              0.17355090034838536
+            ],
+            "ci95_halfwidth": 0.01689256701505206,
+            "mean": 0.1566583333333333,
+            "n": 10,
+            "std": 0.027254585354385907,
+            "values": [
+              0.16366666666666663,
+              0.1761666666666667,
+              0.12408333333333332,
+              0.20008333333333328,
+              0.12441666666666662,
+              0.15833333333333333,
+              0.18608333333333338,
+              0.12749999999999995,
+              0.16933333333333334,
+              0.1369166666666667
+            ]
+          },
+          "train_seconds": {
+            "ci95": [
+              3.3299451979744132,
+              4.02145470199819
+            ],
+            "ci95_halfwidth": 0.345754752011888,
+            "mean": 3.6756999499863015,
+            "n": 10,
+            "std": 0.5578431266246181,
+            "values": [
+              4.8864583999384195,
+              4.322827199939638,
+              3.955680999904871,
+              3.617286200169474,
+              3.4485398000106215,
+              3.1441975999623537,
+              3.446595000103116,
+              3.403952900087461,
+              3.402857899898663,
+              3.1286034998483956
+            ]
+          }
+        }
+      },
+      "mean_reductions": {
+        "examples_vs_scratch": 0.41879004337158554,
+        "examples_vs_unrelated": 0.44427192270295296,
+        "flops_vs_scratch": 0.41879004337158554,
+        "flops_vs_unrelated": 0.44427192270295296
+      },
+      "paired_runs": [
+        {
+          "dataset_seed": 20290121,
+          "model_seed": 42,
+          "old_degradation": 0.0,
+          "old_knowledge_preserved": true,
+          "reduction_examples_vs_scratch": 0.4347826086956522,
+          "reduction_examples_vs_unrelated": 0.39534883720930236,
+          "reduction_flops_vs_scratch": 0.4347826086956522,
+          "reduction_flops_vs_unrelated": 0.39534883720930236,
+          "related_mastered_fraction": 1.0,
+          "related_mean_censored_examples": 13312.0,
+          "related_test_accuracy": 1.0,
+          "scratch_mastered_fraction": 1.0,
+          "scratch_mean_censored_examples": 23552.0,
+          "success": true,
+          "unrelated_mastered_fraction": 0.9,
+          "unrelated_mean_censored_examples": 22016.0
+        },
+        {
+          "dataset_seed": 20290121,
+          "model_seed": 43,
+          "old_degradation": 0.0,
+          "old_knowledge_preserved": true,
+          "reduction_examples_vs_scratch": 0.36363636363636365,
+          "reduction_examples_vs_unrelated": 0.5,
+          "reduction_flops_vs_scratch": 0.36363636363636365,
+          "reduction_flops_vs_unrelated": 0.5,
+          "related_mastered_fraction": 1.0,
+          "related_mean_censored_examples": 14336.0,
+          "related_test_accuracy": 1.0,
+          "scratch_mastered_fraction": 1.0,
+          "scratch_mean_censored_examples": 22528.0,
+          "success": true,
+          "unrelated_mastered_fraction": 0.8,
+          "unrelated_mean_censored_examples": 28672.0
+        },
+        {
+          "dataset_seed": 20290121,
+          "model_seed": 44,
+          "old_degradation": 0.0,
+          "old_knowledge_preserved": true,
+          "reduction_examples_vs_scratch": 0.46808510638297873,
+          "reduction_examples_vs_unrelated": 0.4565217391304348,
+          "reduction_flops_vs_scratch": 0.46808510638297873,
+          "reduction_flops_vs_unrelated": 0.4565217391304348,
+          "related_mastered_fraction": 1.0,
+          "related_mean_censored_examples": 12800.0,
+          "related_test_accuracy": 1.0,
+          "scratch_mastered_fraction": 1.0,
+          "scratch_mean_censored_examples": 24064.0,
+          "success": true,
+          "unrelated_mastered_fraction": 0.9,
+          "unrelated_mean_censored_examples": 23552.0
+        },
+        {
+          "dataset_seed": 20290121,
+          "model_seed": 45,
+          "old_degradation": 0.0,
+          "old_knowledge_preserved": true,
+          "reduction_examples_vs_scratch": 0.36170212765957444,
+          "reduction_examples_vs_unrelated": 0.4,
+          "reduction_flops_vs_scratch": 0.36170212765957444,
+          "reduction_flops_vs_unrelated": 0.4,
+          "related_mastered_fraction": 1.0,
+          "related_mean_censored_examples": 15360.0,
+          "related_test_accuracy": 1.0,
+          "scratch_mastered_fraction": 1.0,
+          "scratch_mean_censored_examples": 24064.0,
+          "success": true,
+          "unrelated_mastered_fraction": 0.9,
+          "unrelated_mean_censored_examples": 25600.0
+        },
+        {
+          "dataset_seed": 20290121,
+          "model_seed": 46,
+          "old_degradation": 0.0,
+          "old_knowledge_preserved": true,
+          "reduction_examples_vs_scratch": 0.5192307692307692,
+          "reduction_examples_vs_unrelated": 0.5283018867924528,
+          "reduction_flops_vs_scratch": 0.5192307692307692,
+          "reduction_flops_vs_unrelated": 0.5283018867924528,
+          "related_mastered_fraction": 1.0,
+          "related_mean_censored_examples": 12800.0,
+          "related_test_accuracy": 1.0,
+          "scratch_mastered_fraction": 1.0,
+          "scratch_mean_censored_examples": 26624.0,
+          "success": true,
+          "unrelated_mastered_fraction": 0.9,
+          "unrelated_mean_censored_examples": 27136.0
+        },
+        {
+          "dataset_seed": 20290131,
+          "model_seed": 42,
+          "old_degradation": 0.0,
+          "old_knowledge_preserved": true,
+          "reduction_examples_vs_scratch": 0.4444444444444444,
+          "reduction_examples_vs_unrelated": 0.43181818181818177,
+          "reduction_flops_vs_scratch": 0.4444444444444444,
+          "reduction_flops_vs_unrelated": 0.43181818181818177,
+          "related_mastered_fraction": 1.0,
+          "related_mean_censored_examples": 12800.0,
+          "related_test_accuracy": 1.0,
+          "scratch_mastered_fraction": 1.0,
+          "scratch_mean_censored_examples": 23040.0,
+          "success": true,
+          "unrelated_mastered_fraction": 0.9,
+          "unrelated_mean_censored_examples": 22528.0
+        },
+        {
+          "dataset_seed": 20290131,
+          "model_seed": 43,
+          "old_degradation": 0.0,
+          "old_knowledge_preserved": true,
+          "reduction_examples_vs_scratch": 0.40909090909090906,
+          "reduction_examples_vs_unrelated": 0.4693877551020408,
+          "reduction_flops_vs_scratch": 0.40909090909090906,
+          "reduction_flops_vs_unrelated": 0.4693877551020408,
+          "related_mastered_fraction": 1.0,
+          "related_mean_censored_examples": 13312.0,
+          "related_test_accuracy": 1.0,
+          "scratch_mastered_fraction": 1.0,
+          "scratch_mean_censored_examples": 22528.0,
+          "success": true,
+          "unrelated_mastered_fraction": 0.9,
+          "unrelated_mean_censored_examples": 25088.0
+        },
+        {
+          "dataset_seed": 20290131,
+          "model_seed": 44,
+          "old_degradation": 0.0,
+          "old_knowledge_preserved": true,
+          "reduction_examples_vs_scratch": 0.3555555555555555,
+          "reduction_examples_vs_unrelated": 0.3829787234042553,
+          "reduction_flops_vs_scratch": 0.3555555555555555,
+          "reduction_flops_vs_unrelated": 0.3829787234042553,
+          "related_mastered_fraction": 1.0,
+          "related_mean_censored_examples": 14848.0,
+          "related_test_accuracy": 1.0,
+          "scratch_mastered_fraction": 1.0,
+          "scratch_mean_censored_examples": 23040.0,
+          "success": true,
+          "unrelated_mastered_fraction": 0.9,
+          "unrelated_mean_censored_examples": 24064.0
+        },
+        {
+          "dataset_seed": 20290131,
+          "model_seed": 45,
+          "old_degradation": 0.0,
+          "old_knowledge_preserved": true,
+          "reduction_examples_vs_scratch": 0.4,
+          "reduction_examples_vs_unrelated": 0.42553191489361697,
+          "reduction_flops_vs_scratch": 0.4,
+          "reduction_flops_vs_unrelated": 0.42553191489361697,
+          "related_mastered_fraction": 1.0,
+          "related_mean_censored_examples": 13824.0,
+          "related_test_accuracy": 1.0,
+          "scratch_mastered_fraction": 1.0,
+          "scratch_mean_censored_examples": 23040.0,
+          "success": true,
+          "unrelated_mastered_fraction": 0.9,
+          "unrelated_mean_censored_examples": 24064.0
+        },
+        {
+          "dataset_seed": 20290131,
+          "model_seed": 46,
+          "old_degradation": 0.0,
+          "old_knowledge_preserved": true,
+          "reduction_examples_vs_scratch": 0.43137254901960786,
+          "reduction_examples_vs_unrelated": 0.4528301886792453,
+          "reduction_flops_vs_scratch": 0.43137254901960786,
+          "reduction_flops_vs_unrelated": 0.4528301886792453,
+          "related_mastered_fraction": 1.0,
+          "related_mean_censored_examples": 14848.0,
+          "related_test_accuracy": 1.0,
+          "scratch_mastered_fraction": 1.0,
+          "scratch_mean_censored_examples": 26112.0,
+          "success": true,
+          "unrelated_mastered_fraction": 0.9,
+          "unrelated_mean_censored_examples": 27136.0
+        }
+      ],
+      "satisfied": true
+    },
+    "gate_e_efficiency": {
+      "checks": {
+        "independent_dataset_consistency": {
+          "per_dataset": {
+            "20290121": {
+              "mean_accuracy_ok": 1.0,
+              "mean_flops_ratio": 3.727607043735447,
+              "mean_wall_ratio": 4.092651584879016
+            },
+            "20290131": {
+              "mean_accuracy_ok": 1.0,
+              "mean_flops_ratio": 3.727607043735447,
+              "mean_wall_ratio": 4.034691527557817
+            }
+          },
+          "satisfied": true
+        },
+        "matched_example_flops_reduction": {
+          "candidate_flops": 12696081600.0,
+          "condition": "matched_example_training_budget_with_all_intervention_costs",
+          "modular_flops": 47326003200.0,
+          "observed_modular_over_candidate": 3.7276070437354467,
+          "satisfied": true,
+          "strongest_modular_arm": "C",
+          "threshold_min_ratio": 2.0
+        },
+        "no_material_accuracy_regression": {
+          "candidate_heldout": 1.0,
+          "max_regression": 0.01,
+          "modular_heldout": 0.9769999999999998,
+          "satisfied": true
+        },
+        "paired_seed_consistency": {
+          "min_fraction": 0.8,
+          "observed_fraction": 1.0,
+          "satisfied": true
+        },
+        "positive_wall_clock_efficiency": {
+          "candidate_seconds": 3.8082167600281536,
+          "modular_seconds": 15.447422130033374,
+          "observed_modular_over_candidate": 4.056340041400158,
+          "satisfied": true,
+          "threshold_min_ratio": 1.0
+        }
+      },
+      "equivalent_accuracy_condition": "candidate held-out composition mean within 0.01 of strongest modular baseline",
+      "paired_runs": [
+        {
+          "accuracy_ok": true,
+          "candidate_accuracy": 1.0,
+          "dataset_seed": 20290121,
+          "flops_ratio_modular_over_candidate": 3.7276070437354467,
+          "model_seed": 42,
+          "modular_accuracy": 0.9536666666666667,
+          "success": true,
+          "wall_ratio_modular_over_candidate": 4.293897335435914
+        },
+        {
+          "accuracy_ok": true,
+          "candidate_accuracy": 1.0,
+          "dataset_seed": 20290121,
+          "flops_ratio_modular_over_candidate": 3.7276070437354467,
+          "model_seed": 43,
+          "modular_accuracy": 0.9746666666666666,
+          "success": true,
+          "wall_ratio_modular_over_candidate": 3.970816447346507
+        },
+        {
+          "accuracy_ok": true,
+          "candidate_accuracy": 1.0,
+          "dataset_seed": 20290121,
+          "flops_ratio_modular_over_candidate": 3.7276070437354467,
+          "model_seed": 44,
+          "modular_accuracy": 0.9916666666666666,
+          "success": true,
+          "wall_ratio_modular_over_candidate": 4.075711730585818
+        },
+        {
+          "accuracy_ok": true,
+          "candidate_accuracy": 1.0,
+          "dataset_seed": 20290121,
+          "flops_ratio_modular_over_candidate": 3.7276070437354467,
+          "model_seed": 45,
+          "modular_accuracy": 0.9923333333333334,
+          "success": true,
+          "wall_ratio_modular_over_candidate": 4.136272479409294
+        },
+        {
+          "accuracy_ok": true,
+          "candidate_accuracy": 1.0,
+          "dataset_seed": 20290121,
+          "flops_ratio_modular_over_candidate": 3.7276070437354467,
+          "model_seed": 46,
+          "modular_accuracy": 0.9806666666666667,
+          "success": true,
+          "wall_ratio_modular_over_candidate": 3.986559931617549
+        },
+        {
+          "accuracy_ok": true,
+          "candidate_accuracy": 1.0,
+          "dataset_seed": 20290131,
+          "flops_ratio_modular_over_candidate": 3.7276070437354467,
+          "model_seed": 42,
+          "modular_accuracy": 0.9573333333333334,
+          "success": true,
+          "wall_ratio_modular_over_candidate": 4.1184877619378835
+        },
+        {
+          "accuracy_ok": true,
+          "candidate_accuracy": 1.0,
+          "dataset_seed": 20290131,
+          "flops_ratio_modular_over_candidate": 3.7276070437354467,
+          "model_seed": 43,
+          "modular_accuracy": 0.9766666666666666,
+          "success": true,
+          "wall_ratio_modular_over_candidate": 4.029198446069472
+        },
+        {
+          "accuracy_ok": true,
+          "candidate_accuracy": 1.0,
+          "dataset_seed": 20290131,
+          "flops_ratio_modular_over_candidate": 3.7276070437354467,
+          "model_seed": 44,
+          "modular_accuracy": 0.9659999999999999,
+          "success": true,
+          "wall_ratio_modular_over_candidate": 4.222349444244487
+        },
+        {
+          "accuracy_ok": true,
+          "candidate_accuracy": 1.0,
+          "dataset_seed": 20290131,
+          "flops_ratio_modular_over_candidate": 3.7276070437354467,
+          "model_seed": 45,
+          "modular_accuracy": 0.998,
+          "success": true,
+          "wall_ratio_modular_over_candidate": 4.022896742791418
+        },
+        {
+          "accuracy_ok": true,
+          "candidate_accuracy": 1.0,
+          "dataset_seed": 20290131,
+          "flops_ratio_modular_over_candidate": 3.7276070437354467,
+          "model_seed": 46,
+          "modular_accuracy": 0.9789999999999999,
+          "success": true,
+          "wall_ratio_modular_over_candidate": 3.7805252427458256
+        }
+      ],
+      "satisfied": true,
+      "strongest_modular_arm": "C"
+    },
+    "gate_f_preservation": {
+      "checks": {
+        "accuracy_at_100_concepts": {
+          "observed_composition": 1.0,
+          "observed_individual": 1.0,
+          "satisfied": true,
+          "threshold_composition": 0.9,
+          "threshold_individual": 0.9
+        },
+        "active_inference_compute_bounded": {
+          "observed_ratio": 1.0,
+          "satisfied": true,
+          "threshold_max_ratio": 1.01
+        },
+        "concept_counts_present": {
+          "present": [
+            "10",
+            "25",
+            "50",
+            "100"
+          ],
+          "required": [
+            "10",
+            "25",
+            "50",
+            "100"
+          ],
+          "satisfied": true
+        },
+        "independently_addressable_models": {
+          "candidate_arm": "H",
+          "candidate_kind": "mesh",
+          "observed": true,
+          "satisfied": true
+        },
+        "measured_latency_ratio_100_vs_10": {
+          "observed_ratio": 1.16787131944852,
+          "satisfied": true,
+          "threshold_max_ratio": 1.5
+        },
+        "oracle_routing_limitation_documented": {
+          "note": "Oracle routing only; no learned router (M3 deferred).",
+          "observed": true,
+          "satisfied": true
+        },
+        "unrelated_retraining_avoidance": {
+          "old_checkpoints_unchanged": true,
+          "satisfied": true
+        }
+      },
+      "satisfied": true,
+      "scaling": {
+        "10": {
+          "active_params_per_call": {
+            "mean": 1476.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "bytes_per_model": {
+            "mean": 9239.4,
+            "n": 1,
+            "std": 0.0
+          },
+          "composition_accuracy": {
+            "mean": 1.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "estimated_training_flops": {
+            "mean": 12696081600.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "examples_total": {
+            "mean": 1433600.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "fixed_seq5_activated_parameter_work": {
+            "mean": 7380.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "fixed_seq5_active_params_per_step": {
+            "mean": 1476.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "fixed_seq5_final_state_accuracy": {
+            "mean": 1.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "fixed_seq5_latency_ms_per_sequence": {
+            "mean": 0.11652675049845129,
+            "n": 2,
+            "std": 0.013684284049451998
+          },
+          "individual_mean_accuracy": {
+            "mean": 1.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "linear_scan_ms_per_step": {
+            "mean": 0.00014999881386756897,
+            "n": 2,
+            "std": 1.4138950586388983e-05
+          },
+          "load_all_models_ms": {
+            "mean": 25.265099946409464,
+            "n": 1,
+            "std": 0.0
+          },
+          "load_one_model_ms": {
+            "mean": 3.3359001390635967,
+            "n": 1,
+            "std": 0.0
+          },
+          "mastered_fraction": {
+            "mean": 1.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "oracle_dict_lookup_ms_per_step": {
+            "mean": 7.579941302537918e-05,
+            "n": 2,
+            "std": 8.482053262817424e-07
+          },
+          "param_count_per_model": {
+            "mean": 1476.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "param_count_total": {
+            "mean": 14760.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "storage_bytes_total": {
+            "mean": 92394.0,
+            "n": 1,
+            "std": 0.0
+          },
+          "total_steps": {
+            "mean": 1400.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "train_seconds": {
+            "mean": 3.51796980004292,
+            "n": 2,
+            "std": 0.03132270854112477
+          }
+        },
+        "100": {
+          "active_params_per_call": {
+            "mean": 1476.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "bytes_per_model": {
+            "mean": 9240.24,
+            "n": 1,
+            "std": 0.0
+          },
+          "composition_accuracy": {
+            "mean": 1.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "estimated_training_flops": {
+            "mean": 126959736000.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "examples_total": {
+            "mean": 14336000.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "fixed_seq5_activated_parameter_work": {
+            "mean": 7380.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "fixed_seq5_active_params_per_step": {
+            "mean": 1476.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "fixed_seq5_final_state_accuracy": {
+            "mean": 1.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "fixed_seq5_latency_ms_per_sequence": {
+            "mean": 0.1360882498556748,
+            "n": 2,
+            "std": 0.05294143925931786
+          },
+          "individual_mean_accuracy": {
+            "mean": 1.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "linear_scan_ms_per_step": {
+            "mean": 0.00020799925550818443,
+            "n": 2,
+            "std": 9.899570316250227e-05
+          },
+          "load_all_models_ms": {
+            "mean": 262.20840006135404,
+            "n": 1,
+            "std": 0.0
+          },
+          "load_one_model_ms": {
+            "mean": 2.7343998663127422,
+            "n": 1,
+            "std": 0.0
+          },
+          "mastered_fraction": {
+            "mean": 1.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "oracle_dict_lookup_ms_per_step": {
+            "mean": 0.00012440001592040062,
+            "n": 2,
+            "std": 6.901348880306503e-05
+          },
+          "param_count_per_model": {
+            "mean": 1476.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "param_count_total": {
+            "mean": 147600.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "storage_bytes_total": {
+            "mean": 924024.0,
+            "n": 1,
+            "std": 0.0
+          },
+          "total_steps": {
+            "mean": 14000.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "train_seconds": {
+            "mean": 40.20864575053565,
+            "n": 2,
+            "std": 6.90274860941423
+          }
+        },
+        "25": {
+          "active_params_per_call": {
+            "mean": 1476.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "bytes_per_model": {
+            "mean": 9239.96,
+            "n": 1,
+            "std": 0.0
+          },
+          "composition_accuracy": {
+            "mean": 1.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "estimated_training_flops": {
+            "mean": 31740024000.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "examples_total": {
+            "mean": 3584000.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "fixed_seq5_activated_parameter_work": {
+            "mean": 7380.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "fixed_seq5_active_params_per_step": {
+            "mean": 1476.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "fixed_seq5_final_state_accuracy": {
+            "mean": 1.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "fixed_seq5_latency_ms_per_sequence": {
+            "mean": 0.09826849971432239,
+            "n": 2,
+            "std": 0.01165877565719177
+          },
+          "individual_mean_accuracy": {
+            "mean": 1.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "linear_scan_ms_per_step": {
+            "mean": 0.000141998752951622,
+            "n": 2,
+            "std": 8.482053262817425e-06
+          },
+          "load_all_models_ms": {
+            "mean": 62.217900063842535,
+            "n": 1,
+            "std": 0.0
+          },
+          "load_one_model_ms": {
+            "mean": 2.486600074917078,
+            "n": 1,
+            "std": 0.0
+          },
+          "mastered_fraction": {
+            "mean": 1.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "oracle_dict_lookup_ms_per_step": {
+            "mean": 0.00010519986972212791,
+            "n": 2,
+            "std": 4.186038164992155e-05
+          },
+          "param_count_per_model": {
+            "mean": 1476.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "param_count_total": {
+            "mean": 36900.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "storage_bytes_total": {
+            "mean": 230999.0,
+            "n": 1,
+            "std": 0.0
+          },
+          "total_steps": {
+            "mean": 3500.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "train_seconds": {
+            "mean": 8.96307315013837,
+            "n": 2,
+            "std": 0.13102610898586883
+          }
+        },
+        "50": {
+          "active_params_per_call": {
+            "mean": 1476.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "bytes_per_model": {
+            "mean": 9240.2,
+            "n": 1,
+            "std": 0.0
+          },
+          "composition_accuracy": {
+            "mean": 1.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "estimated_training_flops": {
+            "mean": 63479928000.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "examples_total": {
+            "mean": 7168000.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "fixed_seq5_activated_parameter_work": {
+            "mean": 7380.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "fixed_seq5_active_params_per_step": {
+            "mean": 1476.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "fixed_seq5_final_state_accuracy": {
+            "mean": 1.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "fixed_seq5_latency_ms_per_sequence": {
+            "mean": 0.09247675014194101,
+            "n": 2,
+            "std": 0.005543363427214703
+          },
+          "individual_mean_accuracy": {
+            "mean": 1.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "linear_scan_ms_per_step": {
+            "mean": 0.0001550000160932541,
+            "n": 2,
+            "std": 1.8386562662877522e-05
+          },
+          "load_all_models_ms": {
+            "mean": 127.26629991084337,
+            "n": 1,
+            "std": 0.0
+          },
+          "load_one_model_ms": {
+            "mean": 2.6386999525129795,
+            "n": 1,
+            "std": 0.0
+          },
+          "mastered_fraction": {
+            "mean": 1.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "oracle_dict_lookup_ms_per_step": {
+            "mean": 7.480010390281677e-05,
+            "n": 2,
+            "std": 0.0
+          },
+          "param_count_per_model": {
+            "mean": 1476.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "param_count_total": {
+            "mean": 73800.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "storage_bytes_total": {
+            "mean": 462010.0,
+            "n": 1,
+            "std": 0.0
+          },
+          "total_steps": {
+            "mean": 7000.0,
+            "n": 2,
+            "std": 0.0
+          },
+          "train_seconds": {
+            "mean": 17.84908105037175,
+            "n": 2,
+            "std": 0.3365240674171966
+          }
+        }
+      },
+      "shared_representation_dependencies": "none for primary independent mesh candidate; shared hybrid G accounts encoder parameters and training in its cost record"
+    }
+  },
+  "material_baseline_advantage": false,
+  "primary_candidate_arm": "H",
+  "protocol_id": "meshconcept-m23-v1",
+  "protocol_sha256": "44cb492cc08dbd7f58c02e34e0e6dc1877e37b3128c7be62f48e39dad3312a2a",
+  "reasons": [
+    "All pre-registered gates A-F are satisfied by the primary candidate under matched-budget comparison. Recommend a separately reviewed M3 learned-routing experiment; M3 is not started automatically."
+  ],
+  "recommendation": "PROCEED",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "strongest_conventional_modular_arm": "C"
+}

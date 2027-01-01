@@ -1,0 +1,1031 @@
+{
+  "accuracy_by_boundary_count": {
+    "0": {
+      "count": 3620,
+      "mesh_accuracy": 1.0,
+      "modular_accuracy": 1.0,
+      "states": 362
+    },
+    "1": {
+      "count": 2880,
+      "mesh_accuracy": 1.0,
+      "modular_accuracy": 1.0,
+      "states": 288
+    },
+    "2": {
+      "count": 2500,
+      "mesh_accuracy": 0.98,
+      "modular_accuracy": 0.9976,
+      "states": 250
+    },
+    "3": {
+      "count": 1780,
+      "mesh_accuracy": 0.8061797752808989,
+      "modular_accuracy": 0.9915730337078652,
+      "states": 178
+    },
+    "4": {
+      "count": 500,
+      "mesh_accuracy": 0.622,
+      "modular_accuracy": 0.97,
+      "states": 50
+    },
+    "5": {
+      "count": 190,
+      "mesh_accuracy": 0.48947368421052634,
+      "modular_accuracy": 0.9473684210526315,
+      "states": 19
+    },
+    "6": {
+      "count": 30,
+      "mesh_accuracy": 0.26666666666666666,
+      "modular_accuracy": 1.0,
+      "states": 3
+    }
+  },
+  "calibration": {
+    "id_test": {
+      "mesh_accuracy": 1.0,
+      "mesh_ece": 0.004759465565284088,
+      "mesh_mean_confidence": 0.9952405691146851,
+      "modular_accuracy": 1.0,
+      "modular_ece": 9.453347822030445e-05,
+      "modular_mean_confidence": 0.9999054074287415,
+      "per_concept_error_rate": {
+        "t0_s1_boost_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t0_s2_boost_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t0_s3_set_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t0_s4_set_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t0_s6_reduce_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t4_s1_boost_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t4_s2_boost_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t4_s3_set_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t4_s6_reduce_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t4_s7_reduce_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        }
+      }
+    },
+    "ood_test": {
+      "mesh_accuracy": 0.717,
+      "mesh_ece": 0.19460862831473352,
+      "mesh_mean_confidence": 0.9060168266296387,
+      "modular_accuracy": 0.9786,
+      "modular_ece": 0.009556876599788709,
+      "modular_mean_confidence": 0.9878859519958496,
+      "per_concept_error_rate": {
+        "t0_s1_boost_th1": {
+          "mesh_error_rate": 0.19399999999999995,
+          "modular_error_rate": 0.0040000000000000036
+        },
+        "t0_s2_boost_th1": {
+          "mesh_error_rate": 0.354,
+          "modular_error_rate": 0.0020000000000000018
+        },
+        "t0_s3_set_th1": {
+          "mesh_error_rate": 0.376,
+          "modular_error_rate": 0.126
+        },
+        "t0_s4_set_th1": {
+          "mesh_error_rate": 0.236,
+          "modular_error_rate": 0.0
+        },
+        "t0_s6_reduce_th1": {
+          "mesh_error_rate": 0.246,
+          "modular_error_rate": 0.0
+        },
+        "t4_s1_boost_th1": {
+          "mesh_error_rate": 0.256,
+          "modular_error_rate": 0.0
+        },
+        "t4_s2_boost_th1": {
+          "mesh_error_rate": 0.346,
+          "modular_error_rate": 0.0
+        },
+        "t4_s3_set_th1": {
+          "mesh_error_rate": 0.28,
+          "modular_error_rate": 0.0
+        },
+        "t4_s6_reduce_th1": {
+          "mesh_error_rate": 0.31399999999999995,
+          "modular_error_rate": 0.0
+        },
+        "t4_s7_reduce_th1": {
+          "mesh_error_rate": 0.22799999999999998,
+          "modular_error_rate": 0.08199999999999996
+        }
+      }
+    }
+  },
+  "dataset_seed": 20290101,
+  "final_confirmation_indicators": {
+    "boundary_to_ood_drop_pp": {
+      "ci95": [
+        26.966013166803197,
+        29.130986833196804
+      ],
+      "ci95_halfwidth": 1.082486833196803,
+      "mean": 28.0485,
+      "n": 10,
+      "std": 1.7464918010431965,
+      "values": [
+        27.425,
+        26.339999999999996,
+        28.810000000000002,
+        28.044999999999998,
+        27.310000000000002,
+        28.544999999999998,
+        28.159999999999997,
+        29.995000000000005,
+        31.004999999999995,
+        24.850000000000005
+      ]
+    },
+    "calibration_mesh_id_ece": {
+      "ci95": [
+        0.004180196329186214,
+        0.004931536643475433
+      ],
+      "ci95_halfwidth": 0.0003756701571446095,
+      "mean": 0.004555866486330823,
+      "n": 10,
+      "std": 0.0006061088497603792,
+      "values": [
+        0.005377109100421218,
+        0.003871323764324197,
+        0.004314440175890888,
+        0.005476510569453197,
+        0.005072518959641503,
+        0.004528246258695967,
+        0.004591078643997548,
+        0.004173607448736849,
+        0.004514840448896051,
+        0.0036389894932508104
+      ]
+    },
+    "calibration_mesh_ood_ece": {
+      "ci95": [
+        0.1970096448094675,
+        0.2436304725353888
+      ],
+      "ci95_halfwidth": 0.023310413862960642,
+      "mean": 0.22032005867242815,
+      "n": 10,
+      "std": 0.0376091841878162,
+      "values": [
+        0.18499968283772467,
+        0.22047715010643004,
+        0.2458456453561783,
+        0.22047574427127836,
+        0.18737095740437504,
+        0.21958550633192064,
+        0.24057213839292524,
+        0.2583334438025951,
+        0.2751222809135915,
+        0.1504180373072624
+      ]
+    },
+    "fraction_learned_states_outside_train_support_final_step": {
+      "ci95": [
+        0.2588690867185618,
+        0.27846424661477154
+      ],
+      "ci95_halfwidth": 0.009797579948104847,
+      "mean": 0.26866666666666666,
+      "n": 10,
+      "std": 0.01580748377224777,
+      "values": [
+        0.27,
+        0.2866666666666667,
+        0.25333333333333335,
+        0.29333333333333333,
+        0.2633333333333333,
+        0.24666666666666667,
+        0.27,
+        0.27,
+        0.2833333333333333,
+        0.25
+      ]
+    },
+    "in_distribution_near_perfect": {
+      "ci95": [
+        null,
+        null
+      ],
+      "ci95_halfwidth": null,
+      "mean": null,
+      "n": 0,
+      "std": null,
+      "values": []
+    },
+    "intermediate_state_error_drop_pp": {
+      "ci95": [
+        0.02746666666666797,
+        0.43253333333333466
+      ],
+      "ci95_halfwidth": 0.20253333333333334,
+      "mean": 0.23000000000000131,
+      "n": 10,
+      "std": 0.32676869155073257,
+      "values": [
+        0.13333333333332975,
+        0.4333333333333522,
+        0.033333333333340764,
+        0.76666666666666,
+        0.06666666666665932,
+        0.33333333333332993,
+        0.30000000000001137,
+        -0.2666666666666706,
+        0.6333333333333302,
+        -0.13333333333332975
+      ]
+    },
+    "mean_learned_step_target_accuracy": {
+      "ci95": [
+        0.9713401169683205,
+        0.9829265496983461
+      ],
+      "ci95_halfwidth": 0.005793216365012788,
+      "mean": 0.9771333333333333,
+      "n": 10,
+      "std": 0.009346815658980512,
+      "values": [
+        0.9816666666666667,
+        0.976,
+        0.9800000000000001,
+        0.9686666666666668,
+        0.9896666666666667,
+        0.9736666666666667,
+        0.9739999999999999,
+        0.9706666666666667,
+        0.9633333333333333,
+        0.9936666666666667
+      ]
+    },
+    "mean_oracle_step_target_accuracy": {
+      "ci95": [
+        0.9746007762360228,
+        0.9842658904306437
+      ],
+      "ci95_halfwidth": 0.004832557097310448,
+      "mean": 0.9794333333333333,
+      "n": 10,
+      "std": 0.0077968813011800924,
+      "values": [
+        0.983,
+        0.9803333333333335,
+        0.9803333333333335,
+        0.9763333333333334,
+        0.9903333333333333,
+        0.977,
+        0.977,
+        0.968,
+        0.9696666666666666,
+        0.9923333333333334
+      ]
+    },
+    "modular_ood_individual_degradation_pp": {
+      "ci95": [
+        1.3238433158400533,
+        3.132156684159946
+      ],
+      "ci95_halfwidth": 0.9041566841599464,
+      "mean": 2.2279999999999998,
+      "n": 10,
+      "std": 1.458772695719855,
+      "values": [
+        4.679999999999995,
+        2.2399999999999975,
+        1.1199999999999988,
+        0.8600000000000052,
+        1.739999999999997,
+        4.420000000000002,
+        1.7199999999999993,
+        2.4800000000000044,
+        0.16000000000000458,
+        2.859999999999996
+      ]
+    },
+    "ood_individual_degradation_pp": {
+      "ci95": [
+        29.05084683042882,
+        32.12115316957119
+      ],
+      "ci95_halfwidth": 1.5351531695711815,
+      "mean": 30.586000000000002,
+      "n": 10,
+      "std": 2.4768268229957284,
+      "values": [
+        29.600000000000005,
+        30.04,
+        31.96,
+        30.92,
+        28.459999999999997,
+        30.720000000000002,
+        31.259999999999998,
+        33.620000000000005,
+        33.879999999999995,
+        25.4
+      ]
+    },
+    "state_drift_mean_boundary_count_last_step": {
+      "ci95": [
+        1.0482768089175272,
+        1.0810565244158066
+      ],
+      "ci95_halfwidth": 0.016389857749139775,
+      "mean": 1.0646666666666669,
+      "n": 10,
+      "std": 0.026443510721144037,
+      "values": [
+        1.0433333333333332,
+        1.0766666666666667,
+        1.0466666666666666,
+        1.1033333333333333,
+        1.04,
+        1.05,
+        1.0833333333333333,
+        1.08,
+        1.0966666666666667,
+        1.0266666666666666
+      ]
+    }
+  },
+  "input_distribution_drift": {
+    "fraction_learned_states_outside_standard_train_boundary_levels_by_step": [
+      0.12,
+      0.14333333333333334,
+      0.17666666666666667,
+      0.22333333333333333,
+      0.23666666666666666,
+      0.26,
+      0.27,
+      0.25333333333333335,
+      0.27666666666666667,
+      0.28
+    ],
+    "mean_boundary_count_learned_trajectory_by_step": [
+      0.8066666666666666,
+      0.8733333333333333,
+      0.8933333333333333,
+      0.9533333333333334,
+      0.9766666666666667,
+      0.9833333333333333,
+      1.0033333333333334,
+      0.9633333333333334,
+      1.0033333333333334,
+      1.05
+    ],
+    "mean_boundary_count_oracle_trajectory_by_step": [
+      0.8066666666666666,
+      0.8633333333333333,
+      0.88,
+      0.94,
+      0.97,
+      0.9866666666666667,
+      1.0,
+      0.97,
+      0.9766666666666667,
+      1.0066666666666666
+    ]
+  },
+  "intermediate_state_errors": {
+    "mesh_mean_learned": 0.9846666666666666,
+    "mesh_mean_oracle": 0.9873333333333333,
+    "mesh_per_step_target_accuracy_on_learned_states": [
+      1.0,
+      0.99,
+      0.9966666666666667,
+      0.9966666666666667,
+      0.99,
+      0.98,
+      0.98,
+      0.9733333333333334,
+      0.9733333333333334,
+      0.9666666666666667
+    ],
+    "mesh_per_step_target_accuracy_on_oracle_states": [
+      1.0,
+      0.99,
+      0.9966666666666667,
+      0.9966666666666667,
+      0.99,
+      0.9833333333333333,
+      0.9866666666666667,
+      0.9733333333333334,
+      0.98,
+      0.9766666666666667
+    ],
+    "modular_mean_learned": 0.9973333333333333,
+    "modular_mean_oracle": 0.9976666666666667,
+    "modular_per_step_target_accuracy_on_learned_states": [
+      1.0,
+      1.0,
+      1.0,
+      0.9966666666666667,
+      1.0,
+      0.9966666666666667,
+      0.9966666666666667,
+      0.99,
+      0.9966666666666667,
+      0.9966666666666667
+    ],
+    "modular_per_step_target_accuracy_on_oracle_states": [
+      1.0,
+      1.0,
+      1.0,
+      0.9966666666666667,
+      1.0,
+      0.9966666666666667,
+      0.9966666666666667,
+      0.99,
+      0.9966666666666667,
+      1.0
+    ]
+  },
+  "model_seed": 42,
+  "oracle_controls": {
+    "controlled_state_perturbations": {
+      "0": {
+        "count": 1800,
+        "mesh_accuracy": 1.0,
+        "modular_accuracy": 1.0
+      },
+      "1": {
+        "count": 1800,
+        "mesh_accuracy": 0.9844444444444445,
+        "modular_accuracy": 0.9994444444444445
+      },
+      "2": {
+        "count": 1800,
+        "mesh_accuracy": 0.88,
+        "modular_accuracy": 0.9938888888888889
+      },
+      "3": {
+        "count": 1800,
+        "mesh_accuracy": 0.7216666666666667,
+        "modular_accuracy": 0.9788888888888889
+      },
+      "4": {
+        "count": 1800,
+        "mesh_accuracy": 0.5372222222222223,
+        "modular_accuracy": 0.9588888888888889
+      },
+      "5": {
+        "count": 1800,
+        "mesh_accuracy": 0.4177777777777778,
+        "modular_accuracy": 0.9372222222222222
+      },
+      "6": {
+        "count": 1800,
+        "mesh_accuracy": 0.28944444444444445,
+        "modular_accuracy": 0.9277777777777778
+      },
+      "7": {
+        "count": 1800,
+        "mesh_accuracy": 0.09555555555555556,
+        "modular_accuracy": 0.9161111111111111
+      },
+      "8": {
+        "count": 1800,
+        "mesh_accuracy": 0.0,
+        "modular_accuracy": 0.8
+      }
+    },
+    "fully_learned_composition": {
+      "mesh_seq10_final_state": 0.9166666666666666,
+      "modular_seq10_final_state": 0.9933333333333333
+    },
+    "identical_training_coverage": {
+      "coverage_note": "Both architectures receive the same standard M2.2 training state stream/examples; representation/capacity differ.",
+      "identical": true,
+      "training_state_count_mesh": 3000,
+      "training_state_count_modular": 3000
+    },
+    "intermediate_state_evaluation": {
+      "mesh_mean_learned": 0.9846666666666666,
+      "mesh_mean_oracle": 0.9873333333333333,
+      "mesh_per_step_target_accuracy_on_learned_states": [
+        1.0,
+        0.99,
+        0.9966666666666667,
+        0.9966666666666667,
+        0.99,
+        0.98,
+        0.98,
+        0.9733333333333334,
+        0.9733333333333334,
+        0.9666666666666667
+      ],
+      "mesh_per_step_target_accuracy_on_oracle_states": [
+        1.0,
+        0.99,
+        0.9966666666666667,
+        0.9966666666666667,
+        0.99,
+        0.9833333333333333,
+        0.9866666666666667,
+        0.9733333333333334,
+        0.98,
+        0.9766666666666667
+      ],
+      "modular_mean_learned": 0.9973333333333333,
+      "modular_mean_oracle": 0.9976666666666667,
+      "modular_per_step_target_accuracy_on_learned_states": [
+        1.0,
+        1.0,
+        1.0,
+        0.9966666666666667,
+        1.0,
+        0.9966666666666667,
+        0.9966666666666667,
+        0.99,
+        0.9966666666666667,
+        0.9966666666666667
+      ],
+      "modular_per_step_target_accuracy_on_oracle_states": [
+        1.0,
+        1.0,
+        1.0,
+        0.9966666666666667,
+        1.0,
+        0.9966666666666667,
+        0.9966666666666667,
+        0.99,
+        0.9966666666666667,
+        1.0
+      ]
+    },
+    "one_learned_concept_oracle_rest": {
+      "mesh_mean": 0.9873333333333333,
+      "mesh_per_step_target_accuracy_on_oracle_prefix": [
+        1.0,
+        0.99,
+        0.9966666666666667,
+        0.9966666666666667,
+        0.99,
+        0.9833333333333333,
+        0.9866666666666667,
+        0.9733333333333334,
+        0.98,
+        0.9766666666666667
+      ]
+    },
+    "one_oracle_transition_learned_rest": {
+      "best_one_oracle_position_gain": 0.08333333333333337,
+      "fully_learned_final_state_accuracy": 0.9166666666666666,
+      "mean_one_oracle_transition_final_state_accuracy": 0.942,
+      "note": "Oracle transition replacement is diagnostic only; no oracle capability is counted as learned.",
+      "one_oracle_transition_final_state_accuracy_by_position": {
+        "0": 0.9166666666666666,
+        "1": 0.92,
+        "2": 0.92,
+        "3": 0.92,
+        "4": 0.9266666666666666,
+        "5": 0.9366666666666666,
+        "6": 0.9466666666666667,
+        "7": 0.9566666666666667,
+        "8": 0.9766666666666667,
+        "9": 1.0
+      }
+    },
+    "perfect_intermediate_inputs": {
+      "mesh_mean_target_accuracy_on_oracle_states": 0.9873333333333333,
+      "modular_mean_target_accuracy_on_oracle_states": 0.9976666666666667,
+      "note": "Models are given oracle intermediate states at each step; no oracle prediction is counted as learned."
+    }
+  },
+  "output_distribution_drift": {
+    "mean_total_variation": 0.002375000000000001,
+    "mean_total_variation_by_step": [
+      0.0,
+      0.0012500000000000011,
+      0.0016666666666666635,
+      0.0016666666666666653,
+      0.0012500000000000028,
+      0.002083333333333333,
+      0.0024999999999999988,
+      0.003333333333333334,
+      0.004166666666666669,
+      0.005833333333333338
+    ],
+    "note": "TV between learned and oracle full-state class distributions at each step."
+  },
+  "per_concept_error_rates": {
+    "boundary": {
+      "mesh_accuracy": 0.97975,
+      "mesh_error_rate": 0.02024999999999999,
+      "modular_accuracy": 0.9975,
+      "modular_error_rate": 0.0024999999999999467,
+      "per_concept": {
+        "t0_s1_boost_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t0_s2_boost_th1": {
+          "mesh_error_rate": 0.022499999999999964,
+          "modular_error_rate": 0.0
+        },
+        "t0_s3_set_th1": {
+          "mesh_error_rate": 0.022499999999999964,
+          "modular_error_rate": 0.025000000000000022
+        },
+        "t0_s4_set_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t0_s6_reduce_th1": {
+          "mesh_error_rate": 0.040000000000000036,
+          "modular_error_rate": 0.0
+        },
+        "t4_s1_boost_th1": {
+          "mesh_error_rate": 0.04500000000000004,
+          "modular_error_rate": 0.0
+        },
+        "t4_s2_boost_th1": {
+          "mesh_error_rate": 0.022499999999999964,
+          "modular_error_rate": 0.0
+        },
+        "t4_s3_set_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t4_s6_reduce_th1": {
+          "mesh_error_rate": 0.022499999999999964,
+          "modular_error_rate": 0.0
+        },
+        "t4_s7_reduce_th1": {
+          "mesh_error_rate": 0.02749999999999997,
+          "modular_error_rate": 0.0
+        }
+      }
+    },
+    "extrapolation": {
+      "mesh_accuracy": 0.45675,
+      "mesh_error_rate": 0.54325,
+      "modular_accuracy": 0.9465,
+      "modular_error_rate": 0.05349999999999999,
+      "per_concept": {
+        "t0_s1_boost_th1": {
+          "mesh_error_rate": 0.6475,
+          "modular_error_rate": 0.04500000000000004
+        },
+        "t0_s2_boost_th1": {
+          "mesh_error_rate": 0.6475,
+          "modular_error_rate": 0.0050000000000000044
+        },
+        "t0_s3_set_th1": {
+          "mesh_error_rate": 0.44499999999999995,
+          "modular_error_rate": 0.23750000000000004
+        },
+        "t0_s4_set_th1": {
+          "mesh_error_rate": 0.37,
+          "modular_error_rate": 0.0
+        },
+        "t0_s6_reduce_th1": {
+          "mesh_error_rate": 0.6475,
+          "modular_error_rate": 0.0
+        },
+        "t4_s1_boost_th1": {
+          "mesh_error_rate": 0.55,
+          "modular_error_rate": 0.0024999999999999467
+        },
+        "t4_s2_boost_th1": {
+          "mesh_error_rate": 0.6174999999999999,
+          "modular_error_rate": 0.0
+        },
+        "t4_s3_set_th1": {
+          "mesh_error_rate": 0.4175,
+          "modular_error_rate": 0.01749999999999996
+        },
+        "t4_s6_reduce_th1": {
+          "mesh_error_rate": 0.6174999999999999,
+          "modular_error_rate": 0.0
+        },
+        "t4_s7_reduce_th1": {
+          "mesh_error_rate": 0.47250000000000003,
+          "modular_error_rate": 0.22750000000000004
+        }
+      }
+    },
+    "ood_test": {
+      "mesh_accuracy": 0.717,
+      "mesh_error_rate": 0.28300000000000003,
+      "modular_accuracy": 0.9786,
+      "modular_error_rate": 0.021399999999999975,
+      "per_concept": {
+        "t0_s1_boost_th1": {
+          "mesh_error_rate": 0.19399999999999995,
+          "modular_error_rate": 0.0040000000000000036
+        },
+        "t0_s2_boost_th1": {
+          "mesh_error_rate": 0.354,
+          "modular_error_rate": 0.0020000000000000018
+        },
+        "t0_s3_set_th1": {
+          "mesh_error_rate": 0.376,
+          "modular_error_rate": 0.126
+        },
+        "t0_s4_set_th1": {
+          "mesh_error_rate": 0.236,
+          "modular_error_rate": 0.0
+        },
+        "t0_s6_reduce_th1": {
+          "mesh_error_rate": 0.246,
+          "modular_error_rate": 0.0
+        },
+        "t4_s1_boost_th1": {
+          "mesh_error_rate": 0.256,
+          "modular_error_rate": 0.0
+        },
+        "t4_s2_boost_th1": {
+          "mesh_error_rate": 0.346,
+          "modular_error_rate": 0.0
+        },
+        "t4_s3_set_th1": {
+          "mesh_error_rate": 0.28,
+          "modular_error_rate": 0.0
+        },
+        "t4_s6_reduce_th1": {
+          "mesh_error_rate": 0.31399999999999995,
+          "modular_error_rate": 0.0
+        },
+        "t4_s7_reduce_th1": {
+          "mesh_error_rate": 0.22799999999999998,
+          "modular_error_rate": 0.08199999999999996
+        }
+      }
+    },
+    "structural": {
+      "mesh_accuracy": 1.0,
+      "mesh_error_rate": 0.0,
+      "modular_accuracy": 1.0,
+      "modular_error_rate": 0.0,
+      "per_concept": {
+        "t0_s1_boost_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t0_s2_boost_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t0_s3_set_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t0_s4_set_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t0_s6_reduce_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t4_s1_boost_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t4_s2_boost_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t4_s3_set_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t4_s6_reduce_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t4_s7_reduce_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        }
+      }
+    },
+    "test_id": {
+      "mesh_accuracy": 1.0,
+      "mesh_error_rate": 0.0,
+      "modular_accuracy": 1.0,
+      "modular_error_rate": 0.0,
+      "per_concept": {
+        "t0_s1_boost_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t0_s2_boost_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t0_s3_set_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t0_s4_set_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t0_s6_reduce_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t4_s1_boost_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t4_s2_boost_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t4_s3_set_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t4_s6_reduce_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        },
+        "t4_s7_reduce_th1": {
+          "mesh_error_rate": 0.0,
+          "modular_error_rate": 0.0
+        }
+      }
+    }
+  },
+  "representation_differences": {
+    "mesh_active_params_per_call": 1492,
+    "mesh_each_model_sees_only_own_concept_examples": true,
+    "mesh_representation": "flat",
+    "mesh_total_params": 14920,
+    "modular_active_params_per_call": 3219,
+    "modular_representation": "flat",
+    "modular_total_params": 14910,
+    "modular_trunk_params": 1920,
+    "shared_trunk_sees_all_concept_examples": true,
+    "training_examples_per_concept_equal": true
+  },
+  "role_substitution": {
+    "mesh_accuracy": 1.0,
+    "modular_accuracy": 1.0,
+    "note": "Target and source variable values are swapped in evaluation states; labels are recomputed with the original concept rule."
+  },
+  "root_cause_indicators": {
+    "boundary_to_ood_drop_pp": 26.275000000000006,
+    "calibration_mesh_id_ece": 0.004759465565284088,
+    "calibration_mesh_ood_ece": 0.19460862831473352,
+    "fraction_learned_states_outside_train_support_final_step": 0.28,
+    "in_distribution_near_perfect": true,
+    "intermediate_state_error_drop_pp": 0.2666666666666706,
+    "mean_learned_step_target_accuracy": 0.9846666666666666,
+    "mean_oracle_step_target_accuracy": 0.9873333333333333,
+    "modular_ood_individual_degradation_pp": 2.1399999999999975,
+    "ood_individual_degradation_pp": 28.300000000000004,
+    "state_drift_mean_boundary_count_last_step": 1.05
+  },
+  "seq_name": "seq10_heldout",
+  "sequence_depth_final_state_accuracy": {
+    "seq10_heldout": {
+      "mesh": 0.9166666666666666,
+      "modular": 0.9933333333333333
+    },
+    "seq15_heldout": {
+      "mesh": 0.84,
+      "modular": 0.99
+    },
+    "seq1_heldout": {
+      "mesh": 1.0,
+      "modular": 1.0
+    },
+    "seq20_heldout": {
+      "mesh": 0.86,
+      "modular": 0.99
+    },
+    "seq5_heldout": {
+      "mesh": 0.9366666666666666,
+      "modular": 0.9966666666666667
+    }
+  },
+  "state_space_coverage": {
+    "boundary": {
+      "classification_note": "exact_state_overlap_fraction=0 and eval_boundary_level_covered_fraction=0 means the evaluation regime lies outside training support (extrapolation/coverage gap); k-level coverage indicates distribution coverage rather than extrapolation.",
+      "eval_boundary_count_levels": [
+        2
+      ],
+      "eval_boundary_level_covered_fraction": 0.0,
+      "eval_mean_boundary_count": 2.0,
+      "eval_min_hamming_to_train_subset_mean": 1.99,
+      "eval_state_count": 400,
+      "exact_state_overlap_fraction": 0.0,
+      "train_boundary_count_levels": [
+        0,
+        1
+      ],
+      "train_mean_boundary_count": 0.728,
+      "train_state_count": 3000
+    },
+    "extrapolation": {
+      "classification_note": "exact_state_overlap_fraction=0 and eval_boundary_level_covered_fraction=0 means the evaluation regime lies outside training support (extrapolation/coverage gap); k-level coverage indicates distribution coverage rather than extrapolation.",
+      "eval_boundary_count_levels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "eval_boundary_level_covered_fraction": 0.0,
+      "eval_mean_boundary_count": 5.195,
+      "eval_min_hamming_to_train_subset_mean": 4.195,
+      "eval_state_count": 400,
+      "exact_state_overlap_fraction": 0.0,
+      "train_boundary_count_levels": [
+        0,
+        1
+      ],
+      "train_mean_boundary_count": 0.728,
+      "train_state_count": 3000
+    },
+    "ood_test": {
+      "classification_note": "exact_state_overlap_fraction=0 and eval_boundary_level_covered_fraction=0 means the evaluation regime lies outside training support (extrapolation/coverage gap); k-level coverage indicates distribution coverage rather than extrapolation.",
+      "eval_boundary_count_levels": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "eval_boundary_level_covered_fraction": 0.0,
+      "eval_mean_boundary_count": 3.462,
+      "eval_min_hamming_to_train_subset_mean": 2.8475,
+      "eval_state_count": 500,
+      "exact_state_overlap_fraction": 0.0,
+      "train_boundary_count_levels": [
+        0,
+        1
+      ],
+      "train_mean_boundary_count": 0.728,
+      "train_state_count": 3000
+    },
+    "structural": {
+      "classification_note": "exact_state_overlap_fraction=0 and eval_boundary_level_covered_fraction=0 means the evaluation regime lies outside training support (extrapolation/coverage gap); k-level coverage indicates distribution coverage rather than extrapolation.",
+      "eval_boundary_count_levels": [
+        0
+      ],
+      "eval_boundary_level_covered_fraction": 1.0,
+      "eval_mean_boundary_count": 0.0,
+      "eval_min_hamming_to_train_subset_mean": 1.55,
+      "eval_state_count": 400,
+      "exact_state_overlap_fraction": 0.0,
+      "train_boundary_count_levels": [
+        0,
+        1
+      ],
+      "train_mean_boundary_count": 0.728,
+      "train_state_count": 3000
+    },
+    "test_id": {
+      "classification_note": "exact_state_overlap_fraction=0 and eval_boundary_level_covered_fraction=0 means the evaluation regime lies outside training support (extrapolation/coverage gap); k-level coverage indicates distribution coverage rather than extrapolation.",
+      "eval_boundary_count_levels": [
+        0,
+        1
+      ],
+      "eval_boundary_level_covered_fraction": 1.0,
+      "eval_mean_boundary_count": 0.7141666666666666,
+      "eval_min_hamming_to_train_subset_mean": 1.63,
+      "eval_state_count": 1200,
+      "exact_state_overlap_fraction": 0.0,
+      "train_boundary_count_levels": [
+        0,
+        1
+      ],
+      "train_mean_boundary_count": 0.728,
+      "train_state_count": 3000
+    }
+  }
+}

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430">
+<rect width="100%" height="100%" fill="white"/>
+<text x="380.0" y="22" text-anchor="middle" font-family="sans-serif" font-size="16">M2.3 held-out composition and OOD initial-state accuracy</text>
+<line x1="60" y1="350.0" x2="740" y2="350.0" stroke="#dddddd"/>
+<text x="54" y="354.0" text-anchor="end" font-family="sans-serif" font-size="11">-0.08</text>
+<line x1="60" y1="270.0" x2="740" y2="270.0" stroke="#dddddd"/>
+<text x="54" y="274.0" text-anchor="end" font-family="sans-serif" font-size="11">0.21</text>
+<line x1="60" y1="190.0" x2="740" y2="190.0" stroke="#dddddd"/>
+<text x="54" y="194.0" text-anchor="end" font-family="sans-serif" font-size="11">0.5</text>
+<line x1="60" y1="110.0" x2="740" y2="110.0" stroke="#dddddd"/>
+<text x="54" y="114.0" text-anchor="end" font-family="sans-serif" font-size="11">0.79</text>
+<line x1="60" y1="30.0" x2="740" y2="30.0" stroke="#dddddd"/>
+<text x="54" y="34.0" text-anchor="end" font-family="sans-serif" font-size="11">1.08</text>
+<rect x="67.6" y="73.5" width="29.2" height="276.5" fill="#1f77b4"/>
+<rect x="97.8" y="213.4" width="29.2" height="136.6" fill="#d62728"/>
+<text x="97.8" y="368" text-anchor="end" transform="rotate(-30 97.8 368)" font-family="sans-serif" font-size="11">A</text>
+<rect x="143.1" y="75.8" width="29.2" height="274.2" fill="#1f77b4"/>
+<rect x="173.3" y="154.0" width="29.2" height="196.0" fill="#d62728"/>
+<text x="173.3" y="368" text-anchor="end" transform="rotate(-30 173.3 368)" font-family="sans-serif" font-size="11">B</text>
+<rect x="218.7" y="58.4" width="29.2" height="291.6" fill="#1f77b4"/>
+<rect x="248.9" y="75.2" width="29.2" height="274.8" fill="#d62728"/>
+<text x="248.9" y="368" text-anchor="end" transform="rotate(-30 248.9 368)" font-family="sans-serif" font-size="11">C</text>
+<rect x="294.2" y="59.5" width="29.2" height="290.5" fill="#1f77b4"/>
+<rect x="324.4" y="96.2" width="29.2" height="253.8" fill="#d62728"/>
+<text x="324.4" y="368" text-anchor="end" transform="rotate(-30 324.4 368)" font-family="sans-serif" font-size="11">C_role</text>
+<rect x="369.8" y="52.1" width="29.2" height="297.9" fill="#1f77b4"/>
+<rect x="400.0" y="54.6" width="29.2" height="295.4" fill="#d62728"/>
+<text x="400.0" y="368" text-anchor="end" transform="rotate(-30 400.0 368)" font-family="sans-serif" font-size="11">D</text>
+<rect x="445.3" y="56.4" width="29.2" height="293.6" fill="#1f77b4"/>
+<rect x="475.6" y="82.8" width="29.2" height="267.2" fill="#d62728"/>
+<text x="475.6" y="368" text-anchor="end" transform="rotate(-30 475.6 368)" font-family="sans-serif" font-size="11">E</text>
+<rect x="520.9" y="52.1" width="29.2" height="297.9" fill="#1f77b4"/>
+<rect x="551.1" y="57.3" width="29.2" height="292.7" fill="#d62728"/>
+<text x="551.1" y="368" text-anchor="end" transform="rotate(-30 551.1 368)" font-family="sans-serif" font-size="11">F</text>
+<rect x="596.4" y="64.6" width="29.2" height="285.4" fill="#1f77b4"/>
+<rect x="626.7" y="85.5" width="29.2" height="264.5" fill="#d62728"/>
+<text x="626.7" y="368" text-anchor="end" transform="rotate(-30 626.7 368)" font-family="sans-serif" font-size="11">G</text>
+<rect x="672.0" y="52.1" width="29.2" height="297.9" fill="#1f77b4"/>
+<rect x="702.2" y="52.1" width="29.2" height="297.9" fill="#d62728"/>
+<text x="702.2" y="368" text-anchor="end" transform="rotate(-30 702.2 368)" font-family="sans-serif" font-size="11">H</text>
+<line x1="60" y1="350" x2="740" y2="350" stroke="#333333"/>
+<text x="16" y="190.0" text-anchor="middle" transform="rotate(-90 16 190.0)" font-family="sans-serif" font-size="12">accuracy</text>
+<rect x="590" y="34" width="10" height="10" fill="#1f77b4"/>
+<text x="606" y="43" font-family="sans-serif" font-size="11">held-out mean</text>
+<rect x="590" y="50" width="10" height="10" fill="#d62728"/>
+<text x="606" y="59" font-family="sans-serif" font-size="11">OOD initial states</text>
+</svg>

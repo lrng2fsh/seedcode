@@ -1,0 +1,872 @@
+{
+  "aggregate": {
+    "10": {
+      "active_params_per_call": {
+        "mean": 1476.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "bytes_per_model": {
+        "mean": 9239.4,
+        "n": 1,
+        "std": 0.0
+      },
+      "composition_accuracy": {
+        "mean": 1.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "estimated_training_flops": {
+        "mean": 12696081600.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "examples_total": {
+        "mean": 1433600.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "fixed_seq5_activated_parameter_work": {
+        "mean": 7380.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "fixed_seq5_active_params_per_step": {
+        "mean": 1476.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "fixed_seq5_final_state_accuracy": {
+        "mean": 1.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "fixed_seq5_latency_ms_per_sequence": {
+        "mean": 0.11652675049845129,
+        "n": 2,
+        "std": 0.013684284049451998
+      },
+      "individual_mean_accuracy": {
+        "mean": 1.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "linear_scan_ms_per_step": {
+        "mean": 0.00014999881386756897,
+        "n": 2,
+        "std": 1.4138950586388983e-05
+      },
+      "load_all_models_ms": {
+        "mean": 25.265099946409464,
+        "n": 1,
+        "std": 0.0
+      },
+      "load_one_model_ms": {
+        "mean": 3.3359001390635967,
+        "n": 1,
+        "std": 0.0
+      },
+      "mastered_fraction": {
+        "mean": 1.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "oracle_dict_lookup_ms_per_step": {
+        "mean": 7.579941302537918e-05,
+        "n": 2,
+        "std": 8.482053262817424e-07
+      },
+      "param_count_per_model": {
+        "mean": 1476.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "param_count_total": {
+        "mean": 14760.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "storage_bytes_total": {
+        "mean": 92394.0,
+        "n": 1,
+        "std": 0.0
+      },
+      "total_steps": {
+        "mean": 1400.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "train_seconds": {
+        "mean": 3.51796980004292,
+        "n": 2,
+        "std": 0.03132270854112477
+      }
+    },
+    "100": {
+      "active_params_per_call": {
+        "mean": 1476.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "bytes_per_model": {
+        "mean": 9240.24,
+        "n": 1,
+        "std": 0.0
+      },
+      "composition_accuracy": {
+        "mean": 1.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "estimated_training_flops": {
+        "mean": 126959736000.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "examples_total": {
+        "mean": 14336000.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "fixed_seq5_activated_parameter_work": {
+        "mean": 7380.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "fixed_seq5_active_params_per_step": {
+        "mean": 1476.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "fixed_seq5_final_state_accuracy": {
+        "mean": 1.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "fixed_seq5_latency_ms_per_sequence": {
+        "mean": 0.1360882498556748,
+        "n": 2,
+        "std": 0.05294143925931786
+      },
+      "individual_mean_accuracy": {
+        "mean": 1.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "linear_scan_ms_per_step": {
+        "mean": 0.00020799925550818443,
+        "n": 2,
+        "std": 9.899570316250227e-05
+      },
+      "load_all_models_ms": {
+        "mean": 262.20840006135404,
+        "n": 1,
+        "std": 0.0
+      },
+      "load_one_model_ms": {
+        "mean": 2.7343998663127422,
+        "n": 1,
+        "std": 0.0
+      },
+      "mastered_fraction": {
+        "mean": 1.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "oracle_dict_lookup_ms_per_step": {
+        "mean": 0.00012440001592040062,
+        "n": 2,
+        "std": 6.901348880306503e-05
+      },
+      "param_count_per_model": {
+        "mean": 1476.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "param_count_total": {
+        "mean": 147600.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "storage_bytes_total": {
+        "mean": 924024.0,
+        "n": 1,
+        "std": 0.0
+      },
+      "total_steps": {
+        "mean": 14000.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "train_seconds": {
+        "mean": 40.20864575053565,
+        "n": 2,
+        "std": 6.90274860941423
+      }
+    },
+    "25": {
+      "active_params_per_call": {
+        "mean": 1476.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "bytes_per_model": {
+        "mean": 9239.96,
+        "n": 1,
+        "std": 0.0
+      },
+      "composition_accuracy": {
+        "mean": 1.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "estimated_training_flops": {
+        "mean": 31740024000.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "examples_total": {
+        "mean": 3584000.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "fixed_seq5_activated_parameter_work": {
+        "mean": 7380.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "fixed_seq5_active_params_per_step": {
+        "mean": 1476.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "fixed_seq5_final_state_accuracy": {
+        "mean": 1.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "fixed_seq5_latency_ms_per_sequence": {
+        "mean": 0.09826849971432239,
+        "n": 2,
+        "std": 0.01165877565719177
+      },
+      "individual_mean_accuracy": {
+        "mean": 1.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "linear_scan_ms_per_step": {
+        "mean": 0.000141998752951622,
+        "n": 2,
+        "std": 8.482053262817425e-06
+      },
+      "load_all_models_ms": {
+        "mean": 62.217900063842535,
+        "n": 1,
+        "std": 0.0
+      },
+      "load_one_model_ms": {
+        "mean": 2.486600074917078,
+        "n": 1,
+        "std": 0.0
+      },
+      "mastered_fraction": {
+        "mean": 1.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "oracle_dict_lookup_ms_per_step": {
+        "mean": 0.00010519986972212791,
+        "n": 2,
+        "std": 4.186038164992155e-05
+      },
+      "param_count_per_model": {
+        "mean": 1476.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "param_count_total": {
+        "mean": 36900.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "storage_bytes_total": {
+        "mean": 230999.0,
+        "n": 1,
+        "std": 0.0
+      },
+      "total_steps": {
+        "mean": 3500.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "train_seconds": {
+        "mean": 8.96307315013837,
+        "n": 2,
+        "std": 0.13102610898586883
+      }
+    },
+    "50": {
+      "active_params_per_call": {
+        "mean": 1476.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "bytes_per_model": {
+        "mean": 9240.2,
+        "n": 1,
+        "std": 0.0
+      },
+      "composition_accuracy": {
+        "mean": 1.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "estimated_training_flops": {
+        "mean": 63479928000.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "examples_total": {
+        "mean": 7168000.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "fixed_seq5_activated_parameter_work": {
+        "mean": 7380.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "fixed_seq5_active_params_per_step": {
+        "mean": 1476.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "fixed_seq5_final_state_accuracy": {
+        "mean": 1.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "fixed_seq5_latency_ms_per_sequence": {
+        "mean": 0.09247675014194101,
+        "n": 2,
+        "std": 0.005543363427214703
+      },
+      "individual_mean_accuracy": {
+        "mean": 1.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "linear_scan_ms_per_step": {
+        "mean": 0.0001550000160932541,
+        "n": 2,
+        "std": 1.8386562662877522e-05
+      },
+      "load_all_models_ms": {
+        "mean": 127.26629991084337,
+        "n": 1,
+        "std": 0.0
+      },
+      "load_one_model_ms": {
+        "mean": 2.6386999525129795,
+        "n": 1,
+        "std": 0.0
+      },
+      "mastered_fraction": {
+        "mean": 1.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "oracle_dict_lookup_ms_per_step": {
+        "mean": 7.480010390281677e-05,
+        "n": 2,
+        "std": 0.0
+      },
+      "param_count_per_model": {
+        "mean": 1476.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "param_count_total": {
+        "mean": 73800.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "storage_bytes_total": {
+        "mean": 462010.0,
+        "n": 1,
+        "std": 0.0
+      },
+      "total_steps": {
+        "mean": 7000.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "train_seconds": {
+        "mean": 17.84908105037175,
+        "n": 2,
+        "std": 0.3365240674171966
+      }
+    }
+  },
+  "counts": [
+    10,
+    25,
+    50,
+    100
+  ],
+  "dataset_seeds": [
+    20290121
+  ],
+  "description": "Revalidated scaling for the selected candidate arm at 10/25/50/100 concepts under bounded oracle routing; storage/loading and routing overhead accounted; no learned router.",
+  "limitations": "Bounded oracle routing only; no learned router (M3 not started).",
+  "model_seeds": [
+    42,
+    43
+  ],
+  "primary_arm": "H",
+  "runs": [
+    {
+      "composition_accuracy": 1.0,
+      "composition_details": {
+        "seq5_heldout": 1.0,
+        "unseen_combinations": 1.0
+      },
+      "dataset_seed": 20290121,
+      "fixed_seq5_activated_parameter_work": 7380.0,
+      "fixed_seq5_active_params_per_step": 1476.0,
+      "fixed_seq5_final_state_accuracy": 1.0,
+      "fixed_seq5_latency_ms_per_sequence": 0.10685050045140088,
+      "individual_mean_accuracy": 1.0,
+      "model_seed": 42,
+      "n_concepts": 10,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.00015999656170606613,
+        "oracle_dict_lookup_ms_per_step": 7.519964128732681e-05,
+        "oracle_routing_used": true
+      },
+      "support_diagnostics": {
+        "test_id": {
+          "classification_note": "exact_state_overlap_fraction=0 and eval_boundary_level_covered_fraction=0 means the evaluation regime lies outside training support (extrapolation/coverage gap); k-level coverage indicates distribution coverage rather than extrapolation.",
+          "eval_boundary_count_levels": [
+            0,
+            1
+          ],
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 0.7083333333333334,
+          "eval_min_hamming_to_train_subset_mean": 1.645,
+          "eval_state_count": 1200,
+          "exact_state_overlap_fraction": 0.0,
+          "train_boundary_count_levels": [
+            0,
+            1
+          ],
+          "train_mean_boundary_count": 0.728,
+          "train_state_count": 3000
+        }
+      },
+      "training": {
+        "active_params_per_call": 1476,
+        "bytes_per_model": 9239.4,
+        "estimated_training_flops": 12696081600.0,
+        "examples_total": 1433600,
+        "load_all_models_ms": 25.265099946409464,
+        "load_one_model_ms": 3.3359001390635967,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1476,
+        "param_count_total": 14760,
+        "storage_bytes_total": 92394,
+        "total_steps": 1400,
+        "train_seconds": 3.540118299657479
+      }
+    },
+    {
+      "composition_accuracy": 1.0,
+      "composition_details": {
+        "seq5_heldout": 1.0,
+        "unseen_combinations": 1.0
+      },
+      "dataset_seed": 20290121,
+      "fixed_seq5_activated_parameter_work": 7380.0,
+      "fixed_seq5_active_params_per_step": 1476.0,
+      "fixed_seq5_final_state_accuracy": 1.0,
+      "fixed_seq5_latency_ms_per_sequence": 0.10651249904185534,
+      "individual_mean_accuracy": 1.0,
+      "model_seed": 42,
+      "n_concepts": 25,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.0001479964703321457,
+        "oracle_dict_lookup_ms_per_step": 0.00013479962944984436,
+        "oracle_routing_used": true
+      },
+      "support_diagnostics": {
+        "test_id": {
+          "classification_note": "exact_state_overlap_fraction=0 and eval_boundary_level_covered_fraction=0 means the evaluation regime lies outside training support (extrapolation/coverage gap); k-level coverage indicates distribution coverage rather than extrapolation.",
+          "eval_boundary_count_levels": [
+            0,
+            1
+          ],
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 0.7083333333333334,
+          "eval_min_hamming_to_train_subset_mean": 1.645,
+          "eval_state_count": 1200,
+          "exact_state_overlap_fraction": 0.0,
+          "train_boundary_count_levels": [
+            0,
+            1
+          ],
+          "train_mean_boundary_count": 0.728,
+          "train_state_count": 3000
+        }
+      },
+      "training": {
+        "active_params_per_call": 1476,
+        "bytes_per_model": 9239.96,
+        "estimated_training_flops": 31740024000.0,
+        "examples_total": 3584000,
+        "load_all_models_ms": 62.217900063842535,
+        "load_one_model_ms": 2.486600074917078,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1476,
+        "param_count_total": 36900,
+        "storage_bytes_total": 230999,
+        "total_steps": 3500,
+        "train_seconds": 8.870423699961975
+      }
+    },
+    {
+      "composition_accuracy": 1.0,
+      "composition_details": {
+        "seq5_heldout": 1.0,
+        "unseen_combinations": 1.0
+      },
+      "dataset_seed": 20290121,
+      "fixed_seq5_activated_parameter_work": 7380.0,
+      "fixed_seq5_active_params_per_step": 1476.0,
+      "fixed_seq5_final_state_accuracy": 1.0,
+      "fixed_seq5_latency_ms_per_sequence": 0.088557000271976,
+      "individual_mean_accuracy": 1.0,
+      "model_seed": 42,
+      "n_concepts": 50,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.000141998752951622,
+        "oracle_dict_lookup_ms_per_step": 7.480010390281677e-05,
+        "oracle_routing_used": true
+      },
+      "support_diagnostics": {
+        "test_id": {
+          "classification_note": "exact_state_overlap_fraction=0 and eval_boundary_level_covered_fraction=0 means the evaluation regime lies outside training support (extrapolation/coverage gap); k-level coverage indicates distribution coverage rather than extrapolation.",
+          "eval_boundary_count_levels": [
+            0,
+            1
+          ],
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 0.7083333333333334,
+          "eval_min_hamming_to_train_subset_mean": 1.645,
+          "eval_state_count": 1200,
+          "exact_state_overlap_fraction": 0.0,
+          "train_boundary_count_levels": [
+            0,
+            1
+          ],
+          "train_mean_boundary_count": 0.728,
+          "train_state_count": 3000
+        }
+      },
+      "training": {
+        "active_params_per_call": 1476,
+        "bytes_per_model": 9240.2,
+        "estimated_training_flops": 63479928000.0,
+        "examples_total": 7168000,
+        "load_all_models_ms": 127.26629991084337,
+        "load_one_model_ms": 2.6386999525129795,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1476,
+        "param_count_total": 73800,
+        "storage_bytes_total": 462010,
+        "total_steps": 7000,
+        "train_seconds": 17.611122600268573
+      }
+    },
+    {
+      "composition_accuracy": 1.0,
+      "composition_details": {
+        "seq5_heldout": 1.0,
+        "unseen_combinations": 1.0
+      },
+      "dataset_seed": 20290121,
+      "fixed_seq5_activated_parameter_work": 7380.0,
+      "fixed_seq5_active_params_per_step": 1476.0,
+      "fixed_seq5_final_state_accuracy": 1.0,
+      "fixed_seq5_latency_ms_per_sequence": 0.09865299914963543,
+      "individual_mean_accuracy": 1.0,
+      "model_seed": 42,
+      "n_concepts": 100,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.00013799872249364853,
+        "oracle_dict_lookup_ms_per_step": 7.560010999441147e-05,
+        "oracle_routing_used": true
+      },
+      "support_diagnostics": {
+        "test_id": {
+          "classification_note": "exact_state_overlap_fraction=0 and eval_boundary_level_covered_fraction=0 means the evaluation regime lies outside training support (extrapolation/coverage gap); k-level coverage indicates distribution coverage rather than extrapolation.",
+          "eval_boundary_count_levels": [
+            0,
+            1
+          ],
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 0.7083333333333334,
+          "eval_min_hamming_to_train_subset_mean": 1.645,
+          "eval_state_count": 1200,
+          "exact_state_overlap_fraction": 0.0,
+          "train_boundary_count_levels": [
+            0,
+            1
+          ],
+          "train_mean_boundary_count": 0.728,
+          "train_state_count": 3000
+        }
+      },
+      "training": {
+        "active_params_per_call": 1476,
+        "bytes_per_model": 9240.24,
+        "estimated_training_flops": 126959736000.0,
+        "examples_total": 14336000,
+        "load_all_models_ms": 262.20840006135404,
+        "load_one_model_ms": 2.7343998663127422,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1476,
+        "param_count_total": 147600,
+        "storage_bytes_total": 924024,
+        "total_steps": 14000,
+        "train_seconds": 35.32766539999284
+      }
+    },
+    {
+      "composition_accuracy": 1.0,
+      "composition_details": {
+        "seq5_heldout": 1.0,
+        "unseen_combinations": 1.0
+      },
+      "dataset_seed": 20290121,
+      "fixed_seq5_activated_parameter_work": 7380.0,
+      "fixed_seq5_active_params_per_step": 1476.0,
+      "fixed_seq5_final_state_accuracy": 1.0,
+      "fixed_seq5_latency_ms_per_sequence": 0.1262030005455017,
+      "individual_mean_accuracy": 1.0,
+      "model_seed": 43,
+      "n_concepts": 10,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.0001400010660290718,
+        "oracle_dict_lookup_ms_per_step": 7.639918476343155e-05,
+        "oracle_routing_used": true
+      },
+      "support_diagnostics": {
+        "test_id": {
+          "classification_note": "exact_state_overlap_fraction=0 and eval_boundary_level_covered_fraction=0 means the evaluation regime lies outside training support (extrapolation/coverage gap); k-level coverage indicates distribution coverage rather than extrapolation.",
+          "eval_boundary_count_levels": [
+            0,
+            1
+          ],
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 0.7083333333333334,
+          "eval_min_hamming_to_train_subset_mean": 1.645,
+          "eval_state_count": 1200,
+          "exact_state_overlap_fraction": 0.0,
+          "train_boundary_count_levels": [
+            0,
+            1
+          ],
+          "train_mean_boundary_count": 0.728,
+          "train_state_count": 3000
+        }
+      },
+      "training": {
+        "active_params_per_call": 1476,
+        "bytes_per_model": null,
+        "estimated_training_flops": 12696081600.0,
+        "examples_total": 1433600,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1476,
+        "param_count_total": 14760,
+        "storage_bytes_total": null,
+        "total_steps": 1400,
+        "train_seconds": 3.4958213004283607
+      }
+    },
+    {
+      "composition_accuracy": 1.0,
+      "composition_details": {
+        "seq5_heldout": 1.0,
+        "unseen_combinations": 1.0
+      },
+      "dataset_seed": 20290121,
+      "fixed_seq5_activated_parameter_work": 7380.0,
+      "fixed_seq5_active_params_per_step": 1476.0,
+      "fixed_seq5_final_state_accuracy": 1.0,
+      "fixed_seq5_latency_ms_per_sequence": 0.09002450038678944,
+      "individual_mean_accuracy": 1.0,
+      "model_seed": 43,
+      "n_concepts": 25,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.00013600103557109833,
+        "oracle_dict_lookup_ms_per_step": 7.560010999441147e-05,
+        "oracle_routing_used": true
+      },
+      "support_diagnostics": {
+        "test_id": {
+          "classification_note": "exact_state_overlap_fraction=0 and eval_boundary_level_covered_fraction=0 means the evaluation regime lies outside training support (extrapolation/coverage gap); k-level coverage indicates distribution coverage rather than extrapolation.",
+          "eval_boundary_count_levels": [
+            0,
+            1
+          ],
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 0.7083333333333334,
+          "eval_min_hamming_to_train_subset_mean": 1.645,
+          "eval_state_count": 1200,
+          "exact_state_overlap_fraction": 0.0,
+          "train_boundary_count_levels": [
+            0,
+            1
+          ],
+          "train_mean_boundary_count": 0.728,
+          "train_state_count": 3000
+        }
+      },
+      "training": {
+        "active_params_per_call": 1476,
+        "bytes_per_model": null,
+        "estimated_training_flops": 31740024000.0,
+        "examples_total": 3584000,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1476,
+        "param_count_total": 36900,
+        "storage_bytes_total": null,
+        "total_steps": 3500,
+        "train_seconds": 9.055722600314766
+      }
+    },
+    {
+      "composition_accuracy": 1.0,
+      "composition_details": {
+        "seq5_heldout": 1.0,
+        "unseen_combinations": 1.0
+      },
+      "dataset_seed": 20290121,
+      "fixed_seq5_activated_parameter_work": 7380.0,
+      "fixed_seq5_active_params_per_step": 1476.0,
+      "fixed_seq5_final_state_accuracy": 1.0,
+      "fixed_seq5_latency_ms_per_sequence": 0.09639650001190603,
+      "individual_mean_accuracy": 1.0,
+      "model_seed": 43,
+      "n_concepts": 50,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.00016800127923488617,
+        "oracle_dict_lookup_ms_per_step": 7.480010390281677e-05,
+        "oracle_routing_used": true
+      },
+      "support_diagnostics": {
+        "test_id": {
+          "classification_note": "exact_state_overlap_fraction=0 and eval_boundary_level_covered_fraction=0 means the evaluation regime lies outside training support (extrapolation/coverage gap); k-level coverage indicates distribution coverage rather than extrapolation.",
+          "eval_boundary_count_levels": [
+            0,
+            1
+          ],
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 0.7083333333333334,
+          "eval_min_hamming_to_train_subset_mean": 1.645,
+          "eval_state_count": 1200,
+          "exact_state_overlap_fraction": 0.0,
+          "train_boundary_count_levels": [
+            0,
+            1
+          ],
+          "train_mean_boundary_count": 0.728,
+          "train_state_count": 3000
+        }
+      },
+      "training": {
+        "active_params_per_call": 1476,
+        "bytes_per_model": null,
+        "estimated_training_flops": 63479928000.0,
+        "examples_total": 7168000,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1476,
+        "param_count_total": 73800,
+        "storage_bytes_total": null,
+        "total_steps": 7000,
+        "train_seconds": 18.08703950047493
+      }
+    },
+    {
+      "composition_accuracy": 1.0,
+      "composition_details": {
+        "seq5_heldout": 1.0,
+        "unseen_combinations": 1.0
+      },
+      "dataset_seed": 20290121,
+      "fixed_seq5_activated_parameter_work": 7380.0,
+      "fixed_seq5_active_params_per_step": 1476.0,
+      "fixed_seq5_final_state_accuracy": 1.0,
+      "fixed_seq5_latency_ms_per_sequence": 0.17352350056171417,
+      "individual_mean_accuracy": 1.0,
+      "model_seed": 43,
+      "n_concepts": 100,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.00027799978852272034,
+        "oracle_dict_lookup_ms_per_step": 0.00017319992184638977,
+        "oracle_routing_used": true
+      },
+      "support_diagnostics": {
+        "test_id": {
+          "classification_note": "exact_state_overlap_fraction=0 and eval_boundary_level_covered_fraction=0 means the evaluation regime lies outside training support (extrapolation/coverage gap); k-level coverage indicates distribution coverage rather than extrapolation.",
+          "eval_boundary_count_levels": [
+            0,
+            1
+          ],
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 0.7083333333333334,
+          "eval_min_hamming_to_train_subset_mean": 1.645,
+          "eval_state_count": 1200,
+          "exact_state_overlap_fraction": 0.0,
+          "train_boundary_count_levels": [
+            0,
+            1
+          ],
+          "train_mean_boundary_count": 0.728,
+          "train_state_count": 3000
+        }
+      },
+      "training": {
+        "active_params_per_call": 1476,
+        "bytes_per_model": null,
+        "estimated_training_flops": 126959736000.0,
+        "examples_total": 14336000,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1476,
+        "param_count_total": 147600,
+        "storage_bytes_total": null,
+        "total_steps": 14000,
+        "train_seconds": 45.089626101078466
+      }
+    }
+  ],
+  "smoke": false,
+  "stage": "F_scaling_m23"
+}

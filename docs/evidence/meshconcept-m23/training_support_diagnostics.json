@@ -1,0 +1,474 @@
+{
+  "note": "Deterministic reconstruction of H training pools (coverage boundary_mixture + training-only exact rule rollouts, evaluation rows excluded) and support diagnostics on confirmation evaluation pools.",
+  "runs": [
+    {
+      "dataset_seed": 20290121,
+      "model_seed": 42,
+      "train_pool_size": 6000,
+      "train_boundary_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "train_mean_boundary_count": 1.2501666666666666,
+      "eval": {
+        "test_id": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 0.7083333333333334,
+          "eval_min_hamming_to_train_subset_mean": 1.755
+        },
+        "ood_test": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 0.674,
+          "eval_mean_boundary_count": 3.438,
+          "eval_min_hamming_to_train_subset_mean": 2.335
+        },
+        "boundary": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 2.0,
+          "eval_min_hamming_to_train_subset_mean": 1.8625
+        },
+        "structural": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 0.0,
+          "eval_min_hamming_to_train_subset_mean": 1.665
+        },
+        "extrapolation": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 0.0,
+          "eval_mean_boundary_count": 5.16,
+          "eval_min_hamming_to_train_subset_mean": 3.095
+        }
+      }
+    },
+    {
+      "dataset_seed": 20290121,
+      "model_seed": 43,
+      "train_pool_size": 6000,
+      "train_boundary_levels": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "train_mean_boundary_count": 1.2438333333333333,
+      "eval": {
+        "test_id": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 0.7083333333333334,
+          "eval_min_hamming_to_train_subset_mean": 1.7425
+        },
+        "ood_test": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 0.914,
+          "eval_mean_boundary_count": 3.438,
+          "eval_min_hamming_to_train_subset_mean": 2.3025
+        },
+        "boundary": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 2.0,
+          "eval_min_hamming_to_train_subset_mean": 1.8625
+        },
+        "structural": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 0.0,
+          "eval_min_hamming_to_train_subset_mean": 1.655
+        },
+        "extrapolation": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 0.0,
+          "eval_mean_boundary_count": 5.16,
+          "eval_min_hamming_to_train_subset_mean": 3.01
+        }
+      }
+    },
+    {
+      "dataset_seed": 20290121,
+      "model_seed": 44,
+      "train_pool_size": 6000,
+      "train_boundary_levels": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "train_mean_boundary_count": 1.2533333333333334,
+      "eval": {
+        "test_id": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 0.7083333333333334,
+          "eval_min_hamming_to_train_subset_mean": 1.795
+        },
+        "ood_test": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 0.914,
+          "eval_mean_boundary_count": 3.438,
+          "eval_min_hamming_to_train_subset_mean": 2.3175
+        },
+        "boundary": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 2.0,
+          "eval_min_hamming_to_train_subset_mean": 1.85
+        },
+        "structural": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 0.0,
+          "eval_min_hamming_to_train_subset_mean": 1.6775
+        },
+        "extrapolation": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 0.0,
+          "eval_mean_boundary_count": 5.16,
+          "eval_min_hamming_to_train_subset_mean": 3.1275
+        }
+      }
+    },
+    {
+      "dataset_seed": 20290121,
+      "model_seed": 45,
+      "train_pool_size": 6000,
+      "train_boundary_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "train_mean_boundary_count": 1.2413333333333334,
+      "eval": {
+        "test_id": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 0.7083333333333334,
+          "eval_min_hamming_to_train_subset_mean": 1.7775
+        },
+        "ood_test": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 0.674,
+          "eval_mean_boundary_count": 3.438,
+          "eval_min_hamming_to_train_subset_mean": 2.29
+        },
+        "boundary": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 2.0,
+          "eval_min_hamming_to_train_subset_mean": 1.8425
+        },
+        "structural": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 0.0,
+          "eval_min_hamming_to_train_subset_mean": 1.6875
+        },
+        "extrapolation": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 0.0,
+          "eval_mean_boundary_count": 5.16,
+          "eval_min_hamming_to_train_subset_mean": 3.09
+        }
+      }
+    },
+    {
+      "dataset_seed": 20290121,
+      "model_seed": 46,
+      "train_pool_size": 6000,
+      "train_boundary_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "train_mean_boundary_count": 1.2465,
+      "eval": {
+        "test_id": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 0.7083333333333334,
+          "eval_min_hamming_to_train_subset_mean": 1.77
+        },
+        "ood_test": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 0.674,
+          "eval_mean_boundary_count": 3.438,
+          "eval_min_hamming_to_train_subset_mean": 2.2875
+        },
+        "boundary": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 2.0,
+          "eval_min_hamming_to_train_subset_mean": 1.87
+        },
+        "structural": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 0.0,
+          "eval_min_hamming_to_train_subset_mean": 1.6475
+        },
+        "extrapolation": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 0.0,
+          "eval_mean_boundary_count": 5.16,
+          "eval_min_hamming_to_train_subset_mean": 3.045
+        }
+      }
+    },
+    {
+      "dataset_seed": 20290131,
+      "model_seed": 42,
+      "train_pool_size": 6000,
+      "train_boundary_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "train_mean_boundary_count": 1.2371666666666667,
+      "eval": {
+        "test_id": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 0.7308333333333333,
+          "eval_min_hamming_to_train_subset_mean": 1.7525
+        },
+        "ood_test": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 0.66,
+          "eval_mean_boundary_count": 3.424,
+          "eval_min_hamming_to_train_subset_mean": 2.2675
+        },
+        "boundary": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 2.0,
+          "eval_min_hamming_to_train_subset_mean": 1.91
+        },
+        "structural": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 0.0,
+          "eval_min_hamming_to_train_subset_mean": 1.745
+        },
+        "extrapolation": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 0.0,
+          "eval_mean_boundary_count": 5.1575,
+          "eval_min_hamming_to_train_subset_mean": 3.08
+        }
+      }
+    },
+    {
+      "dataset_seed": 20290131,
+      "model_seed": 43,
+      "train_pool_size": 6000,
+      "train_boundary_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "train_mean_boundary_count": 1.2336666666666667,
+      "eval": {
+        "test_id": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 0.7308333333333333,
+          "eval_min_hamming_to_train_subset_mean": 1.7425
+        },
+        "ood_test": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 0.66,
+          "eval_mean_boundary_count": 3.424,
+          "eval_min_hamming_to_train_subset_mean": 2.2775
+        },
+        "boundary": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 2.0,
+          "eval_min_hamming_to_train_subset_mean": 1.9075
+        },
+        "structural": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 0.0,
+          "eval_min_hamming_to_train_subset_mean": 1.71
+        },
+        "extrapolation": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 0.0,
+          "eval_mean_boundary_count": 5.1575,
+          "eval_min_hamming_to_train_subset_mean": 3.05
+        }
+      }
+    },
+    {
+      "dataset_seed": 20290131,
+      "model_seed": 44,
+      "train_pool_size": 6000,
+      "train_boundary_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "train_mean_boundary_count": 1.2271666666666667,
+      "eval": {
+        "test_id": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 0.7308333333333333,
+          "eval_min_hamming_to_train_subset_mean": 1.755
+        },
+        "ood_test": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 0.66,
+          "eval_mean_boundary_count": 3.424,
+          "eval_min_hamming_to_train_subset_mean": 2.315
+        },
+        "boundary": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 2.0,
+          "eval_min_hamming_to_train_subset_mean": 1.9125
+        },
+        "structural": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 0.0,
+          "eval_min_hamming_to_train_subset_mean": 1.7025
+        },
+        "extrapolation": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 0.0,
+          "eval_mean_boundary_count": 5.1575,
+          "eval_min_hamming_to_train_subset_mean": 3.095
+        }
+      }
+    },
+    {
+      "dataset_seed": 20290131,
+      "model_seed": 45,
+      "train_pool_size": 6000,
+      "train_boundary_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "train_mean_boundary_count": 1.2363333333333333,
+      "eval": {
+        "test_id": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 0.7308333333333333,
+          "eval_min_hamming_to_train_subset_mean": 1.785
+        },
+        "ood_test": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 0.66,
+          "eval_mean_boundary_count": 3.424,
+          "eval_min_hamming_to_train_subset_mean": 2.24
+        },
+        "boundary": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 2.0,
+          "eval_min_hamming_to_train_subset_mean": 1.8975
+        },
+        "structural": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 0.0,
+          "eval_min_hamming_to_train_subset_mean": 1.7375
+        },
+        "extrapolation": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 0.0,
+          "eval_mean_boundary_count": 5.1575,
+          "eval_min_hamming_to_train_subset_mean": 3.05
+        }
+      }
+    },
+    {
+      "dataset_seed": 20290131,
+      "model_seed": 46,
+      "train_pool_size": 6000,
+      "train_boundary_levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "train_mean_boundary_count": 1.2343333333333333,
+      "eval": {
+        "test_id": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 0.7308333333333333,
+          "eval_min_hamming_to_train_subset_mean": 1.7225
+        },
+        "ood_test": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 0.66,
+          "eval_mean_boundary_count": 3.424,
+          "eval_min_hamming_to_train_subset_mean": 2.285
+        },
+        "boundary": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 2.0,
+          "eval_min_hamming_to_train_subset_mean": 1.9175
+        },
+        "structural": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 1.0,
+          "eval_mean_boundary_count": 0.0,
+          "eval_min_hamming_to_train_subset_mean": 1.7475
+        },
+        "extrapolation": {
+          "exact_state_overlap_fraction": 0.0,
+          "eval_boundary_level_covered_fraction": 0.0,
+          "eval_mean_boundary_count": 5.1575,
+          "eval_min_hamming_to_train_subset_mean": 3.085
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "test_id": {
+      "exact_overlap_mean": 0.0,
+      "level_covered_mean": 1.0,
+      "hamming_mean": 1.75975
+    },
+    "ood_test": {
+      "exact_overlap_mean": 0.0,
+      "level_covered_mean": 0.7150000000000001,
+      "hamming_mean": 2.29175
+    },
+    "boundary": {
+      "exact_overlap_mean": 0.0,
+      "level_covered_mean": 1.0,
+      "hamming_mean": 1.8832500000000003
+    },
+    "structural": {
+      "exact_overlap_mean": 0.0,
+      "level_covered_mean": 1.0,
+      "hamming_mean": 1.6975000000000002
+    },
+    "extrapolation": {
+      "exact_overlap_mean": 0.0,
+      "level_covered_mean": 0.0,
+      "hamming_mean": 3.07275
+    }
+  }
+}

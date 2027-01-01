@@ -1,0 +1,174 @@
+{
+  "note": "Supplementary post-confirmation B5 uncertainty evaluation on saved independent-mesh candidate H checkpoints from the 10-concept scaling run (catalog concepts, dataset 20290121, scaling seed argument 4203). Same protocol-selected H training pipeline; no retraining; not gate-scored.",
+  "concepts": [
+    "t0_s1_boost_th1",
+    "t0_s1_reduce_th1",
+    "t0_s1_set_th1",
+    "t1_s2_boost_th1",
+    "t1_s2_reduce_th1",
+    "t1_s2_set_th1",
+    "t2_s3_boost_th1",
+    "t2_s3_reduce_th1",
+    "t2_s3_set_th1",
+    "t3_s4_boost_th1"
+  ],
+  "reference_state_subset_size": 400,
+  "pools": {
+    "validation": {
+      "accuracy": 1.0,
+      "mean_confidence": 0.9983825087547302,
+      "ece": 0.0016175051728883894,
+      "mean_entropy": 0.011534103192389011,
+      "mean_input_distance": 0.22104166666666666,
+      "selective_prediction": {
+        "0.5": {
+          "coverage": 0.5,
+          "accuracy": 1.0,
+          "risk": 0.0
+        },
+        "0.8": {
+          "coverage": 0.8,
+          "accuracy": 1.0,
+          "risk": 0.0
+        },
+        "1.0": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "risk": 0.0
+        }
+      }
+    },
+    "test_id": {
+      "accuracy": 1.0,
+      "mean_confidence": 0.9983778595924377,
+      "ece": 0.0016221290379763165,
+      "mean_entropy": 0.011570419184863567,
+      "mean_input_distance": 0.22208333333333333,
+      "selective_prediction": {
+        "0.5": {
+          "coverage": 0.5,
+          "accuracy": 1.0,
+          "risk": 0.0
+        },
+        "0.8": {
+          "coverage": 0.8,
+          "accuracy": 1.0,
+          "risk": 0.0
+        },
+        "1.0": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "risk": 0.0
+        }
+      }
+    },
+    "ood_test": {
+      "accuracy": 1.0,
+      "mean_confidence": 0.9982444047927856,
+      "ece": 0.0017555662393570204,
+      "mean_entropy": 0.012037376873195171,
+      "mean_input_distance": 0.3655,
+      "selective_prediction": {
+        "0.5": {
+          "coverage": 0.5,
+          "accuracy": 1.0,
+          "risk": 0.0
+        },
+        "0.8": {
+          "coverage": 0.8,
+          "accuracy": 1.0,
+          "risk": 0.0
+        },
+        "1.0": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "risk": 0.0
+        }
+      }
+    },
+    "boundary": {
+      "accuracy": 1.0,
+      "mean_confidence": 0.9982823133468628,
+      "ece": 0.0017177232056856395,
+      "mean_entropy": 0.011944825761020184,
+      "mean_input_distance": 0.27125,
+      "selective_prediction": {
+        "0.5": {
+          "coverage": 0.5,
+          "accuracy": 1.0,
+          "risk": 0.0
+        },
+        "0.8": {
+          "coverage": 0.8,
+          "accuracy": 1.0,
+          "risk": 0.0
+        },
+        "1.0": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "risk": 0.0
+        }
+      }
+    },
+    "structural": {
+      "accuracy": 1.0,
+      "mean_confidence": 0.9984456896781921,
+      "ece": 0.0015543066263198346,
+      "mean_entropy": 0.011277015320956707,
+      "mean_input_distance": 0.211875,
+      "selective_prediction": {
+        "0.5": {
+          "coverage": 0.5,
+          "accuracy": 1.0,
+          "risk": 0.0
+        },
+        "0.8": {
+          "coverage": 0.8,
+          "accuracy": 1.0,
+          "risk": 0.0
+        },
+        "1.0": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "risk": 0.0
+        }
+      }
+    },
+    "extrapolation": {
+      "accuracy": 1.0,
+      "mean_confidence": 0.9983677864074707,
+      "ece": 0.0016322097927331525,
+      "mean_entropy": 0.011177805252373219,
+      "mean_input_distance": 0.52,
+      "selective_prediction": {
+        "0.5": {
+          "coverage": 0.5,
+          "accuracy": 1.0,
+          "risk": 0.0
+        },
+        "0.8": {
+          "coverage": 0.8,
+          "accuracy": 1.0,
+          "risk": 0.0
+        },
+        "1.0": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "risk": 0.0
+        }
+      }
+    }
+  },
+  "ood_detection": {
+    "ood_vs_id_auroc_negative_confidence": 0.497280925,
+    "ood_vs_id_auroc_entropy": 0.49456048333333336,
+    "ood_vs_id_auroc_input_distance": 0.8926183333333333
+  },
+  "learned_logistic_uncertainty_estimator": {
+    "method": "Logistic error-probability estimator fit on validation features [max-prob confidence, entropy, boundary-count fraction, min Hamming distance to training reference]; no OOD labels used in fitting.",
+    "validation_error_rate": 0.0,
+    "ood_vs_id_auroc_predicted_error": 0.011777233333333333,
+    "test_mean_predicted_error": 0.04400824088706933,
+    "ood_mean_predicted_error": 0.042682849500488326
+  }
+}

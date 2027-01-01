@@ -1,0 +1,196 @@
+{
+  "failures": [
+    {
+      "dataset_seed": 20290121,
+      "mastered_fraction": 0.9,
+      "mean_test_accuracy_clean": 0.9869999999999999,
+      "model_seed": 42,
+      "note": "Censored values used for Gate D; run preserved.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "unrelated_weight_init"
+    },
+    {
+      "baseline": "conventional_modular_transfer",
+      "censored_examples_to_mastery": 819200.0,
+      "dataset_seed": 20290121,
+      "final_test_accuracy_clean": 0.7889166666666667,
+      "model_seed": 42,
+      "note": "Conventional transfer baseline did not reach validation mastery within the matched transfer budget; reported as censored and preserved.",
+      "old_degradation": 0.0,
+      "type": "conventional_transfer_baseline_not_mastered"
+    },
+    {
+      "dataset_seed": 20290121,
+      "mastered_fraction": 0.8,
+      "mean_test_accuracy_clean": 0.9792499999999998,
+      "model_seed": 43,
+      "note": "Censored values used for Gate D; run preserved.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "unrelated_weight_init"
+    },
+    {
+      "baseline": "conventional_modular_transfer",
+      "censored_examples_to_mastery": 819200.0,
+      "dataset_seed": 20290121,
+      "final_test_accuracy_clean": 0.7835833333333333,
+      "model_seed": 43,
+      "note": "Conventional transfer baseline did not reach validation mastery within the matched transfer budget; reported as censored and preserved.",
+      "old_degradation": 0.0,
+      "type": "conventional_transfer_baseline_not_mastered"
+    },
+    {
+      "dataset_seed": 20290121,
+      "mastered_fraction": 0.9,
+      "mean_test_accuracy_clean": 0.9869999999999999,
+      "model_seed": 44,
+      "note": "Censored values used for Gate D; run preserved.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "unrelated_weight_init"
+    },
+    {
+      "baseline": "conventional_modular_transfer",
+      "censored_examples_to_mastery": 819200.0,
+      "dataset_seed": 20290121,
+      "final_test_accuracy_clean": 0.7851666666666667,
+      "model_seed": 44,
+      "note": "Conventional transfer baseline did not reach validation mastery within the matched transfer budget; reported as censored and preserved.",
+      "old_degradation": 0.0,
+      "type": "conventional_transfer_baseline_not_mastered"
+    },
+    {
+      "dataset_seed": 20290121,
+      "mastered_fraction": 0.9,
+      "mean_test_accuracy_clean": 0.9973333333333333,
+      "model_seed": 45,
+      "note": "Censored values used for Gate D; run preserved.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "unrelated_weight_init"
+    },
+    {
+      "baseline": "conventional_modular_transfer",
+      "censored_examples_to_mastery": 819200.0,
+      "dataset_seed": 20290121,
+      "final_test_accuracy_clean": 0.7876666666666666,
+      "model_seed": 45,
+      "note": "Conventional transfer baseline did not reach validation mastery within the matched transfer budget; reported as censored and preserved.",
+      "old_degradation": 0.0,
+      "type": "conventional_transfer_baseline_not_mastered"
+    },
+    {
+      "dataset_seed": 20290121,
+      "mastered_fraction": 0.9,
+      "mean_test_accuracy_clean": 0.9869999999999999,
+      "model_seed": 46,
+      "note": "Censored values used for Gate D; run preserved.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "unrelated_weight_init"
+    },
+    {
+      "baseline": "conventional_modular_transfer",
+      "censored_examples_to_mastery": 819200.0,
+      "dataset_seed": 20290121,
+      "final_test_accuracy_clean": 0.79025,
+      "model_seed": 46,
+      "note": "Conventional transfer baseline did not reach validation mastery within the matched transfer budget; reported as censored and preserved.",
+      "old_degradation": 0.0,
+      "type": "conventional_transfer_baseline_not_mastered"
+    },
+    {
+      "dataset_seed": 20290131,
+      "mastered_fraction": 0.9,
+      "mean_test_accuracy_clean": 0.9879166666666667,
+      "model_seed": 42,
+      "note": "Censored values used for Gate D; run preserved.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "unrelated_weight_init"
+    },
+    {
+      "baseline": "conventional_modular_transfer",
+      "censored_examples_to_mastery": 819200.0,
+      "dataset_seed": 20290131,
+      "final_test_accuracy_clean": 0.79675,
+      "model_seed": 42,
+      "note": "Conventional transfer baseline did not reach validation mastery within the matched transfer budget; reported as censored and preserved.",
+      "old_degradation": 0.0,
+      "type": "conventional_transfer_baseline_not_mastered"
+    },
+    {
+      "dataset_seed": 20290131,
+      "mastered_fraction": 0.9,
+      "mean_test_accuracy_clean": 0.9879166666666667,
+      "model_seed": 43,
+      "note": "Censored values used for Gate D; run preserved.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "unrelated_weight_init"
+    },
+    {
+      "baseline": "conventional_modular_transfer",
+      "censored_examples_to_mastery": 819200.0,
+      "dataset_seed": 20290131,
+      "final_test_accuracy_clean": 0.7930833333333334,
+      "model_seed": 43,
+      "note": "Conventional transfer baseline did not reach validation mastery within the matched transfer budget; reported as censored and preserved.",
+      "old_degradation": 0.0,
+      "type": "conventional_transfer_baseline_not_mastered"
+    },
+    {
+      "dataset_seed": 20290131,
+      "mastered_fraction": 0.9,
+      "mean_test_accuracy_clean": 0.9879166666666667,
+      "model_seed": 44,
+      "note": "Censored values used for Gate D; run preserved.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "unrelated_weight_init"
+    },
+    {
+      "baseline": "conventional_modular_transfer",
+      "censored_examples_to_mastery": 819200.0,
+      "dataset_seed": 20290131,
+      "final_test_accuracy_clean": 0.7945,
+      "model_seed": 44,
+      "note": "Conventional transfer baseline did not reach validation mastery within the matched transfer budget; reported as censored and preserved.",
+      "old_degradation": 0.0,
+      "type": "conventional_transfer_baseline_not_mastered"
+    },
+    {
+      "dataset_seed": 20290131,
+      "mastered_fraction": 0.9,
+      "mean_test_accuracy_clean": 0.9970833333333333,
+      "model_seed": 45,
+      "note": "Censored values used for Gate D; run preserved.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "unrelated_weight_init"
+    },
+    {
+      "baseline": "conventional_modular_transfer",
+      "censored_examples_to_mastery": 819200.0,
+      "dataset_seed": 20290131,
+      "final_test_accuracy_clean": 0.7920833333333334,
+      "model_seed": 45,
+      "note": "Conventional transfer baseline did not reach validation mastery within the matched transfer budget; reported as censored and preserved.",
+      "old_degradation": 0.0,
+      "type": "conventional_transfer_baseline_not_mastered"
+    },
+    {
+      "dataset_seed": 20290131,
+      "mastered_fraction": 0.9,
+      "mean_test_accuracy_clean": 0.9879166666666667,
+      "model_seed": 46,
+      "note": "Censored values used for Gate D; run preserved.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "unrelated_weight_init"
+    },
+    {
+      "baseline": "conventional_modular_transfer",
+      "censored_examples_to_mastery": 819200.0,
+      "dataset_seed": 20290131,
+      "final_test_accuracy_clean": 0.79575,
+      "model_seed": 46,
+      "note": "Conventional transfer baseline did not reach validation mastery within the matched transfer budget; reported as censored and preserved.",
+      "old_degradation": 0.0,
+      "type": "conventional_transfer_baseline_not_mastered"
+    }
+  ],
+  "note": "All failed gate checks, incomplete mastery runs and aborted execution attempts available to the tracker are preserved; nothing is silently discarded.",
+  "schema_version": "meshconcept-m23-failed-experiments-v1"
+}
