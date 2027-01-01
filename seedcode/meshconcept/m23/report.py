@@ -655,6 +655,21 @@ def build_failed_experiments(stage: Mapping[str, Any],
                     "mastered_fraction": stats.get("mastered_fraction"),
                     "mean_test_accuracy_clean": stats.get("mean_test_accuracy_clean"),
                     "note": "Censored values used for Gate D; run preserved."})
+        for baseline in ("conventional_modular_transfer",
+                         "conventional_monolithic_transfer"):
+            stats = _get(transfer, baseline, default={})
+            if stats and not bool(stats.get("mastered", False)):
+                failures.append({
+                    "type": "conventional_transfer_baseline_not_mastered",
+                    "dataset_seed": run.get("dataset_seed"),
+                    "model_seed": run.get("model_seed"), "baseline": baseline,
+                    "censored_examples_to_mastery": stats.get(
+                        "censored_examples_to_mastery"),
+                    "final_test_accuracy_clean": stats.get("final_test_accuracy_clean"),
+                    "old_degradation": stats.get("old_degradation"),
+                    "note": "Conventional transfer baseline did not reach validation mastery "
+                            "within the matched transfer budget; reported as censored and "
+                            "preserved."})
         scaling = stage.get("scaling", {})
     for run in stage.get("scaling", {}).get("runs", []):
         mastered = _get(run, "training", "mastered_fraction", default=1.0)

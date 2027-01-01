@@ -232,12 +232,19 @@ def _mean_of_col(values: Sequence[Any]) -> float | None:
     return float(np.mean(clean)) if clean else None
 
 
-def _get(mapping: Any, *keys: str, default: Any = None) -> Any:
+def _get(mapping: Any, *keys: Any, default: Any = None) -> Any:
     current = mapping
     for key in keys:
-        if not isinstance(current, Mapping) or key not in current:
+        if isinstance(current, Mapping):
+            if key not in current:
+                return default
+            current = current[key]
+        elif isinstance(current, (list, tuple)) and isinstance(key, int):
+            if key < 0 or key >= len(current):
+                return default
+            current = current[key]
+        else:
             return default
-        current = current[key]
     return current
 
 
