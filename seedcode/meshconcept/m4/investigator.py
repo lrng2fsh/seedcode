@@ -1322,6 +1322,15 @@ class Investigator:
                                     "rejected_priors": rejected_priors,
                                     "validation_failures": validation_failures,
                                     "competing": [], "candidate_count": len(candidates)}
+                        nondeterminism = self._categorical_nondeterminism_check(
+                            client, target, names, candidate)
+                        if nondeterminism is not None:
+                            return {"target": target,
+                                    "status": "UNIDENTIFIABLE_STOCHASTIC",
+                                    "relation": None, "validation": nondeterminism,
+                                    "rejected_priors": rejected_priors,
+                                    "validation_failures": validation_failures,
+                                    "competing": [], "candidate_count": len(candidates)}
                         final_hypothesis = candidate
                         return {
                             "target": target, "status": "VALIDATED",
@@ -1535,6 +1544,55 @@ class Investigator:
         """Differentiate latent-stochastic targets from deterministic outside-language."""
         return self._categorical_stochastic_target_test(
             client, target, names, require_nondeterminism=True)
+
+    def _categorical_nondeterminism_check(
+        self, client, target: str, names: Sequence[str], hypothesis: Hypothesis
+    ) -> dict[str, Any] | None:
+        """Detect latent nondeterminism by repeating identical interventions.
+
+        A candidate can pass a small independent validation set by chance in a
+        latent-relation environment whose two relation sets differ on only one
+        input value.  Repeating identical controlled actions is a public,
+        hidden-free test: identical inputs with different target outputs prove
+        the target is not a deterministic function of the observed variables.
+        """
+        input_vars = [str(v) for v in (getattr(hypothesis, "input_vars", []) or [])]
+        if not input_vars:
+            input_vars = [str(v) for v in names if str(v) != str(target)]
+        base = {str(name): int((index * 2 + 1) % 4)
+                for index, name in enumerate(names) if str(name) != str(target)}
+        tested: set[tuple[tuple[str, int], ...]] = set()
+        for variable in input_vars[:2]:
+            for value in range(4):
+                action = dict(base)
+                action[variable] = int(value)
+                key = tuple(sorted(action.items()))
+                if key in tested:
+                    continue
+                tested.add(key)
+                outputs: list[int] = []
+                for _ in range(3):
+                    if self._remaining_budget() <= 0:
+                        return None
+                    try:
+                        obs = self._experiment_main(
+                            client, action, reason="nondeterminism_check")
+                    except BudgetStop:
+                        return None
+                    outputs.append(int(obs.variables[target]))
+                if len(set(outputs)) > 1:
+                    report = {
+                        "unidentifiable_nondeterminism_detected": True,
+                        "method": "repeated_identical_intervention",
+                        "target": target,
+                        "action": action,
+                        "observed_values": outputs,
+                        "passed": True,
+                    }
+                    self.trace["independent_validation"].append(
+                        copy.deepcopy(report))
+                    return report
+        return None
 
     def _categorical_initial_vs_recent_conflict(
         self, target: str, names: Sequence[str],

@@ -354,6 +354,35 @@ def test_confirmation_seed_manifest_requires_valid_freeze(tmp_path):
         "acquire", "abstain"}
 
 
+def test_nondeterminism_check_detects_latent_unidentifiable_target():
+    from seedcode.meshconcept.m4.hypotheses import Hypothesis
+    from seedcode.meshconcept.m4.investigator import Investigator
+
+    class FlipClient:
+        def __init__(self):
+            self.calls = {}
+
+        def experiment(self, action):
+            key = tuple(sorted(dict(action).items()))
+            count = self.calls.get(key, 0)
+            self.calls[key] = count + 1
+            variables = {**dict(action), "y": count % 2}
+            return Observation(observation_id=f"flip-{count}",
+                               variables=variables,
+                               intervention=dict(action), source="external")
+
+    investigator = Investigator(max_experiments=200)
+    hypothesis = Hypothesis(spec={
+        "kind": "categorical", "template": "atomic", "output": "y",
+        "input_vars": ["x"],
+        "primitive": {"name": "gate_set", "t": 1, "v": 1}})
+    report = investigator._categorical_nondeterminism_check(
+        FlipClient(), "y", ["x", "z", "y"], hypothesis)
+    assert report is not None
+    assert report["unidentifiable_nondeterminism_detected"] is True
+    assert len(set(report["observed_values"])) > 1
+
+
 def test_post_promotion_scorer_excludes_target_and_deduplicates_inputs():
     class FalseConcept:
         input_schema = {"x": {"kind": "categorical"}}
