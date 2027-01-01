@@ -543,6 +543,18 @@ def add_mesh_commands(subparsers) -> None:
     p_m51.add_argument("--confirmation-manifest", default=None)
     p_m51.add_argument("--max-experiments", type=int, default=120)
 
+    p_m52 = mesh_sub.add_parser("research-m52", help="MeshConcept M5.2 independent validation")
+    p_m52.add_argument("--output", default="outputs/meshconcept/m52")
+    p_m52.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
+    p_m52.add_argument("--max-hours", type=float, default=8.0)
+    p_m52.add_argument("--stage", choices=["all"] + list("ABCDEFGHIJ") +
+                       [f"stage_{k.lower()}" for k in "ABCDEFGHIJ"], default="all")
+    p_m52.add_argument("--smoke", action="store_true")
+    p_m52.add_argument("--seeds", default=None)
+    p_m52.add_argument("--freeze-manifest", default=None)
+    p_m52.add_argument("--confirmation-manifest", default=None)
+    p_m52.add_argument("--max-experiments", type=int, default=240)
+
 
 # ---------------------------------------------------------------------------
 # M2.1 commands
@@ -824,6 +836,23 @@ def cmd_mesh_research_m5(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_mesh_research_m52(args: argparse.Namespace) -> int:
+    from seedcode.meshconcept.m52.research import run
+    try:
+        seeds = ([int(x) for x in args.seeds.split(",") if x]
+                 if getattr(args, "seeds", None) else None)
+        summary = run(args.output, stage=args.stage, device=args.device,
+                      smoke=args.smoke, max_hours=args.max_hours, seeds=seeds,
+                      freeze_manifest=getattr(args, "freeze_manifest", None),
+                      confirmation_manifest=getattr(args, "confirmation_manifest", None),
+                      max_experiments=getattr(args, "max_experiments", 240))
+    except (RuntimeError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    _print_json(summary)
+    return 0
+
+
 def cmd_mesh_research_m51(args: argparse.Namespace) -> int:
     from seedcode.meshconcept.m51.research import run
     try:
@@ -861,6 +890,7 @@ def run_mesh_cli(args: argparse.Namespace) -> int:
         "research-m4": cmd_mesh_research_m4,
         "research-m5": cmd_mesh_research_m5,
         "research-m51": cmd_mesh_research_m51,
+        "research-m52": cmd_mesh_research_m52,
     }
     command = getattr(args, "mesh_command", None)
     if command not in handlers:

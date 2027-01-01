@@ -42,6 +42,7 @@ def train_neural_candidate(
     related_concept: NeuralConcept | None = None,
     selection_rows: Sequence[Mapping[str, Any]] | None = None,
     freeze_features: bool = False,
+    freeze_prefix_layers: int = 0,
 ) -> tuple[NeuralConcept, dict[str, Any]]:
     started = time.perf_counter()
     torch.manual_seed(int(seed)); np.random.seed(int(seed))
@@ -96,6 +97,13 @@ def train_neural_candidate(
             raise ValueError("frozen-feature transfer requires a compatible source")
         linear_layers = [layer for layer in model if isinstance(layer, nn.Linear)]
         for layer in linear_layers[:-1]:
+            for parameter in layer.parameters():
+                parameter.requires_grad_(False)
+    if int(freeze_prefix_layers) > 0:
+        if related_concept is None:
+            raise ValueError("partial-layer transfer requires a compatible source")
+        linear_layers = [layer for layer in model if isinstance(layer, nn.Linear)]
+        for layer in linear_layers[:int(freeze_prefix_layers)]:
             for parameter in layer.parameters():
                 parameter.requires_grad_(False)
     # Initialization is complete before the optimizer is constructed.

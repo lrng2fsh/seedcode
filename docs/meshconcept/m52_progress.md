@@ -1,0 +1,53 @@
+# M5.2 progress
+
+## Completed before formal run
+
+- Branch `research/meshconcept-m52-validation` started from `research/meshconcept-m51-audit`
+  at `5a25837`; M2.1–M5/M5.1 artifacts preserved.
+- Rewrote strict independent evaluator (Gates A–K) to derive all outcomes from validated
+  unique raw records, real artifact/checkpoint hashes, raw committed predictions,
+  execution logs and measured resources; rejects `None == None`, self-reported booleans,
+  duplicate/replayed records, invalid/boolean/NaN/negative resources, unit/timing
+  violations and target/evaluator-field leakage.
+- Rewrote mutation harness: base synthetic fixture passes all gates; 66/66 negative
+  mutations rejected covering all 28 mandatory requirements.
+- Implemented and verified genuine OS/filesystem isolation on Windows: SAFER restricted
+  token (`runas /trustlevel:0x20000`) plus ACL-protected evaluator directories; all seven
+  protected categories denied to learner, evaluator parent read/hash verified, public
+  read/write and permitted-field canary pass; leaky canary fails.
+- Implemented 11 matched baselines with public-view-only fitting, cold/warm measurement,
+  CUDA synchronisation, full resource schema/units/justifications and paired information
+  access/budget ids.
+- Expanded benchmark families A–G, including noise/confounding/changing/unidentifiable
+  controls, empirical Family C out-of-language verification, MiniWorld changing
+  conditions/perturbations, Family E composition components in the M4 grammar and Family
+  F continual sequences.
+- Implemented autonomous acquisition and downstream reuse with negative abstention
+  controls and measured timings; pilot/smoke showed acquisition on identifiable tasks and
+  abstention on controls.
+- Implemented 8-arm knowledge transfer with strict normalization compatibility and
+  source checkpoint preservation; mixed/negative results are preserved.
+- Implemented continual learning 10/25/50/100 scaling, retention over all prior concepts
+  and replay/modular comparisons; smoke size 25 passes strict Gate F.
+- Implemented composition/abstraction with 6 architectures, unseen orderings, role
+  permutation, depths 1–20 and public-output distillation; smoke passes strict Gate G.
+- Implemented separate-process external MiniWorld verification with learned transition
+  model weights hashed in artifacts, committed predictions, hashed plan execution logs
+  and five negative controls; smoke passes strict Gate I.
+- Implemented independent promotion false-positive/false-rejection evaluation with real
+  contradiction-triggered M5 registry quarantine/rollback log; smoke passes strict Gate J.
+- Implemented fresh-seed historical reproductions for M2.3, M4 and M5 plus M3 contract
+  audit; smoke classifications derive by evaluator and pass strict Gate K.
+- Added resource/budget accounting, report generation, freeze/confirmation manifests,
+  standalone reviewer scorer (`scripts/m52_independent_score.py`), tests and docs.
+- Fixed smoke finding: Gate A mutation fixture lacked Gate C negative controls and shared
+  access/budget scenario keys; mutation harness now 66/66 rejected and base fixture passes
+  all gates (verified before formal freeze).
+
+## Pending
+
+- Freeze committed implementation/protocol, generate fresh confirmation seeds in a
+  separate process, run formal CUDA confirmation within 8 GPU-hours / 24 wall hours, and
+  archive evidence/reviewer package. Final decision will be derived by the independent
+  evaluator and reported in `m52_independent_validation.md`; negative gate results will be
+  preserved.
