@@ -1,0 +1,434 @@
+[
+  {
+    "candidate": "symbolic",
+    "case_id": "c_categorical_in_language_atomic_120023004",
+    "steps_to_mastery_approx": 0,
+    "training_examples": 0,
+    "training_seconds": 0.0001191999763250351,
+    "training_steps": 0,
+    "validation_accuracy": 1.0
+  },
+  {
+    "candidate": "neural",
+    "case_id": "c_categorical_in_language_atomic_120023004",
+    "steps_to_mastery_approx": 50,
+    "training_examples": 1500,
+    "training_seconds": 0.13284430000931025,
+    "training_steps": 50,
+    "validation_accuracy": 1.0
+  },
+  {
+    "candidate": "hybrid",
+    "case_id": "c_categorical_in_language_atomic_120023004",
+    "steps_to_mastery_approx": 24,
+    "training_examples": 720,
+    "training_seconds": 0.06185120018199086,
+    "training_steps": 24,
+    "validation_accuracy": 1.0
+  },
+  {
+    "candidate": "symbolic",
+    "case_id": "c_categorical_in_language_switch_120024005",
+    "steps_to_mastery_approx": 0,
+    "training_examples": 0,
+    "training_seconds": 0.0001626000739634037,
+    "training_steps": 0,
+    "validation_accuracy": 1.0
+  },
+  {
+    "candidate": "neural",
+    "case_id": "c_categorical_in_language_switch_120024005",
+    "steps_to_mastery_approx": null,
+    "training_examples": 1400,
+    "training_seconds": 0.13520849985070527,
+    "training_steps": 50,
+    "validation_accuracy": 0.9375
+  },
+  {
+    "candidate": "hybrid",
+    "case_id": "c_categorical_in_language_switch_120024005",
+    "steps_to_mastery_approx": 24,
+    "training_examples": 672,
+    "training_seconds": 0.06017529987730086,
+    "training_steps": 24,
+    "validation_accuracy": 1.0
+  },
+  {
+    "candidate": "symbolic",
+    "case_id": "c_numerical_linear_120025006",
+    "steps_to_mastery_approx": 0,
+    "training_examples": 0,
+    "training_seconds": 0.0001284999307245016,
+    "training_steps": 0,
+    "validation_accuracy": 0.9999999999999998
+  },
+  {
+    "candidate": "neural",
+    "case_id": "c_numerical_linear_120025006",
+    "steps_to_mastery_approx": 50,
+    "training_examples": 1600,
+    "training_seconds": 0.13029489992186427,
+    "training_steps": 50,
+    "validation_accuracy": 0.9664574566413446
+  },
+  {
+    "candidate": "hybrid",
+    "case_id": "c_numerical_linear_120025006",
+    "steps_to_mastery_approx": 24,
+    "training_examples": 768,
+    "training_seconds": 0.05811470001935959,
+    "training_steps": 24,
+    "validation_accuracy": 0.9822405106425948
+  },
+  {
+    "candidate": "symbolic",
+    "case_id": "c_numerical_threshold_relu_120026009",
+    "steps_to_mastery_approx": 0,
+    "training_examples": 0,
+    "training_seconds": 0.00012539979070425034,
+    "training_steps": 0,
+    "validation_accuracy": 0.999999999999999
+  },
+  {
+    "candidate": "neural",
+    "case_id": "c_numerical_threshold_relu_120026009",
+    "steps_to_mastery_approx": null,
+    "training_examples": 1600,
+    "training_seconds": 0.13092920021153986,
+    "training_steps": 50,
+    "validation_accuracy": 0.9415462346478779
+  },
+  {
+    "candidate": "hybrid",
+    "case_id": "c_numerical_threshold_relu_120026009",
+    "steps_to_mastery_approx": 24,
+    "training_examples": 768,
+    "training_seconds": 0.06368859997019172,
+    "training_steps": 24,
+    "validation_accuracy": 0.9900405933412584
+  },
+  {
+    "candidate": "symbolic",
+    "case_id": "c_physics_physics_120027000",
+    "steps_to_mastery_approx": 0,
+    "training_examples": 0,
+    "training_seconds": 0.0001417999155819416,
+    "training_steps": 0,
+    "validation_accuracy": 0.999938877911815
+  },
+  {
+    "candidate": "neural",
+    "case_id": "c_physics_physics_120027000",
+    "steps_to_mastery_approx": null,
+    "training_examples": 1450,
+    "training_seconds": 0.13270750013180077,
+    "training_steps": 50,
+    "validation_accuracy": 0.6123205995599358
+  },
+  {
+    "candidate": "hybrid",
+    "case_id": "c_physics_physics_120027000",
+    "steps_to_mastery_approx": 24,
+    "training_examples": 696,
+    "training_seconds": 0.06100879982113838,
+    "training_steps": 24,
+    "validation_accuracy": 0.9999795320573003
+  },
+  {
+    "candidate": "symbolic",
+    "case_id": "c_numerical_linear_noisy_120028009",
+    "steps_to_mastery_approx": null,
+    "training_examples": 0,
+    "training_seconds": 0.0,
+    "training_steps": 0,
+    "validation_accuracy": null
+  },
+  {
+    "candidate": "neural",
+    "case_id": "c_numerical_linear_noisy_120028009",
+    "steps_to_mastery_approx": null,
+    "training_examples": 1600,
+    "training_seconds": 0.13057840010151267,
+    "training_steps": 50,
+    "validation_accuracy": 0.8127402751122053
+  },
+  {
+    "candidate": "hybrid",
+    "case_id": "c_numerical_linear_noisy_120028009",
+    "steps_to_mastery_approx": 24,
+    "training_examples": 768,
+    "training_seconds": 0.06617300002835691,
+    "training_steps": 24,
+    "validation_accuracy": 0.9806522167324818
+  },
+  {
+    "candidate": "symbolic",
+    "case_id": "c_numerical_outside_language_120029004",
+    "steps_to_mastery_approx": null,
+    "training_examples": 0,
+    "training_seconds": 0.0,
+    "training_steps": 0,
+    "validation_accuracy": null
+  },
+  {
+    "candidate": "neural",
+    "case_id": "c_numerical_outside_language_120029004",
+    "steps_to_mastery_approx": null,
+    "training_examples": 1600,
+    "training_seconds": 0.12386599997989833,
+    "training_steps": 50,
+    "validation_accuracy": 0.5980043500948866
+  },
+  {
+    "candidate": "hybrid",
+    "case_id": "c_numerical_outside_language_120029004",
+    "steps_to_mastery_approx": null,
+    "training_examples": 768,
+    "training_seconds": 0.060100700007751584,
+    "training_steps": 24,
+    "validation_accuracy": 0.6493952978226456
+  },
+  {
+    "candidate": "symbolic",
+    "case_id": "c_numerical_outside_language_120029014",
+    "steps_to_mastery_approx": null,
+    "training_examples": 0,
+    "training_seconds": 0.0,
+    "training_steps": 0,
+    "validation_accuracy": null
+  },
+  {
+    "candidate": "neural",
+    "case_id": "c_numerical_outside_language_120029014",
+    "steps_to_mastery_approx": null,
+    "training_examples": 1600,
+    "training_seconds": 0.12768929987214506,
+    "training_steps": 50,
+    "validation_accuracy": 0.6399257399965745
+  },
+  {
+    "candidate": "hybrid",
+    "case_id": "c_numerical_outside_language_120029014",
+    "steps_to_mastery_approx": null,
+    "training_examples": 768,
+    "training_seconds": 0.06121029984205961,
+    "training_steps": 24,
+    "validation_accuracy": 0.6224597059742644
+  },
+  {
+    "candidate": "symbolic",
+    "case_id": "c_categorical_in_language_atomic_130023001",
+    "steps_to_mastery_approx": 0,
+    "training_examples": 0,
+    "training_seconds": 0.0001385000068694353,
+    "training_steps": 0,
+    "validation_accuracy": 1.0
+  },
+  {
+    "candidate": "neural",
+    "case_id": "c_categorical_in_language_atomic_130023001",
+    "steps_to_mastery_approx": 50,
+    "training_examples": 1450,
+    "training_seconds": 0.1360075999982655,
+    "training_steps": 50,
+    "validation_accuracy": 1.0
+  },
+  {
+    "candidate": "hybrid",
+    "case_id": "c_categorical_in_language_atomic_130023001",
+    "steps_to_mastery_approx": 24,
+    "training_examples": 696,
+    "training_seconds": 0.06263429997488856,
+    "training_steps": 24,
+    "validation_accuracy": 1.0
+  },
+  {
+    "candidate": "symbolic",
+    "case_id": "c_categorical_in_language_switch_130024001",
+    "steps_to_mastery_approx": 0,
+    "training_examples": 0,
+    "training_seconds": 0.00020350003615021706,
+    "training_steps": 0,
+    "validation_accuracy": 1.0
+  },
+  {
+    "candidate": "neural",
+    "case_id": "c_categorical_in_language_switch_130024001",
+    "steps_to_mastery_approx": 50,
+    "training_examples": 1450,
+    "training_seconds": 0.13037890009582043,
+    "training_steps": 50,
+    "validation_accuracy": 1.0
+  },
+  {
+    "candidate": "hybrid",
+    "case_id": "c_categorical_in_language_switch_130024001",
+    "steps_to_mastery_approx": 24,
+    "training_examples": 696,
+    "training_seconds": 0.061743699945509434,
+    "training_steps": 24,
+    "validation_accuracy": 1.0
+  },
+  {
+    "candidate": "symbolic",
+    "case_id": "c_numerical_linear_130025005",
+    "steps_to_mastery_approx": 0,
+    "training_examples": 0,
+    "training_seconds": 0.0002685000654309988,
+    "training_steps": 0,
+    "validation_accuracy": 0.9999999999999997
+  },
+  {
+    "candidate": "neural",
+    "case_id": "c_numerical_linear_130025005",
+    "steps_to_mastery_approx": 50,
+    "training_examples": 1600,
+    "training_seconds": 0.12731150002218783,
+    "training_steps": 50,
+    "validation_accuracy": 0.9663863415859978
+  },
+  {
+    "candidate": "hybrid",
+    "case_id": "c_numerical_linear_130025005",
+    "steps_to_mastery_approx": 24,
+    "training_examples": 768,
+    "training_seconds": 0.05756930005736649,
+    "training_steps": 24,
+    "validation_accuracy": 0.9664977573715532
+  },
+  {
+    "candidate": "symbolic",
+    "case_id": "c_numerical_threshold_relu_130026001",
+    "steps_to_mastery_approx": 0,
+    "training_examples": 0,
+    "training_seconds": 0.0001191999763250351,
+    "training_steps": 0,
+    "validation_accuracy": 0.9999999999999999
+  },
+  {
+    "candidate": "neural",
+    "case_id": "c_numerical_threshold_relu_130026001",
+    "steps_to_mastery_approx": null,
+    "training_examples": 1600,
+    "training_seconds": 0.13011669996194541,
+    "training_steps": 50,
+    "validation_accuracy": 0.9445320364830478
+  },
+  {
+    "candidate": "hybrid",
+    "case_id": "c_numerical_threshold_relu_130026001",
+    "steps_to_mastery_approx": 24,
+    "training_examples": 768,
+    "training_seconds": 0.05519260000437498,
+    "training_steps": 24,
+    "validation_accuracy": 0.982942021374188
+  },
+  {
+    "candidate": "symbolic",
+    "case_id": "c_physics_physics_130027000",
+    "steps_to_mastery_approx": 0,
+    "training_examples": 0,
+    "training_seconds": 0.0002133999951183796,
+    "training_steps": 0,
+    "validation_accuracy": 0.9998848318187796
+  },
+  {
+    "candidate": "neural",
+    "case_id": "c_physics_physics_130027000",
+    "steps_to_mastery_approx": null,
+    "training_examples": 1450,
+    "training_seconds": 0.13064670003950596,
+    "training_steps": 50,
+    "validation_accuracy": 0.5262107797948051
+  },
+  {
+    "candidate": "hybrid",
+    "case_id": "c_physics_physics_130027000",
+    "steps_to_mastery_approx": 24,
+    "training_examples": 696,
+    "training_seconds": 0.062349800020456314,
+    "training_steps": 24,
+    "validation_accuracy": 0.9999811407260553
+  },
+  {
+    "candidate": "symbolic",
+    "case_id": "c_numerical_linear_noisy_130028020",
+    "steps_to_mastery_approx": null,
+    "training_examples": 0,
+    "training_seconds": 0.0,
+    "training_steps": 0,
+    "validation_accuracy": null
+  },
+  {
+    "candidate": "neural",
+    "case_id": "c_numerical_linear_noisy_130028020",
+    "steps_to_mastery_approx": null,
+    "training_examples": 1600,
+    "training_seconds": 0.13327680015936494,
+    "training_steps": 50,
+    "validation_accuracy": 0.7841268752701286
+  },
+  {
+    "candidate": "hybrid",
+    "case_id": "c_numerical_linear_noisy_130028020",
+    "steps_to_mastery_approx": 24,
+    "training_examples": 768,
+    "training_seconds": 0.06476019998081028,
+    "training_steps": 24,
+    "validation_accuracy": 0.9594350955180593
+  },
+  {
+    "candidate": "symbolic",
+    "case_id": "c_numerical_outside_language_130029015",
+    "steps_to_mastery_approx": null,
+    "training_examples": 0,
+    "training_seconds": 0.0,
+    "training_steps": 0,
+    "validation_accuracy": null
+  },
+  {
+    "candidate": "neural",
+    "case_id": "c_numerical_outside_language_130029015",
+    "steps_to_mastery_approx": null,
+    "training_examples": 1600,
+    "training_seconds": 0.131182000041008,
+    "training_steps": 50,
+    "validation_accuracy": 0.36280809308039275
+  },
+  {
+    "candidate": "hybrid",
+    "case_id": "c_numerical_outside_language_130029015",
+    "steps_to_mastery_approx": null,
+    "training_examples": 768,
+    "training_seconds": 0.06397189991548657,
+    "training_steps": 24,
+    "validation_accuracy": 0.023757151457375336
+  },
+  {
+    "candidate": "symbolic",
+    "case_id": "c_numerical_outside_language_130029024",
+    "steps_to_mastery_approx": null,
+    "training_examples": 0,
+    "training_seconds": 0.0,
+    "training_steps": 0,
+    "validation_accuracy": null
+  },
+  {
+    "candidate": "neural",
+    "case_id": "c_numerical_outside_language_130029024",
+    "steps_to_mastery_approx": null,
+    "training_examples": 1600,
+    "training_seconds": 0.1496240000706166,
+    "training_steps": 50,
+    "validation_accuracy": 0.3670178474419601
+  },
+  {
+    "candidate": "hybrid",
+    "case_id": "c_numerical_outside_language_130029024",
+    "steps_to_mastery_approx": null,
+    "training_examples": 768,
+    "training_seconds": 0.06630040006712079,
+    "training_steps": 24,
+    "validation_accuracy": 0.24055854159174161
+  }
+]

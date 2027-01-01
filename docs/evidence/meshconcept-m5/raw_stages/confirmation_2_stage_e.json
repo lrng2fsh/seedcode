@@ -1,0 +1,674 @@
+{
+  "memory_file": "outputs\\meshconcept\\m5\\context_memory_confirmation_2.json",
+  "metrics": {
+    "compatible_savings_measured": true,
+    "contradictory_evidence_preserved": true,
+    "filtered_rejection_decisions": 18,
+    "hypothetical_and_episodic_separated": true,
+    "identical_filtered_savings_vs_scratch": 0.24,
+    "incompatible_filtered_degradation_vs_scratch": 0.0,
+    "incompatible_unfiltered_degradation_vs_scratch": 1.5573770491803278,
+    "memory_persistent_reload": true,
+    "memory_summary": {
+      "audit_events": 10,
+      "contradictions_recorded": 4,
+      "rejected_preserved": 2,
+      "total_records": 8,
+      "type_counts": {
+        "CONTEXT_SPECIFIC": 2,
+        "EPISODIC": 1,
+        "GENERAL": 2,
+        "HYPOTHETICAL": 1,
+        "REJECTED": 2
+      }
+    },
+    "related_filtered_concepts_savings_vs_scratch": 0.26,
+    "summary_by_context_and_mode": {
+      "identical": {
+        "context_filtered_memory": {
+          "experiments_mean": 25.0,
+          "n": 2,
+          "success_rate": 1.0
+        },
+        "context_filtered_plus_related_concepts": {
+          "experiments_mean": 19.0,
+          "n": 2,
+          "success_rate": 1.0
+        },
+        "no_memory": {
+          "experiments_mean": 25.0,
+          "n": 2,
+          "success_rate": 1.0
+        },
+        "related_hypotheses_only": {
+          "experiments_mean": 19.0,
+          "n": 2,
+          "success_rate": 1.0
+        },
+        "unfiltered_memory": {
+          "experiments_mean": 19.0,
+          "n": 2,
+          "success_rate": 1.0
+        }
+      },
+      "incompatible": {
+        "context_filtered_memory": {
+          "experiments_mean": 30.5,
+          "n": 2,
+          "success_rate": 1.0
+        },
+        "context_filtered_plus_related_concepts": {
+          "experiments_mean": 30.5,
+          "n": 2,
+          "success_rate": 1.0
+        },
+        "no_memory": {
+          "experiments_mean": 30.5,
+          "n": 2,
+          "success_rate": 1.0
+        },
+        "related_hypotheses_only": {
+          "experiments_mean": 32.5,
+          "n": 2,
+          "success_rate": 1.0
+        },
+        "unfiltered_memory": {
+          "experiments_mean": 78.0,
+          "n": 2,
+          "success_rate": 0.0
+        }
+      },
+      "related": {
+        "context_filtered_memory": {
+          "experiments_mean": 25.0,
+          "n": 2,
+          "success_rate": 1.0
+        },
+        "context_filtered_plus_related_concepts": {
+          "experiments_mean": 18.5,
+          "n": 2,
+          "success_rate": 1.0
+        },
+        "no_memory": {
+          "experiments_mean": 25.0,
+          "n": 2,
+          "success_rate": 1.0
+        },
+        "related_hypotheses_only": {
+          "experiments_mean": 18.5,
+          "n": 2,
+          "success_rate": 1.0
+        },
+        "unfiltered_memory": {
+          "experiments_mean": 55.0,
+          "n": 2,
+          "success_rate": 0.5
+        }
+      }
+    },
+    "unfiltered_negative_transfer_reduced": true
+  },
+  "records": [
+    {
+      "context_kind": "identical",
+      "experiments": 32,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [],
+      "mode": "no_memory",
+      "pair_environment": "categorical",
+      "pair_profile": "in_language_atomic",
+      "retained_contradictions": 0,
+      "source_seed": 130041004,
+      "status": "VALIDATED",
+      "success": true,
+      "target_seed": 130041004
+    },
+    {
+      "context_kind": "identical",
+      "experiments": 22,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [],
+      "mode": "unfiltered_memory",
+      "pair_environment": "categorical",
+      "pair_profile": "in_language_atomic",
+      "retained_contradictions": 0,
+      "source_seed": 130041004,
+      "status": "VALIDATED",
+      "success": true,
+      "target_seed": 130041004
+    },
+    {
+      "context_kind": "identical",
+      "experiments": 22,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [],
+      "mode": "related_hypotheses_only",
+      "pair_environment": "categorical",
+      "pair_profile": "in_language_atomic",
+      "retained_contradictions": 0,
+      "source_seed": 130041004,
+      "status": "VALIDATED",
+      "success": true,
+      "target_seed": 130041004
+    },
+    {
+      "context_kind": "identical",
+      "experiments": 32,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [
+        {
+          "compatible": false,
+          "memory_type": "CONTEXT_SPECIFIC",
+          "reason": "distribution_or_context_shift",
+          "record_id": "m5ctx00002",
+          "score": 0.8314488166040946
+        }
+      ],
+      "mode": "context_filtered_memory",
+      "pair_environment": "categorical",
+      "pair_profile": "in_language_atomic",
+      "retained_contradictions": 0,
+      "source_seed": 130041004,
+      "status": "VALIDATED",
+      "success": true,
+      "target_seed": 130041004
+    },
+    {
+      "context_kind": "identical",
+      "experiments": 22,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [
+        {
+          "compatible": false,
+          "memory_type": "CONTEXT_SPECIFIC",
+          "reason": "distribution_or_context_shift",
+          "record_id": "m5ctx00002",
+          "score": 0.8314488166040946
+        }
+      ],
+      "mode": "context_filtered_plus_related_concepts",
+      "pair_environment": "categorical",
+      "pair_profile": "in_language_atomic",
+      "retained_contradictions": 0,
+      "source_seed": 130041004,
+      "status": "VALIDATED",
+      "success": true,
+      "target_seed": 130041004
+    },
+    {
+      "context_kind": "related",
+      "experiments": 32,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [],
+      "mode": "no_memory",
+      "pair_environment": "categorical",
+      "pair_profile": "in_language_atomic",
+      "retained_contradictions": 0,
+      "source_seed": 130041004,
+      "status": "VALIDATED",
+      "success": true,
+      "target_seed": 130042500
+    },
+    {
+      "context_kind": "related",
+      "experiments": 21,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [],
+      "mode": "unfiltered_memory",
+      "pair_environment": "categorical",
+      "pair_profile": "in_language_atomic",
+      "retained_contradictions": 0,
+      "source_seed": 130041004,
+      "status": "VALIDATED",
+      "success": true,
+      "target_seed": 130042500
+    },
+    {
+      "context_kind": "related",
+      "experiments": 21,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [],
+      "mode": "related_hypotheses_only",
+      "pair_environment": "categorical",
+      "pair_profile": "in_language_atomic",
+      "retained_contradictions": 0,
+      "source_seed": 130041004,
+      "status": "VALIDATED",
+      "success": true,
+      "target_seed": 130042500
+    },
+    {
+      "context_kind": "related",
+      "experiments": 32,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [
+        {
+          "compatible": false,
+          "memory_type": "CONTEXT_SPECIFIC",
+          "reason": "distribution_or_context_shift",
+          "record_id": "m5ctx00002",
+          "score": 0.8117651617793851
+        }
+      ],
+      "mode": "context_filtered_memory",
+      "pair_environment": "categorical",
+      "pair_profile": "in_language_atomic",
+      "retained_contradictions": 0,
+      "source_seed": 130041004,
+      "status": "VALIDATED",
+      "success": true,
+      "target_seed": 130042500
+    },
+    {
+      "context_kind": "related",
+      "experiments": 21,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [
+        {
+          "compatible": false,
+          "memory_type": "CONTEXT_SPECIFIC",
+          "reason": "distribution_or_context_shift",
+          "record_id": "m5ctx00002",
+          "score": 0.8117651617793851
+        }
+      ],
+      "mode": "context_filtered_plus_related_concepts",
+      "pair_environment": "categorical",
+      "pair_profile": "in_language_atomic",
+      "retained_contradictions": 0,
+      "source_seed": 130041004,
+      "status": "VALIDATED",
+      "success": true,
+      "target_seed": 130042500
+    },
+    {
+      "context_kind": "incompatible",
+      "experiments": 43,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [],
+      "mode": "no_memory",
+      "pair_environment": "categorical",
+      "pair_profile": "in_language_atomic",
+      "retained_contradictions": 0,
+      "source_seed": 130041004,
+      "status": "VALIDATED",
+      "success": true,
+      "target_seed": 132043002
+    },
+    {
+      "context_kind": "incompatible",
+      "experiments": 67,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [],
+      "mode": "unfiltered_memory",
+      "pair_environment": "categorical",
+      "pair_profile": "in_language_atomic",
+      "retained_contradictions": 0,
+      "source_seed": 130041004,
+      "status": "PARTIAL",
+      "success": false,
+      "target_seed": 132043002
+    },
+    {
+      "context_kind": "incompatible",
+      "experiments": 43,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [],
+      "mode": "related_hypotheses_only",
+      "pair_environment": "categorical",
+      "pair_profile": "in_language_atomic",
+      "retained_contradictions": 1,
+      "source_seed": 130041004,
+      "status": "VALIDATED",
+      "success": true,
+      "target_seed": 132043002
+    },
+    {
+      "context_kind": "incompatible",
+      "experiments": 43,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [
+        {
+          "compatible": false,
+          "memory_type": "CONTEXT_SPECIFIC",
+          "reason": "distribution_or_context_shift",
+          "record_id": "m5ctx00002",
+          "score": 0.24192708333333332
+        }
+      ],
+      "mode": "context_filtered_memory",
+      "pair_environment": "categorical",
+      "pair_profile": "in_language_atomic",
+      "retained_contradictions": 1,
+      "source_seed": 130041004,
+      "status": "VALIDATED",
+      "success": true,
+      "target_seed": 132043002
+    },
+    {
+      "context_kind": "incompatible",
+      "experiments": 43,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [
+        {
+          "compatible": false,
+          "memory_type": "CONTEXT_SPECIFIC",
+          "reason": "distribution_or_context_shift",
+          "record_id": "m5ctx00002",
+          "score": 0.24192708333333332
+        }
+      ],
+      "mode": "context_filtered_plus_related_concepts",
+      "pair_environment": "categorical",
+      "pair_profile": "in_language_atomic",
+      "retained_contradictions": 1,
+      "source_seed": 130041004,
+      "status": "VALIDATED",
+      "success": true,
+      "target_seed": 132043002
+    },
+    {
+      "context_kind": "identical",
+      "experiments": 18,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [],
+      "mode": "no_memory",
+      "pair_environment": "numerical",
+      "pair_profile": "linear",
+      "retained_contradictions": 2,
+      "source_seed": 130044000,
+      "status": "VALIDATED",
+      "success": true,
+      "target_seed": 130044000
+    },
+    {
+      "context_kind": "identical",
+      "experiments": 16,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [],
+      "mode": "unfiltered_memory",
+      "pair_environment": "numerical",
+      "pair_profile": "linear",
+      "retained_contradictions": 2,
+      "source_seed": 130044000,
+      "status": "VALIDATED",
+      "success": true,
+      "target_seed": 130044000
+    },
+    {
+      "context_kind": "identical",
+      "experiments": 16,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [],
+      "mode": "related_hypotheses_only",
+      "pair_environment": "numerical",
+      "pair_profile": "linear",
+      "retained_contradictions": 2,
+      "source_seed": 130044000,
+      "status": "VALIDATED",
+      "success": true,
+      "target_seed": 130044000
+    },
+    {
+      "context_kind": "identical",
+      "experiments": 18,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [
+        {
+          "compatible": false,
+          "memory_type": "CONTEXT_SPECIFIC",
+          "reason": "schema_mismatch",
+          "record_id": "m5ctx00002",
+          "score": 0.0
+        },
+        {
+          "compatible": false,
+          "memory_type": "CONTEXT_SPECIFIC",
+          "reason": "distribution_or_context_shift",
+          "record_id": "m5ctx00005",
+          "score": 0.8806060324681069
+        }
+      ],
+      "mode": "context_filtered_memory",
+      "pair_environment": "numerical",
+      "pair_profile": "linear",
+      "retained_contradictions": 2,
+      "source_seed": 130044000,
+      "status": "VALIDATED",
+      "success": true,
+      "target_seed": 130044000
+    },
+    {
+      "context_kind": "identical",
+      "experiments": 16,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [
+        {
+          "compatible": false,
+          "memory_type": "CONTEXT_SPECIFIC",
+          "reason": "schema_mismatch",
+          "record_id": "m5ctx00002",
+          "score": 0.0
+        },
+        {
+          "compatible": false,
+          "memory_type": "CONTEXT_SPECIFIC",
+          "reason": "distribution_or_context_shift",
+          "record_id": "m5ctx00005",
+          "score": 0.8806060324681069
+        }
+      ],
+      "mode": "context_filtered_plus_related_concepts",
+      "pair_environment": "numerical",
+      "pair_profile": "linear",
+      "retained_contradictions": 2,
+      "source_seed": 130044000,
+      "status": "VALIDATED",
+      "success": true,
+      "target_seed": 130044000
+    },
+    {
+      "context_kind": "related",
+      "experiments": 18,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [],
+      "mode": "no_memory",
+      "pair_environment": "numerical",
+      "pair_profile": "linear",
+      "retained_contradictions": 2,
+      "source_seed": 130044000,
+      "status": "VALIDATED",
+      "success": true,
+      "target_seed": 130045377
+    },
+    {
+      "context_kind": "related",
+      "experiments": 89,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [],
+      "mode": "unfiltered_memory",
+      "pair_environment": "numerical",
+      "pair_profile": "linear",
+      "retained_contradictions": 2,
+      "source_seed": 130044000,
+      "status": "OUTSIDE_HYPOTHESIS_LANGUAGE",
+      "success": false,
+      "target_seed": 130045377
+    },
+    {
+      "context_kind": "related",
+      "experiments": 16,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [],
+      "mode": "related_hypotheses_only",
+      "pair_environment": "numerical",
+      "pair_profile": "linear",
+      "retained_contradictions": 2,
+      "source_seed": 130044000,
+      "status": "VALIDATED",
+      "success": true,
+      "target_seed": 130045377
+    },
+    {
+      "context_kind": "related",
+      "experiments": 18,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [
+        {
+          "compatible": false,
+          "memory_type": "CONTEXT_SPECIFIC",
+          "reason": "schema_mismatch",
+          "record_id": "m5ctx00002",
+          "score": 0.0
+        },
+        {
+          "compatible": false,
+          "memory_type": "CONTEXT_SPECIFIC",
+          "reason": "distribution_or_context_shift",
+          "record_id": "m5ctx00005",
+          "score": 0.8193330484443577
+        }
+      ],
+      "mode": "context_filtered_memory",
+      "pair_environment": "numerical",
+      "pair_profile": "linear",
+      "retained_contradictions": 2,
+      "source_seed": 130044000,
+      "status": "VALIDATED",
+      "success": true,
+      "target_seed": 130045377
+    },
+    {
+      "context_kind": "related",
+      "experiments": 16,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [
+        {
+          "compatible": false,
+          "memory_type": "CONTEXT_SPECIFIC",
+          "reason": "schema_mismatch",
+          "record_id": "m5ctx00002",
+          "score": 0.0
+        },
+        {
+          "compatible": false,
+          "memory_type": "CONTEXT_SPECIFIC",
+          "reason": "distribution_or_context_shift",
+          "record_id": "m5ctx00005",
+          "score": 0.8193330484443577
+        }
+      ],
+      "mode": "context_filtered_plus_related_concepts",
+      "pair_environment": "numerical",
+      "pair_profile": "linear",
+      "retained_contradictions": 2,
+      "source_seed": 130044000,
+      "status": "VALIDATED",
+      "success": true,
+      "target_seed": 130045377
+    },
+    {
+      "context_kind": "incompatible",
+      "experiments": 18,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [],
+      "mode": "no_memory",
+      "pair_environment": "numerical",
+      "pair_profile": "linear",
+      "retained_contradictions": 2,
+      "source_seed": 130044000,
+      "status": "VALIDATED",
+      "success": true,
+      "target_seed": 132046001
+    },
+    {
+      "context_kind": "incompatible",
+      "experiments": 89,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [],
+      "mode": "unfiltered_memory",
+      "pair_environment": "numerical",
+      "pair_profile": "linear",
+      "retained_contradictions": 2,
+      "source_seed": 130044000,
+      "status": "OUTSIDE_HYPOTHESIS_LANGUAGE",
+      "success": false,
+      "target_seed": 132046001
+    },
+    {
+      "context_kind": "incompatible",
+      "experiments": 22,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [],
+      "mode": "related_hypotheses_only",
+      "pair_environment": "numerical",
+      "pair_profile": "linear",
+      "retained_contradictions": 3,
+      "source_seed": 130044000,
+      "status": "VALIDATED",
+      "success": true,
+      "target_seed": 132046001
+    },
+    {
+      "context_kind": "incompatible",
+      "experiments": 18,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [
+        {
+          "compatible": false,
+          "memory_type": "CONTEXT_SPECIFIC",
+          "reason": "schema_mismatch",
+          "record_id": "m5ctx00002",
+          "score": 0.0
+        },
+        {
+          "compatible": false,
+          "memory_type": "CONTEXT_SPECIFIC",
+          "reason": "distribution_or_context_shift",
+          "record_id": "m5ctx00005",
+          "score": 0.2982092552926608
+        }
+      ],
+      "mode": "context_filtered_memory",
+      "pair_environment": "numerical",
+      "pair_profile": "linear",
+      "retained_contradictions": 3,
+      "source_seed": 130044000,
+      "status": "VALIDATED",
+      "success": true,
+      "target_seed": 132046001
+    },
+    {
+      "context_kind": "incompatible",
+      "experiments": 18,
+      "filtered_hypothesis_decisions": [],
+      "filtered_observation_decisions": [
+        {
+          "compatible": false,
+          "memory_type": "CONTEXT_SPECIFIC",
+          "reason": "schema_mismatch",
+          "record_id": "m5ctx00002",
+          "score": 0.0
+        },
+        {
+          "compatible": false,
+          "memory_type": "CONTEXT_SPECIFIC",
+          "reason": "distribution_or_context_shift",
+          "record_id": "m5ctx00005",
+          "score": 0.2982092552926608
+        }
+      ],
+      "mode": "context_filtered_plus_related_concepts",
+      "pair_environment": "numerical",
+      "pair_profile": "linear",
+      "retained_contradictions": 3,
+      "source_seed": 130044000,
+      "status": "VALIDATED",
+      "success": true,
+      "target_seed": 132046001
+    }
+  ],
+  "split": "confirmation_2",
+  "stage": "stage_e_context_aware_memory",
+  "stage_wall_seconds": 50.70772149995901
+}

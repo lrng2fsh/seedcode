@@ -1,0 +1,3230 @@
+{
+  "split": "confirmation_combined",
+  "stage": "stage_h_lifelong",
+  "stage_wall_seconds": 278.5893564999569,
+  "summary": {
+    "acquisition_success_rate": 1.0,
+    "baseline_historical_evaluation": {
+      "mean_accuracy": null,
+      "n": 0,
+      "per_concept": {},
+      "success_rate": null
+    },
+    "checkpoints": [
+      {
+        "acquisition_success_so_far": 1.0,
+        "active_count": 5,
+        "at_step": 5,
+        "registry_count": 5,
+        "replay_steps": 900
+      },
+      {
+        "acquisition_success_so_far": 1.0,
+        "active_count": 10,
+        "at_step": 10,
+        "registry_count": 10,
+        "replay_steps": 3300
+      },
+      {
+        "acquisition_success_so_far": 1.0,
+        "active_count": 15,
+        "at_step": 15,
+        "registry_count": 15,
+        "replay_steps": 7200
+      },
+      {
+        "acquisition_success_so_far": 1.0,
+        "active_count": 20,
+        "at_step": 20,
+        "registry_count": 20,
+        "replay_steps": 12600
+      },
+      {
+        "acquisition_success_so_far": 1.0,
+        "active_count": 25,
+        "at_step": 25,
+        "registry_count": 25,
+        "replay_steps": 19500
+      }
+    ],
+    "complete_acquisition_count": 25,
+    "downstream_mixed_task_success_rate": 1.0,
+    "downstream_mixed_tasks_n": 25,
+    "duplicate_creation_count": 0,
+    "existing_degradation": 0.0,
+    "false_promotion_count": 0,
+    "final_registry_summary": {
+      "active_concepts": 25,
+      "lifecycle_counts": {
+        "ACTIVE": 25
+      },
+      "loaded_concepts": 25,
+      "registration_events": 25,
+      "representation_counts": {
+        "SYMBOLIC": 25
+      },
+      "snapshots": [
+        "pre_promotion_sym_09d8b40c03_1798814617010",
+        "pre_promotion_sym_16b8520321_1798814366039",
+        "pre_promotion_sym_224ff38a4c_1798814425349",
+        "pre_promotion_sym_2cb64634db_1798814370567",
+        "pre_promotion_sym_3323e3c572_1798814481714",
+        "pre_promotion_sym_42b890b0ec_1798814496435",
+        "pre_promotion_sym_443977d638_1798814513395",
+        "pre_promotion_sym_53fe06f973_1798814468477",
+        "pre_promotion_sym_5eabba8dae_1798814368140",
+        "pre_promotion_sym_6a3c79024c_1798814395376",
+        "pre_promotion_sym_6def2da878_1798814379800",
+        "pre_promotion_sym_6f9b24e3b7_1798814408341",
+        "pre_promotion_sym_77c1f07d4a_1798814530900",
+        "pre_promotion_sym_8c55523851_1798814373222",
+        "pre_promotion_sym_8cfd458885_1798814570622",
+        "pre_promotion_sym_93b71ade38_1798814415842",
+        "pre_promotion_sym_98d8a38704_1798814376203",
+        "pre_promotion_sym_a931b3dd61_1798814401435",
+        "pre_promotion_sym_b8f0d5dcba_1798814550037",
+        "pre_promotion_sym_d649dfa1db_1798814456516",
+        "pre_promotion_sym_d8f8ad0bc9_1798814385370",
+        "pre_promotion_sym_f069712e99_1798814435744",
+        "pre_promotion_sym_f606f4cd6c_1798814593101",
+        "pre_promotion_sym_f970bb1627_1798814445783",
+        "pre_promotion_sym_ffcc823826_1798814389967"
+      ],
+      "storage_bytes": 27975,
+      "total_concepts": 25
+    },
+    "historical_final_evaluation": {
+      "mean_accuracy": 0.9999999999999997,
+      "n": 25,
+      "per_concept": {
+        "sym_09d8b40c03": {
+          "accuracy": 0.9999999999999999,
+          "n": 16,
+          "rmse": 1.316562550716263e-16,
+          "success": true
+        },
+        "sym_16b8520321": {
+          "accuracy": 1.0,
+          "n": 16,
+          "rmse": 0.0,
+          "success": true
+        },
+        "sym_224ff38a4c": {
+          "accuracy": 1.0,
+          "n": 16,
+          "rmse": 0.0,
+          "success": true
+        },
+        "sym_2cb64634db": {
+          "accuracy": 1.0,
+          "n": 16,
+          "rmse": 0.0,
+          "success": true
+        },
+        "sym_3323e3c572": {
+          "accuracy": 1.0,
+          "n": 16,
+          "rmse": 0.0,
+          "success": true
+        },
+        "sym_42b890b0ec": {
+          "accuracy": 0.9999999999999993,
+          "n": 16,
+          "rmse": 8.652497429250865e-16,
+          "success": true
+        },
+        "sym_443977d638": {
+          "accuracy": 1.0,
+          "n": 16,
+          "rmse": 0.0,
+          "success": true
+        },
+        "sym_53fe06f973": {
+          "accuracy": 0.9999999999999992,
+          "n": 16,
+          "rmse": 7.55543271769643e-16,
+          "success": true
+        },
+        "sym_5eabba8dae": {
+          "accuracy": 0.9999999999999997,
+          "n": 16,
+          "rmse": 6.690187733356917e-16,
+          "success": true
+        },
+        "sym_6a3c79024c": {
+          "accuracy": 1.0,
+          "n": 16,
+          "rmse": 0.0,
+          "success": true
+        },
+        "sym_6def2da878": {
+          "accuracy": 0.9999999999999994,
+          "n": 16,
+          "rmse": 7.565940309839195e-16,
+          "success": true
+        },
+        "sym_6f9b24e3b7": {
+          "accuracy": 1.0,
+          "n": 16,
+          "rmse": 0.0,
+          "success": true
+        },
+        "sym_77c1f07d4a": {
+          "accuracy": 0.9999999999999998,
+          "n": 16,
+          "rmse": 2.7336071744532853e-16,
+          "success": true
+        },
+        "sym_8c55523851": {
+          "accuracy": 0.9999999999999997,
+          "n": 16,
+          "rmse": 3.9933319345536897e-16,
+          "success": true
+        },
+        "sym_8cfd458885": {
+          "accuracy": 0.9999999999999992,
+          "n": 16,
+          "rmse": 9.872756174718283e-16,
+          "success": true
+        },
+        "sym_93b71ade38": {
+          "accuracy": 0.9999999999999992,
+          "n": 16,
+          "rmse": 7.977314096073643e-16,
+          "success": true
+        },
+        "sym_98d8a38704": {
+          "accuracy": 1.0,
+          "n": 16,
+          "rmse": 0.0,
+          "success": true
+        },
+        "sym_a931b3dd61": {
+          "accuracy": 0.9999999999999996,
+          "n": 16,
+          "rmse": 6.546139416680338e-16,
+          "success": true
+        },
+        "sym_b8f0d5dcba": {
+          "accuracy": 1.0,
+          "n": 16,
+          "rmse": 0.0,
+          "success": true
+        },
+        "sym_d649dfa1db": {
+          "accuracy": 1.0,
+          "n": 16,
+          "rmse": 0.0,
+          "success": true
+        },
+        "sym_d8f8ad0bc9": {
+          "accuracy": 1.0,
+          "n": 16,
+          "rmse": 0.0,
+          "success": true
+        },
+        "sym_f069712e99": {
+          "accuracy": 1.0,
+          "n": 16,
+          "rmse": 0.0,
+          "success": true
+        },
+        "sym_f606f4cd6c": {
+          "accuracy": 1.0,
+          "n": 16,
+          "rmse": 0.0,
+          "success": true
+        },
+        "sym_f970bb1627": {
+          "accuracy": 0.9999999999999994,
+          "n": 16,
+          "rmse": 1.2061705849464735e-15,
+          "success": true
+        },
+        "sym_ffcc823826": {
+          "accuracy": 0.9999999999999996,
+          "n": 16,
+          "rmse": 7.15749512893306e-16,
+          "success": true
+        }
+      },
+      "success_rate": 1.0
+    },
+    "history": [
+      {
+        "active_concept_count": 1,
+        "created_concepts": [
+          "sym_16b8520321"
+        ],
+        "cumulative_wall_seconds": 3.47980699990876,
+        "downstream_success": true,
+        "environment": "categorical",
+        "historical_evaluation": {
+          "mean_accuracy": 1.0,
+          "n": 1,
+          "per_concept": {
+            "sym_16b8520321": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            }
+          },
+          "success_rate": 1.0
+        },
+        "registry_count": 1,
+        "replay_training_examples": 960,
+        "replay_training_steps": 60,
+        "seed": 120054002,
+        "selected_representation": "SYMBOLIC",
+        "status": "ACQUIRED",
+        "step": 1
+      },
+      {
+        "active_concept_count": 2,
+        "created_concepts": [
+          "sym_5eabba8dae"
+        ],
+        "cumulative_wall_seconds": 5.792842000024393,
+        "downstream_success": true,
+        "environment": "numerical",
+        "historical_evaluation": {
+          "mean_accuracy": 0.9999999999999998,
+          "n": 2,
+          "per_concept": {
+            "sym_16b8520321": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_5eabba8dae": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 6.690187733356917e-16,
+              "success": true
+            }
+          },
+          "success_rate": 1.0
+        },
+        "registry_count": 2,
+        "replay_training_examples": 4800,
+        "replay_training_steps": 180,
+        "seed": 120055006,
+        "selected_representation": "SYMBOLIC",
+        "status": "ACQUIRED",
+        "step": 2
+      },
+      {
+        "active_concept_count": 3,
+        "created_concepts": [
+          "sym_2cb64634db"
+        ],
+        "cumulative_wall_seconds": 8.499616000102833,
+        "downstream_success": true,
+        "environment": "categorical",
+        "historical_evaluation": {
+          "mean_accuracy": 0.9999999999999999,
+          "n": 3,
+          "per_concept": {
+            "sym_16b8520321": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_2cb64634db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_5eabba8dae": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 6.690187733356917e-16,
+              "success": true
+            }
+          },
+          "success_rate": 1.0
+        },
+        "registry_count": 3,
+        "replay_training_examples": 13440,
+        "replay_training_steps": 360,
+        "seed": 120056006,
+        "selected_representation": "SYMBOLIC",
+        "status": "ACQUIRED",
+        "step": 3
+      },
+      {
+        "active_concept_count": 4,
+        "created_concepts": [
+          "sym_8c55523851"
+        ],
+        "cumulative_wall_seconds": 11.547157899942249,
+        "downstream_success": true,
+        "environment": "numerical",
+        "historical_evaluation": {
+          "mean_accuracy": 0.9999999999999998,
+          "n": 4,
+          "per_concept": {
+            "sym_16b8520321": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_2cb64634db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_5eabba8dae": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 6.690187733356917e-16,
+              "success": true
+            },
+            "sym_8c55523851": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 3.9933319345536897e-16,
+              "success": true
+            }
+          },
+          "success_rate": 1.0
+        },
+        "registry_count": 4,
+        "replay_training_examples": 28800,
+        "replay_training_steps": 600,
+        "seed": 120057029,
+        "selected_representation": "SYMBOLIC",
+        "status": "ACQUIRED",
+        "step": 4
+      },
+      {
+        "active_concept_count": 5,
+        "created_concepts": [
+          "sym_98d8a38704"
+        ],
+        "cumulative_wall_seconds": 15.091538799926639,
+        "downstream_success": true,
+        "environment": "categorical",
+        "historical_evaluation": {
+          "mean_accuracy": 0.9999999999999998,
+          "n": 5,
+          "per_concept": {
+            "sym_16b8520321": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_2cb64634db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_5eabba8dae": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 6.690187733356917e-16,
+              "success": true
+            },
+            "sym_8c55523851": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 3.9933319345536897e-16,
+              "success": true
+            },
+            "sym_98d8a38704": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            }
+          },
+          "success_rate": 1.0
+        },
+        "registry_count": 5,
+        "replay_training_examples": 52800,
+        "replay_training_steps": 900,
+        "seed": 120058007,
+        "selected_representation": "SYMBOLIC",
+        "status": "ACQUIRED",
+        "step": 5
+      },
+      {
+        "active_concept_count": 6,
+        "created_concepts": [
+          "sym_6def2da878"
+        ],
+        "cumulative_wall_seconds": 19.093318100087345,
+        "downstream_success": true,
+        "environment": "numerical",
+        "historical_evaluation": {
+          "mean_accuracy": 0.9999999999999997,
+          "n": 6,
+          "per_concept": {
+            "sym_16b8520321": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_2cb64634db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_5eabba8dae": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 6.690187733356917e-16,
+              "success": true
+            },
+            "sym_6def2da878": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 7.565940309839195e-16,
+              "success": true
+            },
+            "sym_8c55523851": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 3.9933319345536897e-16,
+              "success": true
+            },
+            "sym_98d8a38704": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            }
+          },
+          "success_rate": 1.0
+        },
+        "registry_count": 6,
+        "replay_training_examples": 87360,
+        "replay_training_steps": 1260,
+        "seed": 120059013,
+        "selected_representation": "SYMBOLIC",
+        "status": "ACQUIRED",
+        "step": 6
+      },
+      {
+        "active_concept_count": 7,
+        "created_concepts": [
+          "sym_d8f8ad0bc9"
+        ],
+        "cumulative_wall_seconds": 25.282512299949303,
+        "downstream_success": true,
+        "environment": "categorical",
+        "historical_evaluation": {
+          "mean_accuracy": 0.9999999999999998,
+          "n": 7,
+          "per_concept": {
+            "sym_16b8520321": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_2cb64634db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_5eabba8dae": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 6.690187733356917e-16,
+              "success": true
+            },
+            "sym_6def2da878": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 7.565940309839195e-16,
+              "success": true
+            },
+            "sym_8c55523851": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 3.9933319345536897e-16,
+              "success": true
+            },
+            "sym_98d8a38704": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_d8f8ad0bc9": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            }
+          },
+          "success_rate": 1.0
+        },
+        "registry_count": 7,
+        "replay_training_examples": 134400,
+        "replay_training_steps": 1680,
+        "seed": 120060006,
+        "selected_representation": "SYMBOLIC",
+        "status": "ACQUIRED",
+        "step": 7
+      },
+      {
+        "active_concept_count": 8,
+        "created_concepts": [
+          "sym_ffcc823826"
+        ],
+        "cumulative_wall_seconds": 30.54675820004195,
+        "downstream_success": true,
+        "environment": "numerical",
+        "historical_evaluation": {
+          "mean_accuracy": 0.9999999999999998,
+          "n": 8,
+          "per_concept": {
+            "sym_16b8520321": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_2cb64634db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_5eabba8dae": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 6.690187733356917e-16,
+              "success": true
+            },
+            "sym_6def2da878": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 7.565940309839195e-16,
+              "success": true
+            },
+            "sym_8c55523851": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 3.9933319345536897e-16,
+              "success": true
+            },
+            "sym_98d8a38704": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_d8f8ad0bc9": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_ffcc823826": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 7.15749512893306e-16,
+              "success": true
+            }
+          },
+          "success_rate": 1.0
+        },
+        "registry_count": 8,
+        "replay_training_examples": 195840,
+        "replay_training_steps": 2160,
+        "seed": 120061004,
+        "selected_representation": "SYMBOLIC",
+        "status": "ACQUIRED",
+        "step": 8
+      },
+      {
+        "active_concept_count": 9,
+        "created_concepts": [
+          "sym_6a3c79024c"
+        ],
+        "cumulative_wall_seconds": 36.740802000043914,
+        "downstream_success": true,
+        "environment": "categorical",
+        "historical_evaluation": {
+          "mean_accuracy": 0.9999999999999998,
+          "n": 9,
+          "per_concept": {
+            "sym_16b8520321": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_2cb64634db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_5eabba8dae": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 6.690187733356917e-16,
+              "success": true
+            },
+            "sym_6a3c79024c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_6def2da878": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 7.565940309839195e-16,
+              "success": true
+            },
+            "sym_8c55523851": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 3.9933319345536897e-16,
+              "success": true
+            },
+            "sym_98d8a38704": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_d8f8ad0bc9": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_ffcc823826": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 7.15749512893306e-16,
+              "success": true
+            }
+          },
+          "success_rate": 1.0
+        },
+        "registry_count": 9,
+        "replay_training_examples": 273600,
+        "replay_training_steps": 2700,
+        "seed": 120062012,
+        "selected_representation": "SYMBOLIC",
+        "status": "ACQUIRED",
+        "step": 9
+      },
+      {
+        "active_concept_count": 10,
+        "created_concepts": [
+          "sym_a931b3dd61"
+        ],
+        "cumulative_wall_seconds": 43.696058300090954,
+        "downstream_success": true,
+        "environment": "numerical",
+        "historical_evaluation": {
+          "mean_accuracy": 0.9999999999999998,
+          "n": 10,
+          "per_concept": {
+            "sym_16b8520321": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_2cb64634db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_5eabba8dae": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 6.690187733356917e-16,
+              "success": true
+            },
+            "sym_6a3c79024c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_6def2da878": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 7.565940309839195e-16,
+              "success": true
+            },
+            "sym_8c55523851": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 3.9933319345536897e-16,
+              "success": true
+            },
+            "sym_98d8a38704": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_a931b3dd61": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 6.546139416680338e-16,
+              "success": true
+            },
+            "sym_d8f8ad0bc9": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_ffcc823826": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 7.15749512893306e-16,
+              "success": true
+            }
+          },
+          "success_rate": 1.0
+        },
+        "registry_count": 10,
+        "replay_training_examples": 369600,
+        "replay_training_steps": 3300,
+        "seed": 120063016,
+        "selected_representation": "SYMBOLIC",
+        "status": "ACQUIRED",
+        "step": 10
+      },
+      {
+        "active_concept_count": 11,
+        "created_concepts": [
+          "sym_6f9b24e3b7"
+        ],
+        "cumulative_wall_seconds": 51.2704050000757,
+        "downstream_success": true,
+        "environment": "categorical",
+        "historical_evaluation": {
+          "mean_accuracy": 0.9999999999999999,
+          "n": 11,
+          "per_concept": {
+            "sym_16b8520321": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_2cb64634db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_5eabba8dae": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 6.690187733356917e-16,
+              "success": true
+            },
+            "sym_6a3c79024c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_6def2da878": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 7.565940309839195e-16,
+              "success": true
+            },
+            "sym_6f9b24e3b7": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_8c55523851": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 3.9933319345536897e-16,
+              "success": true
+            },
+            "sym_98d8a38704": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_a931b3dd61": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 6.546139416680338e-16,
+              "success": true
+            },
+            "sym_d8f8ad0bc9": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_ffcc823826": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 7.15749512893306e-16,
+              "success": true
+            }
+          },
+          "success_rate": 1.0
+        },
+        "registry_count": 11,
+        "replay_training_examples": 485760,
+        "replay_training_steps": 3960,
+        "seed": 120064003,
+        "selected_representation": "SYMBOLIC",
+        "status": "ACQUIRED",
+        "step": 11
+      },
+      {
+        "active_concept_count": 12,
+        "created_concepts": [
+          "sym_93b71ade38"
+        ],
+        "cumulative_wall_seconds": 59.34749180008657,
+        "downstream_success": true,
+        "environment": "numerical",
+        "historical_evaluation": {
+          "mean_accuracy": 0.9999999999999999,
+          "n": 12,
+          "per_concept": {
+            "sym_16b8520321": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_2cb64634db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_5eabba8dae": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 6.690187733356917e-16,
+              "success": true
+            },
+            "sym_6a3c79024c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_6def2da878": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 7.565940309839195e-16,
+              "success": true
+            },
+            "sym_6f9b24e3b7": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_8c55523851": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 3.9933319345536897e-16,
+              "success": true
+            },
+            "sym_93b71ade38": {
+              "accuracy": 0.9999999999999992,
+              "n": 16,
+              "rmse": 7.977314096073643e-16,
+              "success": true
+            },
+            "sym_98d8a38704": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_a931b3dd61": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 6.546139416680338e-16,
+              "success": true
+            },
+            "sym_d8f8ad0bc9": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_ffcc823826": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 7.15749512893306e-16,
+              "success": true
+            }
+          },
+          "success_rate": 1.0
+        },
+        "registry_count": 12,
+        "replay_training_examples": 624000,
+        "replay_training_steps": 4680,
+        "seed": 120065034,
+        "selected_representation": "SYMBOLIC",
+        "status": "ACQUIRED",
+        "step": 12
+      },
+      {
+        "active_concept_count": 13,
+        "created_concepts": [
+          "sym_224ff38a4c"
+        ],
+        "cumulative_wall_seconds": 70.0310623999685,
+        "downstream_success": true,
+        "environment": "categorical",
+        "historical_evaluation": {
+          "mean_accuracy": 0.9999999999999999,
+          "n": 13,
+          "per_concept": {
+            "sym_16b8520321": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_224ff38a4c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_2cb64634db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_5eabba8dae": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 6.690187733356917e-16,
+              "success": true
+            },
+            "sym_6a3c79024c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_6def2da878": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 7.565940309839195e-16,
+              "success": true
+            },
+            "sym_6f9b24e3b7": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_8c55523851": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 3.9933319345536897e-16,
+              "success": true
+            },
+            "sym_93b71ade38": {
+              "accuracy": 0.9999999999999992,
+              "n": 16,
+              "rmse": 7.977314096073643e-16,
+              "success": true
+            },
+            "sym_98d8a38704": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_a931b3dd61": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 6.546139416680338e-16,
+              "success": true
+            },
+            "sym_d8f8ad0bc9": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_ffcc823826": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 7.15749512893306e-16,
+              "success": true
+            }
+          },
+          "success_rate": 1.0
+        },
+        "registry_count": 13,
+        "replay_training_examples": 786240,
+        "replay_training_steps": 5460,
+        "seed": 120066005,
+        "selected_representation": "SYMBOLIC",
+        "status": "ACQUIRED",
+        "step": 13
+      },
+      {
+        "active_concept_count": 14,
+        "created_concepts": [
+          "sym_f069712e99"
+        ],
+        "cumulative_wall_seconds": 81.20639760000631,
+        "downstream_success": true,
+        "environment": "categorical",
+        "historical_evaluation": {
+          "mean_accuracy": 0.9999999999999999,
+          "n": 14,
+          "per_concept": {
+            "sym_16b8520321": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_224ff38a4c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_2cb64634db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_5eabba8dae": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 6.690187733356917e-16,
+              "success": true
+            },
+            "sym_6a3c79024c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_6def2da878": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 7.565940309839195e-16,
+              "success": true
+            },
+            "sym_6f9b24e3b7": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_8c55523851": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 3.9933319345536897e-16,
+              "success": true
+            },
+            "sym_93b71ade38": {
+              "accuracy": 0.9999999999999992,
+              "n": 16,
+              "rmse": 7.977314096073643e-16,
+              "success": true
+            },
+            "sym_98d8a38704": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_a931b3dd61": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 6.546139416680338e-16,
+              "success": true
+            },
+            "sym_d8f8ad0bc9": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_f069712e99": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_ffcc823826": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 7.15749512893306e-16,
+              "success": true
+            }
+          },
+          "success_rate": 1.0
+        },
+        "registry_count": 14,
+        "replay_training_examples": 974400,
+        "replay_training_steps": 6300,
+        "seed": 130054006,
+        "selected_representation": "SYMBOLIC",
+        "status": "ACQUIRED",
+        "step": 14
+      },
+      {
+        "active_concept_count": 15,
+        "created_concepts": [
+          "sym_f970bb1627"
+        ],
+        "cumulative_wall_seconds": 91.99302539997734,
+        "downstream_success": true,
+        "environment": "numerical",
+        "historical_evaluation": {
+          "mean_accuracy": 0.9999999999999999,
+          "n": 15,
+          "per_concept": {
+            "sym_16b8520321": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_224ff38a4c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_2cb64634db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_5eabba8dae": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 6.690187733356917e-16,
+              "success": true
+            },
+            "sym_6a3c79024c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_6def2da878": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 7.565940309839195e-16,
+              "success": true
+            },
+            "sym_6f9b24e3b7": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_8c55523851": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 3.9933319345536897e-16,
+              "success": true
+            },
+            "sym_93b71ade38": {
+              "accuracy": 0.9999999999999992,
+              "n": 16,
+              "rmse": 7.977314096073643e-16,
+              "success": true
+            },
+            "sym_98d8a38704": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_a931b3dd61": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 6.546139416680338e-16,
+              "success": true
+            },
+            "sym_d8f8ad0bc9": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_f069712e99": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_f970bb1627": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 1.2061705849464735e-15,
+              "success": true
+            },
+            "sym_ffcc823826": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 7.15749512893306e-16,
+              "success": true
+            }
+          },
+          "success_rate": 1.0
+        },
+        "registry_count": 15,
+        "replay_training_examples": 1190400,
+        "replay_training_steps": 7200,
+        "seed": 130055003,
+        "selected_representation": "SYMBOLIC",
+        "status": "ACQUIRED",
+        "step": 15
+      },
+      {
+        "active_concept_count": 16,
+        "created_concepts": [
+          "sym_d649dfa1db"
+        ],
+        "cumulative_wall_seconds": 103.88297379994765,
+        "downstream_success": true,
+        "environment": "categorical",
+        "historical_evaluation": {
+          "mean_accuracy": 0.9999999999999998,
+          "n": 16,
+          "per_concept": {
+            "sym_16b8520321": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_224ff38a4c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_2cb64634db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_5eabba8dae": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 6.690187733356917e-16,
+              "success": true
+            },
+            "sym_6a3c79024c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_6def2da878": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 7.565940309839195e-16,
+              "success": true
+            },
+            "sym_6f9b24e3b7": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_8c55523851": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 3.9933319345536897e-16,
+              "success": true
+            },
+            "sym_93b71ade38": {
+              "accuracy": 0.9999999999999992,
+              "n": 16,
+              "rmse": 7.977314096073643e-16,
+              "success": true
+            },
+            "sym_98d8a38704": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_a931b3dd61": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 6.546139416680338e-16,
+              "success": true
+            },
+            "sym_d649dfa1db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_d8f8ad0bc9": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_f069712e99": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_f970bb1627": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 1.2061705849464735e-15,
+              "success": true
+            },
+            "sym_ffcc823826": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 7.15749512893306e-16,
+              "success": true
+            }
+          },
+          "success_rate": 1.0
+        },
+        "registry_count": 16,
+        "replay_training_examples": 1436160,
+        "replay_training_steps": 8160,
+        "seed": 130056006,
+        "selected_representation": "SYMBOLIC",
+        "status": "ACQUIRED",
+        "step": 16
+      },
+      {
+        "active_concept_count": 17,
+        "created_concepts": [
+          "sym_53fe06f973"
+        ],
+        "cumulative_wall_seconds": 117.18002009997144,
+        "downstream_success": true,
+        "environment": "numerical",
+        "historical_evaluation": {
+          "mean_accuracy": 0.9999999999999998,
+          "n": 17,
+          "per_concept": {
+            "sym_16b8520321": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_224ff38a4c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_2cb64634db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_53fe06f973": {
+              "accuracy": 0.9999999999999992,
+              "n": 16,
+              "rmse": 7.55543271769643e-16,
+              "success": true
+            },
+            "sym_5eabba8dae": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 6.690187733356917e-16,
+              "success": true
+            },
+            "sym_6a3c79024c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_6def2da878": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 7.565940309839195e-16,
+              "success": true
+            },
+            "sym_6f9b24e3b7": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_8c55523851": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 3.9933319345536897e-16,
+              "success": true
+            },
+            "sym_93b71ade38": {
+              "accuracy": 0.9999999999999992,
+              "n": 16,
+              "rmse": 7.977314096073643e-16,
+              "success": true
+            },
+            "sym_98d8a38704": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_a931b3dd61": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 6.546139416680338e-16,
+              "success": true
+            },
+            "sym_d649dfa1db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_d8f8ad0bc9": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_f069712e99": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_f970bb1627": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 1.2061705849464735e-15,
+              "success": true
+            },
+            "sym_ffcc823826": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 7.15749512893306e-16,
+              "success": true
+            }
+          },
+          "success_rate": 1.0
+        },
+        "registry_count": 17,
+        "replay_training_examples": 1713600,
+        "replay_training_steps": 9180,
+        "seed": 130057008,
+        "selected_representation": "SYMBOLIC",
+        "status": "ACQUIRED",
+        "step": 17
+      },
+      {
+        "active_concept_count": 18,
+        "created_concepts": [
+          "sym_3323e3c572"
+        ],
+        "cumulative_wall_seconds": 131.8621598999016,
+        "downstream_success": true,
+        "environment": "categorical",
+        "historical_evaluation": {
+          "mean_accuracy": 0.9999999999999998,
+          "n": 18,
+          "per_concept": {
+            "sym_16b8520321": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_224ff38a4c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_2cb64634db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_3323e3c572": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_53fe06f973": {
+              "accuracy": 0.9999999999999992,
+              "n": 16,
+              "rmse": 7.55543271769643e-16,
+              "success": true
+            },
+            "sym_5eabba8dae": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 6.690187733356917e-16,
+              "success": true
+            },
+            "sym_6a3c79024c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_6def2da878": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 7.565940309839195e-16,
+              "success": true
+            },
+            "sym_6f9b24e3b7": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_8c55523851": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 3.9933319345536897e-16,
+              "success": true
+            },
+            "sym_93b71ade38": {
+              "accuracy": 0.9999999999999992,
+              "n": 16,
+              "rmse": 7.977314096073643e-16,
+              "success": true
+            },
+            "sym_98d8a38704": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_a931b3dd61": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 6.546139416680338e-16,
+              "success": true
+            },
+            "sym_d649dfa1db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_d8f8ad0bc9": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_f069712e99": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_f970bb1627": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 1.2061705849464735e-15,
+              "success": true
+            },
+            "sym_ffcc823826": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 7.15749512893306e-16,
+              "success": true
+            }
+          },
+          "success_rate": 1.0
+        },
+        "registry_count": 18,
+        "replay_training_examples": 2024640,
+        "replay_training_steps": 10260,
+        "seed": 130058008,
+        "selected_representation": "SYMBOLIC",
+        "status": "ACQUIRED",
+        "step": 18
+      },
+      {
+        "active_concept_count": 19,
+        "created_concepts": [
+          "sym_42b890b0ec"
+        ],
+        "cumulative_wall_seconds": 147.82282790006138,
+        "downstream_success": true,
+        "environment": "numerical",
+        "historical_evaluation": {
+          "mean_accuracy": 0.9999999999999998,
+          "n": 19,
+          "per_concept": {
+            "sym_16b8520321": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_224ff38a4c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_2cb64634db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_3323e3c572": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_42b890b0ec": {
+              "accuracy": 0.9999999999999993,
+              "n": 16,
+              "rmse": 8.652497429250865e-16,
+              "success": true
+            },
+            "sym_53fe06f973": {
+              "accuracy": 0.9999999999999992,
+              "n": 16,
+              "rmse": 7.55543271769643e-16,
+              "success": true
+            },
+            "sym_5eabba8dae": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 6.690187733356917e-16,
+              "success": true
+            },
+            "sym_6a3c79024c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_6def2da878": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 7.565940309839195e-16,
+              "success": true
+            },
+            "sym_6f9b24e3b7": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_8c55523851": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 3.9933319345536897e-16,
+              "success": true
+            },
+            "sym_93b71ade38": {
+              "accuracy": 0.9999999999999992,
+              "n": 16,
+              "rmse": 7.977314096073643e-16,
+              "success": true
+            },
+            "sym_98d8a38704": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_a931b3dd61": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 6.546139416680338e-16,
+              "success": true
+            },
+            "sym_d649dfa1db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_d8f8ad0bc9": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_f069712e99": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_f970bb1627": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 1.2061705849464735e-15,
+              "success": true
+            },
+            "sym_ffcc823826": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 7.15749512893306e-16,
+              "success": true
+            }
+          },
+          "success_rate": 1.0
+        },
+        "registry_count": 19,
+        "replay_training_examples": 2371200,
+        "replay_training_steps": 11400,
+        "seed": 130059020,
+        "selected_representation": "SYMBOLIC",
+        "status": "ACQUIRED",
+        "step": 19
+      },
+      {
+        "active_concept_count": 20,
+        "created_concepts": [
+          "sym_443977d638"
+        ],
+        "cumulative_wall_seconds": 166.3267200998962,
+        "downstream_success": true,
+        "environment": "categorical",
+        "historical_evaluation": {
+          "mean_accuracy": 0.9999999999999998,
+          "n": 20,
+          "per_concept": {
+            "sym_16b8520321": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_224ff38a4c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_2cb64634db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_3323e3c572": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_42b890b0ec": {
+              "accuracy": 0.9999999999999993,
+              "n": 16,
+              "rmse": 8.652497429250865e-16,
+              "success": true
+            },
+            "sym_443977d638": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_53fe06f973": {
+              "accuracy": 0.9999999999999992,
+              "n": 16,
+              "rmse": 7.55543271769643e-16,
+              "success": true
+            },
+            "sym_5eabba8dae": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 6.690187733356917e-16,
+              "success": true
+            },
+            "sym_6a3c79024c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_6def2da878": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 7.565940309839195e-16,
+              "success": true
+            },
+            "sym_6f9b24e3b7": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_8c55523851": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 3.9933319345536897e-16,
+              "success": true
+            },
+            "sym_93b71ade38": {
+              "accuracy": 0.9999999999999992,
+              "n": 16,
+              "rmse": 7.977314096073643e-16,
+              "success": true
+            },
+            "sym_98d8a38704": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_a931b3dd61": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 6.546139416680338e-16,
+              "success": true
+            },
+            "sym_d649dfa1db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_d8f8ad0bc9": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_f069712e99": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_f970bb1627": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 1.2061705849464735e-15,
+              "success": true
+            },
+            "sym_ffcc823826": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 7.15749512893306e-16,
+              "success": true
+            }
+          },
+          "success_rate": 1.0
+        },
+        "registry_count": 20,
+        "replay_training_examples": 2755200,
+        "replay_training_steps": 12600,
+        "seed": 130060004,
+        "selected_representation": "SYMBOLIC",
+        "status": "ACQUIRED",
+        "step": 20
+      },
+      {
+        "active_concept_count": 21,
+        "created_concepts": [
+          "sym_77c1f07d4a"
+        ],
+        "cumulative_wall_seconds": 185.16401350009255,
+        "downstream_success": true,
+        "environment": "numerical",
+        "historical_evaluation": {
+          "mean_accuracy": 0.9999999999999998,
+          "n": 21,
+          "per_concept": {
+            "sym_16b8520321": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_224ff38a4c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_2cb64634db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_3323e3c572": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_42b890b0ec": {
+              "accuracy": 0.9999999999999993,
+              "n": 16,
+              "rmse": 8.652497429250865e-16,
+              "success": true
+            },
+            "sym_443977d638": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_53fe06f973": {
+              "accuracy": 0.9999999999999992,
+              "n": 16,
+              "rmse": 7.55543271769643e-16,
+              "success": true
+            },
+            "sym_5eabba8dae": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 6.690187733356917e-16,
+              "success": true
+            },
+            "sym_6a3c79024c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_6def2da878": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 7.565940309839195e-16,
+              "success": true
+            },
+            "sym_6f9b24e3b7": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_77c1f07d4a": {
+              "accuracy": 0.9999999999999998,
+              "n": 16,
+              "rmse": 2.7336071744532853e-16,
+              "success": true
+            },
+            "sym_8c55523851": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 3.9933319345536897e-16,
+              "success": true
+            },
+            "sym_93b71ade38": {
+              "accuracy": 0.9999999999999992,
+              "n": 16,
+              "rmse": 7.977314096073643e-16,
+              "success": true
+            },
+            "sym_98d8a38704": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_a931b3dd61": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 6.546139416680338e-16,
+              "success": true
+            },
+            "sym_d649dfa1db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_d8f8ad0bc9": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_f069712e99": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_f970bb1627": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 1.2061705849464735e-15,
+              "success": true
+            },
+            "sym_ffcc823826": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 7.15749512893306e-16,
+              "success": true
+            }
+          },
+          "success_rate": 1.0
+        },
+        "registry_count": 21,
+        "replay_training_examples": 3178560,
+        "replay_training_steps": 13860,
+        "seed": 130061004,
+        "selected_representation": "SYMBOLIC",
+        "status": "ACQUIRED",
+        "step": 21
+      },
+      {
+        "active_concept_count": 22,
+        "created_concepts": [
+          "sym_b8f0d5dcba"
+        ],
+        "cumulative_wall_seconds": 206.02573459991254,
+        "downstream_success": true,
+        "environment": "categorical",
+        "historical_evaluation": {
+          "mean_accuracy": 0.9999999999999999,
+          "n": 22,
+          "per_concept": {
+            "sym_16b8520321": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_224ff38a4c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_2cb64634db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_3323e3c572": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_42b890b0ec": {
+              "accuracy": 0.9999999999999993,
+              "n": 16,
+              "rmse": 8.652497429250865e-16,
+              "success": true
+            },
+            "sym_443977d638": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_53fe06f973": {
+              "accuracy": 0.9999999999999992,
+              "n": 16,
+              "rmse": 7.55543271769643e-16,
+              "success": true
+            },
+            "sym_5eabba8dae": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 6.690187733356917e-16,
+              "success": true
+            },
+            "sym_6a3c79024c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_6def2da878": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 7.565940309839195e-16,
+              "success": true
+            },
+            "sym_6f9b24e3b7": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_77c1f07d4a": {
+              "accuracy": 0.9999999999999998,
+              "n": 16,
+              "rmse": 2.7336071744532853e-16,
+              "success": true
+            },
+            "sym_8c55523851": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 3.9933319345536897e-16,
+              "success": true
+            },
+            "sym_93b71ade38": {
+              "accuracy": 0.9999999999999992,
+              "n": 16,
+              "rmse": 7.977314096073643e-16,
+              "success": true
+            },
+            "sym_98d8a38704": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_a931b3dd61": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 6.546139416680338e-16,
+              "success": true
+            },
+            "sym_b8f0d5dcba": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_d649dfa1db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_d8f8ad0bc9": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_f069712e99": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_f970bb1627": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 1.2061705849464735e-15,
+              "success": true
+            },
+            "sym_ffcc823826": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 7.15749512893306e-16,
+              "success": true
+            }
+          },
+          "success_rate": 1.0
+        },
+        "registry_count": 22,
+        "replay_training_examples": 3643200,
+        "replay_training_steps": 15180,
+        "seed": 130062002,
+        "selected_representation": "SYMBOLIC",
+        "status": "ACQUIRED",
+        "step": 22
+      },
+      {
+        "active_concept_count": 23,
+        "created_concepts": [
+          "sym_8cfd458885"
+        ],
+        "cumulative_wall_seconds": 228.52626499999315,
+        "downstream_success": true,
+        "environment": "numerical",
+        "historical_evaluation": {
+          "mean_accuracy": 0.9999999999999999,
+          "n": 23,
+          "per_concept": {
+            "sym_16b8520321": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_224ff38a4c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_2cb64634db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_3323e3c572": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_42b890b0ec": {
+              "accuracy": 0.9999999999999993,
+              "n": 16,
+              "rmse": 8.652497429250865e-16,
+              "success": true
+            },
+            "sym_443977d638": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_53fe06f973": {
+              "accuracy": 0.9999999999999992,
+              "n": 16,
+              "rmse": 7.55543271769643e-16,
+              "success": true
+            },
+            "sym_5eabba8dae": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 6.690187733356917e-16,
+              "success": true
+            },
+            "sym_6a3c79024c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_6def2da878": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 7.565940309839195e-16,
+              "success": true
+            },
+            "sym_6f9b24e3b7": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_77c1f07d4a": {
+              "accuracy": 0.9999999999999998,
+              "n": 16,
+              "rmse": 2.7336071744532853e-16,
+              "success": true
+            },
+            "sym_8c55523851": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 3.9933319345536897e-16,
+              "success": true
+            },
+            "sym_8cfd458885": {
+              "accuracy": 0.9999999999999992,
+              "n": 16,
+              "rmse": 9.872756174718283e-16,
+              "success": true
+            },
+            "sym_93b71ade38": {
+              "accuracy": 0.9999999999999992,
+              "n": 16,
+              "rmse": 7.977314096073643e-16,
+              "success": true
+            },
+            "sym_98d8a38704": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_a931b3dd61": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 6.546139416680338e-16,
+              "success": true
+            },
+            "sym_b8f0d5dcba": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_d649dfa1db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_d8f8ad0bc9": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_f069712e99": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_f970bb1627": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 1.2061705849464735e-15,
+              "success": true
+            },
+            "sym_ffcc823826": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 7.15749512893306e-16,
+              "success": true
+            }
+          },
+          "success_rate": 1.0
+        },
+        "registry_count": 23,
+        "replay_training_examples": 4151040,
+        "replay_training_steps": 16560,
+        "seed": 130063002,
+        "selected_representation": "SYMBOLIC",
+        "status": "ACQUIRED",
+        "step": 23
+      },
+      {
+        "active_concept_count": 24,
+        "created_concepts": [
+          "sym_f606f4cd6c"
+        ],
+        "cumulative_wall_seconds": 252.3997736000456,
+        "downstream_success": true,
+        "environment": "categorical",
+        "historical_evaluation": {
+          "mean_accuracy": 0.9999999999999997,
+          "n": 24,
+          "per_concept": {
+            "sym_16b8520321": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_224ff38a4c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_2cb64634db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_3323e3c572": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_42b890b0ec": {
+              "accuracy": 0.9999999999999993,
+              "n": 16,
+              "rmse": 8.652497429250865e-16,
+              "success": true
+            },
+            "sym_443977d638": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_53fe06f973": {
+              "accuracy": 0.9999999999999992,
+              "n": 16,
+              "rmse": 7.55543271769643e-16,
+              "success": true
+            },
+            "sym_5eabba8dae": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 6.690187733356917e-16,
+              "success": true
+            },
+            "sym_6a3c79024c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_6def2da878": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 7.565940309839195e-16,
+              "success": true
+            },
+            "sym_6f9b24e3b7": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_77c1f07d4a": {
+              "accuracy": 0.9999999999999998,
+              "n": 16,
+              "rmse": 2.7336071744532853e-16,
+              "success": true
+            },
+            "sym_8c55523851": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 3.9933319345536897e-16,
+              "success": true
+            },
+            "sym_8cfd458885": {
+              "accuracy": 0.9999999999999992,
+              "n": 16,
+              "rmse": 9.872756174718283e-16,
+              "success": true
+            },
+            "sym_93b71ade38": {
+              "accuracy": 0.9999999999999992,
+              "n": 16,
+              "rmse": 7.977314096073643e-16,
+              "success": true
+            },
+            "sym_98d8a38704": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_a931b3dd61": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 6.546139416680338e-16,
+              "success": true
+            },
+            "sym_b8f0d5dcba": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_d649dfa1db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_d8f8ad0bc9": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_f069712e99": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_f606f4cd6c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_f970bb1627": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 1.2061705849464735e-15,
+              "success": true
+            },
+            "sym_ffcc823826": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 7.15749512893306e-16,
+              "success": true
+            }
+          },
+          "success_rate": 1.0
+        },
+        "registry_count": 24,
+        "replay_training_examples": 4704000,
+        "replay_training_steps": 18000,
+        "seed": 130064000,
+        "selected_representation": "SYMBOLIC",
+        "status": "ACQUIRED",
+        "step": 24
+      },
+      {
+        "active_concept_count": 25,
+        "created_concepts": [
+          "sym_09d8b40c03"
+        ],
+        "cumulative_wall_seconds": 278.48068149993196,
+        "downstream_success": true,
+        "environment": "numerical",
+        "historical_evaluation": {
+          "mean_accuracy": 0.9999999999999997,
+          "n": 25,
+          "per_concept": {
+            "sym_09d8b40c03": {
+              "accuracy": 0.9999999999999999,
+              "n": 16,
+              "rmse": 1.316562550716263e-16,
+              "success": true
+            },
+            "sym_16b8520321": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_224ff38a4c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_2cb64634db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_3323e3c572": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_42b890b0ec": {
+              "accuracy": 0.9999999999999993,
+              "n": 16,
+              "rmse": 8.652497429250865e-16,
+              "success": true
+            },
+            "sym_443977d638": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_53fe06f973": {
+              "accuracy": 0.9999999999999992,
+              "n": 16,
+              "rmse": 7.55543271769643e-16,
+              "success": true
+            },
+            "sym_5eabba8dae": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 6.690187733356917e-16,
+              "success": true
+            },
+            "sym_6a3c79024c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_6def2da878": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 7.565940309839195e-16,
+              "success": true
+            },
+            "sym_6f9b24e3b7": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_77c1f07d4a": {
+              "accuracy": 0.9999999999999998,
+              "n": 16,
+              "rmse": 2.7336071744532853e-16,
+              "success": true
+            },
+            "sym_8c55523851": {
+              "accuracy": 0.9999999999999997,
+              "n": 16,
+              "rmse": 3.9933319345536897e-16,
+              "success": true
+            },
+            "sym_8cfd458885": {
+              "accuracy": 0.9999999999999992,
+              "n": 16,
+              "rmse": 9.872756174718283e-16,
+              "success": true
+            },
+            "sym_93b71ade38": {
+              "accuracy": 0.9999999999999992,
+              "n": 16,
+              "rmse": 7.977314096073643e-16,
+              "success": true
+            },
+            "sym_98d8a38704": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_a931b3dd61": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 6.546139416680338e-16,
+              "success": true
+            },
+            "sym_b8f0d5dcba": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_d649dfa1db": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_d8f8ad0bc9": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_f069712e99": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_f606f4cd6c": {
+              "accuracy": 1.0,
+              "n": 16,
+              "rmse": 0.0,
+              "success": true
+            },
+            "sym_f970bb1627": {
+              "accuracy": 0.9999999999999994,
+              "n": 16,
+              "rmse": 1.2061705849464735e-15,
+              "success": true
+            },
+            "sym_ffcc823826": {
+              "accuracy": 0.9999999999999996,
+              "n": 16,
+              "rmse": 7.15749512893306e-16,
+              "success": true
+            }
+          },
+          "success_rate": 1.0
+        },
+        "registry_count": 25,
+        "replay_training_examples": 5304000,
+        "replay_training_steps": 19500,
+        "seed": 130065008,
+        "selected_representation": "SYMBOLIC",
+        "status": "ACQUIRED",
+        "step": 25
+      }
+    ],
+    "identifiable_opportunities": 25,
+    "missed_acquisition_count": 0,
+    "mixed_tasks": {
+      "n_tasks": 25,
+      "success_rate": 1.0,
+      "tasks": [
+        {
+          "concept_ids": [
+            "sym_16b8520321"
+          ],
+          "details": [
+            {
+              "accuracy": 1.0,
+              "concept_id": "sym_16b8520321",
+              "success": true
+            }
+          ],
+          "success": true
+        },
+        {
+          "concept_ids": [
+            "sym_5eabba8dae"
+          ],
+          "details": [
+            {
+              "accuracy": 0.9999999999999997,
+              "concept_id": "sym_5eabba8dae",
+              "success": true
+            }
+          ],
+          "success": true
+        },
+        {
+          "concept_ids": [
+            "sym_2cb64634db"
+          ],
+          "details": [
+            {
+              "accuracy": 1.0,
+              "concept_id": "sym_2cb64634db",
+              "success": true
+            }
+          ],
+          "success": true
+        },
+        {
+          "concept_ids": [
+            "sym_8c55523851"
+          ],
+          "details": [
+            {
+              "accuracy": 0.9999999999999997,
+              "concept_id": "sym_8c55523851",
+              "success": true
+            }
+          ],
+          "success": true
+        },
+        {
+          "concept_ids": [
+            "sym_98d8a38704"
+          ],
+          "details": [
+            {
+              "accuracy": 1.0,
+              "concept_id": "sym_98d8a38704",
+              "success": true
+            }
+          ],
+          "success": true
+        },
+        {
+          "concept_ids": [
+            "sym_6def2da878"
+          ],
+          "details": [
+            {
+              "accuracy": 0.9999999999999994,
+              "concept_id": "sym_6def2da878",
+              "success": true
+            }
+          ],
+          "success": true
+        },
+        {
+          "concept_ids": [
+            "sym_d8f8ad0bc9"
+          ],
+          "details": [
+            {
+              "accuracy": 1.0,
+              "concept_id": "sym_d8f8ad0bc9",
+              "success": true
+            }
+          ],
+          "success": true
+        },
+        {
+          "concept_ids": [
+            "sym_ffcc823826"
+          ],
+          "details": [
+            {
+              "accuracy": 0.9999999999999996,
+              "concept_id": "sym_ffcc823826",
+              "success": true
+            }
+          ],
+          "success": true
+        },
+        {
+          "concept_ids": [
+            "sym_6a3c79024c"
+          ],
+          "details": [
+            {
+              "accuracy": 1.0,
+              "concept_id": "sym_6a3c79024c",
+              "success": true
+            }
+          ],
+          "success": true
+        },
+        {
+          "concept_ids": [
+            "sym_a931b3dd61"
+          ],
+          "details": [
+            {
+              "accuracy": 0.9999999999999996,
+              "concept_id": "sym_a931b3dd61",
+              "success": true
+            }
+          ],
+          "success": true
+        },
+        {
+          "concept_ids": [
+            "sym_6f9b24e3b7"
+          ],
+          "details": [
+            {
+              "accuracy": 1.0,
+              "concept_id": "sym_6f9b24e3b7",
+              "success": true
+            }
+          ],
+          "success": true
+        },
+        {
+          "concept_ids": [
+            "sym_93b71ade38"
+          ],
+          "details": [
+            {
+              "accuracy": 0.9999999999999992,
+              "concept_id": "sym_93b71ade38",
+              "success": true
+            }
+          ],
+          "success": true
+        },
+        {
+          "concept_ids": [
+            "sym_224ff38a4c"
+          ],
+          "details": [
+            {
+              "accuracy": 1.0,
+              "concept_id": "sym_224ff38a4c",
+              "success": true
+            }
+          ],
+          "success": true
+        },
+        {
+          "concept_ids": [
+            "sym_f069712e99"
+          ],
+          "details": [
+            {
+              "accuracy": 1.0,
+              "concept_id": "sym_f069712e99",
+              "success": true
+            }
+          ],
+          "success": true
+        },
+        {
+          "concept_ids": [
+            "sym_f970bb1627"
+          ],
+          "details": [
+            {
+              "accuracy": 0.9999999999999994,
+              "concept_id": "sym_f970bb1627",
+              "success": true
+            }
+          ],
+          "success": true
+        },
+        {
+          "concept_ids": [
+            "sym_d649dfa1db"
+          ],
+          "details": [
+            {
+              "accuracy": 1.0,
+              "concept_id": "sym_d649dfa1db",
+              "success": true
+            }
+          ],
+          "success": true
+        },
+        {
+          "concept_ids": [
+            "sym_53fe06f973"
+          ],
+          "details": [
+            {
+              "accuracy": 0.9999999999999992,
+              "concept_id": "sym_53fe06f973",
+              "success": true
+            }
+          ],
+          "success": true
+        },
+        {
+          "concept_ids": [
+            "sym_3323e3c572"
+          ],
+          "details": [
+            {
+              "accuracy": 1.0,
+              "concept_id": "sym_3323e3c572",
+              "success": true
+            }
+          ],
+          "success": true
+        },
+        {
+          "concept_ids": [
+            "sym_42b890b0ec"
+          ],
+          "details": [
+            {
+              "accuracy": 0.9999999999999993,
+              "concept_id": "sym_42b890b0ec",
+              "success": true
+            }
+          ],
+          "success": true
+        },
+        {
+          "concept_ids": [
+            "sym_443977d638"
+          ],
+          "details": [
+            {
+              "accuracy": 1.0,
+              "concept_id": "sym_443977d638",
+              "success": true
+            }
+          ],
+          "success": true
+        },
+        {
+          "concept_ids": [
+            "sym_77c1f07d4a"
+          ],
+          "details": [
+            {
+              "accuracy": 0.9999999999999998,
+              "concept_id": "sym_77c1f07d4a",
+              "success": true
+            }
+          ],
+          "success": true
+        },
+        {
+          "concept_ids": [
+            "sym_b8f0d5dcba"
+          ],
+          "details": [
+            {
+              "accuracy": 1.0,
+              "concept_id": "sym_b8f0d5dcba",
+              "success": true
+            }
+          ],
+          "success": true
+        },
+        {
+          "concept_ids": [
+            "sym_8cfd458885"
+          ],
+          "details": [
+            {
+              "accuracy": 0.9999999999999992,
+              "concept_id": "sym_8cfd458885",
+              "success": true
+            }
+          ],
+          "success": true
+        },
+        {
+          "concept_ids": [
+            "sym_f606f4cd6c"
+          ],
+          "details": [
+            {
+              "accuracy": 1.0,
+              "concept_id": "sym_f606f4cd6c",
+              "success": true
+            }
+          ],
+          "success": true
+        },
+        {
+          "concept_ids": [
+            "sym_09d8b40c03"
+          ],
+          "details": [
+            {
+              "accuracy": 0.9999999999999999,
+              "concept_id": "sym_09d8b40c03",
+              "success": true
+            }
+          ],
+          "success": true
+        }
+      ]
+    },
+    "n_opportunities": 25,
+    "registry_growth": 25,
+    "replay_comparison": {
+      "cumulative_training_examples": 5304000,
+      "cumulative_training_seconds": 208.74259799951687,
+      "cumulative_training_steps": 19500,
+      "final_evaluation": {
+        "mean_accuracy": 1.0,
+        "per_task": {
+          "sym_09d8b40c03": {
+            "accuracy": 1.0,
+            "n": 16
+          },
+          "sym_16b8520321": {
+            "accuracy": 1.0,
+            "n": 16
+          },
+          "sym_224ff38a4c": {
+            "accuracy": 1.0,
+            "n": 16
+          },
+          "sym_2cb64634db": {
+            "accuracy": 1.0,
+            "n": 16
+          },
+          "sym_3323e3c572": {
+            "accuracy": 1.0,
+            "n": 16
+          },
+          "sym_42b890b0ec": {
+            "accuracy": 1.0,
+            "n": 16
+          },
+          "sym_443977d638": {
+            "accuracy": 1.0,
+            "n": 16
+          },
+          "sym_53fe06f973": {
+            "accuracy": 1.0,
+            "n": 16
+          },
+          "sym_5eabba8dae": {
+            "accuracy": 1.0,
+            "n": 16
+          },
+          "sym_6a3c79024c": {
+            "accuracy": 1.0,
+            "n": 16
+          },
+          "sym_6def2da878": {
+            "accuracy": 1.0,
+            "n": 16
+          },
+          "sym_6f9b24e3b7": {
+            "accuracy": 1.0,
+            "n": 16
+          },
+          "sym_77c1f07d4a": {
+            "accuracy": 1.0,
+            "n": 16
+          },
+          "sym_8c55523851": {
+            "accuracy": 1.0,
+            "n": 16
+          },
+          "sym_8cfd458885": {
+            "accuracy": 1.0,
+            "n": 16
+          },
+          "sym_93b71ade38": {
+            "accuracy": 1.0,
+            "n": 16
+          },
+          "sym_98d8a38704": {
+            "accuracy": 1.0,
+            "n": 16
+          },
+          "sym_a931b3dd61": {
+            "accuracy": 1.0,
+            "n": 16
+          },
+          "sym_b8f0d5dcba": {
+            "accuracy": 1.0,
+            "n": 16
+          },
+          "sym_d649dfa1db": {
+            "accuracy": 1.0,
+            "n": 16
+          },
+          "sym_d8f8ad0bc9": {
+            "accuracy": 1.0,
+            "n": 16
+          },
+          "sym_f069712e99": {
+            "accuracy": 1.0,
+            "n": 16
+          },
+          "sym_f606f4cd6c": {
+            "accuracy": 1.0,
+            "n": 16
+          },
+          "sym_f970bb1627": {
+            "accuracy": 1.0,
+            "n": 16
+          },
+          "sym_ffcc823826": {
+            "accuracy": 1.0,
+            "n": 16
+          }
+        },
+        "retention": 1.0
+      }
+    },
+    "rollback_events": 0,
+    "total_wall_seconds": 278.5883096999023
+  },
+  "trace_count": 25
+}

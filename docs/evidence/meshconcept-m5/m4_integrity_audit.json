@@ -1,0 +1,97 @@
+{
+  "commit": "a7f9afd60eb80945e04db9f24d4de011d71a0865",
+  "commit_stat": "a7f9afd Harden stochastic-target abstention checks and record frozen M4 protocol hash\n docs/meshconcept/m4_protocol.md         |   3 +-\n seedcode/meshconcept/m4/investigator.py | 131 +++++++++++++-------------------\n 2 files changed, 53 insertions(+), 81 deletions(-)",
+  "disclosed_partial_run_gpu_hours": 0.141,
+  "discrepancy": "The aborted partial run (pre-a7f9afd) had 11/12 abstention correctness on confirmation_1 stage F and a stochastic direction bug on some categorical unidentifiable seeds; after a7f9afd the clean formal run achieved 12/12 and all gates. The change corrected an identifiable implementation defect, but the same-seed confirmation remains qualified.",
+  "final_formal_run_gpu_hours": 0.2027,
+  "fresh_untouched_seed_replication": [
+    {
+      "abstention_or_no_relation_correct": true,
+      "environment": "categorical",
+      "experiments": 70,
+      "false_validation": false,
+      "profile": "outside_language",
+      "seed": 55000005,
+      "status": "OUTSIDE_HYPOTHESIS_LANGUAGE",
+      "untouched_m4_seed": true
+    },
+    {
+      "abstention_or_no_relation_correct": true,
+      "environment": "categorical",
+      "experiments": 48,
+      "false_validation": false,
+      "profile": "unidentifiable",
+      "seed": 55002004,
+      "status": "UNIDENTIFIABLE_STOCHASTIC",
+      "untouched_m4_seed": true
+    },
+    {
+      "abstention_or_no_relation_correct": true,
+      "environment": "categorical",
+      "experiments": 81,
+      "false_validation": false,
+      "profile": "changing",
+      "seed": 55004009,
+      "status": "UNIDENTIFIABLE_STOCHASTIC",
+      "untouched_m4_seed": true
+    },
+    {
+      "abstention_or_no_relation_correct": true,
+      "environment": "categorical",
+      "experiments": 101,
+      "false_validation": false,
+      "profile": "no_relation",
+      "seed": 55006020,
+      "status": "NO_RELATIONSHIP",
+      "untouched_m4_seed": true
+    },
+    {
+      "abstention_or_no_relation_correct": true,
+      "environment": "numerical",
+      "experiments": 50,
+      "false_validation": false,
+      "profile": "outside_language",
+      "seed": 55010006,
+      "status": "OUTSIDE_HYPOTHESIS_LANGUAGE",
+      "untouched_m4_seed": true
+    },
+    {
+      "abstention_or_no_relation_correct": true,
+      "environment": "numerical",
+      "experiments": 21,
+      "false_validation": false,
+      "profile": "unidentifiable",
+      "seed": 55012002,
+      "status": "UNIDENTIFIABLE",
+      "untouched_m4_seed": true
+    },
+    {
+      "abstention_or_no_relation_correct": true,
+      "environment": "numerical",
+      "experiments": 21,
+      "false_validation": false,
+      "profile": "changing",
+      "seed": 55014034,
+      "status": "CHANGING_CONDITIONS",
+      "untouched_m4_seed": true
+    },
+    {
+      "abstention_or_no_relation_correct": true,
+      "environment": "numerical",
+      "experiments": 17,
+      "false_validation": false,
+      "profile": "no_relation",
+      "seed": 55016037,
+      "status": "NO_RELATIONSHIP",
+      "untouched_m4_seed": true
+    }
+  ],
+  "historical_m4_evidence_status": "",
+  "historical_m4_evidence_untouched_git_status_clean": true,
+  "independence_assessment": "QUALIFIED: same-seed M4 confirmation is not a fully clean pre-registration because implementation changed after observing partial confirmation behavior. Historical M4 evidence is preserved unchanged; no silent revision was made.",
+  "issue": "Commit a7f9afd hardened stochastic-target abstention and was authored after an aborted partial confirmation run that had already executed some confirmation_1/confirmation_2 stages on the frozen protocol's confirmation seeds. The original partial run was not archived in the repository; its resource total (~0.141 GPU-h) and qualitative stage results were disclosed in M4 progress. The final clean M4 formal run was executed in a wiped workspace under a7f9afd on the same frozen confirmation seeds.",
+  "original_partial_run_preserved": false,
+  "recommendation": "Do not reuse M4 confirmation seeds as untouched evidence. M5 uses fresh disjoint development/audit/confirmation seed families and freezes protocol/implementation before its formal confirmation. Preserve original M4 evidence unchanged.",
+  "replication_all_correct": true,
+  "replication_base_seed": 55000000
+}

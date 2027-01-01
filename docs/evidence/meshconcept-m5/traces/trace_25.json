@@ -1,0 +1,396 @@
+{
+  "candidate_representations": [],
+  "case_id": "categorical_changing_120015000",
+  "competing_hypotheses": [
+    {
+      "complexity": 1,
+      "expression": "v5 = gate_inc(2)(v2)",
+      "hypothesis_id": "h_1f8b246457fbab50",
+      "spec": {
+        "input_vars": [
+          "v2"
+        ],
+        "kind": "categorical",
+        "output": "v5",
+        "primitive": {
+          "name": "gate_inc",
+          "t": 2
+        },
+        "template": "atomic"
+      }
+    },
+    {
+      "complexity": 3,
+      "expression": "v5 = gate_inc(2)(v2) if v0>=1 else gate_inc(2)(v2)",
+      "hypothesis_id": "h_d029648d0f6d7eb9",
+      "spec": {
+        "context_var": "v0",
+        "else_primitive": {
+          "name": "gate_inc",
+          "t": 2
+        },
+        "function_var": "v2",
+        "if_primitive": {
+          "name": "gate_inc",
+          "t": 2
+        },
+        "input_vars": [
+          "v2",
+          "v0"
+        ],
+        "kind": "categorical",
+        "output": "v5",
+        "template": "switch",
+        "threshold": 1
+      }
+    },
+    {
+      "complexity": 3,
+      "expression": "v5 = gate_inc(2)(v2) if v0>=2 else gate_inc(2)(v2)",
+      "hypothesis_id": "h_cf1ca96c52f800f4",
+      "spec": {
+        "context_var": "v0",
+        "else_primitive": {
+          "name": "gate_inc",
+          "t": 2
+        },
+        "function_var": "v2",
+        "if_primitive": {
+          "name": "gate_inc",
+          "t": 2
+        },
+        "input_vars": [
+          "v2",
+          "v0"
+        ],
+        "kind": "categorical",
+        "output": "v5",
+        "template": "switch",
+        "threshold": 2
+      }
+    },
+    {
+      "complexity": 3,
+      "expression": "v5 = gate_inc(2)(v2) if v0>=3 else gate_inc(2)(v2)",
+      "hypothesis_id": "h_a0c9300b66d86ac4",
+      "spec": {
+        "context_var": "v0",
+        "else_primitive": {
+          "name": "gate_inc",
+          "t": 2
+        },
+        "function_var": "v2",
+        "if_primitive": {
+          "name": "gate_inc",
+          "t": 2
+        },
+        "input_vars": [
+          "v2",
+          "v0"
+        ],
+        "kind": "categorical",
+        "output": "v5",
+        "template": "switch",
+        "threshold": 3
+      }
+    }
+  ],
+  "concept_ids_created": [],
+  "discovered_relationship": {},
+  "downstream_reports": [],
+  "downstream_reuse_result": {},
+  "environment": "categorical",
+  "episode_id": "acq_categorical_120015000_25",
+  "external_evidence": {
+    "count": 58,
+    "observation_ids": [
+      "cat_120015000_1",
+      "cat_120015000_2",
+      "cat_120015000_3",
+      "cat_120015000_4",
+      "cat_120015000_5",
+      "cat_120015000_6",
+      "cat_120015000_7",
+      "cat_120015000_8",
+      "cat_120015000_9",
+      "cat_120015000_10",
+      "cat_120015000_11",
+      "cat_120015000_12",
+      "cat_120015000_13",
+      "cat_120015000_14",
+      "cat_120015000_15",
+      "cat_120015000_16",
+      "cat_120015000_17",
+      "cat_120015000_18",
+      "cat_120015000_19",
+      "cat_120015000_20",
+      "cat_120015000_21",
+      "cat_120015000_22",
+      "cat_120015000_23",
+      "cat_120015000_24",
+      "cat_120015000_25",
+      "cat_120015000_26",
+      "cat_120015000_27",
+      "cat_120015000_28",
+      "cat_120015000_29",
+      "cat_120015000_30",
+      "cat_120015000_31",
+      "cat_120015000_32",
+      "cat_120015000_33",
+      "cat_120015000_34",
+      "cat_120015000_35",
+      "cat_120015000_36",
+      "cat_120015000_37",
+      "cat_120015000_38",
+      "cat_120015000_39",
+      "cat_120015000_40",
+      "cat_120015000_41",
+      "cat_120015000_42",
+      "cat_120015000_43",
+      "cat_120015000_44",
+      "cat_120015000_45",
+      "cat_120015000_46",
+      "cat_120015000_47",
+      "cat_120015000_48",
+      "cat_120015000_49",
+      "cat_120015000_50",
+      "cat_120015000_51",
+      "cat_836058704_25",
+      "cat_836058704_26",
+      "cat_836058704_27",
+      "cat_836058704_28",
+      "cat_836058704_29",
+      "cat_836058704_30",
+      "cat_120015000_52"
+    ],
+    "sources": [
+      "external"
+    ]
+  },
+  "failed_prediction": {
+    "error": {
+      "evaluated_predictions": 184,
+      "failed": true,
+      "failure_type": "genuine_unexplained_signal_pending_investigation",
+      "mismatches": 134
+    },
+    "existing_prediction_failure": true,
+    "m4_status": "CHANGING_CONDITIONS"
+  },
+  "historical_capability_verification": {
+    "existing_active_after": 26,
+    "existing_active_before": 26,
+    "existing_artifacts_unchanged": true,
+    "existing_degradation": 0.0,
+    "frozen_checkpoints_modified": false
+  },
+  "historical_registry": {
+    "final_count": 26,
+    "initial_count": 26
+  },
+  "independent_validation": {},
+  "initial_knowledge": {
+    "active_concepts": [
+      "sym_f79bc5f8b9",
+      "sym_57ab7f1388",
+      "sym_a52303aa03",
+      "sym_cb8294f0c7",
+      "sym_333f2af5da",
+      "sym_3ca4a2ddea",
+      "sym_2d8464048f",
+      "sym_67a3d30e9b",
+      "sym_403083aae0",
+      "sym_3d20cd1856",
+      "sym_7b6f728eef",
+      "sym_365278229f",
+      "sym_8bc22e5779",
+      "sym_02ee71a9de",
+      "sym_b5976b458e",
+      "sym_9b2f14b204",
+      "sym_9d8732ea03",
+      "sym_8502e11292",
+      "sym_1874d70dbf",
+      "sym_319adb3727",
+      "sym_7144633207",
+      "sym_4da43a0d05",
+      "sym_8aaf69c8bb",
+      "sym_56d904f2a1",
+      "sym_e27842b025",
+      "sym_c3a1c02fba"
+    ],
+    "existing_concept_count": 26
+  },
+  "initial_observation": {
+    "count": 58,
+    "sample": [
+      {
+        "v0": 3,
+        "v1": 2,
+        "v2": 0,
+        "v3": 0,
+        "v4": 2,
+        "v5": 0,
+        "v6": 0,
+        "v7": 1
+      },
+      {
+        "v0": 1,
+        "v1": 0,
+        "v2": 2,
+        "v3": 2,
+        "v4": 0,
+        "v5": 3,
+        "v6": 0,
+        "v7": 3
+      },
+      {
+        "v0": 2,
+        "v1": 1,
+        "v2": 3,
+        "v3": 3,
+        "v4": 2,
+        "v5": 0,
+        "v6": 2,
+        "v7": 3
+      }
+    ],
+    "source": "external",
+    "variables": [
+      "v0",
+      "v1",
+      "v2",
+      "v3",
+      "v4",
+      "v5",
+      "v6",
+      "v7"
+    ]
+  },
+  "knowledge_gap_assessment": {
+    "gap_detected": false,
+    "m4_status": "CHANGING_CONDITIONS",
+    "reason": "changing_conditions"
+  },
+  "outcome": "ABSTAINED",
+  "profile": "changing",
+  "promotion_decision": {},
+  "registry_update": {
+    "added": null,
+    "reason": "changing_conditions",
+    "registry_after": {
+      "active_concepts": 26,
+      "lifecycle_counts": {
+        "ACTIVE": 26
+      },
+      "loaded_concepts": 26,
+      "registration_events": 26,
+      "representation_counts": {
+        "SYMBOLIC": 26
+      },
+      "snapshots": [
+        "pre_promotion_sym_02ee71a9de_1798813976345",
+        "pre_promotion_sym_1874d70dbf_1798813989981",
+        "pre_promotion_sym_2d8464048f_1798813959646",
+        "pre_promotion_sym_319adb3727_1798813992778",
+        "pre_promotion_sym_333f2af5da_1798813955043",
+        "pre_promotion_sym_365278229f_1798813971804",
+        "pre_promotion_sym_3ca4a2ddea_1798813957770",
+        "pre_promotion_sym_3d20cd1856_1798813968309",
+        "pre_promotion_sym_403083aae0_1798813965383",
+        "pre_promotion_sym_4da43a0d05_1798813998872",
+        "pre_promotion_sym_56d904f2a1_1798814005319",
+        "pre_promotion_sym_57ab7f1388_1798813949033",
+        "pre_promotion_sym_67a3d30e9b_1798813961575",
+        "pre_promotion_sym_7144633207_1798813995831",
+        "pre_promotion_sym_7b6f728eef_1798813969638",
+        "pre_promotion_sym_8502e11292_1798813986448",
+        "pre_promotion_sym_8aaf69c8bb_1798814001972",
+        "pre_promotion_sym_8bc22e5779_1798813973989",
+        "pre_promotion_sym_9b2f14b204_1798813981049",
+        "pre_promotion_sym_9d8732ea03_1798813983711",
+        "pre_promotion_sym_a52303aa03_1798813951068",
+        "pre_promotion_sym_b5976b458e_1798813978681",
+        "pre_promotion_sym_c3a1c02fba_1798814011731",
+        "pre_promotion_sym_cb8294f0c7_1798813953075",
+        "pre_promotion_sym_e27842b025_1798814008553",
+        "pre_promotion_sym_f79bc5f8b9_1798813947962"
+      ],
+      "storage_bytes": 28514,
+      "total_concepts": 26
+    },
+    "registry_before": {
+      "active_concepts": 26,
+      "lifecycle_counts": {
+        "ACTIVE": 26
+      },
+      "loaded_concepts": 26,
+      "registration_events": 26,
+      "representation_counts": {
+        "SYMBOLIC": 26
+      },
+      "snapshots": [
+        "pre_promotion_sym_02ee71a9de_1798813976345",
+        "pre_promotion_sym_1874d70dbf_1798813989981",
+        "pre_promotion_sym_2d8464048f_1798813959646",
+        "pre_promotion_sym_319adb3727_1798813992778",
+        "pre_promotion_sym_333f2af5da_1798813955043",
+        "pre_promotion_sym_365278229f_1798813971804",
+        "pre_promotion_sym_3ca4a2ddea_1798813957770",
+        "pre_promotion_sym_3d20cd1856_1798813968309",
+        "pre_promotion_sym_403083aae0_1798813965383",
+        "pre_promotion_sym_4da43a0d05_1798813998872",
+        "pre_promotion_sym_56d904f2a1_1798814005319",
+        "pre_promotion_sym_57ab7f1388_1798813949033",
+        "pre_promotion_sym_67a3d30e9b_1798813961575",
+        "pre_promotion_sym_7144633207_1798813995831",
+        "pre_promotion_sym_7b6f728eef_1798813969638",
+        "pre_promotion_sym_8502e11292_1798813986448",
+        "pre_promotion_sym_8aaf69c8bb_1798814001972",
+        "pre_promotion_sym_8bc22e5779_1798813973989",
+        "pre_promotion_sym_9b2f14b204_1798813981049",
+        "pre_promotion_sym_9d8732ea03_1798813983711",
+        "pre_promotion_sym_a52303aa03_1798813951068",
+        "pre_promotion_sym_b5976b458e_1798813978681",
+        "pre_promotion_sym_c3a1c02fba_1798814011731",
+        "pre_promotion_sym_cb8294f0c7_1798813953075",
+        "pre_promotion_sym_e27842b025_1798814008553",
+        "pre_promotion_sym_f79bc5f8b9_1798813947962"
+      ],
+      "storage_bytes": 28514,
+      "total_concepts": 26
+    }
+  },
+  "representation_selection": {},
+  "routing_result": {},
+  "scenario_seed": 120015000,
+  "seed": 120015000,
+  "selected_experiments": {
+    "action": {
+      "v0": 0,
+      "v1": 3,
+      "v2": 0,
+      "v3": 0,
+      "v4": 0,
+      "v6": 3,
+      "v7": 1
+    },
+    "phase": "active_discovery",
+    "policy": "adaptive",
+    "scores": {
+      "adaptive": 0.6281408987784434,
+      "counterfactual": 0.6666666666666667,
+      "coverage": 1.647508942095828,
+      "expected_information_gain": 0.17441604792151588,
+      "max_disagreement": 0.6666666666666669,
+      "novelty": 1.8186656535709822,
+      "random": 0.3775841899446316,
+      "uncertainty": 0.6365141682948128
+    }
+  },
+  "source_stage": "stage_b",
+  "status": "ABSTAINED",
+  "subsequent_task": {},
+  "trace_id": "trace_25",
+  "training_history": {},
+  "wall_seconds": 1.0630433999467641
+}

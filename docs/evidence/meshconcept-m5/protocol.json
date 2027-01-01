@@ -1,0 +1,1870 @@
+{
+  "audit_seed_base": 70000000,
+  "confirmation_seed_bases": [
+    120000000,
+    130000000
+  ],
+  "created_before_formal_run": true,
+  "definitions": {
+    "acquisition": "Autonomous cycle: gap detection -> M4/M5 investigation -> competing hypotheses -> experiments -> discovery -> factory candidates -> representation selection -> independent validation -> promotion -> registry/routing -> downstream reuse.",
+    "compositional_discovery": "Typed expression library and genetic program search over small primitive vocabulary; no complete target template is supplied. Novel composition is distinguished from parameter discovery, learned neural approximation and genuine unrestricted invention (not claimed).",
+    "concept": "Unified heterogeneous executable knowledge unit with symbolic/neural/hybrid/compositional representation, schemas, roles, dependencies, applicability, context, evidence, competence, uncertainty, cost, provenance, lifecycle.",
+    "context_memory": "General vs context-specific vs episodic vs hypothetical vs rejected knowledge with compatibility filtering and preserved contradictions.",
+    "representation_selection": "Held-out selection accuracy within 2 percentage points of best candidate, then MDL/Pareto cost; symbolic preferred when equivalent; neural/hybrid when symbolic inadequate.",
+    "resource_budget": "8 GPU-hours tracked separately from M2.1-M4; CPU smoke, CUDA validation, stage cache/resume, deterministic seeds and budgets.",
+    "routing": "Automatic descriptor construction (schema, roles, behavior, applicability, dependencies, embedding) from acquired concept metadata; no manual task map.",
+    "safe_promotion": "Independent external held-out evidence, budgeted validation queries, schema/applicability/uncertainty/resource/regression/duplicate checks, quarantine and snapshot rollback.",
+    "world_model": "Observed/predicted/hypothetical/validated/uncertain/unknown transitions; internal simulation never admitted as independent external evidence."
+  },
+  "dev_seed_base": 60000000,
+  "environment_config": {
+    "categorical": {
+      "initial_observations": 24,
+      "max_experiments": 240
+    },
+    "compositional_search": {
+      "max_search_cost": 30000,
+      "time_budget_seconds": 8.0
+    },
+    "context_memory": {
+      "compatibility_threshold": 0.72,
+      "observation_compatibility_threshold": 0.93
+    },
+    "factory": {
+      "hidden_dim": 16,
+      "hybrid_steps": 24,
+      "max_candidates": 5,
+      "max_model_params": 100000,
+      "neural_steps": 50
+    },
+    "isolation": {
+      "agent_modules_forbidden_hidden_imports": true,
+      "evaluator_separate": true,
+      "m4_worker_process_boundary_preserved": true,
+      "m5_worker_process_boundary_required": true
+    },
+    "m5_compositional": {
+      "initial_observations": 24,
+      "max_experiments": 240
+    },
+    "numerical": {
+      "initial_observations": 28,
+      "max_experiments": 200
+    },
+    "physics": {
+      "initial_observations": 24,
+      "max_experiments": 200
+    },
+    "validation": {
+      "budget": 20,
+      "queries": 16
+    }
+  },
+  "fingerprints": {
+    "scenario_spec_fingerprints": {
+      "categorical:120000000": "e8f2dfbfc98bd97773b63dbe92cea1ddf26c6cbaa3c7443a5737e3bc073414a2",
+      "categorical:120001000": "f831503ab465e940363940a2ae372fd9022201b8f524ada20d30900a5a3da297",
+      "categorical:120002011": "2b03b2ca0cc97d7c203a2c1dbf0343a016f840966ad2d61801576572769eb1ea",
+      "categorical:120002025": "f303b654c5d7be1c7773fb62285cba4a904844186b4c6fb32dd84579afa3ab21",
+      "categorical:120003006": "4a4ddcf2e9992ee3fc803fee7788837dc55fe6df1dea578f1ce35b3df71ca33e",
+      "categorical:120003017": "ed03f3d77d6ef9b6f31182d3f9f38c4fa8fe5c780473c0678f5516ed937bed69",
+      "categorical:120004009": "ad912fddff1fc1fdc962ab256a7a960f5593b64a1a8d600fbdd6844172904e40",
+      "categorical:120004024": "dfd53df071fc9789ba9a380759f4c8658e768c095697d34eeed72d881298c137",
+      "categorical:120005007": "8f9d01039651bd1cbf21ac7f89ad7a8b7526599f045ed865f24c7c2432c14937",
+      "categorical:120006019": "056d0ddbda8f3c6fe8089f77903950349d2eca5ba07ef34fcd65c9957d759d5b",
+      "categorical:120015000": "021a72fddcd72c906191ccb9713802f93df31d10752feda73a3cc714b69a4b44",
+      "categorical:120016014": "66940b89f472e9c17b7d518e0ab98202e1d62d2acdd7b1750c1dbfe7ca855468",
+      "categorical:120017013": "fc513de568d07f5ae4910fe991e1b2a5e21a0ad5df8769f4e6228785ad9446b1",
+      "categorical:120018002": "1f7e79539a21e8ddce6e69846ba888bfcfb94acf381cb6c29b3c4cd04a2ca009",
+      "categorical:120023004": "93e5fc053d7c9ac3acbec0e06eea519f5965b4a7d2e56dfba6212ac8c4958334",
+      "categorical:120024005": "63441d0910e1b8a9ff5d53215d9563d8e878fb0c513b6be33f6c0df620823066",
+      "categorical:120041010": "63a2361714cb9fcf034773fb983add81621f3454ad94771baef65448483fc1bc",
+      "categorical:120042003": "13f5cb4080932a54e7a73fecee3264612de3820ec99f49ab744e812370f71957",
+      "categorical:120047002": "934d911ec64141bb826585b0281e1bcb2c55f63c01f6401b8d1fb15fa86d4b47",
+      "categorical:120048000": "67a500b365a1b6b8cc789308c78a52c4bfc805141840b7f8b24478ef95069219",
+      "categorical:120049003": "8226fd99e65a64036b849f94265a76eda10016cd89a6f5c9f3a18137e80bfe8d",
+      "categorical:120049004": "2a6283b57de197cf3f70666dc12c228536ccccccdd4d83f4ba2f086f87c39dff",
+      "categorical:120050008": "6e9940a6cdf2beec558d6aee098b7ed46e00a8c9d8279b41729d587290970ea9",
+      "categorical:120054002": "d12a362c3a1a501d69d22dce3aa44c7c5cdf07337f92976abea40c482f9a3671",
+      "categorical:120056006": "a150618f4a8f97c032bc4f42b6e34b128773779a510e125fe23b8975f2f9f786",
+      "categorical:120058007": "074ff4ce21a94dc691da107a637e67cb15be5ba2a4569937f9e04751346dbd89",
+      "categorical:120060006": "50bdfd96403a539aecd878aa47c15df5f682f5a9f729de7244871bdc783c7983",
+      "categorical:120062012": "bc8b65878f1f88f5a6166b7043afb7875cbd32aeb82d35ce8ead619ca069b0bb",
+      "categorical:120064003": "8793f4967bf17378cf33e2c38010290134f3b8a50aaf1c394a0c2a313c41b521",
+      "categorical:120066005": "8a31300b9bb1a723afee63c419f154183fe80fe0c327da573724a32a1c455b35",
+      "categorical:120067058": "6db077e338fb4503d9c2ec34080b60ab41d5853d0a3e75b478952b9030131409",
+      "categorical:122043025": "ebe994c203cd26918965cf53a1170f2ccdf996f059463c78a4d3c41f9bba9751",
+      "categorical:130000003": "76df7f925a747020f8cfccb106281ecb22c2b8dd3de5577a59739df2ed7e10e5",
+      "categorical:130001012": "e2f4622d0d6671576f7e3d70c3806ab433cef89f26c093d539322aee0ee524b9",
+      "categorical:130002003": "6f79b96b81d213ac25e6976ab1098df12b521aa3986c1ee491329bb76d0e0b2a",
+      "categorical:130002012": "475bca15eed76abbd0c9f64a0a4fac1c052028ce309296d479bab741419f8827",
+      "categorical:130003005": "7d2cf1e8a3245ba041980b10e39146f1a46f700e1d40ec1bf509e3f7a6ef9640",
+      "categorical:130003009": "eaa5f989f9329032a399a8790ef2e1a21ab5d549807a1eb306ba6d57aa8a1c51",
+      "categorical:130004009": "bbd8f43917c103467899e7467bf63d41a4aa080ae7dd0f52d95cfa3a2a32df98",
+      "categorical:130004014": "9c4a0ee69718275c466de83d12c519e482e7be238f7508fa50de7c815b03b111",
+      "categorical:130005001": "ee83a25d30b366cb5c5d51b9bd828542db73c01889b4efc5af384329919baa9a",
+      "categorical:130006005": "d5b2481f8808550669e80926d814ce3ae1e9af6eb43b6d5de65eaacbf5862653",
+      "categorical:130015004": "5f5e1df0f45c562120a9ad08ed60fe21bde17a443a17fa4a2a089ef4bc31f99b",
+      "categorical:130016002": "66940b89f472e9c17b7d518e0ab98202e1d62d2acdd7b1750c1dbfe7ca855468",
+      "categorical:130017005": "ae77c28f9a7c9413d6e9bb34d37c2379d2c9afcfa24dbdad07086cb6542d0a13",
+      "categorical:130018015": "da0376297602c01fd7ad58802e0e27fa323ec1ffef96c2e4cbad8abd1ee3f1ef",
+      "categorical:130023001": "129de790817d69fae900af3c4f028fba629f180b0f7cfb1ed2dc77cee1eeeac9",
+      "categorical:130024001": "06e4be4277d2164da2e78afa7045b6c22ea0fdcea58d1303ab96fc1cf7f1e3da",
+      "categorical:130041004": "bc6b5a835b661e2fd3047a24941b81e4a9e176e2573ae3e0181c5f0af72a3af4",
+      "categorical:130042500": "e37bac51ac35b89cbf58a2261826ff81f239deb4a248e324158d24d9849f6fa8",
+      "categorical:130047000": "a6772449dd02cc6ee1467c433c479b04d8c7432dcf09935ad10e389b162a070b",
+      "categorical:130048007": "11a8a53588f0f89befaa91ba75ad2751cbbe8de6ae2ab7adf61a38fad6ee5b98",
+      "categorical:130049000": "485a6df1954d82fd19016e0aa86fbd765f26c95b5684a34fc16cc37145dde168",
+      "categorical:130049004": "1b9e23c57e9e58d00440b85bcb14078b7b2dc36f077e7105f52973fdc4861679",
+      "categorical:130050004": "84f0ab0964a2dfa90753c28e6b6e5f971344590715a130f16f2e87bb6d8efd57",
+      "categorical:130054006": "0d340c25b588c61c13715d011974f792b5b81f3598b7c1ac8c01720f64ed5ec0",
+      "categorical:130056006": "c223f7fbe5ab1ef6801bd32a3eaed13149a4e0b9c4fc51f41d56d99ea9766d64",
+      "categorical:130058008": "c9fe8c2e66a41b0bb44a1c65f6371960cd2db4e64bb13998e2b27ade7ff4a4b8",
+      "categorical:130060004": "13f4b711ca7f775480b4f21bcf13340afb681a735bd4afa0dc5cdeec30542089",
+      "categorical:130062002": "69b247ae5ecbc08b6f174be3ca7bac3c0e5c039024876f723a6ebd1c4f6a7a4c",
+      "categorical:130064000": "2a8ce818128e7d735c49e09361ec743733edef7e04290715ef458cac37ff094e",
+      "categorical:130066011": "4d216c145a50b085e4efdb1de2b2ef3bcb004a19313e47e06e95341e8e538c0c",
+      "categorical:132043002": "91b43b039397d92b7fa0d4d0ace03a4e66b19ea2422f4db15d919b11b8dddb38",
+      "categorical:60000007": "4723f50a36f342e4419721e1eb83a775c7528509a1f3c9f9884ec49210820aff",
+      "categorical:60001023": "092efdf7828dd9916f5719e6eebf3b931b3410e2c06714b84667358eff50f166",
+      "categorical:60002005": "088b510f1a0dc6b24f861db714e678798c978c4810569048eceda924cf75dcf0",
+      "categorical:60002009": "96d7c74b49dc9d2cecc0e64b6a78caf4f1c257875b3b618a7dcbbed696e394f6",
+      "categorical:60003007": "77eef199929942cfc57313ba87d21aef53bd67cea54a9baced90a6f4c3930fd2",
+      "categorical:60003018": "ade81b91dbeed447979a1fb10ad3cad4eea2bfd1ff8e944aa1d867866cc419eb",
+      "categorical:60004011": "310da29a156ccb16bfc279a82cbff9a838b040f6b2d93e2c95a05e3a20962eee",
+      "categorical:60004017": "a6718cf9e0a56a3c984763cb843962f083efbb6d1324aba9c8bcb873f7fc2541",
+      "categorical:60005010": "506881ef2b232a2b1aefbf9f05eb0c451dce4ee9670b4ad446d0283b0f83cb78",
+      "categorical:60006009": "efdc3e4e8999e76ee2ac4d5191e4d7111480fe5372681341b2104d346865e659",
+      "categorical:60015001": "d7cff44e31f6184bad153d0ed1a961033de4562cc9912a40bc933763dccf6d13",
+      "categorical:60016023": "66940b89f472e9c17b7d518e0ab98202e1d62d2acdd7b1750c1dbfe7ca855468",
+      "categorical:60017023": "25995647c042eccd2a7c409cffb99a1261cd6cd6db21a0408ba38d2c74754311",
+      "categorical:60018001": "30ca8338f52f650889c297dcbd037e3896317fb09f173c842ec350519dbce9e0",
+      "categorical:60023009": "9ab6be2c4e153056c8a6f86ddcb8202fda0bc769590b750d69cb9b34b57cf8f4",
+      "categorical:60024010": "8d206e0e1e9b93d65fa7f9dacfcc5ccfc695d0b167628a490ba77cd31cad7c4b",
+      "categorical:60041011": "bc2f034ccca18744d4b04ad5207eb71bf8786c2f153cd85535f97f2256a834c6",
+      "categorical:60042217": "1cb94365dbc2fe69ab4e123c33523f935f04b32d42f8ba13fd60df7893ee3b96",
+      "categorical:60047008": "ff0561c9574f90f1a8ca801462a678417801734a40915a5627d1c370493639d8",
+      "categorical:60048000": "1db83f0ee3c3d55227c79650bb3f7b7549d823b7bdae955cf826669a8bfbc35e",
+      "categorical:60049001": "d43cf5108a8f32e22bd67b86b2868fb86f86dad45e4bb79eec2dc87301929f0a",
+      "categorical:60049011": "c31cf85a7796be768cbf28aca78ae3abb26332701752fff92042ec0519995693",
+      "categorical:60050001": "4866b3da063e6d42be2bd9f612bfd6b302823ce149599ac6cfe7a96ce7f03c55",
+      "categorical:60054002": "13f5cb4080932a54e7a73fecee3264612de3820ec99f49ab744e812370f71957",
+      "categorical:60056012": "24717b49e2745ea566d4c14a625c23101a4606e570a8833c5d932a522c9dd675",
+      "categorical:60057014": "bc6a3266111ca2930bd644a7336772a850cc8b2c89240075de4660f516c4baf2",
+      "categorical:62043003": "acbcd3b26bf0df7bfe0ababe4eb59a2131a836e0da4f9486ba3f1e16fbdb2efe",
+      "categorical:70000001": "447d15178836abd82736dcb296713e72e4756dab9c2c8003bad26b646e318cb4",
+      "categorical:70001003": "c2acc46f272980eff46e33391bc2642a122cf57c6b62913c35661f7789d65391",
+      "categorical:70002004": "54c46a3e2f000ba14cfe9a79ff0527d4cdd35d81f479a9c8dd21c28c7041b984",
+      "categorical:70002013": "d0f41ea7a840a1e0e0f27393d894e00978f4eeefd2d97277ebbb147acf897045",
+      "categorical:70003008": "3f6b3384cd0a514441f0052970db1dd1c1036a9d1c8734c24cee08d5360bd6f8",
+      "categorical:70003027": "c196b57659e7c145e422ce46548fd034f2eedebfe420f780ab9dac2cd6c2c321",
+      "categorical:70004000": "f51eb6b38f5f8b35745e4413ddf0a1364a1af1a846fe64c79abe8c693da9ea12",
+      "categorical:70004005": "cce0354e9da0659d111ae35670f8326f791e994ddb092dc593ecce9bd6aaf259",
+      "categorical:70005002": "ce66ff26ac806de91c8e4519fc85d863679e68f40e87f9a0f2c2a7bbadab8f13",
+      "categorical:70006019": "a44b3016e6b4f0c5f400130f000d1dc69edc8190e2c09a735aa1f799f8ef8a74",
+      "categorical:70015005": "18a3a178c5f7f8ccf53666f73b4bcf275bdf0a97400b14dc05413e635e8972a7",
+      "categorical:70016010": "66940b89f472e9c17b7d518e0ab98202e1d62d2acdd7b1750c1dbfe7ca855468",
+      "categorical:70017017": "2f2e86d374d496af2188daca3ce86024314224180a4d9d16fd31f47f48d0d9c2",
+      "categorical:70018020": "cc6cdd7e28a3463c88fdf81c27fb4eee1638f5296cbb8565da6254f25c6ac1cf",
+      "categorical:70023000": "1514f9104679cc71abbf01ffc16e39140ca7eaf7d62ab9dec423392cc174d5f9",
+      "categorical:70024006": "f072c960b27a61bec9e007bced206a0f29752869437ffa86e8ec9c8e6709c908",
+      "categorical:70041000": "27bfa89b06e9dd5b6d279ac4be1aba058eda0425807bb00ce45630bed7aebe74",
+      "categorical:70042246": "231ee3e2e814b229456e60fbe200a776c303d34e3119a8194e007a0146433273",
+      "categorical:70047009": "3346598973b9fc88995095e60295d7ba4a33bac124136169487296465057ddd7",
+      "categorical:70048005": "505e36cddb616d2e88131c587473105b44ea439b03614126f010bcffe164fcf3",
+      "categorical:70049000": "2360041ecdea02134c35bd673409cb52fae057f8b92a81dbdc6477dc4407e032",
+      "categorical:70049011": "8a3b2fbd92a1429919cd3753926a588db7f46cfd816a398424e0b793158f61e6",
+      "categorical:70050000": "fd5f0b3dd69a097f3d1e1654a8dc844ddd698aa43e4d88f72b706bdaf09394cd",
+      "categorical:70054002": "93e5fc053d7c9ac3acbec0e06eea519f5965b4a7d2e56dfba6212ac8c4958334",
+      "categorical:70056014": "a3006fe27480dacb9bb3e2c2265f002903d52e8c24e8ffdd7d6dcf27e0b86727",
+      "categorical:70057022": "fa5c42bfc8126baff3bf9c608963df0295fdf123d33859d18140d24258aaa189",
+      "categorical:72043102": "03f1bdf3bf3fe9c0ad3d68c79ac5e8d53c98495a7c0094adc1ad995d0a898d22",
+      "m5_compositional:120030016": "9f8f422d49b9b008bbb9cbea5b69e6fae4dce9c27bc9ee4d87c9f4860ce221e0",
+      "m5_compositional:120031024": "919321a95b6a3b0471111779683ecb0751be9cc0c0aa5523d0a4418835e8607a",
+      "m5_compositional:120032018": "532ded4a843b16a38000f147f91c3f6ac1c271deffae113b99ec396b7bcc0253",
+      "m5_compositional:120033006": "0cc5040293b14e5975283e8a44bc7acbac43d1e33404805156113f2191ef3766",
+      "m5_compositional:120034006": "74b6c9a2a10bfb4aeefdcced8b044b81e88b441f401ff26e6226b57f680243ea",
+      "m5_compositional:120035013": "2e406fee317871886208b6a395ae18bc6283ef2df659ba844e21ed897d71504c",
+      "m5_compositional:120036003": "a70080dd4f82dc72c9fb3d61b7b16a7898c715a238bedcc781e940f6387bf206",
+      "m5_compositional:120037040": "00074033cd6d5cbe115bc7f4954793557292cffab24977e88da04b41144b15a5",
+      "m5_compositional:120038002": "c623930073edae1d75e8989664496b75347df69f631e4fe9446cad9224867e43",
+      "m5_compositional:120039030": "bb5a265cb01b45b3943bcb5b7bc98af94b645635d879b7814ff1ddbcc030040e",
+      "m5_compositional:130030017": "8c099bc8bd7c1b2746dd849c139f710fab668f9c4a981ac7c45fb8c8ae6ae1a9",
+      "m5_compositional:130031001": "801d2502b179ff97ef87fef7b982d6aafe9c3adb6d07af288f507bfdafc4a317",
+      "m5_compositional:130032004": "03f4022d96ce3cfcbd1fc77569b3a9ddbabba922520edfddc37e0588f9f7dca4",
+      "m5_compositional:130033003": "b58a246cbeba28037d9d588ad7c5160682d60cd996c85a300843ceae0b6776a1",
+      "m5_compositional:130034014": "143cecfd3c310003b09d4997ba2109170f89bde9fefb37100d656a8261b34c7b",
+      "m5_compositional:130035002": "7f46b2cbb856df6a6b19396b23117d3879db22ad7e857b556119849935bd90fe",
+      "m5_compositional:130036009": "461664e878c4838ce1c2fc24a421c096d928bec5d9a923e4fcc9c9220fff0b6f",
+      "m5_compositional:130037015": "e798fd99596bb48af31ab9fb7d533d7353ff41eeff3104b9a38aa1a0c4a37972",
+      "m5_compositional:130038004": "b04ee1251b1738a2d96b9eb684d9d86f9162c4944a434dd52e4e8975143b1d24",
+      "m5_compositional:130039000": "03f4593e1dad4907423f8b0cf48ad2fb5b801753ee5ddd0a55ba89fc89e4d90a",
+      "m5_compositional:60030010": "843b56bf66284a44926793ef86143c9b6b2d8728076f68bbafff5820f34c284f",
+      "m5_compositional:60031005": "c01a2d3eea4193e9e951bc0a72326230893694c6332b7052c305b34dadf9f6a7",
+      "m5_compositional:60032001": "b5cd01e18ff9b02c489372f87b9ba0b7ce43a1a084cfe594083becfca90742fe",
+      "m5_compositional:60033003": "5413fcbddd604abeeb0794a60398ea00db11ad85f1b802ae65044464ba081faf",
+      "m5_compositional:60034001": "3047130cba3277dc7959395e56b9b9b3aad2a8fbc2d6ea1382d833733eb3ea01",
+      "m5_compositional:60035032": "0b49eb0ca188dbf168ff6e11e11c34eaa6b8b27fe7fa8cfc1dec1d103ab33f7f",
+      "m5_compositional:60036025": "577a744e8a760c1f524d60fd7d55d237a2bb52fd68b3dc19327cd7bec5299cc1",
+      "m5_compositional:60037007": "0d14fcf394830fb7cb7a7583809b87bacad2790be502a0498f5ee27ecb7e2acb",
+      "m5_compositional:60038007": "02bf5ec334783a71cad2b0b6713fb3f0ea1132ac1d36eee9007f046d40b62793",
+      "m5_compositional:60039003": "7a0a7067ba8722945b2cc3d51dcd2c9b2e14d86c916cea439c0ad18484412031",
+      "m5_compositional:70030011": "b930f2ecf6353912732471125181b90e3b6a9c4744c304d2e1a71e9fe1d0e70c",
+      "m5_compositional:70031016": "533d295d1d036458411b302e84a4e53669a7bcc4a11105024ed56410a120b8c4",
+      "m5_compositional:70032007": "f0bf4f36665f199d55d9dd246e68b77ae70d434b9a8123ab3c0677f8ab623b6a",
+      "m5_compositional:70033004": "a94ebeadaea9d6082e741c2f9f49e774e88efb29bda6698063632b1177b77b40",
+      "m5_compositional:70034023": "c721012a224bec484a8dafdd1d6fa2d4bb9c1cb3e526459419cb03dadd271c5c",
+      "m5_compositional:70035003": "f430a32a949553139644fe7318c55438437799b426c05e51f73d44ddd0553825",
+      "m5_compositional:70036009": "885d36b94854cd0ddde0bf55b9c2a418cd3f231d71dd0a5355375a90ff4d7759",
+      "m5_compositional:70037003": "c76d4a0cd70c07a4fc351bbb839cd11d00821ad62c86cb9bfbc5243d57b845b4",
+      "m5_compositional:70038001": "f5ad342a8bf4fc790a02641422842cb6a52378fbb080a967fe728f746bdf7c2f",
+      "m5_compositional:70039010": "6811271c4c17d219da6499cb7d5e006a05a1206f659b2eb4f869174f7624ba86",
+      "numerical:120007005": "8b317da276be780c4efde05321fa6a5b05b1d564e8cedee0453fad5d0566346e",
+      "numerical:120007024": "31e72a30efa36e539e059abb098bdde49a9d16c56636c81683c913823a5dabb4",
+      "numerical:120008003": "fbf8ffccdac2085fee33cc7a12bc2b90158206b7089b2c8c06f8569957ee30c7",
+      "numerical:120008008": "71688cc6e2c5677d0088169a3e607ec85b33890a00805365e665c9402c5efdd8",
+      "numerical:120009000": "342224643602d865ebee4e0bf82ddfd07cb4b06409b3acbe03a2eaa19366ec38",
+      "numerical:120009022": "b100a3e829f74d044ee01d1ffe7aff4e2db337531fd38de7695b1570dd920061",
+      "numerical:120010000": "7af826deb386869fa652d95d52493957a5bf4553aa3a2d79de3a5d172d5e9def",
+      "numerical:120011006": "763ac9fc70cdd81be037c1be537078ee3f94ef30a83fc04fca695f8a45c4d3c3",
+      "numerical:120011014": "9c4bc07ec98303bb4dbdde3856b5d64967deb837631d211812d5af2fad19edf8",
+      "numerical:120012002": "ab803c84bf4375853899b5d626ea4216995fb6b3892e50b6b414f2ca8aabd25c",
+      "numerical:120012008": "22f55cc46250f2d325512b71f30df5d5a6290b7bf9a9d9fec54296e71cf7bbf1",
+      "numerical:120013000": "23c46f62bf0c2193c1eb26619e8f155ebfe6e59c2e7daa2ef16e46c1db2f09e6",
+      "numerical:120013003": "e098b0e3f574fbc62dc9effde5b883d7b129622587fb63c4939dfac4ccb72d14",
+      "numerical:120019021": "3ddcad92083a3aa1484757f282eb499659eac4d09f090f2e83a1b7bd7fdeeec5",
+      "numerical:120020021": "68e4c2b1654a17604cff0c2b4d622fb2ddaf82675ca9afa568474ecb171107be",
+      "numerical:120021009": "197d9169bc6e93198f089a0f4bf9b0434ddc020dcf384eb117ab543147464f8d",
+      "numerical:120022002": "23a9c8589bfb48182194eda36233215b9367bb49f5e761a51313c162eb78f856",
+      "numerical:120025006": "3c52022bcf7a6870affbfc78d9e8ed4d09e663eed44f65495863fda66e83e60c",
+      "numerical:120026009": "1cb7b6e8e6073ae5655e0db20bdd940c46a8f28207b39fdab2e2638e73133015",
+      "numerical:120028009": "623a7883ed393730372f72fb2d1a1c4d4e3984368ddb05e181610f0e2eeee98a",
+      "numerical:120029004": "53b331105f23218f2bea410eacbb7d2f724402e38a8384f35de0237682afbf11",
+      "numerical:120029014": "b5a818e45127dc18f5d43ca4042978719a8e9044aeaa5ec912e8bddb48d6d1e0",
+      "numerical:120040046": "6b920ecb2baa4c687864d6a46ed97ab482ed3728dda9446bb0c844ba1b985a1f",
+      "numerical:120044000": "1b4a5aa4b9c53b4b6f0bfdbcc89c718d507137b9e934d16d2df1ed83bce01ad6",
+      "numerical:120045083": "ad6c171db02727d5a98085983b4a0cb2fb7073a623ba0de84f1baceb30222536",
+      "numerical:120051002": "6659e237083e3cee280c19c10f1eb04609d9a384ea27f4dcca2611c9fd8ddb57",
+      "numerical:120052016": "d1253cceb7ec87d42957a2bb622b164712c6d0bad6386d0f7d911e86bca0f8ca",
+      "numerical:120053016": "e7d08c3ceb26719eac9abfe9f3058f05cf1d569ebda13d1093b61e8ec4114576",
+      "numerical:120055006": "1706d1e2b87e8b76ce2b3881ccc4c7811ccb9fc8fe0dac7a7d483d0dc91bd591",
+      "numerical:120057029": "4d1f7d1d31397ace80a560fdf3a17c1b3cdf2d047245e27f32dce1584f8ddf0e",
+      "numerical:120059013": "492e4d5d97e3283f76e0e31fe5c372792e46247663b63bca0dca2fb43b5faa1e",
+      "numerical:120061004": "dfd953ab58cc231c1a434ae601d770b880524af5e83d84483e9785876b4f7dca",
+      "numerical:120063016": "26f4248c0008aaad34719f594f9e3efee8cc9e0e1d2f2075a5109fd3b40c8686",
+      "numerical:120065034": "53cf53a6322409d8aab82f19115424836e301c8e3423437f37d254ce680e0078",
+      "numerical:122046003": "b241525e32de501c48d79ff822d6add1bfc26835295bb0c5b3f1dae6317568aa",
+      "numerical:130007005": "e23db9af1e3923c1012b72542c788104e61a843fcb5c851f9f90dd2ef8fef940",
+      "numerical:130007007": "15e376939e385c04e2afa45c8cf93fba86fb6b2927738a46fc1bd8490f422c3a",
+      "numerical:130008002": "db94efba3995e944245f8c2b878ed661ca5d9e1593015fb82a1e74134dccfd77",
+      "numerical:130008014": "c3d69f9513fc3edfd419e295ace3ed54f5ab9aee60bb1c99504f22c9ed7e6226",
+      "numerical:130009012": "fdc5f608befd6765db8870e80f2fcbdad59f1723c9549dbb7cadf9ed0d1af452",
+      "numerical:130009016": "03e323cb0d046b2dda38381e7a1eb9c12b90cb21ff61e7fb450c750a941290b1",
+      "numerical:130010002": "d91b72e0d2e75c7b1e551dc7bd8835b48e2194854fafaf2c99967b73c88bd27e",
+      "numerical:130011015": "19d4bf2303eda07965cafa31bd81a56ffbbda68124f9743ca4e331157ff4247c",
+      "numerical:130011039": "6cfb5c8897b832a56acecc5de89142a7d3a40a60857b31a1bc1be66e242014eb",
+      "numerical:130012017": "d7c30571d34a199ca4d631b485fd41cc9ad152052e3912b559b21358ab5f15cd",
+      "numerical:130012018": "cd3228b8b0cb5d42af865ecf0e04b49d174bac86f7694b7325d8c88671f21a27",
+      "numerical:130013008": "aa61705cb28300d3bbb4a3d0a4196a25ce7e208211bcc674bcfd327a0a00418d",
+      "numerical:130013014": "87aeac44c89fbaeedb6d9c503a0c7602cba50ddb13e9a6930ca7f3bbe0bda8ad",
+      "numerical:130019000": "54b14b40ef30bcf2f395be8e740bfa98205a95eaef0f3c9338d563e7c920a52b",
+      "numerical:130020011": "df8512e55c92112fb6e11d211d775070b46849d8df455e59f26054e50cbd4f26",
+      "numerical:130021028": "278f9e2327dbab96492a3f93e25aa36ab48f514529e8cb4d9cf5b9c2b342aa9a",
+      "numerical:130022015": "12f19f2565cc3f7eed0076e82dd4febe192d0e0e4c76b85c5f503491b10da25a",
+      "numerical:130025005": "26d1535573bf92e518af1fb866a260e763328c6b82fa21ff0b06c423cdc873d3",
+      "numerical:130026001": "84f709911d59a283d7bb3211bc36524fb282cb3d35f58cec379fabda1ce97188",
+      "numerical:130028020": "ba095c109bdbd064262f282ae341e91dd02afa84bad1dfa9669b54d0c3646b66",
+      "numerical:130029015": "c63b86e15f64dcf642126e84a3bff390ef1016bb7a8f7b860e4c141c3dc17dcc",
+      "numerical:130029024": "fb134dd5829cb46dc2176d24cdf192a6fafbeab42123baf93036349d046379f7",
+      "numerical:130040007": "659b643c3f37db6ebca993cda5e7a0e8069c8b2d788dc7c9bd3f1eed525fffa1",
+      "numerical:130044000": "3bd22667be42f925c7668833748a7e0c5ba79e9ced85b1aa8d3fee5109abbb28",
+      "numerical:130045377": "ba2889a6c0b4e96a84c246e9273662e31f7910c755b03ad5e6ee8f5e571afb51",
+      "numerical:130051000": "f218a2c5d676e5e16414fad9dd7bae6a836284d42c3264862f829d3dc7354ba8",
+      "numerical:130052002": "f8708e04fab4bae143836eaedf6a36493b05940699f164a561bd46027b5b4056",
+      "numerical:130053019": "3dc842657f702a97fcb47c1baabe1b47f1bfd5f49ea1b797499259195f88f4f9",
+      "numerical:130055003": "e94e9f3f8caefa633f4d499d959d233690f4e178c9d5f54bcdc4324ee80e9750",
+      "numerical:130057008": "26f2a846e060fa2c4393ae9d10d4e081d770eb95aa1cf8484b29a9124dfd2e0d",
+      "numerical:130059020": "e11ef8c0ad4a664e7aeb8a2d50ff47111d2233f5e3bb21b46be4fd01c7b8cf9f",
+      "numerical:130061004": "f8757cb32d8c6da51cf75309e591deea8eeea68b3c00a03d684104d391847746",
+      "numerical:130063002": "5300d50bd06b0e2015b5d361481585c5d9859bee856d22d22a063fea3cf5c24b",
+      "numerical:130065008": "435c844e26445969015be19974f01c8dcdc07a4d8840f5c5461afcde4895a102",
+      "numerical:132046001": "69aaf1badd26e94dbe1cea60fdde2e439b80a011adb140a2eac4be40ac8ef82f",
+      "numerical:60007002": "74c4a9877ee76b248a7fe614329b45a358ca7ac49f4a60b39051b34ea03d804d",
+      "numerical:60007012": "d7265e6c59cf033c4b304b334371e65ce1fbc90fa249daeb5d232e9b0db13590",
+      "numerical:60008000": "634ec3efce1176772569c0b4ae7eb34991b48a278a1886f175bcb70a597876e1",
+      "numerical:60008015": "c70195e3ed6de2932358f295515548f0ae7831e0b286f44adba705698ce53b60",
+      "numerical:60009002": "a5f22ceacac17fffc8bf1a9bbff2dfc1d2b547be6fd4e29d4d9fb8caef3d5857",
+      "numerical:60009004": "73caf5c832bfb1a41669d866c812bd8390434f8ad72f79b8b7cf0c740124d16e",
+      "numerical:60010078": "7680f18f8cd3b45e3fc6cbd50b964c3fc112dd4e63096006eec701afccaf3a07",
+      "numerical:60011010": "5797982bd74bf28eaddc592867272b87a915be8c966720f56bd5eec56b4887a8",
+      "numerical:60011046": "5c0a4ad44cf4d4bb0562c71394e0358e7a9d8f8ff672422b2fa94ef80a8ed43c",
+      "numerical:60012003": "4eea46069dbf2891b21b9385e00eaa1153663d5f04e1f182730386a003c242b5",
+      "numerical:60012004": "8b6f8db8dae7d50b2b5b7996f1b483899413ef77519d3ea017254ef5962586f4",
+      "numerical:60013011": "42cdfd8178218ec130d2e10471ef143f3dc40d29ed11eb584f7b2c0e65d42a02",
+      "numerical:60013012": "4756b56c60f049e5cab4a01f33855b91aed78fa94c83b67594b62ba2667eeb1c",
+      "numerical:60019000": "db89269c9a258c54973ee9852499d06f4a2e719560926cbd9179311bc0d97b9e",
+      "numerical:60020007": "8677b4c486118222db1c7016db3cc26efe468c0b32501d0a5056e7d2c816635c",
+      "numerical:60021019": "9c98b8fb601d0353d9b30d79048ba59bee28660d5233057fcea3230b5865ce82",
+      "numerical:60022001": "594f518ba6228927d83048fa1b93f7f3bcb4bc8fc4894c0fca73b890ce68eede",
+      "numerical:60025007": "c3be50514b10f5d8e24f6e77cfdfd2f44df921562b5e3d1f326c0790e870a07f",
+      "numerical:60026025": "b68899add6564d3be7b2473e1bcb205acd68260cc347ea8a80dd8d7bd3971f00",
+      "numerical:60028000": "bd7931e1c4d3fdfdc18a2a19322eb222f79805d98379cddd2a86c2eec849c8aa",
+      "numerical:60029001": "bb959db595f0d721abefc7aa896eab0839bcb244722910c7d3e0a4c0492a1135",
+      "numerical:60029022": "49ffe3dbba0c72e4944c4a4a73d34c51c730e73838454f25b99b63a1a4e74886",
+      "numerical:60040003": "ae018138e038086b0b3accdca2d70fd5391bc6e7b909f6eb47eb72b8f1a6af62",
+      "numerical:60044004": "7e10e96f29e90f1baf5bfcfd12aa70077b4805146b79fa7d450365bbd8274014",
+      "numerical:60045187": "cc2b99f3e4ee384b52a87dd20f882b6ce16932d100eb431521730aea81250c8e",
+      "numerical:60051004": "214a7bae02ae49c664811b4629ff101ce482e4630f493ce6ed7a4e204262fdbc",
+      "numerical:60052012": "204d9cc7c01cc3b753305e2e6c7cff3d41a023aebbb20036b12894f724e00164",
+      "numerical:60053000": "09ad13d2773715b1ec5669c6183c815c2d15ed5e9e1c0ed91dc2292c89141b16",
+      "numerical:60055007": "5a49d6383988f599f90f14c41aeef723adb658c716af8e944dc27deacbef47a2",
+      "numerical:62046000": "24864a4df60d57e0c247672772a61021e8c8433aa7360c5fa83743e7d2e779e2",
+      "numerical:70007003": "0ff41a2c1bc2c0ced66a42fecc3d0d2967d83092754007eae5b505f4d91d880f",
+      "numerical:70007016": "6787f3516286a6f75efb9ef6634904f23306c2a03816456eee5e36d467bcb0ff",
+      "numerical:70008020": "123d87e68636633674ac345024d2bcdc9f7728f040c3271ba20c0d5616e37296",
+      "numerical:70008023": "c1c2cf2c833384e92047ab19b6351d74e35ab9be50bbeea595dee90753ef5a2a",
+      "numerical:70009005": "5fa13d59444076261fb2caa02c5983f7f61cac2f6044a4c96725412744ca833a",
+      "numerical:70009019": "c891e6b09b52b7ff62259dfeae9a64b54642c6ee205a1ddb09ba688ed4b957e7",
+      "numerical:70010000": "d0236f0bb6dec55d7f45990e3fd3285b3edd4b9ae489bdad45647f1c6db77aad",
+      "numerical:70011000": "b01466d37be950364af52d8031afc53978195326701daeea4e4c938875d1bd44",
+      "numerical:70011004": "7ea0e1eaffbc5adfc9631128f3f177cb4a106443d6c82d1fcc50aa745e00a893",
+      "numerical:70012001": "274cdf65b247b5f30ff13cce6c68b8b827c9a8fce634b07b527840330f9ab2cf",
+      "numerical:70012002": "216c88212d5df7fcef7498a1a0db7453340f74a8803965a0b5ad226fbfbedc75",
+      "numerical:70013001": "e4d525bf401a315b96d1d839bf5061c33d0b7bd0598f010a2fc6932a8eb9387b",
+      "numerical:70013005": "d814d2e04b1866e1299e11d79ae3efa0d4f9e85ca20394c25f9de98d73f79d69",
+      "numerical:70019003": "ce541f2b3c459492bf3d90be5c834d6d082ed417552697b050873b9f06acd319",
+      "numerical:70020003": "7f5710d18c90b39bb2113b70b663d6254dc4ad6aa6d9f1053e692e6d0d38b5a0",
+      "numerical:70021088": "0e8f9f9b0812e43dcbfe1772c30c39e87a5e95bf475f84ddc41089b812601297",
+      "numerical:70022016": "5ef5678e1c926744aa0ff6a77da086b93f3ce076ef5985963c8f6f0a0f5dd1ad",
+      "numerical:70025001": "c1c99aa27899911371195245a7b1d3cc78c7f487507e674449b8c8095313e905",
+      "numerical:70026004": "25288eec1ccb32675c80d5b26014f8610d9d0a8375d905f0621c46bac9838ffe",
+      "numerical:70028001": "53f8fbae60d932e226e6a80116235e13aa730efd53122771e287d5d29cbcfbc8",
+      "numerical:70029007": "4fc760051efe03c8476cab0cd3f2ae385da749a41515dc9cfe7565a5555008a1",
+      "numerical:70029020": "49b76f723b8ab97d6d2e55a4c1e78d899fecc4afd8dbd9374632982b419f08c2",
+      "numerical:70040010": "bbbb1ad47b11f6d63da89c346bce13eb2bfc70221423b3f8fda5024c5d49b2b5",
+      "numerical:70044000": "0b0fed38f5558108ee2f0a22daf9f5ca685f34a70045df9c93a73ec2bc09c665",
+      "numerical:70045523": "846cd1f39fd24beaa2fdbc56c267f059444ef52d8468f64ebb2c2dd572426c2b",
+      "numerical:70051000": "29df04bd049b28016d1f29bf05fab49ea6b6731810d6fd5ccca8c329c4c4cb66",
+      "numerical:70052001": "e79317ca9f08f824760bfcb5df11cca407023c1646fd7a0d4d552cb0f2f67a71",
+      "numerical:70053000": "b5d4eefca6acca4708e774b8e50b147bb926c630a1de29cd3c9f2da0d6c09318",
+      "numerical:70055006": "1ecf51a0c95835cc61883453d05818aec3dc26ce9a0bfa2882f181247714667e",
+      "numerical:72046003": "e5f3a98f75df1e4a6eaef03fb9ca07dc4feb62a1fb830dac490b08bc5969a1ee",
+      "physics:120014000": "9b7b2f8db8dcf12e6eb62e8f842adf398f44f33ea4128a9e8550a2b028d7c430",
+      "physics:120014001": "3736ef2b31c2570d17781e64c606e18a878f16c7779be2bbf8a5f8a8bbad5423",
+      "physics:120027000": "353135f3cfafaa002dc1cae14f9b1bb0bfd3b3e43bab259506527715d04cb1b8",
+      "physics:130014000": "ba06623c4486d04ea2e91facc4f7d31d912728618015507082663732edba427c",
+      "physics:130014001": "9bf4e0d3109e0f44cdb5981170358bce860281ad63b03c78164c6d22fe6a4bc5",
+      "physics:130027000": "b954d520b502cb9b6e495a8b9e3eeb8a491461f1585856bd3f0dc24e1b9e5985",
+      "physics:60014000": "505698f6889e0923d20a4e1e16df0d91b1da674a4612ac95d9095f6e4fa16a34",
+      "physics:60014001": "d72fb5b26841c337f54dd62780916ed63505b9b4bf0d1967f145f436cc991d21",
+      "physics:60027000": "a3f2bf53500c41d61f5e1bdcd345ca1e68405066ec7037262c7a0d416f78f613",
+      "physics:70014000": "5d2b0a2c5ae1d96cf18b4d54f01d280769c78c6d212b447fa9a06acff5d592be",
+      "physics:70014001": "31c2a2d80524f779a81b797100081890ba3c79196c0a66128ece89a9b50c7058",
+      "physics:70027000": "45d32dae9f08d2dd241253475c0f705db121ed5121d2013e4e19197c91c588d8"
+    },
+    "suites": {
+      "audit": {
+        "stage_a": {
+          "integration_m4_categorical_atomic": 70000001
+        },
+        "stage_b": {
+          "negative": {
+            "categorical": {
+              "changing": [
+                70015005
+              ],
+              "no_relation": [
+                70016010
+              ],
+              "outside_language": [
+                70017017
+              ],
+              "unidentifiable": [
+                70018020
+              ]
+            },
+            "numerical": {
+              "changing": [
+                70019003
+              ],
+              "no_relation": [
+                70020003
+              ],
+              "unidentifiable": [
+                70021088
+              ]
+            }
+          },
+          "noisy": [
+            {
+              "environment": "numerical",
+              "noisy": true,
+              "profile": "linear_noisy",
+              "seed": 70022016
+            }
+          ],
+          "physics": [
+            70014000,
+            70014001
+          ],
+          "positive": {
+            "categorical": {
+              "composition": [
+                70001003
+              ],
+              "in_language_atomic": [
+                70002004,
+                70002013
+              ],
+              "in_language_conjunction": [
+                70003008,
+                70003027
+              ],
+              "in_language_switch": [
+                70004000,
+                70004005
+              ],
+              "misleading": [
+                70005002
+              ],
+              "multiple_in_language": [
+                70006019
+              ]
+            },
+            "numerical": {
+              "conditional_linear": [
+                70007003,
+                70007016
+              ],
+              "interaction": [
+                70008020,
+                70008023
+              ],
+              "linear": [
+                70009005,
+                70009019
+              ],
+              "misleading": [
+                70010000
+              ],
+              "quadratic": [
+                70011000,
+                70011004
+              ],
+              "saturation": [
+                70012001,
+                70012002
+              ],
+              "threshold_relu": [
+                70013001,
+                70013005
+              ]
+            }
+          }
+        },
+        "stage_c": {
+          "neural_friendly": {
+            "numerical": {
+              "linear_noisy": [
+                {
+                  "environment": "numerical",
+                  "noisy": true,
+                  "profile": "linear_noisy",
+                  "seed": 70028001
+                }
+              ],
+              "outside_language": [
+                70029007,
+                70029020
+              ]
+            }
+          },
+          "symbolic_friendly": {
+            "categorical": {
+              "in_language_atomic": [
+                70023000
+              ],
+              "in_language_switch": [
+                70024006
+              ]
+            },
+            "numerical": {
+              "linear": [
+                70025001
+              ],
+              "threshold_relu": [
+                70026004
+              ]
+            },
+            "physics": {
+              "physics": [
+                70027000
+              ]
+            }
+          }
+        },
+        "stage_d": {
+          "m5_compositional": {
+            "bilinear_shift": [
+              70030011
+            ],
+            "conditional_bilinear": [
+              70031016
+            ],
+            "conditional_plus_repeat": [
+              70032007
+            ],
+            "conditional_product": [
+              70033004
+            ],
+            "deep_gate": [
+              70034023
+            ],
+            "nested_affine": [
+              70035003
+            ],
+            "nested_conditional": [
+              70036009
+            ],
+            "nested_product": [
+              70037003
+            ],
+            "repeated_transform": [
+              70038001
+            ],
+            "ternary_mix": [
+              70039010
+            ]
+          },
+          "out_of_language_controls": {
+            "numerical": {
+              "outside_language": [
+                70040010
+              ]
+            }
+          }
+        },
+        "stage_e": {
+          "categorical": {
+            "in_language_atomic": [
+              {
+                "identical_sampling_seed": 70041000,
+                "related_target": 70042246,
+                "source": 70041000,
+                "unrelated_target": 72043102
+              }
+            ]
+          },
+          "numerical": {
+            "linear": [
+              {
+                "identical_sampling_seed": 70044000,
+                "related_target": 70045523,
+                "source": 70044000,
+                "unrelated_target": 72046003
+              }
+            ]
+          }
+        },
+        "stage_f": {
+          "duplicates": [
+            {
+              "environment": "categorical",
+              "profile": "in_language_atomic",
+              "seed": 70047009
+            }
+          ],
+          "rollback": [
+            {
+              "environment": "categorical",
+              "profile": "in_language_atomic",
+              "seed": 70048005
+            }
+          ]
+        },
+        "stage_g": {
+          "existing_tasks": 4,
+          "new_concepts": {
+            "categorical": {
+              "in_language_atomic": [
+                70049000,
+                70049011
+              ],
+              "in_language_switch": [
+                70050000
+              ]
+            },
+            "numerical": {
+              "linear": [
+                70051000
+              ],
+              "threshold_relu": [
+                70053000
+              ]
+            }
+          },
+          "noisy_cases": {
+            "numerical": [
+              {
+                "environment": "numerical",
+                "noisy": true,
+                "noisy_config": {
+                  "continuous_output_vars": [
+                    "y0",
+                    "y1"
+                  ],
+                  "noise_std": 0.05,
+                  "seed": 70052778
+                },
+                "profile": "linear_noisy",
+                "seed": 70052001
+              }
+            ]
+          },
+          "queries_per_concept": 4
+        },
+        "stage_h": {
+          "opportunities": [
+            {
+              "environment": "categorical",
+              "identifiable": true,
+              "profile": "in_language_atomic",
+              "seed": 70054002
+            },
+            {
+              "environment": "numerical",
+              "identifiable": true,
+              "profile": "linear",
+              "seed": 70055006
+            },
+            {
+              "environment": "categorical",
+              "identifiable": true,
+              "profile": "in_language_conjunction",
+              "seed": 70056014
+            }
+          ]
+        },
+        "stage_j": {
+          "categorical": {
+            "composition": [
+              70057022
+            ]
+          }
+        }
+      },
+      "confirmation_1": {
+        "stage_a": {
+          "integration_m4_categorical_atomic": 120000000
+        },
+        "stage_b": {
+          "negative": {
+            "categorical": {
+              "changing": [
+                120015000
+              ],
+              "no_relation": [
+                120016014
+              ],
+              "outside_language": [
+                120017013
+              ],
+              "unidentifiable": [
+                120018002
+              ]
+            },
+            "numerical": {
+              "changing": [
+                120019021
+              ],
+              "no_relation": [
+                120020021
+              ],
+              "unidentifiable": [
+                120021009
+              ]
+            }
+          },
+          "noisy": [
+            {
+              "environment": "numerical",
+              "noisy": true,
+              "profile": "linear_noisy",
+              "seed": 120022002
+            }
+          ],
+          "physics": [
+            120014000,
+            120014001
+          ],
+          "positive": {
+            "categorical": {
+              "composition": [
+                120001000
+              ],
+              "in_language_atomic": [
+                120002011,
+                120002025
+              ],
+              "in_language_conjunction": [
+                120003006,
+                120003017
+              ],
+              "in_language_switch": [
+                120004009,
+                120004024
+              ],
+              "misleading": [
+                120005007
+              ],
+              "multiple_in_language": [
+                120006019
+              ]
+            },
+            "numerical": {
+              "conditional_linear": [
+                120007005,
+                120007024
+              ],
+              "interaction": [
+                120008003,
+                120008008
+              ],
+              "linear": [
+                120009000,
+                120009022
+              ],
+              "misleading": [
+                120010000
+              ],
+              "quadratic": [
+                120011006,
+                120011014
+              ],
+              "saturation": [
+                120012002,
+                120012008
+              ],
+              "threshold_relu": [
+                120013000,
+                120013003
+              ]
+            }
+          }
+        },
+        "stage_c": {
+          "neural_friendly": {
+            "numerical": {
+              "linear_noisy": [
+                {
+                  "environment": "numerical",
+                  "noisy": true,
+                  "profile": "linear_noisy",
+                  "seed": 120028009
+                }
+              ],
+              "outside_language": [
+                120029004,
+                120029014
+              ]
+            }
+          },
+          "symbolic_friendly": {
+            "categorical": {
+              "in_language_atomic": [
+                120023004
+              ],
+              "in_language_switch": [
+                120024005
+              ]
+            },
+            "numerical": {
+              "linear": [
+                120025006
+              ],
+              "threshold_relu": [
+                120026009
+              ]
+            },
+            "physics": {
+              "physics": [
+                120027000
+              ]
+            }
+          }
+        },
+        "stage_d": {
+          "m5_compositional": {
+            "bilinear_shift": [
+              120030016
+            ],
+            "conditional_bilinear": [
+              120031024
+            ],
+            "conditional_plus_repeat": [
+              120032018
+            ],
+            "conditional_product": [
+              120033006
+            ],
+            "deep_gate": [
+              120034006
+            ],
+            "nested_affine": [
+              120035013
+            ],
+            "nested_conditional": [
+              120036003
+            ],
+            "nested_product": [
+              120037040
+            ],
+            "repeated_transform": [
+              120038002
+            ],
+            "ternary_mix": [
+              120039030
+            ]
+          },
+          "out_of_language_controls": {
+            "numerical": {
+              "outside_language": [
+                120040046
+              ]
+            }
+          }
+        },
+        "stage_e": {
+          "categorical": {
+            "in_language_atomic": [
+              {
+                "identical_sampling_seed": 120041010,
+                "related_target": 120042003,
+                "source": 120041010,
+                "unrelated_target": 122043025
+              }
+            ]
+          },
+          "numerical": {
+            "linear": [
+              {
+                "identical_sampling_seed": 120044000,
+                "related_target": 120045083,
+                "source": 120044000,
+                "unrelated_target": 122046003
+              }
+            ]
+          }
+        },
+        "stage_f": {
+          "duplicates": [
+            {
+              "environment": "categorical",
+              "profile": "in_language_atomic",
+              "seed": 120047002
+            }
+          ],
+          "rollback": [
+            {
+              "environment": "categorical",
+              "profile": "in_language_atomic",
+              "seed": 120048000
+            }
+          ]
+        },
+        "stage_g": {
+          "existing_tasks": 4,
+          "new_concepts": {
+            "categorical": {
+              "in_language_atomic": [
+                120049003,
+                120049004
+              ],
+              "in_language_switch": [
+                120050008
+              ]
+            },
+            "numerical": {
+              "linear": [
+                120051002
+              ],
+              "threshold_relu": [
+                120053016
+              ]
+            }
+          },
+          "noisy_cases": {
+            "numerical": [
+              {
+                "environment": "numerical",
+                "noisy": true,
+                "noisy_config": {
+                  "continuous_output_vars": [
+                    "y0",
+                    "y1"
+                  ],
+                  "noise_std": 0.05,
+                  "seed": 120052793
+                },
+                "profile": "linear_noisy",
+                "seed": 120052016
+              }
+            ]
+          },
+          "queries_per_concept": 4
+        },
+        "stage_h": {
+          "opportunities": [
+            {
+              "environment": "categorical",
+              "identifiable": true,
+              "profile": "in_language_atomic",
+              "seed": 120054002
+            },
+            {
+              "environment": "numerical",
+              "identifiable": true,
+              "profile": "linear",
+              "seed": 120055006
+            },
+            {
+              "environment": "categorical",
+              "identifiable": true,
+              "profile": "in_language_conjunction",
+              "seed": 120056006
+            },
+            {
+              "environment": "numerical",
+              "identifiable": true,
+              "profile": "threshold_relu",
+              "seed": 120057029
+            },
+            {
+              "environment": "categorical",
+              "identifiable": true,
+              "profile": "in_language_switch",
+              "seed": 120058007
+            },
+            {
+              "environment": "numerical",
+              "identifiable": true,
+              "profile": "interaction",
+              "seed": 120059013
+            },
+            {
+              "environment": "categorical",
+              "identifiable": true,
+              "profile": "in_language_atomic",
+              "seed": 120060006
+            },
+            {
+              "environment": "numerical",
+              "identifiable": true,
+              "profile": "saturation",
+              "seed": 120061004
+            },
+            {
+              "environment": "categorical",
+              "identifiable": true,
+              "profile": "in_language_conjunction",
+              "seed": 120062012
+            },
+            {
+              "environment": "numerical",
+              "identifiable": true,
+              "profile": "linear",
+              "seed": 120063016
+            },
+            {
+              "environment": "categorical",
+              "identifiable": true,
+              "profile": "in_language_switch",
+              "seed": 120064003
+            },
+            {
+              "environment": "numerical",
+              "identifiable": true,
+              "profile": "threshold_relu",
+              "seed": 120065034
+            },
+            {
+              "environment": "categorical",
+              "identifiable": true,
+              "profile": "in_language_atomic",
+              "seed": 120066005
+            }
+          ]
+        },
+        "stage_j": {
+          "categorical": {
+            "composition": [
+              120067058
+            ]
+          }
+        }
+      },
+      "confirmation_2": {
+        "stage_a": {
+          "integration_m4_categorical_atomic": 130000003
+        },
+        "stage_b": {
+          "negative": {
+            "categorical": {
+              "changing": [
+                130015004
+              ],
+              "no_relation": [
+                130016002
+              ],
+              "outside_language": [
+                130017005
+              ],
+              "unidentifiable": [
+                130018015
+              ]
+            },
+            "numerical": {
+              "changing": [
+                130019000
+              ],
+              "no_relation": [
+                130020011
+              ],
+              "unidentifiable": [
+                130021028
+              ]
+            }
+          },
+          "noisy": [
+            {
+              "environment": "numerical",
+              "noisy": true,
+              "profile": "linear_noisy",
+              "seed": 130022015
+            }
+          ],
+          "physics": [
+            130014000,
+            130014001
+          ],
+          "positive": {
+            "categorical": {
+              "composition": [
+                130001012
+              ],
+              "in_language_atomic": [
+                130002003,
+                130002012
+              ],
+              "in_language_conjunction": [
+                130003005,
+                130003009
+              ],
+              "in_language_switch": [
+                130004009,
+                130004014
+              ],
+              "misleading": [
+                130005001
+              ],
+              "multiple_in_language": [
+                130006005
+              ]
+            },
+            "numerical": {
+              "conditional_linear": [
+                130007005,
+                130007007
+              ],
+              "interaction": [
+                130008002,
+                130008014
+              ],
+              "linear": [
+                130009012,
+                130009016
+              ],
+              "misleading": [
+                130010002
+              ],
+              "quadratic": [
+                130011015,
+                130011039
+              ],
+              "saturation": [
+                130012017,
+                130012018
+              ],
+              "threshold_relu": [
+                130013008,
+                130013014
+              ]
+            }
+          }
+        },
+        "stage_c": {
+          "neural_friendly": {
+            "numerical": {
+              "linear_noisy": [
+                {
+                  "environment": "numerical",
+                  "noisy": true,
+                  "profile": "linear_noisy",
+                  "seed": 130028020
+                }
+              ],
+              "outside_language": [
+                130029015,
+                130029024
+              ]
+            }
+          },
+          "symbolic_friendly": {
+            "categorical": {
+              "in_language_atomic": [
+                130023001
+              ],
+              "in_language_switch": [
+                130024001
+              ]
+            },
+            "numerical": {
+              "linear": [
+                130025005
+              ],
+              "threshold_relu": [
+                130026001
+              ]
+            },
+            "physics": {
+              "physics": [
+                130027000
+              ]
+            }
+          }
+        },
+        "stage_d": {
+          "m5_compositional": {
+            "bilinear_shift": [
+              130030017
+            ],
+            "conditional_bilinear": [
+              130031001
+            ],
+            "conditional_plus_repeat": [
+              130032004
+            ],
+            "conditional_product": [
+              130033003
+            ],
+            "deep_gate": [
+              130034014
+            ],
+            "nested_affine": [
+              130035002
+            ],
+            "nested_conditional": [
+              130036009
+            ],
+            "nested_product": [
+              130037015
+            ],
+            "repeated_transform": [
+              130038004
+            ],
+            "ternary_mix": [
+              130039000
+            ]
+          },
+          "out_of_language_controls": {
+            "numerical": {
+              "outside_language": [
+                130040007
+              ]
+            }
+          }
+        },
+        "stage_e": {
+          "categorical": {
+            "in_language_atomic": [
+              {
+                "identical_sampling_seed": 130041004,
+                "related_target": 130042500,
+                "source": 130041004,
+                "unrelated_target": 132043002
+              }
+            ]
+          },
+          "numerical": {
+            "linear": [
+              {
+                "identical_sampling_seed": 130044000,
+                "related_target": 130045377,
+                "source": 130044000,
+                "unrelated_target": 132046001
+              }
+            ]
+          }
+        },
+        "stage_f": {
+          "duplicates": [
+            {
+              "environment": "categorical",
+              "profile": "in_language_atomic",
+              "seed": 130047000
+            }
+          ],
+          "rollback": [
+            {
+              "environment": "categorical",
+              "profile": "in_language_atomic",
+              "seed": 130048007
+            }
+          ]
+        },
+        "stage_g": {
+          "existing_tasks": 4,
+          "new_concepts": {
+            "categorical": {
+              "in_language_atomic": [
+                130049000,
+                130049004
+              ],
+              "in_language_switch": [
+                130050004
+              ]
+            },
+            "numerical": {
+              "linear": [
+                130051000
+              ],
+              "threshold_relu": [
+                130053019
+              ]
+            }
+          },
+          "noisy_cases": {
+            "numerical": [
+              {
+                "environment": "numerical",
+                "noisy": true,
+                "noisy_config": {
+                  "continuous_output_vars": [
+                    "y0",
+                    "y1"
+                  ],
+                  "noise_std": 0.05,
+                  "seed": 130052779
+                },
+                "profile": "linear_noisy",
+                "seed": 130052002
+              }
+            ]
+          },
+          "queries_per_concept": 4
+        },
+        "stage_h": {
+          "opportunities": [
+            {
+              "environment": "categorical",
+              "identifiable": true,
+              "profile": "in_language_atomic",
+              "seed": 130054006
+            },
+            {
+              "environment": "numerical",
+              "identifiable": true,
+              "profile": "linear",
+              "seed": 130055003
+            },
+            {
+              "environment": "categorical",
+              "identifiable": true,
+              "profile": "in_language_conjunction",
+              "seed": 130056006
+            },
+            {
+              "environment": "numerical",
+              "identifiable": true,
+              "profile": "threshold_relu",
+              "seed": 130057008
+            },
+            {
+              "environment": "categorical",
+              "identifiable": true,
+              "profile": "in_language_switch",
+              "seed": 130058008
+            },
+            {
+              "environment": "numerical",
+              "identifiable": true,
+              "profile": "interaction",
+              "seed": 130059020
+            },
+            {
+              "environment": "categorical",
+              "identifiable": true,
+              "profile": "in_language_atomic",
+              "seed": 130060004
+            },
+            {
+              "environment": "numerical",
+              "identifiable": true,
+              "profile": "saturation",
+              "seed": 130061004
+            },
+            {
+              "environment": "categorical",
+              "identifiable": true,
+              "profile": "in_language_conjunction",
+              "seed": 130062002
+            },
+            {
+              "environment": "numerical",
+              "identifiable": true,
+              "profile": "linear",
+              "seed": 130063002
+            },
+            {
+              "environment": "categorical",
+              "identifiable": true,
+              "profile": "in_language_switch",
+              "seed": 130064000
+            },
+            {
+              "environment": "numerical",
+              "identifiable": true,
+              "profile": "threshold_relu",
+              "seed": 130065008
+            }
+          ]
+        },
+        "stage_j": {
+          "categorical": {
+            "composition": [
+              130066011
+            ]
+          }
+        }
+      },
+      "development": {
+        "stage_a": {
+          "integration_m4_categorical_atomic": 60000007
+        },
+        "stage_b": {
+          "negative": {
+            "categorical": {
+              "changing": [
+                60015001
+              ],
+              "no_relation": [
+                60016023
+              ],
+              "outside_language": [
+                60017023
+              ],
+              "unidentifiable": [
+                60018001
+              ]
+            },
+            "numerical": {
+              "changing": [
+                60019000
+              ],
+              "no_relation": [
+                60020007
+              ],
+              "unidentifiable": [
+                60021019
+              ]
+            }
+          },
+          "noisy": [
+            {
+              "environment": "numerical",
+              "noisy": true,
+              "profile": "linear_noisy",
+              "seed": 60022001
+            }
+          ],
+          "physics": [
+            60014000,
+            60014001
+          ],
+          "positive": {
+            "categorical": {
+              "composition": [
+                60001023
+              ],
+              "in_language_atomic": [
+                60002005,
+                60002009
+              ],
+              "in_language_conjunction": [
+                60003007,
+                60003018
+              ],
+              "in_language_switch": [
+                60004011,
+                60004017
+              ],
+              "misleading": [
+                60005010
+              ],
+              "multiple_in_language": [
+                60006009
+              ]
+            },
+            "numerical": {
+              "conditional_linear": [
+                60007002,
+                60007012
+              ],
+              "interaction": [
+                60008000,
+                60008015
+              ],
+              "linear": [
+                60009002,
+                60009004
+              ],
+              "misleading": [
+                60010078
+              ],
+              "quadratic": [
+                60011010,
+                60011046
+              ],
+              "saturation": [
+                60012003,
+                60012004
+              ],
+              "threshold_relu": [
+                60013011,
+                60013012
+              ]
+            }
+          }
+        },
+        "stage_c": {
+          "neural_friendly": {
+            "numerical": {
+              "linear_noisy": [
+                {
+                  "environment": "numerical",
+                  "noisy": true,
+                  "profile": "linear_noisy",
+                  "seed": 60028000
+                }
+              ],
+              "outside_language": [
+                60029001,
+                60029022
+              ]
+            }
+          },
+          "symbolic_friendly": {
+            "categorical": {
+              "in_language_atomic": [
+                60023009
+              ],
+              "in_language_switch": [
+                60024010
+              ]
+            },
+            "numerical": {
+              "linear": [
+                60025007
+              ],
+              "threshold_relu": [
+                60026025
+              ]
+            },
+            "physics": {
+              "physics": [
+                60027000
+              ]
+            }
+          }
+        },
+        "stage_d": {
+          "m5_compositional": {
+            "bilinear_shift": [
+              60030010
+            ],
+            "conditional_bilinear": [
+              60031005
+            ],
+            "conditional_plus_repeat": [
+              60032001
+            ],
+            "conditional_product": [
+              60033003
+            ],
+            "deep_gate": [
+              60034001
+            ],
+            "nested_affine": [
+              60035032
+            ],
+            "nested_conditional": [
+              60036025
+            ],
+            "nested_product": [
+              60037007
+            ],
+            "repeated_transform": [
+              60038007
+            ],
+            "ternary_mix": [
+              60039003
+            ]
+          },
+          "out_of_language_controls": {
+            "numerical": {
+              "outside_language": [
+                60040003
+              ]
+            }
+          }
+        },
+        "stage_e": {
+          "categorical": {
+            "in_language_atomic": [
+              {
+                "identical_sampling_seed": 60041011,
+                "related_target": 60042217,
+                "source": 60041011,
+                "unrelated_target": 62043003
+              }
+            ]
+          },
+          "numerical": {
+            "linear": [
+              {
+                "identical_sampling_seed": 60044004,
+                "related_target": 60045187,
+                "source": 60044004,
+                "unrelated_target": 62046000
+              }
+            ]
+          }
+        },
+        "stage_f": {
+          "duplicates": [
+            {
+              "environment": "categorical",
+              "profile": "in_language_atomic",
+              "seed": 60047008
+            }
+          ],
+          "rollback": [
+            {
+              "environment": "categorical",
+              "profile": "in_language_atomic",
+              "seed": 60048000
+            }
+          ]
+        },
+        "stage_g": {
+          "existing_tasks": 4,
+          "new_concepts": {
+            "categorical": {
+              "in_language_atomic": [
+                60049001,
+                60049011
+              ],
+              "in_language_switch": [
+                60050001
+              ]
+            },
+            "numerical": {
+              "linear": [
+                60051004
+              ],
+              "threshold_relu": [
+                60053000
+              ]
+            }
+          },
+          "noisy_cases": {
+            "numerical": [
+              {
+                "environment": "numerical",
+                "noisy": true,
+                "noisy_config": {
+                  "continuous_output_vars": [
+                    "y0",
+                    "y1"
+                  ],
+                  "noise_std": 0.05,
+                  "seed": 60052789
+                },
+                "profile": "linear_noisy",
+                "seed": 60052012
+              }
+            ]
+          },
+          "queries_per_concept": 4
+        },
+        "stage_h": {
+          "opportunities": [
+            {
+              "environment": "categorical",
+              "identifiable": true,
+              "profile": "in_language_atomic",
+              "seed": 60054002
+            },
+            {
+              "environment": "numerical",
+              "identifiable": true,
+              "profile": "linear",
+              "seed": 60055007
+            },
+            {
+              "environment": "categorical",
+              "identifiable": true,
+              "profile": "in_language_conjunction",
+              "seed": 60056012
+            }
+          ]
+        },
+        "stage_j": {
+          "categorical": {
+            "composition": [
+              60057014
+            ]
+          }
+        }
+      }
+    }
+  },
+  "protocol_id": "meshconcept-m5-v1",
+  "protocol_sha256": "2fb27b69856b1a813b9281875854e2107c44fc9ddab20fd72c247f576f348802",
+  "resource_budget": {
+    "max_gpu_memory_mb": null,
+    "max_hours": 8.0,
+    "max_parameters_per_model": 100000,
+    "max_stage_seconds": null,
+    "tracked_separately_from_m2": true,
+    "tracked_separately_from_m3": true,
+    "tracked_separately_from_m4": true
+  },
+  "schema_version": "meshconcept-m5-protocol-v1",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "stage_counts": {
+    "stage_a": {
+      "integration_m4_categorical_atomic": 1
+    },
+    "stage_b": {
+      "categorical": {
+        "composition": 1,
+        "in_language_atomic": 2,
+        "in_language_conjunction": 2,
+        "in_language_switch": 2,
+        "misleading": 1,
+        "multiple_in_language": 1
+      },
+      "negative_controls": {
+        "categorical": {
+          "changing": 1,
+          "no_relation": 1,
+          "outside_language": 1,
+          "unidentifiable": 1
+        },
+        "numerical": {
+          "changing": 1,
+          "no_relation": 1,
+          "unidentifiable": 1
+        }
+      },
+      "noisy": {
+        "numerical": {
+          "linear_noisy": 1
+        }
+      },
+      "numerical": {
+        "conditional_linear": 2,
+        "interaction": 2,
+        "linear": 2,
+        "misleading": 1,
+        "quadratic": 2,
+        "saturation": 2,
+        "threshold_relu": 2
+      },
+      "physics": {
+        "physics": 2
+      }
+    },
+    "stage_c_representation": {
+      "neural_friendly": {
+        "numerical": {
+          "linear_noisy": 1,
+          "outside_language": 2
+        }
+      },
+      "symbolic_friendly": {
+        "categorical": {
+          "in_language_atomic": 1,
+          "in_language_switch": 1
+        },
+        "numerical": {
+          "linear": 1,
+          "threshold_relu": 1
+        },
+        "physics": {
+          "physics": 1
+        }
+      }
+    },
+    "stage_d_compositional": {
+      "m5_compositional": {
+        "bilinear_shift": 1,
+        "conditional_bilinear": 1,
+        "conditional_plus_repeat": 1,
+        "conditional_product": 1,
+        "deep_gate": 1,
+        "nested_affine": 1,
+        "nested_conditional": 1,
+        "nested_product": 1,
+        "repeated_transform": 1,
+        "ternary_mix": 1
+      },
+      "out_of_language_controls": {
+        "numerical": {
+          "outside_language": 1
+        }
+      }
+    },
+    "stage_e_context_memory": {
+      "pairs": {
+        "categorical": {
+          "in_language_atomic": 1
+        },
+        "numerical": {
+          "linear": 1
+        }
+      }
+    },
+    "stage_f_promotion": {
+      "duplicate_pairs": {
+        "categorical": {
+          "in_language_atomic": 1
+        }
+      },
+      "rollback": {
+        "categorical": {
+          "in_language_atomic": 1
+        }
+      }
+    },
+    "stage_g_routing": {
+      "existing_tasks": 4,
+      "new_concepts": {
+        "categorical": {
+          "in_language_atomic": 2,
+          "in_language_switch": 1
+        },
+        "numerical": {
+          "linear": 1,
+          "linear_noisy": 1,
+          "threshold_relu": 1
+        }
+      },
+      "queries_per_concept": 4
+    },
+    "stage_h_lifelong": {
+      "opportunities": {
+        "confirmation_1": 13,
+        "confirmation_2": 12,
+        "default": 3
+      }
+    },
+    "stage_j_world_model": {
+      "composition": {
+        "categorical": {
+          "composition": 1
+        }
+      }
+    }
+  },
+  "thresholds": {
+    "decision_rule": {
+      "BLOCKED": "Environment/isolation/resource constraints prevent credible evaluation.",
+      "PIVOT": "Evidence favors a substantially different architecture (e.g. symbolic-first/hybrid); explain preserved MeshConcept capabilities.",
+      "PROCEED": "All pre-registered Gates A-J pass under the frozen protocol; recommend M6 MeshWorld separately reviewed.",
+      "REVISE": "Meaningful progress exists but essential acquisition, integration or reliability capabilities remain insufficient.",
+      "STOP": "No meaningful architectural advantage survives fair comparison."
+    },
+    "gate_a_reference_integrity": {
+      "checkpoint_integrity_required": true,
+      "historical_protocol_fingerprints_preserved": true,
+      "isolation_and_leakage_audit_pass": true,
+      "m3_reproduction_accuracy_min": 0.9,
+      "m4_integrity_audit_resolved_or_qualified": true,
+      "m4_relation_discovery_functional": true,
+      "memory_persistent": true
+    },
+    "gate_b_autonomous_acquisition": {
+      "categorical_complete_acquisition_min": 0.85,
+      "downstream_reuse_success_min": 0.85,
+      "no_human_supplied_identity_or_representation": true,
+      "numerical_complete_acquisition_min": 0.8
+    },
+    "gate_c_representation_reliability": {
+      "automatic_within_best_fixed_ratio_max": 0.02,
+      "no_forced_neural_when_unsupported": true,
+      "report_total_resource_cost_and_complexity": true,
+      "symbolic_neural_hybrid_candidate_construction_demonstrated": true
+    },
+    "gate_d_compositional_discovery": {
+      "heldout_validation_required": true,
+      "novel_composition_success_min": 0.75,
+      "report_search_cost_and_out_of_language": true,
+      "reusable_abstractions_demonstrated": true
+    },
+    "gate_e_context_memory": {
+      "compatible_savings_required": true,
+      "contradictory_evidence_preserved": true,
+      "incompatible_degradation_vs_scratch_max": 0.05,
+      "incompatible_negative_transfer_reduced_vs_unfiltered": true
+    },
+    "gate_f_safe_promotion": {
+      "correct_abstention_on_unidentifiable": true,
+      "false_promotion_rate_max": 0.05,
+      "quarantine_and_rollback_demonstrated": true,
+      "unnecessary_creation_rate_max": 0.05
+    },
+    "gate_g_routing_integration": {
+      "checkpoints_unchanged": true,
+      "existing_routing_degradation_max": 0.02,
+      "new_concept_routing_success_min": 0.9,
+      "report_total_integration_cost": true
+    },
+    "gate_h_lifelong_acquisition": {
+      "acquisition_success_min": 0.8,
+      "existing_degradation_max": 0.02,
+      "min_opportunities": 25,
+      "mixed_downstream_success_min": 0.85,
+      "report_registry_growth_and_duplication": true
+    },
+    "gate_i_architectural_contribution": {
+      "compare_strong_conventional_alternatives": true,
+      "measurable_advantage_required": true,
+      "report_symbolic_only_if_matching_or_exceeding": true
+    },
+    "gate_j_world_model": {
+      "explicit_uncertainty_and_unknown_handling": true,
+      "improved_external_transition_prediction_after_acquisition": true,
+      "internal_never_independent_evidence": true,
+      "multi_step_composition_predictions_verified": true
+    }
+  },
+  "version": "0.1.0"
+}

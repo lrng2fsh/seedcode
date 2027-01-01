@@ -1,0 +1,180 @@
+{
+  "accepted_abstraction": true,
+  "accepted_count": 1,
+  "measurable_benefit": {
+    "accuracy_preserved": true,
+    "inference_cost_reduction": -0.10573178508401182,
+    "planning_step_reduction": 0.5,
+    "validation_n": 4
+  },
+  "mechanisms": {
+    "cached_execution": {
+      "accuracy": 1.0,
+      "cache_entries": 4,
+      "inference_seconds": 0.00013230019249022007,
+      "storage_bytes": 256
+    },
+    "distilled_neural_abstraction": {
+      "accuracy": 1.0,
+      "inference_seconds": 0.0013230000622570515,
+      "parameters": 420,
+      "storage_bytes": 3360
+    },
+    "hybrid_abstraction": {
+      "note": "Hybrid abstraction shares symbolic compositional core with optional neural residual; no benefit over symbolic core on exact primitive sequences and therefore not promoted without measured gain.",
+      "status": "available_via_symbolic_core_plus_residual_factory"
+    },
+    "repeated_primitive_execution": {
+      "accuracy": 1.0,
+      "inference_seconds": 6.520003080368042e-05,
+      "steps": 8,
+      "storage_bytes": 0
+    },
+    "symbolic_abstraction": {
+      "accuracy": 1.0,
+      "inference_seconds": 8.199992589652538e-05,
+      "planning_steps": 1,
+      "storage_bytes": 11648
+    }
+  },
+  "plan_records": [
+    {
+      "concepts": [
+        "sym_ff31a4d76b",
+        "sym_f46ea29066"
+      ],
+      "task": "primitive_sequence_example"
+    },
+    {
+      "concepts": [
+        "sym_ff31a4d76b",
+        "sym_f46ea29066"
+      ],
+      "task": "primitive_sequence_example"
+    },
+    {
+      "concepts": [
+        "sym_ff31a4d76b",
+        "sym_f46ea29066"
+      ],
+      "task": "primitive_sequence_example"
+    },
+    {
+      "concepts": [
+        "sym_ff31a4d76b",
+        "sym_f46ea29066"
+      ],
+      "task": "primitive_sequence_example"
+    }
+  ],
+  "proliferation_guard": {
+    "accepted_count": 1,
+    "benefit_threshold": 0.1,
+    "duplicate_check_applied": true,
+    "min_reuse_support": 3,
+    "rejected_count": 0,
+    "state_memorization_prevented": true
+  },
+  "proposal": {
+    "common_subexpressions": [],
+    "frequent_sequences": [
+      {
+        "sequence": [
+          "sym_ff31a4d76b",
+          "sym_f46ea29066"
+        ],
+        "support": 4
+      }
+    ],
+    "proliferation_guard": {
+      "accepted_count": 1,
+      "benefit_threshold": 0.1,
+      "duplicate_check_applied": true,
+      "min_reuse_support": 3,
+      "rejected_count": 0,
+      "state_memorization_prevented": true
+    },
+    "proposals": [
+      {
+        "abstraction_cost": {
+          "inference_seconds": 8.679996244609356e-05,
+          "planning_steps": 1,
+          "primitive_executions": 4,
+          "storage_bytes": 11648
+        },
+        "abstraction_type": "symbolic_compositional_abstraction",
+        "accepted": true,
+        "concept_id": "abs_sym_ff31a4d76b_sym_f46ea29066",
+        "measurable_benefit": {
+          "accuracy_preserved": true,
+          "inference_cost_reduction": -0.10573178508401182,
+          "planning_step_reduction": 0.5,
+          "validation_n": 4
+        },
+        "pattern": [
+          "sym_ff31a4d76b",
+          "sym_f46ea29066"
+        ],
+        "primitive_cost": {
+          "inference_seconds": 7.850001566112041e-05,
+          "planning_steps": 2,
+          "primitive_executions": 8,
+          "storage_bytes": 128
+        },
+        "reason": "accepted",
+        "representation_type": "COMPOSITIONAL",
+        "support": 4,
+        "validation_rows": 4
+      }
+    ],
+    "redundancies": []
+  },
+  "registered_abstraction_id": "abs_sym_ff31a4d76b_sym_f46ea29066",
+  "registry_after_abstraction": {
+    "active_concepts": 3,
+    "lifecycle_counts": {
+      "ACTIVE": 3
+    },
+    "loaded_concepts": 3,
+    "registration_events": 3,
+    "representation_counts": {
+      "COMPOSITIONAL": 1,
+      "SYMBOLIC": 2
+    },
+    "snapshots": [],
+    "storage_bytes": 7427,
+    "total_concepts": 3
+  },
+  "registry_summary": {
+    "active_concepts": 2,
+    "lifecycle_counts": {
+      "ACTIVE": 2
+    },
+    "loaded_concepts": 2,
+    "registration_events": 2,
+    "representation_counts": {
+      "SYMBOLIC": 2
+    },
+    "snapshots": [],
+    "storage_bytes": 1858,
+    "total_concepts": 2
+  },
+  "validation_rows": [
+    {
+      "v0": 0,
+      "v2": 2
+    },
+    {
+      "v0": 1,
+      "v2": 0
+    },
+    {
+      "v0": 2,
+      "v2": 2
+    },
+    {
+      "v0": 3,
+      "v2": 0
+    }
+  ]
+}

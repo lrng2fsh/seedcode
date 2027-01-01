@@ -1,0 +1,384 @@
+{
+  "categorical_acquisition_success": {
+    "ci95": [
+      1.0,
+      1.0
+    ],
+    "mean": 1.0,
+    "n": 18,
+    "std": 0.0,
+    "values": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "compositional_discovery_success": {
+    "ci95": [
+      1.0,
+      1.0
+    ],
+    "mean": 1.0,
+    "n": 20,
+    "std": 0.0,
+    "values": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "context_memory_metrics": [
+    {
+      "compatible_savings_measured": true,
+      "contradictory_evidence_preserved": true,
+      "filtered_rejection_decisions": 18,
+      "hypothetical_and_episodic_separated": true,
+      "identical_filtered_savings_vs_scratch": -0.45098039215686275,
+      "incompatible_filtered_degradation_vs_scratch": 0.0,
+      "incompatible_unfiltered_degradation_vs_scratch": 0.9692307692307692,
+      "memory_persistent_reload": true,
+      "memory_summary": {
+        "audit_events": 9,
+        "contradictions_recorded": 3,
+        "rejected_preserved": 2,
+        "total_records": 8,
+        "type_counts": {
+          "CONTEXT_SPECIFIC": 2,
+          "EPISODIC": 1,
+          "GENERAL": 2,
+          "HYPOTHETICAL": 1,
+          "REJECTED": 2
+        }
+      },
+      "related_filtered_concepts_savings_vs_scratch": 0.29411764705882354,
+      "summary_by_context_and_mode": {
+        "identical": {
+          "context_filtered_memory": {
+            "experiments_mean": 25.5,
+            "n": 2,
+            "success_rate": 1.0
+          },
+          "context_filtered_plus_related_concepts": {
+            "experiments_mean": 37.0,
+            "n": 2,
+            "success_rate": 1.0
+          },
+          "no_memory": {
+            "experiments_mean": 25.5,
+            "n": 2,
+            "success_rate": 1.0
+          },
+          "related_hypotheses_only": {
+            "experiments_mean": 37.0,
+            "n": 2,
+            "success_rate": 1.0
+          },
+          "unfiltered_memory": {
+            "experiments_mean": 37.0,
+            "n": 2,
+            "success_rate": 1.0
+          }
+        },
+        "incompatible": {
+          "context_filtered_memory": {
+            "experiments_mean": 32.5,
+            "n": 2,
+            "success_rate": 1.0
+          },
+          "context_filtered_plus_related_concepts": {
+            "experiments_mean": 32.5,
+            "n": 2,
+            "success_rate": 1.0
+          },
+          "no_memory": {
+            "experiments_mean": 32.5,
+            "n": 2,
+            "success_rate": 1.0
+          },
+          "related_hypotheses_only": {
+            "experiments_mean": 30.5,
+            "n": 2,
+            "success_rate": 1.0
+          },
+          "unfiltered_memory": {
+            "experiments_mean": 64.0,
+            "n": 2,
+            "success_rate": 0.5
+          }
+        },
+        "related": {
+          "context_filtered_memory": {
+            "experiments_mean": 25.5,
+            "n": 2,
+            "success_rate": 1.0
+          },
+          "context_filtered_plus_related_concepts": {
+            "experiments_mean": 18.0,
+            "n": 2,
+            "success_rate": 1.0
+          },
+          "no_memory": {
+            "experiments_mean": 25.5,
+            "n": 2,
+            "success_rate": 1.0
+          },
+          "related_hypotheses_only": {
+            "experiments_mean": 18.0,
+            "n": 2,
+            "success_rate": 1.0
+          },
+          "unfiltered_memory": {
+            "experiments_mean": 54.5,
+            "n": 2,
+            "success_rate": 0.5
+          }
+        }
+      },
+      "unfiltered_negative_transfer_reduced": true
+    },
+    {
+      "compatible_savings_measured": true,
+      "contradictory_evidence_preserved": true,
+      "filtered_rejection_decisions": 18,
+      "hypothetical_and_episodic_separated": true,
+      "identical_filtered_savings_vs_scratch": 0.24,
+      "incompatible_filtered_degradation_vs_scratch": 0.0,
+      "incompatible_unfiltered_degradation_vs_scratch": 1.5573770491803278,
+      "memory_persistent_reload": true,
+      "memory_summary": {
+        "audit_events": 10,
+        "contradictions_recorded": 4,
+        "rejected_preserved": 2,
+        "total_records": 8,
+        "type_counts": {
+          "CONTEXT_SPECIFIC": 2,
+          "EPISODIC": 1,
+          "GENERAL": 2,
+          "HYPOTHETICAL": 1,
+          "REJECTED": 2
+        }
+      },
+      "related_filtered_concepts_savings_vs_scratch": 0.26,
+      "summary_by_context_and_mode": {
+        "identical": {
+          "context_filtered_memory": {
+            "experiments_mean": 25.0,
+            "n": 2,
+            "success_rate": 1.0
+          },
+          "context_filtered_plus_related_concepts": {
+            "experiments_mean": 19.0,
+            "n": 2,
+            "success_rate": 1.0
+          },
+          "no_memory": {
+            "experiments_mean": 25.0,
+            "n": 2,
+            "success_rate": 1.0
+          },
+          "related_hypotheses_only": {
+            "experiments_mean": 19.0,
+            "n": 2,
+            "success_rate": 1.0
+          },
+          "unfiltered_memory": {
+            "experiments_mean": 19.0,
+            "n": 2,
+            "success_rate": 1.0
+          }
+        },
+        "incompatible": {
+          "context_filtered_memory": {
+            "experiments_mean": 30.5,
+            "n": 2,
+            "success_rate": 1.0
+          },
+          "context_filtered_plus_related_concepts": {
+            "experiments_mean": 30.5,
+            "n": 2,
+            "success_rate": 1.0
+          },
+          "no_memory": {
+            "experiments_mean": 30.5,
+            "n": 2,
+            "success_rate": 1.0
+          },
+          "related_hypotheses_only": {
+            "experiments_mean": 32.5,
+            "n": 2,
+            "success_rate": 1.0
+          },
+          "unfiltered_memory": {
+            "experiments_mean": 78.0,
+            "n": 2,
+            "success_rate": 0.0
+          }
+        },
+        "related": {
+          "context_filtered_memory": {
+            "experiments_mean": 25.0,
+            "n": 2,
+            "success_rate": 1.0
+          },
+          "context_filtered_plus_related_concepts": {
+            "experiments_mean": 18.5,
+            "n": 2,
+            "success_rate": 1.0
+          },
+          "no_memory": {
+            "experiments_mean": 25.0,
+            "n": 2,
+            "success_rate": 1.0
+          },
+          "related_hypotheses_only": {
+            "experiments_mean": 18.5,
+            "n": 2,
+            "success_rate": 1.0
+          },
+          "unfiltered_memory": {
+            "experiments_mean": 55.0,
+            "n": 2,
+            "success_rate": 0.5
+          }
+        }
+      },
+      "unfiltered_negative_transfer_reduced": true
+    }
+  ],
+  "independent_confirmation_bases": [
+    120000000,
+    130000000
+  ],
+  "lifelong_acquisition_success": 1.0,
+  "lifelong_mixed_downstream_success": 1.0,
+  "n_cases": {
+    "stage_b": 64,
+    "stage_c": 16,
+    "stage_d": 20,
+    "stage_e": 2,
+    "stage_f": 0,
+    "stage_g": 2,
+    "stage_j": 2
+  },
+  "note": "Descriptive mean/std/95%CI over paired seeds/scenario families.",
+  "numerical_acquisition_success": {
+    "ci95": [
+      1.0,
+      1.0
+    ],
+    "mean": 1.0,
+    "n": 28,
+    "std": 0.0,
+    "values": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "paired_model_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "physics_acquisition_success": {
+    "ci95": [
+      1.0,
+      1.0
+    ],
+    "mean": 1.0,
+    "n": 4,
+    "std": 0.0,
+    "values": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "representation_selected_accuracy": {
+    "ci95": [
+      0.7575298421106113,
+      0.9851691536769384
+    ],
+    "mean": 0.8713494978937748,
+    "n": 16,
+    "std": 0.23228501180237457,
+    "values": [
+      1.0,
+      1.0,
+      0.9999999999999998,
+      0.999999999999999,
+      0.999938877911815,
+      0.9806522167324818,
+      0.6493952978226456,
+      0.6224597059742644,
+      1.0,
+      1.0,
+      0.9999999999999997,
+      0.9999999999999999,
+      0.9998848318187796,
+      0.9594350955180593,
+      0.36280809308039275,
+      0.3670178474419601
+    ]
+  }
+}

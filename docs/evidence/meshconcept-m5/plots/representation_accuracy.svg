@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430">
+<rect width="100%" height="100%" fill="white"/>
+<text x="380.0" y="22" text-anchor="middle" font-family="sans-serif" font-size="16">M5 representation comparison</text>
+<line x1="60" y1="350.0" x2="740" y2="350.0" stroke="#dddddd"/>
+<text x="54" y="354.0" text-anchor="end" font-family="sans-serif" font-size="11">-0.08</text>
+<line x1="60" y1="270.0" x2="740" y2="270.0" stroke="#dddddd"/>
+<text x="54" y="274.0" text-anchor="end" font-family="sans-serif" font-size="11">0.21</text>
+<line x1="60" y1="190.0" x2="740" y2="190.0" stroke="#dddddd"/>
+<text x="54" y="194.0" text-anchor="end" font-family="sans-serif" font-size="11">0.5</text>
+<line x1="60" y1="110.0" x2="740" y2="110.0" stroke="#dddddd"/>
+<text x="54" y="114.0" text-anchor="end" font-family="sans-serif" font-size="11">0.79</text>
+<line x1="60" y1="30.0" x2="740" y2="30.0" stroke="#dddddd"/>
+<text x="54" y="34.0" text-anchor="end" font-family="sans-serif" font-size="11">1.08</text>
+<rect x="77.0" y="52.1" width="135.0" height="297.9" fill="#1f77b4"/>
+<text x="145.0" y="368" text-anchor="end" transform="rotate(-30 145.0 368)" font-family="sans-serif" font-size="11">symbolic</text>
+<rect x="247.0" y="113.1" width="135.0" height="236.9" fill="#1f77b4"/>
+<text x="315.0" y="368" text-anchor="end" transform="rotate(-30 315.0 368)" font-family="sans-serif" font-size="11">neural</text>
+<rect x="417.0" y="96.9" width="135.0" height="253.1" fill="#1f77b4"/>
+<text x="485.0" y="368" text-anchor="end" transform="rotate(-30 485.0 368)" font-family="sans-serif" font-size="11">hybrid</text>
+<rect x="587.0" y="87.6" width="135.0" height="262.4" fill="#1f77b4"/>
+<text x="655.0" y="368" text-anchor="end" transform="rotate(-30 655.0 368)" font-family="sans-serif" font-size="11">automatic_selection</text>
+<line x1="60" y1="350" x2="740" y2="350" stroke="#333333"/>
+<text x="16" y="190.0" text-anchor="middle" transform="rotate(-90 16 190.0)" font-family="sans-serif" font-size="12">accuracy</text>
+<rect x="590" y="34" width="10" height="10" fill="#1f77b4"/>
+<text x="606" y="43" font-family="sans-serif" font-size="11">accuracy</text>
+</svg>

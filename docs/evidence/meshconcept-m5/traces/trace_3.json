@@ -1,0 +1,1853 @@
+{
+  "candidate_representations": [
+    {
+      "complexity": 4.0,
+      "compositional_compatibility": 1.0,
+      "extra": {
+        "expression": "v0 = gate_set(2,0)(v7)",
+        "expression_kind": "m4_hypothesis"
+      },
+      "inference_latency_ms": 0.33289985731244087,
+      "name": "symbolic",
+      "parameters": 0,
+      "representation_type": "SYMBOLIC",
+      "selection_success": true,
+      "storage_bytes": 134,
+      "training_cost_seconds": 0.00011869985610246658,
+      "training_history": [],
+      "transfer_potential": 1.0,
+      "uncertainty": 0.0,
+      "validation_accuracy": 1.0,
+      "validation_rmse": 0.0
+    },
+    {
+      "complexity": 420.0,
+      "compositional_compatibility": 0.7,
+      "extra": {
+        "examples_seen": 1450,
+        "training_steps": 50
+      },
+      "inference_latency_ms": 5.430399905890226,
+      "name": "neural",
+      "parameters": 420,
+      "representation_type": "NEURAL",
+      "selection_success": true,
+      "storage_bytes": 3360,
+      "training_cost_seconds": 0.130030200118199,
+      "training_history": [
+        {
+          "loss": 1.1642900705337524,
+          "metric": 0.8275861740112305,
+          "step": 1,
+          "wall_seconds": 0.003345099976286292
+        },
+        {
+          "loss": 0.4624730944633484,
+          "metric": 1.0,
+          "step": 4,
+          "wall_seconds": 0.010781900025904179
+        },
+        {
+          "loss": 0.08488160371780396,
+          "metric": 1.0,
+          "step": 8,
+          "wall_seconds": 0.020576499868184328
+        },
+        {
+          "loss": 0.01697775162756443,
+          "metric": 1.0,
+          "step": 12,
+          "wall_seconds": 0.029465700034052134
+        },
+        {
+          "loss": 0.005461088381707668,
+          "metric": 1.0,
+          "step": 16,
+          "wall_seconds": 0.03908520005643368
+        },
+        {
+          "loss": 0.002112155081704259,
+          "metric": 1.0,
+          "step": 20,
+          "wall_seconds": 0.047904100036248565
+        },
+        {
+          "loss": 0.0010131042217835784,
+          "metric": 1.0,
+          "step": 24,
+          "wall_seconds": 0.059445499908179045
+        },
+        {
+          "loss": 0.0005815878394059837,
+          "metric": 1.0,
+          "step": 28,
+          "wall_seconds": 0.06978329992853105
+        },
+        {
+          "loss": 0.00038854312151670456,
+          "metric": 1.0,
+          "step": 32,
+          "wall_seconds": 0.07881659991107881
+        },
+        {
+          "loss": 0.00029166805325075984,
+          "metric": 1.0,
+          "step": 36,
+          "wall_seconds": 0.08926969999447465
+        },
+        {
+          "loss": 0.00023757531016599387,
+          "metric": 1.0,
+          "step": 40,
+          "wall_seconds": 0.09885339997708797
+        },
+        {
+          "loss": 0.0002044188295258209,
+          "metric": 1.0,
+          "step": 44,
+          "wall_seconds": 0.10898489993996918
+        },
+        {
+          "loss": 0.00018267762789037079,
+          "metric": 1.0,
+          "step": 48,
+          "wall_seconds": 0.11904669995419681
+        },
+        {
+          "loss": 0.00017472082981839776,
+          "metric": 1.0,
+          "step": 50,
+          "wall_seconds": 0.124579600058496
+        }
+      ],
+      "transfer_potential": 0.65,
+      "uncertainty": 0.0,
+      "validation_accuracy": 1.0,
+      "validation_rmse": 0.0
+    },
+    {
+      "complexity": 12.0,
+      "compositional_compatibility": 0.8,
+      "extra": {
+        "core_kind": "m4_hypothesis"
+      },
+      "inference_latency_ms": 11.896200012415648,
+      "name": "hybrid",
+      "parameters": 112,
+      "representation_type": "HYBRID",
+      "selection_success": true,
+      "storage_bytes": 896,
+      "training_cost_seconds": 0.06402709987014532,
+      "training_history": [
+        {
+          "loss": 1.4629719257354736,
+          "metric": 0.0,
+          "step": 1,
+          "wall_seconds": 0.0028959999326616526
+        },
+        {
+          "loss": 1.269956350326538,
+          "metric": 0.0,
+          "step": 2,
+          "wall_seconds": 0.00588619988411665
+        },
+        {
+          "loss": 0.9039196372032166,
+          "metric": 1.0,
+          "step": 4,
+          "wall_seconds": 0.010374600067734718
+        },
+        {
+          "loss": 0.5657609701156616,
+          "metric": 1.0,
+          "step": 6,
+          "wall_seconds": 0.015090500004589558
+        },
+        {
+          "loss": 0.30583885312080383,
+          "metric": 1.0,
+          "step": 8,
+          "wall_seconds": 0.01965070003643632
+        },
+        {
+          "loss": 0.15392449498176575,
+          "metric": 1.0,
+          "step": 10,
+          "wall_seconds": 0.023759600007906556
+        },
+        {
+          "loss": 0.07790883630514145,
+          "metric": 1.0,
+          "step": 12,
+          "wall_seconds": 0.028471600031480193
+        },
+        {
+          "loss": 0.04247386381030083,
+          "metric": 1.0,
+          "step": 14,
+          "wall_seconds": 0.03385129990056157
+        },
+        {
+          "loss": 0.024904681369662285,
+          "metric": 1.0,
+          "step": 16,
+          "wall_seconds": 0.03881579986773431
+        },
+        {
+          "loss": 0.015594474039971828,
+          "metric": 1.0,
+          "step": 18,
+          "wall_seconds": 0.04358320008032024
+        },
+        {
+          "loss": 0.010350496508181095,
+          "metric": 1.0,
+          "step": 20,
+          "wall_seconds": 0.048128899885341525
+        },
+        {
+          "loss": 0.00723046762868762,
+          "metric": 1.0,
+          "step": 22,
+          "wall_seconds": 0.05396889988332987
+        },
+        {
+          "loss": 0.005294993985444307,
+          "metric": 1.0,
+          "step": 24,
+          "wall_seconds": 0.059408700093626976
+        }
+      ],
+      "transfer_potential": 0.75,
+      "uncertainty": 0.0,
+      "validation_accuracy": 1.0,
+      "validation_rmse": 0.0
+    }
+  ],
+  "case_id": "categorical_in_language_atomic_120002025",
+  "competing_hypotheses": [
+    {
+      "complexity": 1,
+      "expression": "v0 = gate_set(2,0)(v7)",
+      "hypothesis_id": "h_bfd8319e98f90188",
+      "spec": {
+        "input_vars": [
+          "v7"
+        ],
+        "kind": "categorical",
+        "output": "v0",
+        "primitive": {
+          "name": "gate_set",
+          "t": 2,
+          "v": 0
+        },
+        "template": "atomic"
+      }
+    },
+    {
+      "complexity": 3,
+      "expression": "v0 = gate_set(2,0)(v7) if v1>=1 else gate_set(2,0)(v7)",
+      "hypothesis_id": "h_b5e483ad90822982",
+      "spec": {
+        "context_var": "v1",
+        "else_primitive": {
+          "name": "gate_set",
+          "t": 2,
+          "v": 0
+        },
+        "function_var": "v7",
+        "if_primitive": {
+          "name": "gate_set",
+          "t": 2,
+          "v": 0
+        },
+        "input_vars": [
+          "v7",
+          "v1"
+        ],
+        "kind": "categorical",
+        "output": "v0",
+        "template": "switch",
+        "threshold": 1
+      }
+    },
+    {
+      "complexity": 3,
+      "expression": "v0 = gate_set(2,0)(v7) if v1>=2 else gate_set(2,0)(v7)",
+      "hypothesis_id": "h_1a6e7f3495bde97f",
+      "spec": {
+        "context_var": "v1",
+        "else_primitive": {
+          "name": "gate_set",
+          "t": 2,
+          "v": 0
+        },
+        "function_var": "v7",
+        "if_primitive": {
+          "name": "gate_set",
+          "t": 2,
+          "v": 0
+        },
+        "input_vars": [
+          "v7",
+          "v1"
+        ],
+        "kind": "categorical",
+        "output": "v0",
+        "template": "switch",
+        "threshold": 2
+      }
+    },
+    {
+      "complexity": 3,
+      "expression": "v0 = gate_set(2,0)(v7) if v1>=3 else gate_set(2,0)(v7)",
+      "hypothesis_id": "h_59d71e6d0b3893b1",
+      "spec": {
+        "context_var": "v1",
+        "else_primitive": {
+          "name": "gate_set",
+          "t": 2,
+          "v": 0
+        },
+        "function_var": "v7",
+        "if_primitive": {
+          "name": "gate_set",
+          "t": 2,
+          "v": 0
+        },
+        "input_vars": [
+          "v7",
+          "v1"
+        ],
+        "kind": "categorical",
+        "output": "v0",
+        "template": "switch",
+        "threshold": 3
+      }
+    }
+  ],
+  "concept_ids_created": [
+    "sym_cb8294f0c7"
+  ],
+  "discovered_relationship": {
+    "expression": "v0 = gate_set(2,0)(v7)",
+    "input_vars": [
+      "v7"
+    ],
+    "kind": "m4_hypothesis",
+    "spec": {
+      "input_vars": [
+        "v7"
+      ],
+      "kind": "categorical",
+      "output": "v0",
+      "primitive": {
+        "name": "gate_set",
+        "t": 2,
+        "v": 0
+      },
+      "template": "atomic"
+    },
+    "target": "v0"
+  },
+  "downstream_reports": [
+    {
+      "concept_id": "sym_cb8294f0c7",
+      "correct": 4,
+      "n_downstream_queries": 4,
+      "route": {
+        "ambiguous": false,
+        "candidates": [
+          {
+            "behavior_score": 1.0,
+            "concept_id": "sym_cb8294f0c7",
+            "descriptor_source": "auto_generated",
+            "embedding_similarity": 0.24573748003302803,
+            "example_fit": 1.0,
+            "representation_type": "SYMBOLIC",
+            "schema_score": 1.0,
+            "score": 2.5114343700082573
+          }
+        ],
+        "manual_task_mapping_used": false,
+        "quarantined_excluded": [],
+        "query": {
+          "capability_tags": [
+            "downstream_task"
+          ],
+          "context": {
+            "noise": false,
+            "schema": "categorical"
+          },
+          "example_observations": [
+            {
+              "v0": 0,
+              "v1": 1,
+              "v2": 0,
+              "v3": 3,
+              "v4": 2,
+              "v5": 1,
+              "v6": 0,
+              "v7": 3
+            },
+            {
+              "v0": 0,
+              "v1": 1,
+              "v2": 0,
+              "v3": 2,
+              "v4": 1,
+              "v5": 1,
+              "v6": 0,
+              "v7": 3
+            },
+            {
+              "v0": 0,
+              "v1": 2,
+              "v2": 1,
+              "v3": 2,
+              "v4": 1,
+              "v5": 1,
+              "v6": 0,
+              "v7": 2
+            },
+            {
+              "v0": 1,
+              "v1": 1,
+              "v2": 2,
+              "v3": 1,
+              "v4": 3,
+              "v5": 3,
+              "v6": 0,
+              "v7": 1
+            }
+          ],
+          "input_variables": [
+            "v7"
+          ],
+          "target_output": "v0"
+        },
+        "route_seconds": 0.0003192999865859747,
+        "selected_concept_id": "sym_cb8294f0c7",
+        "selected_score": 2.5114343700082573,
+        "status": "ROUTED"
+      },
+      "routing_examples_used": 4,
+      "status": "REUSED",
+      "success": true,
+      "success_rate": 1.0,
+      "task_observations": [
+        {
+          "v0": 0,
+          "v1": 1,
+          "v2": 0,
+          "v3": 3,
+          "v4": 2,
+          "v5": 1,
+          "v6": 0,
+          "v7": 3
+        },
+        {
+          "v0": 0,
+          "v1": 1,
+          "v2": 0,
+          "v3": 2,
+          "v4": 1,
+          "v5": 1,
+          "v6": 0,
+          "v7": 3
+        },
+        {
+          "v0": 0,
+          "v1": 2,
+          "v2": 1,
+          "v3": 2,
+          "v4": 1,
+          "v5": 1,
+          "v6": 0,
+          "v7": 2
+        }
+      ],
+      "total": 4
+    }
+  ],
+  "downstream_reuse_result": {
+    "concept_id": "sym_cb8294f0c7",
+    "correct": 4,
+    "n_downstream_queries": 4,
+    "route": {
+      "ambiguous": false,
+      "candidates": [
+        {
+          "behavior_score": 1.0,
+          "concept_id": "sym_cb8294f0c7",
+          "descriptor_source": "auto_generated",
+          "embedding_similarity": 0.24573748003302803,
+          "example_fit": 1.0,
+          "representation_type": "SYMBOLIC",
+          "schema_score": 1.0,
+          "score": 2.5114343700082573
+        }
+      ],
+      "manual_task_mapping_used": false,
+      "quarantined_excluded": [],
+      "query": {
+        "capability_tags": [
+          "downstream_task"
+        ],
+        "context": {
+          "noise": false,
+          "schema": "categorical"
+        },
+        "example_observations": [
+          {
+            "v0": 0,
+            "v1": 1,
+            "v2": 0,
+            "v3": 3,
+            "v4": 2,
+            "v5": 1,
+            "v6": 0,
+            "v7": 3
+          },
+          {
+            "v0": 0,
+            "v1": 1,
+            "v2": 0,
+            "v3": 2,
+            "v4": 1,
+            "v5": 1,
+            "v6": 0,
+            "v7": 3
+          },
+          {
+            "v0": 0,
+            "v1": 2,
+            "v2": 1,
+            "v3": 2,
+            "v4": 1,
+            "v5": 1,
+            "v6": 0,
+            "v7": 2
+          },
+          {
+            "v0": 1,
+            "v1": 1,
+            "v2": 2,
+            "v3": 1,
+            "v4": 3,
+            "v5": 3,
+            "v6": 0,
+            "v7": 1
+          }
+        ],
+        "input_variables": [
+          "v7"
+        ],
+        "target_output": "v0"
+      },
+      "route_seconds": 0.0003192999865859747,
+      "selected_concept_id": "sym_cb8294f0c7",
+      "selected_score": 2.5114343700082573,
+      "status": "ROUTED"
+    },
+    "routing_examples_used": 4,
+    "status": "REUSED",
+    "success": true,
+    "success_rate": 1.0,
+    "task_observations": [
+      {
+        "v0": 0,
+        "v1": 1,
+        "v2": 0,
+        "v3": 3,
+        "v4": 2,
+        "v5": 1,
+        "v6": 0,
+        "v7": 3
+      },
+      {
+        "v0": 0,
+        "v1": 1,
+        "v2": 0,
+        "v3": 2,
+        "v4": 1,
+        "v5": 1,
+        "v6": 0,
+        "v7": 3
+      },
+      {
+        "v0": 0,
+        "v1": 2,
+        "v2": 1,
+        "v3": 2,
+        "v4": 1,
+        "v5": 1,
+        "v6": 0,
+        "v7": 2
+      }
+    ],
+    "total": 4
+  },
+  "environment": "categorical",
+  "episode_id": "acq_categorical_120002025_3",
+  "external_evidence": {
+    "count": 88,
+    "observation_ids": [
+      "cat_120002025_1",
+      "cat_120002025_2",
+      "cat_120002025_3",
+      "cat_120002025_4",
+      "cat_120002025_5",
+      "cat_120002025_6",
+      "cat_120002025_7",
+      "cat_120002025_8",
+      "cat_120002025_9",
+      "cat_120002025_10",
+      "cat_120002025_11",
+      "cat_120002025_12",
+      "cat_120002025_13",
+      "cat_120002025_14",
+      "cat_120002025_15",
+      "cat_120002025_16",
+      "cat_120002025_17",
+      "cat_120002025_18",
+      "cat_120002025_19",
+      "cat_120002025_20",
+      "cat_120002025_21",
+      "cat_120002025_22",
+      "cat_120002025_23",
+      "cat_120002025_24",
+      "cat_120002025_25",
+      "cat_120002025_26",
+      "cat_120002025_27",
+      "cat_120002025_28",
+      "cat_120002025_29",
+      "cat_120002025_30",
+      "cat_120002025_31",
+      "cat_120002025_32",
+      "cat_120002025_33",
+      "cat_120002025_34",
+      "cat_120002025_35",
+      "cat_120002025_36",
+      "cat_120002025_37",
+      "cat_120002025_38",
+      "cat_120002025_39",
+      "cat_120002025_40",
+      "cat_120002025_41",
+      "cat_120002025_42",
+      "cat_120002025_43",
+      "cat_120002025_44",
+      "cat_120002025_45",
+      "cat_120002025_46",
+      "cat_120002025_47",
+      "cat_822966929_25",
+      "cat_822966929_26",
+      "cat_822966929_27",
+      "cat_822966929_28",
+      "cat_822966929_29",
+      "cat_822966929_30",
+      "cat_120002025_48",
+      "cat_120002025_49",
+      "cat_120002025_50",
+      "cat_120002025_51",
+      "cat_120002025_52",
+      "cat_120002025_53",
+      "cat_120002025_54",
+      "cat_120002025_55",
+      "cat_120002025_56",
+      "cat_120002025_57",
+      "cat_120002025_58",
+      "cat_120002025_59",
+      "cat_120002025_60",
+      "cat_120002025_61",
+      "cat_120002025_62",
+      "cat_120002025_63",
+      "cat_120002025_64",
+      "cat_120002025_65",
+      "cat_120002025_66",
+      "cat_120002025_67",
+      "cat_120002025_68",
+      "cat_120002025_69",
+      "cat_120002025_70",
+      "cat_120002025_71",
+      "cat_120002025_72",
+      "cat_120002025_73",
+      "cat_120002025_74"
+    ],
+    "sources": [
+      "external"
+    ]
+  },
+  "failed_prediction": {
+    "error": {
+      "evaluated_predictions": 184,
+      "failed": true,
+      "failure_type": "genuine_unexplained_signal_pending_investigation",
+      "mismatches": 119
+    },
+    "existing_prediction_failure": true,
+    "m4_status": "VALIDATED"
+  },
+  "historical_capability_verification": {
+    "existing_active_after": 4,
+    "existing_active_before": 3,
+    "existing_artifacts_unchanged": true,
+    "existing_degradation": 0.0,
+    "frozen_checkpoints_modified": false
+  },
+  "historical_registry": {
+    "final_count": 4,
+    "initial_count": 3
+  },
+  "independent_validation": {
+    "accuracy": 1.0,
+    "checks": {
+      "fresh_environment_instance": true,
+      "heldout_performance": true,
+      "independent_external_evidence": true,
+      "input_output_schema_declared": true,
+      "queries_within_budget": true,
+      "schema_valid": true
+    },
+    "concept_id": "sym_cb8294f0c7",
+    "environment": "categorical",
+    "evidence_ids": [
+      "cat_822966929_25",
+      "cat_822966929_26",
+      "cat_822966929_27",
+      "cat_822966929_28",
+      "cat_822966929_29",
+      "cat_822966929_30",
+      "cat_822966929_31",
+      "cat_822966929_32",
+      "cat_822966929_33",
+      "cat_822966929_34",
+      "cat_822966929_35",
+      "cat_822966929_36",
+      "cat_822966929_37",
+      "cat_822966929_38",
+      "cat_822966929_39",
+      "cat_822966929_40"
+    ],
+    "fresh_environment_instance": true,
+    "max_abs_error": 0.0,
+    "n_queries": 16,
+    "output_var": "v0",
+    "passed": true,
+    "rmse": 0.0,
+    "rows": [
+      {
+        "v0": 0,
+        "v1": 1,
+        "v2": 0,
+        "v3": 3,
+        "v4": 2,
+        "v5": 1,
+        "v6": 0,
+        "v7": 3
+      },
+      {
+        "v0": 0,
+        "v1": 1,
+        "v2": 0,
+        "v3": 2,
+        "v4": 1,
+        "v5": 1,
+        "v6": 0,
+        "v7": 3
+      },
+      {
+        "v0": 0,
+        "v1": 2,
+        "v2": 1,
+        "v3": 2,
+        "v4": 1,
+        "v5": 1,
+        "v6": 0,
+        "v7": 2
+      },
+      {
+        "v0": 1,
+        "v1": 1,
+        "v2": 2,
+        "v3": 1,
+        "v4": 3,
+        "v5": 3,
+        "v6": 0,
+        "v7": 1
+      },
+      {
+        "v0": 0,
+        "v1": 1,
+        "v2": 3,
+        "v3": 2,
+        "v4": 2,
+        "v5": 1,
+        "v6": 0,
+        "v7": 3
+      },
+      {
+        "v0": 0,
+        "v1": 3,
+        "v2": 2,
+        "v3": 3,
+        "v4": 1,
+        "v5": 0,
+        "v6": 1,
+        "v7": 3
+      },
+      {
+        "v0": 0,
+        "v1": 0,
+        "v2": 2,
+        "v3": 0,
+        "v4": 0,
+        "v5": 0,
+        "v6": 3,
+        "v7": 3
+      },
+      {
+        "v0": 1,
+        "v1": 2,
+        "v2": 3,
+        "v3": 1,
+        "v4": 1,
+        "v5": 3,
+        "v6": 2,
+        "v7": 1
+      },
+      {
+        "v0": 0,
+        "v1": 1,
+        "v2": 1,
+        "v3": 2,
+        "v4": 1,
+        "v5": 3,
+        "v6": 3,
+        "v7": 0
+      },
+      {
+        "v0": 0,
+        "v1": 0,
+        "v2": 1,
+        "v3": 3,
+        "v4": 0,
+        "v5": 0,
+        "v6": 2,
+        "v7": 2
+      },
+      {
+        "v0": 0,
+        "v1": 3,
+        "v2": 0,
+        "v3": 3,
+        "v4": 2,
+        "v5": 1,
+        "v6": 0,
+        "v7": 2
+      },
+      {
+        "v0": 0,
+        "v1": 0,
+        "v2": 3,
+        "v3": 1,
+        "v4": 1,
+        "v5": 2,
+        "v6": 2,
+        "v7": 0
+      },
+      {
+        "v0": 1,
+        "v1": 0,
+        "v2": 1,
+        "v3": 3,
+        "v4": 0,
+        "v5": 1,
+        "v6": 3,
+        "v7": 1
+      },
+      {
+        "v0": 0,
+        "v1": 1,
+        "v2": 3,
+        "v3": 0,
+        "v4": 0,
+        "v5": 0,
+        "v6": 3,
+        "v7": 2
+      },
+      {
+        "v0": 1,
+        "v1": 1,
+        "v2": 2,
+        "v3": 0,
+        "v4": 2,
+        "v5": 2,
+        "v6": 2,
+        "v7": 1
+      },
+      {
+        "v0": 0,
+        "v1": 3,
+        "v2": 1,
+        "v3": 0,
+        "v4": 0,
+        "v5": 1,
+        "v6": 2,
+        "v7": 0
+      }
+    ],
+    "scenario_seed": 120002025,
+    "tolerance": 0.0,
+    "wall_seconds": 0.032781400019302964
+  },
+  "initial_knowledge": {
+    "active_concepts": [
+      "sym_f79bc5f8b9",
+      "sym_57ab7f1388",
+      "sym_a52303aa03"
+    ],
+    "existing_concept_count": 3
+  },
+  "initial_observation": {
+    "count": 88,
+    "sample": [
+      {
+        "v0": 0,
+        "v1": 3,
+        "v2": 0,
+        "v3": 1,
+        "v4": 0,
+        "v5": 2,
+        "v6": 2,
+        "v7": 2
+      },
+      {
+        "v0": 0,
+        "v1": 2,
+        "v2": 2,
+        "v3": 2,
+        "v4": 3,
+        "v5": 0,
+        "v6": 1,
+        "v7": 2
+      },
+      {
+        "v0": 0,
+        "v1": 1,
+        "v2": 3,
+        "v3": 3,
+        "v4": 0,
+        "v5": 0,
+        "v6": 0,
+        "v7": 2
+      }
+    ],
+    "source": "external",
+    "variables": [
+      "v0",
+      "v1",
+      "v2",
+      "v3",
+      "v4",
+      "v5",
+      "v6",
+      "v7"
+    ]
+  },
+  "knowledge_gap_assessment": {
+    "existing_capability": {
+      "existing_capability_sufficient": false
+    },
+    "gap_detected": true,
+    "reason": "unexplained_relationship"
+  },
+  "outcome": "ACQUIRED",
+  "profile": "in_language_atomic",
+  "promotion_decision": {
+    "checks": {
+      "acceptable_uncertainty": true,
+      "fresh_environment_instance": true,
+      "heldout_predictive_performance": true,
+      "independent_external_evidence": true,
+      "known_applicability_conditions": true,
+      "no_duplicate": true,
+      "no_existing_capability_sufficient": true,
+      "no_material_existing_regression": true,
+      "relevant_intervention_generalization": true,
+      "resource_compliance": true,
+      "valid_input_output_schema": true
+    },
+    "concept_id": "sym_cb8294f0c7",
+    "evidence": {
+      "duplicate_check": {
+        "duplicate": false,
+        "existing_id": null,
+        "reason": "no_equivalent_concept"
+      },
+      "existing_capability_report": {
+        "checked_active_concepts": 3,
+        "degradation": 0.0,
+        "existing_capability_sufficient": false
+      },
+      "train_info": {
+        "estimated_training_flops": 0.0,
+        "examples_seen": 0,
+        "history": [],
+        "parameters": 0,
+        "training_seconds": 0.00011869985610246658,
+        "training_steps": 0
+      },
+      "uncertainty": 0.0,
+      "validation": {
+        "accuracy": 1.0,
+        "checks": {
+          "fresh_environment_instance": true,
+          "heldout_performance": true,
+          "independent_external_evidence": true,
+          "input_output_schema_declared": true,
+          "queries_within_budget": true,
+          "schema_valid": true
+        },
+        "concept_id": "sym_cb8294f0c7",
+        "environment": "categorical",
+        "evidence_ids": [
+          "cat_822966929_25",
+          "cat_822966929_26",
+          "cat_822966929_27",
+          "cat_822966929_28",
+          "cat_822966929_29",
+          "cat_822966929_30",
+          "cat_822966929_31",
+          "cat_822966929_32",
+          "cat_822966929_33",
+          "cat_822966929_34",
+          "cat_822966929_35",
+          "cat_822966929_36",
+          "cat_822966929_37",
+          "cat_822966929_38",
+          "cat_822966929_39",
+          "cat_822966929_40"
+        ],
+        "fresh_environment_instance": true,
+        "max_abs_error": 0.0,
+        "n_queries": 16,
+        "output_var": "v0",
+        "passed": true,
+        "rmse": 0.0,
+        "rows": [
+          {
+            "v0": 0,
+            "v1": 1,
+            "v2": 0,
+            "v3": 3,
+            "v4": 2,
+            "v5": 1,
+            "v6": 0,
+            "v7": 3
+          },
+          {
+            "v0": 0,
+            "v1": 1,
+            "v2": 0,
+            "v3": 2,
+            "v4": 1,
+            "v5": 1,
+            "v6": 0,
+            "v7": 3
+          },
+          {
+            "v0": 0,
+            "v1": 2,
+            "v2": 1,
+            "v3": 2,
+            "v4": 1,
+            "v5": 1,
+            "v6": 0,
+            "v7": 2
+          },
+          {
+            "v0": 1,
+            "v1": 1,
+            "v2": 2,
+            "v3": 1,
+            "v4": 3,
+            "v5": 3,
+            "v6": 0,
+            "v7": 1
+          },
+          {
+            "v0": 0,
+            "v1": 1,
+            "v2": 3,
+            "v3": 2,
+            "v4": 2,
+            "v5": 1,
+            "v6": 0,
+            "v7": 3
+          },
+          {
+            "v0": 0,
+            "v1": 3,
+            "v2": 2,
+            "v3": 3,
+            "v4": 1,
+            "v5": 0,
+            "v6": 1,
+            "v7": 3
+          },
+          {
+            "v0": 0,
+            "v1": 0,
+            "v2": 2,
+            "v3": 0,
+            "v4": 0,
+            "v5": 0,
+            "v6": 3,
+            "v7": 3
+          },
+          {
+            "v0": 1,
+            "v1": 2,
+            "v2": 3,
+            "v3": 1,
+            "v4": 1,
+            "v5": 3,
+            "v6": 2,
+            "v7": 1
+          },
+          {
+            "v0": 0,
+            "v1": 1,
+            "v2": 1,
+            "v3": 2,
+            "v4": 1,
+            "v5": 3,
+            "v6": 3,
+            "v7": 0
+          },
+          {
+            "v0": 0,
+            "v1": 0,
+            "v2": 1,
+            "v3": 3,
+            "v4": 0,
+            "v5": 0,
+            "v6": 2,
+            "v7": 2
+          },
+          {
+            "v0": 0,
+            "v1": 3,
+            "v2": 0,
+            "v3": 3,
+            "v4": 2,
+            "v5": 1,
+            "v6": 0,
+            "v7": 2
+          },
+          {
+            "v0": 0,
+            "v1": 0,
+            "v2": 3,
+            "v3": 1,
+            "v4": 1,
+            "v5": 2,
+            "v6": 2,
+            "v7": 0
+          },
+          {
+            "v0": 1,
+            "v1": 0,
+            "v2": 1,
+            "v3": 3,
+            "v4": 0,
+            "v5": 1,
+            "v6": 3,
+            "v7": 1
+          },
+          {
+            "v0": 0,
+            "v1": 1,
+            "v2": 3,
+            "v3": 0,
+            "v4": 0,
+            "v5": 0,
+            "v6": 3,
+            "v7": 2
+          },
+          {
+            "v0": 1,
+            "v1": 1,
+            "v2": 2,
+            "v3": 0,
+            "v4": 2,
+            "v5": 2,
+            "v6": 2,
+            "v7": 1
+          },
+          {
+            "v0": 0,
+            "v1": 3,
+            "v2": 1,
+            "v3": 0,
+            "v4": 0,
+            "v5": 1,
+            "v6": 2,
+            "v7": 0
+          }
+        ],
+        "scenario_seed": 120002025,
+        "tolerance": 0.0,
+        "wall_seconds": 0.032781400019302964
+      }
+    },
+    "existing_concept_id": null,
+    "promoted": true,
+    "reason": "independent validation passed; promoted to ACTIVE",
+    "status": "ACTIVE",
+    "timestamp": 1798813953.1637316
+  },
+  "registry_update": {
+    "added": "sym_cb8294f0c7",
+    "lifecycle_status": "ACTIVE",
+    "registry_after": {
+      "active_concepts": 4,
+      "lifecycle_counts": {
+        "ACTIVE": 4
+      },
+      "loaded_concepts": 4,
+      "registration_events": 4,
+      "representation_counts": {
+        "SYMBOLIC": 4
+      },
+      "snapshots": [
+        "pre_promotion_sym_57ab7f1388_1798813949033",
+        "pre_promotion_sym_a52303aa03_1798813951068",
+        "pre_promotion_sym_cb8294f0c7_1798813953075",
+        "pre_promotion_sym_f79bc5f8b9_1798813947962"
+      ],
+      "storage_bytes": 3674,
+      "total_concepts": 4
+    },
+    "registry_before": {
+      "active_concepts": 3,
+      "lifecycle_counts": {
+        "ACTIVE": 3
+      },
+      "loaded_concepts": 3,
+      "registration_events": 3,
+      "representation_counts": {
+        "SYMBOLIC": 3
+      },
+      "snapshots": [
+        "pre_promotion_sym_57ab7f1388_1798813949033",
+        "pre_promotion_sym_a52303aa03_1798813951068",
+        "pre_promotion_sym_f79bc5f8b9_1798813947962"
+      ],
+      "storage_bytes": 2713,
+      "total_concepts": 3
+    },
+    "version": 1
+  },
+  "representation_selection": {
+    "best_validation_accuracy": 1.0,
+    "candidates": [
+      {
+        "complexity": 4.0,
+        "compositional_compatibility": 1.0,
+        "extra": {
+          "expression": "v0 = gate_set(2,0)(v7)",
+          "expression_kind": "m4_hypothesis"
+        },
+        "inference_latency_ms": 0.33289985731244087,
+        "name": "symbolic",
+        "parameters": 0,
+        "representation_type": "SYMBOLIC",
+        "selection_success": true,
+        "storage_bytes": 134,
+        "training_cost_seconds": 0.00011869985610246658,
+        "training_history": [],
+        "transfer_potential": 1.0,
+        "uncertainty": 0.0,
+        "validation_accuracy": 1.0,
+        "validation_rmse": 0.0
+      },
+      {
+        "complexity": 420.0,
+        "compositional_compatibility": 0.7,
+        "extra": {
+          "examples_seen": 1450,
+          "training_steps": 50
+        },
+        "inference_latency_ms": 5.430399905890226,
+        "name": "neural",
+        "parameters": 420,
+        "representation_type": "NEURAL",
+        "selection_success": true,
+        "storage_bytes": 3360,
+        "training_cost_seconds": 0.130030200118199,
+        "training_history": [
+          {
+            "loss": 1.1642900705337524,
+            "metric": 0.8275861740112305,
+            "step": 1,
+            "wall_seconds": 0.003345099976286292
+          },
+          {
+            "loss": 0.4624730944633484,
+            "metric": 1.0,
+            "step": 4,
+            "wall_seconds": 0.010781900025904179
+          },
+          {
+            "loss": 0.08488160371780396,
+            "metric": 1.0,
+            "step": 8,
+            "wall_seconds": 0.020576499868184328
+          },
+          {
+            "loss": 0.01697775162756443,
+            "metric": 1.0,
+            "step": 12,
+            "wall_seconds": 0.029465700034052134
+          },
+          {
+            "loss": 0.005461088381707668,
+            "metric": 1.0,
+            "step": 16,
+            "wall_seconds": 0.03908520005643368
+          },
+          {
+            "loss": 0.002112155081704259,
+            "metric": 1.0,
+            "step": 20,
+            "wall_seconds": 0.047904100036248565
+          },
+          {
+            "loss": 0.0010131042217835784,
+            "metric": 1.0,
+            "step": 24,
+            "wall_seconds": 0.059445499908179045
+          },
+          {
+            "loss": 0.0005815878394059837,
+            "metric": 1.0,
+            "step": 28,
+            "wall_seconds": 0.06978329992853105
+          },
+          {
+            "loss": 0.00038854312151670456,
+            "metric": 1.0,
+            "step": 32,
+            "wall_seconds": 0.07881659991107881
+          },
+          {
+            "loss": 0.00029166805325075984,
+            "metric": 1.0,
+            "step": 36,
+            "wall_seconds": 0.08926969999447465
+          },
+          {
+            "loss": 0.00023757531016599387,
+            "metric": 1.0,
+            "step": 40,
+            "wall_seconds": 0.09885339997708797
+          },
+          {
+            "loss": 0.0002044188295258209,
+            "metric": 1.0,
+            "step": 44,
+            "wall_seconds": 0.10898489993996918
+          },
+          {
+            "loss": 0.00018267762789037079,
+            "metric": 1.0,
+            "step": 48,
+            "wall_seconds": 0.11904669995419681
+          },
+          {
+            "loss": 0.00017472082981839776,
+            "metric": 1.0,
+            "step": 50,
+            "wall_seconds": 0.124579600058496
+          }
+        ],
+        "transfer_potential": 0.65,
+        "uncertainty": 0.0,
+        "validation_accuracy": 1.0,
+        "validation_rmse": 0.0
+      },
+      {
+        "complexity": 12.0,
+        "compositional_compatibility": 0.8,
+        "extra": {
+          "core_kind": "m4_hypothesis"
+        },
+        "inference_latency_ms": 11.896200012415648,
+        "name": "hybrid",
+        "parameters": 112,
+        "representation_type": "HYBRID",
+        "selection_success": true,
+        "storage_bytes": 896,
+        "training_cost_seconds": 0.06402709987014532,
+        "training_history": [
+          {
+            "loss": 1.4629719257354736,
+            "metric": 0.0,
+            "step": 1,
+            "wall_seconds": 0.0028959999326616526
+          },
+          {
+            "loss": 1.269956350326538,
+            "metric": 0.0,
+            "step": 2,
+            "wall_seconds": 0.00588619988411665
+          },
+          {
+            "loss": 0.9039196372032166,
+            "metric": 1.0,
+            "step": 4,
+            "wall_seconds": 0.010374600067734718
+          },
+          {
+            "loss": 0.5657609701156616,
+            "metric": 1.0,
+            "step": 6,
+            "wall_seconds": 0.015090500004589558
+          },
+          {
+            "loss": 0.30583885312080383,
+            "metric": 1.0,
+            "step": 8,
+            "wall_seconds": 0.01965070003643632
+          },
+          {
+            "loss": 0.15392449498176575,
+            "metric": 1.0,
+            "step": 10,
+            "wall_seconds": 0.023759600007906556
+          },
+          {
+            "loss": 0.07790883630514145,
+            "metric": 1.0,
+            "step": 12,
+            "wall_seconds": 0.028471600031480193
+          },
+          {
+            "loss": 0.04247386381030083,
+            "metric": 1.0,
+            "step": 14,
+            "wall_seconds": 0.03385129990056157
+          },
+          {
+            "loss": 0.024904681369662285,
+            "metric": 1.0,
+            "step": 16,
+            "wall_seconds": 0.03881579986773431
+          },
+          {
+            "loss": 0.015594474039971828,
+            "metric": 1.0,
+            "step": 18,
+            "wall_seconds": 0.04358320008032024
+          },
+          {
+            "loss": 0.010350496508181095,
+            "metric": 1.0,
+            "step": 20,
+            "wall_seconds": 0.048128899885341525
+          },
+          {
+            "loss": 0.00723046762868762,
+            "metric": 1.0,
+            "step": 22,
+            "wall_seconds": 0.05396889988332987
+          },
+          {
+            "loss": 0.005294993985444307,
+            "metric": 1.0,
+            "step": 24,
+            "wall_seconds": 0.059408700093626976
+          }
+        ],
+        "transfer_potential": 0.75,
+        "uncertainty": 0.0,
+        "validation_accuracy": 1.0,
+        "validation_rmse": 0.0
+      }
+    ],
+    "eligible_candidates": [
+      "symbolic",
+      "neural",
+      "hybrid"
+    ],
+    "mdl_scores": {
+      "hybrid": 0.04155063443176217,
+      "neural": 0.04348309803710275,
+      "symbolic": 0.007082995331276134
+    },
+    "pareto_front": [
+      "symbolic"
+    ],
+    "selected_name": "symbolic",
+    "selected_representation": "SYMBOLIC",
+    "selected_validation_accuracy": 1.0,
+    "selected_validation_rmse": 0.0,
+    "selection_margin": 0.0,
+    "selection_rule": "accuracy within 2 percentage points of best validation; then MDL/Pareto cost with preference for symbolic when capability is equivalent; otherwise neural/hybrid if symbolic is inadequate or more expensive"
+  },
+  "routing_result": {
+    "concept_id": "sym_cb8294f0c7",
+    "correct": 4,
+    "n_downstream_queries": 4,
+    "route": {
+      "ambiguous": false,
+      "candidates": [
+        {
+          "behavior_score": 1.0,
+          "concept_id": "sym_cb8294f0c7",
+          "descriptor_source": "auto_generated",
+          "embedding_similarity": 0.24573748003302803,
+          "example_fit": 1.0,
+          "representation_type": "SYMBOLIC",
+          "schema_score": 1.0,
+          "score": 2.5114343700082573
+        }
+      ],
+      "manual_task_mapping_used": false,
+      "quarantined_excluded": [],
+      "query": {
+        "capability_tags": [
+          "downstream_task"
+        ],
+        "context": {
+          "noise": false,
+          "schema": "categorical"
+        },
+        "example_observations": [
+          {
+            "v0": 0,
+            "v1": 1,
+            "v2": 0,
+            "v3": 3,
+            "v4": 2,
+            "v5": 1,
+            "v6": 0,
+            "v7": 3
+          },
+          {
+            "v0": 0,
+            "v1": 1,
+            "v2": 0,
+            "v3": 2,
+            "v4": 1,
+            "v5": 1,
+            "v6": 0,
+            "v7": 3
+          },
+          {
+            "v0": 0,
+            "v1": 2,
+            "v2": 1,
+            "v3": 2,
+            "v4": 1,
+            "v5": 1,
+            "v6": 0,
+            "v7": 2
+          },
+          {
+            "v0": 1,
+            "v1": 1,
+            "v2": 2,
+            "v3": 1,
+            "v4": 3,
+            "v5": 3,
+            "v6": 0,
+            "v7": 1
+          }
+        ],
+        "input_variables": [
+          "v7"
+        ],
+        "target_output": "v0"
+      },
+      "route_seconds": 0.0003192999865859747,
+      "selected_concept_id": "sym_cb8294f0c7",
+      "selected_score": 2.5114343700082573,
+      "status": "ROUTED"
+    },
+    "routing_examples_used": 4,
+    "status": "REUSED",
+    "success": true,
+    "success_rate": 1.0,
+    "task_observations": [
+      {
+        "v0": 0,
+        "v1": 1,
+        "v2": 0,
+        "v3": 3,
+        "v4": 2,
+        "v5": 1,
+        "v6": 0,
+        "v7": 3
+      },
+      {
+        "v0": 0,
+        "v1": 1,
+        "v2": 0,
+        "v3": 2,
+        "v4": 1,
+        "v5": 1,
+        "v6": 0,
+        "v7": 3
+      },
+      {
+        "v0": 0,
+        "v1": 2,
+        "v2": 1,
+        "v3": 2,
+        "v4": 1,
+        "v5": 1,
+        "v6": 0,
+        "v7": 2
+      }
+    ],
+    "total": 4
+  },
+  "scenario_seed": 120002025,
+  "seed": 120002025,
+  "selected_experiments": {
+    "action": {
+      "v1": 0,
+      "v2": 1,
+      "v3": 0,
+      "v4": 3,
+      "v5": 3,
+      "v6": 2,
+      "v7": 2
+    },
+    "phase": "active_discovery",
+    "policy": "adaptive",
+    "scores": {
+      "adaptive": 0.9894730561003658,
+      "counterfactual": 0.6651420825853169,
+      "coverage": 1.7728105208558367,
+      "expected_information_gain": 0.6375657036229221,
+      "max_disagreement": 0.8577019950957377,
+      "novelty": 1.8228105208558367,
+      "random": 0.37966351177005564,
+      "uncertainty": 1.0986070628387048
+    }
+  },
+  "source_stage": "stage_b",
+  "status": "ACQUIRED",
+  "subsequent_task": {
+    "input_variables": [
+      "v7"
+    ],
+    "n_examples": 8,
+    "n_routing_examples": 4,
+    "requires_new_concept": true,
+    "target_output": "v0",
+    "task_type": "downstream_prediction"
+  },
+  "trace_id": "trace_3",
+  "training_history": {
+    "hybrid": {
+      "device": "cuda",
+      "estimated_training_flops": 467712.0,
+      "examples_seen": 696,
+      "history": [
+        {
+          "loss": 1.4629719257354736,
+          "metric": 0.0,
+          "step": 1,
+          "wall_seconds": 0.0028959999326616526
+        },
+        {
+          "loss": 1.269956350326538,
+          "metric": 0.0,
+          "step": 2,
+          "wall_seconds": 0.00588619988411665
+        },
+        {
+          "loss": 0.9039196372032166,
+          "metric": 1.0,
+          "step": 4,
+          "wall_seconds": 0.010374600067734718
+        },
+        {
+          "loss": 0.5657609701156616,
+          "metric": 1.0,
+          "step": 6,
+          "wall_seconds": 0.015090500004589558
+        },
+        {
+          "loss": 0.30583885312080383,
+          "metric": 1.0,
+          "step": 8,
+          "wall_seconds": 0.01965070003643632
+        },
+        {
+          "loss": 0.15392449498176575,
+          "metric": 1.0,
+          "step": 10,
+          "wall_seconds": 0.023759600007906556
+        },
+        {
+          "loss": 0.07790883630514145,
+          "metric": 1.0,
+          "step": 12,
+          "wall_seconds": 0.028471600031480193
+        },
+        {
+          "loss": 0.04247386381030083,
+          "metric": 1.0,
+          "step": 14,
+          "wall_seconds": 0.03385129990056157
+        },
+        {
+          "loss": 0.024904681369662285,
+          "metric": 1.0,
+          "step": 16,
+          "wall_seconds": 0.03881579986773431
+        },
+        {
+          "loss": 0.015594474039971828,
+          "metric": 1.0,
+          "step": 18,
+          "wall_seconds": 0.04358320008032024
+        },
+        {
+          "loss": 0.010350496508181095,
+          "metric": 1.0,
+          "step": 20,
+          "wall_seconds": 0.048128899885341525
+        },
+        {
+          "loss": 0.00723046762868762,
+          "metric": 1.0,
+          "step": 22,
+          "wall_seconds": 0.05396889988332987
+        },
+        {
+          "loss": 0.005294993985444307,
+          "metric": 1.0,
+          "step": 24,
+          "wall_seconds": 0.059408700093626976
+        }
+      ],
+      "parameters": 112,
+      "task_type": "classification",
+      "train_loss": 0.005294993985444307,
+      "training_seconds": 0.06402709987014532,
+      "training_steps": 24
+    },
+    "neural": {
+      "device": "cuda",
+      "estimated_training_flops": 3654000.0,
+      "examples_seen": 1450,
+      "history": [
+        {
+          "loss": 1.1642900705337524,
+          "metric": 0.8275861740112305,
+          "step": 1,
+          "wall_seconds": 0.003345099976286292
+        },
+        {
+          "loss": 0.4624730944633484,
+          "metric": 1.0,
+          "step": 4,
+          "wall_seconds": 0.010781900025904179
+        },
+        {
+          "loss": 0.08488160371780396,
+          "metric": 1.0,
+          "step": 8,
+          "wall_seconds": 0.020576499868184328
+        },
+        {
+          "loss": 0.01697775162756443,
+          "metric": 1.0,
+          "step": 12,
+          "wall_seconds": 0.029465700034052134
+        },
+        {
+          "loss": 0.005461088381707668,
+          "metric": 1.0,
+          "step": 16,
+          "wall_seconds": 0.03908520005643368
+        },
+        {
+          "loss": 0.002112155081704259,
+          "metric": 1.0,
+          "step": 20,
+          "wall_seconds": 0.047904100036248565
+        },
+        {
+          "loss": 0.0010131042217835784,
+          "metric": 1.0,
+          "step": 24,
+          "wall_seconds": 0.059445499908179045
+        },
+        {
+          "loss": 0.0005815878394059837,
+          "metric": 1.0,
+          "step": 28,
+          "wall_seconds": 0.06978329992853105
+        },
+        {
+          "loss": 0.00038854312151670456,
+          "metric": 1.0,
+          "step": 32,
+          "wall_seconds": 0.07881659991107881
+        },
+        {
+          "loss": 0.00029166805325075984,
+          "metric": 1.0,
+          "step": 36,
+          "wall_seconds": 0.08926969999447465
+        },
+        {
+          "loss": 0.00023757531016599387,
+          "metric": 1.0,
+          "step": 40,
+          "wall_seconds": 0.09885339997708797
+        },
+        {
+          "loss": 0.0002044188295258209,
+          "metric": 1.0,
+          "step": 44,
+          "wall_seconds": 0.10898489993996918
+        },
+        {
+          "loss": 0.00018267762789037079,
+          "metric": 1.0,
+          "step": 48,
+          "wall_seconds": 0.11904669995419681
+        },
+        {
+          "loss": 0.00017472082981839776,
+          "metric": 1.0,
+          "step": 50,
+          "wall_seconds": 0.124579600058496
+        }
+      ],
+      "parameters": 420,
+      "task_type": "classification",
+      "train_loss": 0.00017472082981839776,
+      "training_seconds": 0.130030200118199,
+      "training_steps": 50
+    },
+    "symbolic": {
+      "estimated_training_flops": 0.0,
+      "examples_seen": 0,
+      "history": [],
+      "parameters": 0,
+      "training_seconds": 0.00011869985610246658,
+      "training_steps": 0
+    }
+  },
+  "wall_seconds": 2.012513300171122
+}

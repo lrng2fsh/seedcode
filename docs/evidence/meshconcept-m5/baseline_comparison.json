@@ -1,0 +1,532 @@
+{
+  "ablation_arms": {
+    "mesh_without_abstraction": "ablation evaluated in Stage D abstraction comparison (repeated primitive execution vs symbolic/neural/hybrid abstraction)",
+    "mesh_without_context_aware_memory": "reported in Stage E (unfiltered memory negative transfer; context filtering recovers scratch performance)",
+    "mesh_without_knowledge_reuse": "no context/hypothesis reuse; equivalent to scratch acquisition cost"
+  },
+  "architectural_contribution": {
+    "complete_downstream_cost_proxy": 0.45,
+    "cumulative_cost_advantage": true,
+    "m4_rediscovery_total_experiments": 240,
+    "primary_mechanism": "persistent heterogeneous concept registry + automatic descriptor routing + reusable acquisition",
+    "report_note": "If symbolic-only matches/exceeds automatic selection on the evaluated suite, that is reported as evidence against the necessity of independent neural models for those exact tasks; neural/hybrid value is assessed separately on noisy/complex outside-symbolic-language relationships.",
+    "retention_comparison": {
+      "complete_existing_degradation": 0.0,
+      "complete_final_accuracy": 0.9999999999999997,
+      "replay_final_accuracy": 1.0
+    },
+    "symbolic_only_matching_or_exceeding": true
+  },
+  "baseline_matrix": {
+    "complete_meshconcept_m5": {
+      "source": "stage_i.complete_m5",
+      "value": {
+        "stage_c_automatic_accuracy": 0.8713494978937748,
+        "stage_c_automatic_success": 0.75,
+        "stage_c_total_training_seconds": 3.1011276999488473,
+        "stage_h_acquisition_success": 1.0,
+        "stage_h_cumulative_wall_seconds": 278.5883096999023
+      }
+    },
+    "conventional_modular_neural_fixed_neural": {
+      "source": "stage_i.fixed_representation_arms.neural",
+      "value": {
+        "accuracy_mean": 0.7787235393568224,
+        "n_applicable": 16,
+        "success_rate": 0.3125
+      }
+    },
+    "hybrid_registry_fixed_hybrid": {
+      "source": "stage_i.fixed_representation_arms.hybrid",
+      "value": {
+        "accuracy_mean": 0.8373712227880948,
+        "n_applicable": 16,
+        "success_rate": 0.75
+      }
+    },
+    "independent_neural_mesh_per_concept_networks": {
+      "source": "stage_i.fixed_representation_arms.neural (independent network per concept; same candidate training as fixed neural arm)",
+      "value": {
+        "accuracy_mean": 0.7787235393568224,
+        "n_applicable": 16,
+        "success_rate": 0.3125
+      }
+    },
+    "m4_discovery_without_permanent_acquisition": {
+      "cost": 240,
+      "metric": "downstream_success_rate",
+      "source": "stage_i.m4_discovery_without_acquisition",
+      "value": 1.0
+    },
+    "meshconcept_without_abstraction": {
+      "source": "stage_d.abstraction",
+      "value": {
+        "accepted_abstraction": true,
+        "benefit": {
+          "accuracy_preserved": true,
+          "inference_cost_reduction": -0.10573178508401182,
+          "planning_step_reduction": 0.5,
+          "validation_n": 4
+        }
+      }
+    },
+    "meshconcept_without_context_aware_memory": {
+      "source": "stage_e.metrics.unfiltered_negative_transfer",
+      "value": {
+        "incompatible_filtered_degradation_vs_scratch": 0.0,
+        "incompatible_unfiltered_degradation_vs_scratch": 0.9692307692307692
+      }
+    },
+    "meshconcept_without_knowledge_reuse": {
+      "metric": "total_experiments_sum",
+      "source": "stage_i.m4_discovery_without_acquisition + scratch acquisition",
+      "value": 240
+    },
+    "monolithic_continual_replay": {
+      "source": "stage_i.replay_monolithic",
+      "value": {
+        "cumulative_training_steps": 19500,
+        "final_evaluation": {
+          "mean_accuracy": 1.0,
+          "per_task": {
+            "sym_09d8b40c03": {
+              "accuracy": 1.0,
+              "n": 16
+            },
+            "sym_16b8520321": {
+              "accuracy": 1.0,
+              "n": 16
+            },
+            "sym_224ff38a4c": {
+              "accuracy": 1.0,
+              "n": 16
+            },
+            "sym_2cb64634db": {
+              "accuracy": 1.0,
+              "n": 16
+            },
+            "sym_3323e3c572": {
+              "accuracy": 1.0,
+              "n": 16
+            },
+            "sym_42b890b0ec": {
+              "accuracy": 1.0,
+              "n": 16
+            },
+            "sym_443977d638": {
+              "accuracy": 1.0,
+              "n": 16
+            },
+            "sym_53fe06f973": {
+              "accuracy": 1.0,
+              "n": 16
+            },
+            "sym_5eabba8dae": {
+              "accuracy": 1.0,
+              "n": 16
+            },
+            "sym_6a3c79024c": {
+              "accuracy": 1.0,
+              "n": 16
+            },
+            "sym_6def2da878": {
+              "accuracy": 1.0,
+              "n": 16
+            },
+            "sym_6f9b24e3b7": {
+              "accuracy": 1.0,
+              "n": 16
+            },
+            "sym_77c1f07d4a": {
+              "accuracy": 1.0,
+              "n": 16
+            },
+            "sym_8c55523851": {
+              "accuracy": 1.0,
+              "n": 16
+            },
+            "sym_8cfd458885": {
+              "accuracy": 1.0,
+              "n": 16
+            },
+            "sym_93b71ade38": {
+              "accuracy": 1.0,
+              "n": 16
+            },
+            "sym_98d8a38704": {
+              "accuracy": 1.0,
+              "n": 16
+            },
+            "sym_a931b3dd61": {
+              "accuracy": 1.0,
+              "n": 16
+            },
+            "sym_b8f0d5dcba": {
+              "accuracy": 1.0,
+              "n": 16
+            },
+            "sym_d649dfa1db": {
+              "accuracy": 1.0,
+              "n": 16
+            },
+            "sym_d8f8ad0bc9": {
+              "accuracy": 1.0,
+              "n": 16
+            },
+            "sym_f069712e99": {
+              "accuracy": 1.0,
+              "n": 16
+            },
+            "sym_f606f4cd6c": {
+              "accuracy": 1.0,
+              "n": 16
+            },
+            "sym_f970bb1627": {
+              "accuracy": 1.0,
+              "n": 16
+            },
+            "sym_ffcc823826": {
+              "accuracy": 1.0,
+              "n": 16
+            }
+          },
+          "retention": 1.0
+        }
+      }
+    },
+    "monolithic_neural_predictor": {
+      "source": "stage_i.monolithic_neural_predictor",
+      "value": {
+        "accuracy_mean": 0.9445248259903121,
+        "n_scenarios": 3,
+        "success_rate": 0.6666666666666666
+      }
+    },
+    "symbolic_caching_fixed_symbolic": {
+      "source": "stage_i.fixed_representation_arms.symbolic",
+      "value": {
+        "accuracy_mean": 0.9999823709730592,
+        "n_applicable": 10,
+        "success_rate": 1.0
+      }
+    },
+    "symbolic_plus_compositional_abstractions": {
+      "source": "stage_d.abstraction",
+      "value": {
+        "accepted_abstraction": true,
+        "measurable_benefit": {
+          "accuracy_preserved": true,
+          "inference_cost_reduction": -0.10573178508401182,
+          "planning_step_reduction": 0.5,
+          "validation_n": 4
+        }
+      }
+    }
+  },
+  "complete_m5": {
+    "stage_c_automatic_accuracy": 0.8713494978937748,
+    "stage_c_automatic_success": 0.75,
+    "stage_c_total_training_seconds": 3.1011276999488473,
+    "stage_h_acquisition_success": 1.0,
+    "stage_h_cumulative_wall_seconds": 278.5883096999023
+  },
+  "fixed_representation_arms": {
+    "automatic_selection": {
+      "accuracy_mean": 0.8713494978937748,
+      "n_applicable": 16,
+      "success_rate": 0.75
+    },
+    "hybrid": {
+      "accuracy_mean": 0.8373712227880948,
+      "n_applicable": 16,
+      "success_rate": 0.75
+    },
+    "neural": {
+      "accuracy_mean": 0.7787235393568224,
+      "n_applicable": 16,
+      "success_rate": 0.3125
+    },
+    "symbolic": {
+      "accuracy_mean": 0.9999823709730592,
+      "n_applicable": 10,
+      "success_rate": 1.0
+    }
+  },
+  "m4_discovery_without_acquisition": {
+    "concept_created": false,
+    "downstream_success_rate": 1.0,
+    "n_scenarios": 3,
+    "records": [
+      {
+        "baseline": "m4_discovery_without_permanent_acquisition",
+        "concept_created": false,
+        "downstream_success_rate": 1.0,
+        "n_downstream_tasks": 3,
+        "note": "Each downstream task reruns discovery from scratch; no concept is registered or retrieved.",
+        "task_costs": [
+          {
+            "experiments": 32,
+            "status": "VALIDATED",
+            "success": true,
+            "task": 0,
+            "wall_seconds": 0.6439372999593616
+          },
+          {
+            "experiments": 31,
+            "status": "VALIDATED",
+            "success": true,
+            "task": 1,
+            "wall_seconds": 0.688679700018838
+          },
+          {
+            "experiments": 35,
+            "status": "VALIDATED",
+            "success": true,
+            "task": 2,
+            "wall_seconds": 1.1279023999813944
+          }
+        ],
+        "total_experiments": 98,
+        "wall_seconds": 3.5867830999195576
+      },
+      {
+        "baseline": "m4_discovery_without_permanent_acquisition",
+        "concept_created": false,
+        "downstream_success_rate": 1.0,
+        "n_downstream_tasks": 3,
+        "note": "Each downstream task reruns discovery from scratch; no concept is registered or retrieved.",
+        "task_costs": [
+          {
+            "experiments": 29,
+            "status": "VALIDATED",
+            "success": true,
+            "task": 0,
+            "wall_seconds": 0.408417500089854
+          },
+          {
+            "experiments": 30,
+            "status": "VALIDATED",
+            "success": true,
+            "task": 1,
+            "wall_seconds": 0.4024873999878764
+          },
+          {
+            "experiments": 29,
+            "status": "VALIDATED",
+            "success": true,
+            "task": 2,
+            "wall_seconds": 0.4364173000212759
+          }
+        ],
+        "total_experiments": 88,
+        "wall_seconds": 2.3715279998723418
+      },
+      {
+        "baseline": "m4_discovery_without_permanent_acquisition",
+        "concept_created": false,
+        "downstream_success_rate": 1.0,
+        "n_downstream_tasks": 3,
+        "note": "Each downstream task reruns discovery from scratch; no concept is registered or retrieved.",
+        "task_costs": [
+          {
+            "experiments": 18,
+            "status": "VALIDATED",
+            "success": true,
+            "task": 0,
+            "wall_seconds": 0.4806377999484539
+          },
+          {
+            "experiments": 18,
+            "status": "VALIDATED",
+            "success": true,
+            "task": 1,
+            "wall_seconds": 0.47703969990834594
+          },
+          {
+            "experiments": 18,
+            "status": "VALIDATED",
+            "success": true,
+            "task": 2,
+            "wall_seconds": 0.4738280999008566
+          }
+        ],
+        "total_experiments": 54,
+        "wall_seconds": 2.6052790998946875
+      }
+    ],
+    "total_experiments_mean": 80.0,
+    "total_experiments_sum": 240
+  },
+  "monolithic_neural_predictor": {
+    "accuracy_mean": 0.9445248259903121,
+    "n_scenarios": 3,
+    "records": [
+      {
+        "accuracy": 1.0,
+        "baseline": "conventional_monolithic_neural_predictor",
+        "environment": "categorical",
+        "n_test": 17,
+        "n_train": 67,
+        "parameters": 2116,
+        "rmse": 0.0,
+        "seed": 120023004,
+        "storage_bytes": 16928,
+        "success": true,
+        "target": "v6",
+        "training_examples": 5120,
+        "training_seconds": 0.3791553999762982,
+        "training_steps": 160,
+        "wall_seconds": 0.3882852999959141
+      },
+      {
+        "accuracy": 0.8823529411764706,
+        "baseline": "conventional_monolithic_neural_predictor",
+        "environment": "categorical",
+        "n_test": 17,
+        "n_train": 67,
+        "parameters": 2116,
+        "rmse": 0.3429971702850177,
+        "seed": 120024005,
+        "storage_bytes": 16928,
+        "success": false,
+        "target": "v7",
+        "training_examples": 5120,
+        "training_seconds": 0.35255239997059107,
+        "training_steps": 160,
+        "wall_seconds": 0.36177149997092783
+      },
+      {
+        "accuracy": 0.9512215367944654,
+        "baseline": "conventional_monolithic_neural_predictor",
+        "environment": "numerical",
+        "n_test": 18,
+        "n_train": 70,
+        "parameters": 1313,
+        "rmse": 0.048778463205534604,
+        "seed": 120025006,
+        "storage_bytes": 10504,
+        "success": true,
+        "target": "y1",
+        "training_examples": 5120,
+        "training_seconds": 0.34920830000191927,
+        "training_steps": 160,
+        "wall_seconds": 0.35766920004971325
+      }
+    ],
+    "success_rate": 0.6666666666666666
+  },
+  "replay_monolithic": {
+    "cumulative_training_examples": 5304000,
+    "cumulative_training_seconds": 208.74259799951687,
+    "cumulative_training_steps": 19500,
+    "final_evaluation": {
+      "mean_accuracy": 1.0,
+      "per_task": {
+        "sym_09d8b40c03": {
+          "accuracy": 1.0,
+          "n": 16
+        },
+        "sym_16b8520321": {
+          "accuracy": 1.0,
+          "n": 16
+        },
+        "sym_224ff38a4c": {
+          "accuracy": 1.0,
+          "n": 16
+        },
+        "sym_2cb64634db": {
+          "accuracy": 1.0,
+          "n": 16
+        },
+        "sym_3323e3c572": {
+          "accuracy": 1.0,
+          "n": 16
+        },
+        "sym_42b890b0ec": {
+          "accuracy": 1.0,
+          "n": 16
+        },
+        "sym_443977d638": {
+          "accuracy": 1.0,
+          "n": 16
+        },
+        "sym_53fe06f973": {
+          "accuracy": 1.0,
+          "n": 16
+        },
+        "sym_5eabba8dae": {
+          "accuracy": 1.0,
+          "n": 16
+        },
+        "sym_6a3c79024c": {
+          "accuracy": 1.0,
+          "n": 16
+        },
+        "sym_6def2da878": {
+          "accuracy": 1.0,
+          "n": 16
+        },
+        "sym_6f9b24e3b7": {
+          "accuracy": 1.0,
+          "n": 16
+        },
+        "sym_77c1f07d4a": {
+          "accuracy": 1.0,
+          "n": 16
+        },
+        "sym_8c55523851": {
+          "accuracy": 1.0,
+          "n": 16
+        },
+        "sym_8cfd458885": {
+          "accuracy": 1.0,
+          "n": 16
+        },
+        "sym_93b71ade38": {
+          "accuracy": 1.0,
+          "n": 16
+        },
+        "sym_98d8a38704": {
+          "accuracy": 1.0,
+          "n": 16
+        },
+        "sym_a931b3dd61": {
+          "accuracy": 1.0,
+          "n": 16
+        },
+        "sym_b8f0d5dcba": {
+          "accuracy": 1.0,
+          "n": 16
+        },
+        "sym_d649dfa1db": {
+          "accuracy": 1.0,
+          "n": 16
+        },
+        "sym_d8f8ad0bc9": {
+          "accuracy": 1.0,
+          "n": 16
+        },
+        "sym_f069712e99": {
+          "accuracy": 1.0,
+          "n": 16
+        },
+        "sym_f606f4cd6c": {
+          "accuracy": 1.0,
+          "n": 16
+        },
+        "sym_f970bb1627": {
+          "accuracy": 1.0,
+          "n": 16
+        },
+        "sym_ffcc823826": {
+          "accuracy": 1.0,
+          "n": 16
+        }
+      },
+      "retention": 1.0
+    }
+  },
+  "split": "confirmation_combined",
+  "stage": "stage_i_baselines_architecture",
+  "stage_wall_seconds": 10.839982399949804
+}

@@ -1,0 +1,295 @@
+{
+  "failures": [
+    {
+      "case_id": "categorical_changing_120015000",
+      "environment": "categorical",
+      "failure_type": "incomplete_or_failed_acquisition_or_abstention",
+      "profile": "changing",
+      "seed": 120015000,
+      "stage": "stage_b_outputs",
+      "status": "ABSTAINED"
+    },
+    {
+      "case_id": "categorical_no_relation_120016014",
+      "environment": "categorical",
+      "failure_type": "incomplete_or_failed_acquisition_or_abstention",
+      "profile": "no_relation",
+      "seed": 120016014,
+      "stage": "stage_b_outputs",
+      "status": "ABSTAINED"
+    },
+    {
+      "case_id": "categorical_outside_language_120017013",
+      "environment": "categorical",
+      "failure_type": "incomplete_or_failed_acquisition_or_abstention",
+      "profile": "outside_language",
+      "seed": 120017013,
+      "stage": "stage_b_outputs",
+      "status": "ABSTAINED"
+    },
+    {
+      "case_id": "categorical_unidentifiable_120018002",
+      "environment": "categorical",
+      "failure_type": "incomplete_or_failed_acquisition_or_abstention",
+      "profile": "unidentifiable",
+      "seed": 120018002,
+      "stage": "stage_b_outputs",
+      "status": "ABSTAINED"
+    },
+    {
+      "case_id": "numerical_changing_120019021",
+      "environment": "numerical",
+      "failure_type": "incomplete_or_failed_acquisition_or_abstention",
+      "profile": "changing",
+      "seed": 120019021,
+      "stage": "stage_b_outputs",
+      "status": "ABSTAINED"
+    },
+    {
+      "case_id": "numerical_no_relation_120020021",
+      "environment": "numerical",
+      "failure_type": "incomplete_or_failed_acquisition_or_abstention",
+      "profile": "no_relation",
+      "seed": 120020021,
+      "stage": "stage_b_outputs",
+      "status": "ABSTAINED"
+    },
+    {
+      "case_id": "numerical_unidentifiable_120021009",
+      "environment": "numerical",
+      "failure_type": "incomplete_or_failed_acquisition_or_abstention",
+      "profile": "unidentifiable",
+      "seed": 120021009,
+      "stage": "stage_b_outputs",
+      "status": "ABSTAINED"
+    },
+    {
+      "case_id": "categorical_changing_130015004",
+      "environment": "categorical",
+      "failure_type": "incomplete_or_failed_acquisition_or_abstention",
+      "profile": "changing",
+      "seed": 130015004,
+      "stage": "stage_b_outputs",
+      "status": "ABSTAINED"
+    },
+    {
+      "case_id": "categorical_no_relation_130016002",
+      "environment": "categorical",
+      "failure_type": "incomplete_or_failed_acquisition_or_abstention",
+      "profile": "no_relation",
+      "seed": 130016002,
+      "stage": "stage_b_outputs",
+      "status": "ABSTAINED"
+    },
+    {
+      "case_id": "categorical_outside_language_130017005",
+      "environment": "categorical",
+      "failure_type": "incomplete_or_failed_acquisition_or_abstention",
+      "profile": "outside_language",
+      "seed": 130017005,
+      "stage": "stage_b_outputs",
+      "status": "ABSTAINED"
+    },
+    {
+      "case_id": "categorical_unidentifiable_130018015",
+      "environment": "categorical",
+      "failure_type": "incomplete_or_failed_acquisition_or_abstention",
+      "profile": "unidentifiable",
+      "seed": 130018015,
+      "stage": "stage_b_outputs",
+      "status": "ABSTAINED"
+    },
+    {
+      "case_id": "numerical_changing_130019000",
+      "environment": "numerical",
+      "failure_type": "incomplete_or_failed_acquisition_or_abstention",
+      "profile": "changing",
+      "seed": 130019000,
+      "stage": "stage_b_outputs",
+      "status": "ABSTAINED"
+    },
+    {
+      "case_id": "numerical_no_relation_130020011",
+      "environment": "numerical",
+      "failure_type": "incomplete_or_failed_acquisition_or_abstention",
+      "profile": "no_relation",
+      "seed": 130020011,
+      "stage": "stage_b_outputs",
+      "status": "ABSTAINED"
+    },
+    {
+      "case_id": "numerical_unidentifiable_130021028",
+      "environment": "numerical",
+      "failure_type": "incomplete_or_failed_acquisition_or_abstention",
+      "profile": "unidentifiable",
+      "seed": 130021028,
+      "stage": "stage_b_outputs",
+      "status": "ABSTAINED"
+    },
+    {
+      "case_id": "c_numerical_outside_language_120029004",
+      "environment": "numerical",
+      "failure_type": "incomplete_or_failed_acquisition_or_abstention",
+      "profile": "outside_language",
+      "seed": 120029004,
+      "stage": "stage_c_outputs",
+      "status": "NO_PROMOTION"
+    },
+    {
+      "case_id": "c_numerical_outside_language_120029014",
+      "environment": "numerical",
+      "failure_type": "incomplete_or_failed_acquisition_or_abstention",
+      "profile": "outside_language",
+      "seed": 120029014,
+      "stage": "stage_c_outputs",
+      "status": "NO_PROMOTION"
+    },
+    {
+      "case_id": "c_numerical_outside_language_130029015",
+      "environment": "numerical",
+      "failure_type": "incomplete_or_failed_acquisition_or_abstention",
+      "profile": "outside_language",
+      "seed": 130029015,
+      "stage": "stage_c_outputs",
+      "status": "NO_PROMOTION"
+    },
+    {
+      "case_id": "c_numerical_outside_language_130029024",
+      "environment": "numerical",
+      "failure_type": "incomplete_or_failed_acquisition_or_abstention",
+      "profile": "outside_language",
+      "seed": 130029024,
+      "stage": "stage_c_outputs",
+      "status": "NO_PROMOTION"
+    },
+    {
+      "accuracy": 0.9375,
+      "case_id": "c_categorical_in_language_switch_120024005",
+      "failure_type": "fixed_representation_failed",
+      "fixed_arm": "neural",
+      "stage": "stage_c_representation"
+    },
+    {
+      "accuracy": 0.9415462346478779,
+      "case_id": "c_numerical_threshold_relu_120026009",
+      "failure_type": "fixed_representation_failed",
+      "fixed_arm": "neural",
+      "stage": "stage_c_representation"
+    },
+    {
+      "accuracy": 0.6123205995599358,
+      "case_id": "c_physics_physics_120027000",
+      "failure_type": "fixed_representation_failed",
+      "fixed_arm": "neural",
+      "stage": "stage_c_representation"
+    },
+    {
+      "accuracy": 0.8127402751122053,
+      "case_id": "c_numerical_linear_noisy_120028009",
+      "failure_type": "fixed_representation_failed",
+      "fixed_arm": "neural",
+      "stage": "stage_c_representation"
+    },
+    {
+      "accuracy": 0.5980043500948866,
+      "case_id": "c_numerical_outside_language_120029004",
+      "failure_type": "fixed_representation_failed",
+      "fixed_arm": "neural",
+      "stage": "stage_c_representation"
+    },
+    {
+      "accuracy": 0.6493952978226456,
+      "case_id": "c_numerical_outside_language_120029004",
+      "failure_type": "fixed_representation_failed",
+      "fixed_arm": "hybrid",
+      "stage": "stage_c_representation"
+    },
+    {
+      "accuracy": 0.6399257399965745,
+      "case_id": "c_numerical_outside_language_120029014",
+      "failure_type": "fixed_representation_failed",
+      "fixed_arm": "neural",
+      "stage": "stage_c_representation"
+    },
+    {
+      "accuracy": 0.6224597059742644,
+      "case_id": "c_numerical_outside_language_120029014",
+      "failure_type": "fixed_representation_failed",
+      "fixed_arm": "hybrid",
+      "stage": "stage_c_representation"
+    },
+    {
+      "accuracy": 0.9445320364830478,
+      "case_id": "c_numerical_threshold_relu_130026001",
+      "failure_type": "fixed_representation_failed",
+      "fixed_arm": "neural",
+      "stage": "stage_c_representation"
+    },
+    {
+      "accuracy": 0.5262107797948051,
+      "case_id": "c_physics_physics_130027000",
+      "failure_type": "fixed_representation_failed",
+      "fixed_arm": "neural",
+      "stage": "stage_c_representation"
+    },
+    {
+      "accuracy": 0.7841268752701286,
+      "case_id": "c_numerical_linear_noisy_130028020",
+      "failure_type": "fixed_representation_failed",
+      "fixed_arm": "neural",
+      "stage": "stage_c_representation"
+    },
+    {
+      "accuracy": 0.36280809308039275,
+      "case_id": "c_numerical_outside_language_130029015",
+      "failure_type": "fixed_representation_failed",
+      "fixed_arm": "neural",
+      "stage": "stage_c_representation"
+    },
+    {
+      "accuracy": 0.023757151457375336,
+      "case_id": "c_numerical_outside_language_130029015",
+      "failure_type": "fixed_representation_failed",
+      "fixed_arm": "hybrid",
+      "stage": "stage_c_representation"
+    },
+    {
+      "accuracy": 0.3670178474419601,
+      "case_id": "c_numerical_outside_language_130029024",
+      "failure_type": "fixed_representation_failed",
+      "fixed_arm": "neural",
+      "stage": "stage_c_representation"
+    },
+    {
+      "accuracy": 0.24055854159174161,
+      "case_id": "c_numerical_outside_language_130029024",
+      "failure_type": "fixed_representation_failed",
+      "fixed_arm": "hybrid",
+      "stage": "stage_c_representation"
+    },
+    {
+      "context_kind": "incompatible",
+      "failure_type": "negative_transfer_unfiltered_memory",
+      "mode": "unfiltered_memory",
+      "seed": 122046003,
+      "stage": "stage_e_context_memory"
+    },
+    {
+      "context_kind": "incompatible",
+      "failure_type": "negative_transfer_unfiltered_memory",
+      "mode": "unfiltered_memory",
+      "seed": 132043002,
+      "stage": "stage_e_context_memory"
+    },
+    {
+      "context_kind": "incompatible",
+      "failure_type": "negative_transfer_unfiltered_memory",
+      "mode": "unfiltered_memory",
+      "seed": 132046001,
+      "stage": "stage_e_context_memory"
+    }
+  ],
+  "note": "Failed/abstained acquisitions, unusable fixed representation arms and unfiltered-memory negative transfer are preserved, not filtered.",
+  "schema_version": "meshconcept-m5-failed-experiments-v1",
+  "total_failures_or_imperfect_configs": 36
+}

@@ -1,0 +1,99 @@
+{
+  "development_representation_summary": {
+    "automatic_selected_accuracy_mean": 0.792955128027172,
+    "automatic_within_two_percentage_points": true,
+    "candidate_types_constructed": [
+      "hybrid",
+      "neural",
+      "symbolic"
+    ],
+    "max_automatic_gap_to_best_fixed": 0.0006586796020722208,
+    "mean_automatic_gap_to_best_fixed": 8.23349502590276e-05,
+    "n_scenarios": 8,
+    "representation_selection_counts": {
+      "HYBRID": 1,
+      "NEURAL": 2,
+      "SYMBOLIC": 5
+    },
+    "symbolic_neural_hybrid_constructed": true,
+    "symbolic_only_matching_or_exceeding": true
+  },
+  "note": "Development screening used only the development seed family; thresholds and protocol frozen before audit/confirmation.",
+  "schema_version": "meshconcept-m5-development-selection-v1",
+  "selected_acquisition_engine": "m4_discovery_plus_m5_factory_and_compositional_search",
+  "selected_context_memory": "context_compatibility_filtered_selective_reuse",
+  "selected_representation_policy": "evidence_driven_mdl_pareto_with_symbolic_preference",
+  "selected_thresholds": {
+    "decision_rule": {
+      "BLOCKED": "Environment/isolation/resource constraints prevent credible evaluation.",
+      "PIVOT": "Evidence favors a substantially different architecture (e.g. symbolic-first/hybrid); explain preserved MeshConcept capabilities.",
+      "PROCEED": "All pre-registered Gates A-J pass under the frozen protocol; recommend M6 MeshWorld separately reviewed.",
+      "REVISE": "Meaningful progress exists but essential acquisition, integration or reliability capabilities remain insufficient.",
+      "STOP": "No meaningful architectural advantage survives fair comparison."
+    },
+    "gate_a_reference_integrity": {
+      "checkpoint_integrity_required": true,
+      "historical_protocol_fingerprints_preserved": true,
+      "isolation_and_leakage_audit_pass": true,
+      "m3_reproduction_accuracy_min": 0.9,
+      "m4_integrity_audit_resolved_or_qualified": true,
+      "m4_relation_discovery_functional": true,
+      "memory_persistent": true
+    },
+    "gate_b_autonomous_acquisition": {
+      "categorical_complete_acquisition_min": 0.85,
+      "downstream_reuse_success_min": 0.85,
+      "no_human_supplied_identity_or_representation": true,
+      "numerical_complete_acquisition_min": 0.8
+    },
+    "gate_c_representation_reliability": {
+      "automatic_within_best_fixed_ratio_max": 0.02,
+      "no_forced_neural_when_unsupported": true,
+      "report_total_resource_cost_and_complexity": true,
+      "symbolic_neural_hybrid_candidate_construction_demonstrated": true
+    },
+    "gate_d_compositional_discovery": {
+      "heldout_validation_required": true,
+      "novel_composition_success_min": 0.75,
+      "report_search_cost_and_out_of_language": true,
+      "reusable_abstractions_demonstrated": true
+    },
+    "gate_e_context_memory": {
+      "compatible_savings_required": true,
+      "contradictory_evidence_preserved": true,
+      "incompatible_degradation_vs_scratch_max": 0.05,
+      "incompatible_negative_transfer_reduced_vs_unfiltered": true
+    },
+    "gate_f_safe_promotion": {
+      "correct_abstention_on_unidentifiable": true,
+      "false_promotion_rate_max": 0.05,
+      "quarantine_and_rollback_demonstrated": true,
+      "unnecessary_creation_rate_max": 0.05
+    },
+    "gate_g_routing_integration": {
+      "checkpoints_unchanged": true,
+      "existing_routing_degradation_max": 0.02,
+      "new_concept_routing_success_min": 0.9,
+      "report_total_integration_cost": true
+    },
+    "gate_h_lifelong_acquisition": {
+      "acquisition_success_min": 0.8,
+      "existing_degradation_max": 0.02,
+      "min_opportunities": 25,
+      "mixed_downstream_success_min": 0.85,
+      "report_registry_growth_and_duplication": true
+    },
+    "gate_i_architectural_contribution": {
+      "compare_strong_conventional_alternatives": true,
+      "measurable_advantage_required": true,
+      "report_symbolic_only_if_matching_or_exceeding": true
+    },
+    "gate_j_world_model": {
+      "explicit_uncertainty_and_unknown_handling": true,
+      "improved_external_transition_prediction_after_acquisition": true,
+      "internal_never_independent_evidence": true,
+      "multi_step_composition_predictions_verified": true
+    }
+  },
+  "selection_rule": "symbolic preferred when selection validation accuracy is within 2 percentage points of best candidate; otherwise use MDL/Pareto lowest cost among eligible neural/hybrid/compositional candidates; final acceptance only after fresh independent validation."
+}
