@@ -572,17 +572,16 @@ def test_m5_world_model_states_unknowns_external_verification_and_planning(tmp_p
     # External verification records validated evidence only from external observations.
     obs = Observation(observation_id="ext1",
                       variables={"v0": 1, "v1": 2, "v2": 1}, source="external")
-    verified = world.evaluate_observed_transition(
-        {"v0": 1, "v1": 2, "v2": 1}, obs, target="v2",
-        input_variables=["v1"])
+    committed = world.predict_transition(
+        {"v1": 2}, target="v2", input_variables=["v1"],
+        initial_observation_id="initial", action={"v1": 2})
+    verified = world.verify_transition(committed["prediction_id"], obs)
     assert verified["status"] == "VALIDATED" and verified["verified"] is True
     wrong = Observation(observation_id="ext2",
                         variables={"v0": 1, "v1": 2, "v2": 0}, source="external")
-    failed = world.evaluate_observed_transition(
-        {"v0": 1, "v1": 2, "v2": 0}, wrong, target="v2",
-        input_variables=["v1"])
+    failed = world.verify_transition(committed["prediction_id"], wrong)
     assert failed["status"] == "PREDICTION_FAILURE"
-    assert failed["transition"]["transition_status"] == "UNCERTAIN"
+    assert world.prediction_failures
     # Counterfactual trajectories are hypothetical, never independent evidence.
     cf = world.counterfactual({"v0": 0}, {"v0": 2}, [r1.concept_id, r2.concept_id])
     assert cf["counterfactual"] is True and cf["independent_evidence"] is False
@@ -810,14 +809,11 @@ def test_m5_end_to_end_smoke_resume_traces_artifacts_and_cuda_error(tmp_path):
         assert not any(str(k).startswith("_") for k in tr)
     assert len(list((out / "traces").glob("trace_*.json"))) >= 10
     gates = json.loads((out / "confirmation_results.json").read_text(encoding="utf-8"))
-    # With dedicated smoke seeds and reduced counts, Gates B-G/I/J exercise success
-    # paths; Gate A/H are compute/count-limited in smoke and reported honestly.
-    for key in ("gate_b_autonomous_acquisition",
-                "gate_c_representation_reliability",
-                "gate_d_compositional_discovery", "gate_e_context_memory",
-                "gate_f_safe_promotion", "gate_g_routing_integration",
+    # Corrected gates reject claims without independent provenance, promotion
+    # ground truth, measured architectural advantage, or executed plans.
+    for key in ("gate_b_autonomous_acquisition", "gate_f_safe_promotion",
                 "gate_i_architectural_contribution", "gate_j_world_model"):
-        assert gates["gates"][key]["satisfied"] is True, key
+        assert gates["gates"][key]["satisfied"] is False, key
     resources = json.loads((out / "resource_usage.json").read_text(encoding="utf-8"))
     assert "m5_accounting" in resources and "totals" in resources
     assert resources["totals"]["gpu_hours"] == 0.0

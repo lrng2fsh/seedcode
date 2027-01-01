@@ -1,0 +1,55 @@
+{
+  "failures": [
+    {
+      "case_id": "categorical_no_relation_4006017",
+      "environment": "categorical",
+      "failure_type": "incomplete_or_failed_acquisition_or_abstention",
+      "profile": "no_relation",
+      "seed": 4006017,
+      "stage": "stage_b_outputs",
+      "status": "ABSTAINED"
+    },
+    {
+      "case_id": "categorical_unidentifiable_4007001",
+      "environment": "categorical",
+      "failure_type": "incomplete_or_failed_acquisition_or_abstention",
+      "profile": "unidentifiable",
+      "seed": 4007001,
+      "stage": "stage_b_outputs",
+      "status": "ABSTAINED"
+    },
+    {
+      "case_id": "numerical_outside_language_4008001",
+      "environment": "numerical",
+      "failure_type": "incomplete_or_failed_acquisition_or_abstention",
+      "profile": "outside_language",
+      "seed": 4008001,
+      "stage": "stage_b_outputs",
+      "status": "NO_PROMOTION"
+    },
+    {
+      "accuracy": 0.9145375700190198,
+      "case_id": "c_numerical_linear_4011007",
+      "failure_type": "fixed_representation_failed",
+      "fixed_arm": "neural",
+      "stage": "stage_c_representation"
+    },
+    {
+      "accuracy": 0.6902040643696934,
+      "case_id": "c_numerical_linear_noisy_4012003",
+      "failure_type": "fixed_representation_failed",
+      "fixed_arm": "neural",
+      "stage": "stage_c_representation"
+    },
+    {
+      "context_kind": "incompatible",
+      "failure_type": "negative_transfer_unfiltered_memory",
+      "mode": "unfiltered_memory",
+      "seed": 6019113,
+      "stage": "stage_e_context_memory"
+    }
+  ],
+  "note": "Failed/abstained acquisitions, unusable fixed representation arms and unfiltered-memory negative transfer are preserved, not filtered.",
+  "schema_version": "meshconcept-m5-failed-experiments-v1",
+  "total_failures_or_imperfect_configs": 6
+}

@@ -328,15 +328,11 @@ class ConceptFactory:
                 output_schema=output_schema, output_var=target,
                 hidden_dim=self.hidden_dim, n_layers=2, steps=self.neural_steps,
                 seed=self.seed, device=self.device,
-                max_parameters=self.max_model_params, tracker=self.tracker)
-            if related_concept is not None and \
-                    getattr(related_concept, "representation_type", "") == \
-                    RepresentationType.NEURAL.value:
-                from seedcode.meshconcept.m5.candidate_training import related_weight_initialization
-                try:
-                    neural = related_weight_initialization(neural, related_concept)
-                except Exception:
-                    pass
+                max_parameters=self.max_model_params, tracker=self.tracker,
+                selection_rows=sel_rows,
+                related_concept=(related_concept if related_concept is not None and
+                    getattr(related_concept, "representation_type", "") ==
+                    RepresentationType.NEURAL.value else None))
             metrics = evaluate_concept_on_rows(neural, sel_rows, output_var=target)
             candidates.append(make_selection_candidate(
                 name="neural", concept=neural, validation_metrics=metrics,

@@ -1,0 +1,46 @@
+{
+  "historical_commit": "fd2192e7435cf63e41204739d1d65b51c78becd7",
+  "mode": "cpu_smoke_not_formal_confirmation",
+  "original": {
+    "gate_a_reference_integrity": false,
+    "gate_b_autonomous_acquisition": true,
+    "gate_c_representation_reliability": true,
+    "gate_d_compositional_discovery": true,
+    "gate_e_context_memory": true,
+    "gate_f_safe_promotion": true,
+    "gate_g_routing_integration": true,
+    "gate_h_lifelong_acquisition": false,
+    "gate_i_architectural_contribution": true,
+    "gate_j_world_model": true
+  },
+  "corrected": {
+    "gate_a_reference_integrity": false,
+    "gate_b_autonomous_acquisition": false,
+    "gate_c_representation_reliability": true,
+    "gate_d_compositional_discovery": true,
+    "gate_e_context_memory": true,
+    "gate_f_safe_promotion": false,
+    "gate_g_routing_integration": true,
+    "gate_h_lifelong_acquisition": false,
+    "gate_i_architectural_contribution": false,
+    "gate_j_world_model": false
+  },
+  "changed": {
+    "gate_b_autonomous_acquisition": {
+      "before": true,
+      "after": false
+    },
+    "gate_f_safe_promotion": {
+      "before": true,
+      "after": false
+    },
+    "gate_i_architectural_contribution": {
+      "before": true,
+      "after": false
+    },
+    "gate_j_world_model": {
+      "before": true,
+      "after": false
+    }
+  }
+}

@@ -6,7 +6,9 @@ unknown transitions.  Internal simulation is never admitted as independent evide
 from __future__ import annotations
 
 import copy
+import hashlib
 import itertools
+import json
 import time
 from dataclasses import dataclass, field
 from enum import Enum
@@ -56,6 +58,8 @@ class ExpandableWorldModel:
         self.unknown_transitions: list[StateRecord] = []
         self.external_evidence_records: list[dict[str, Any]] = []
         self.prediction_failures: list[dict[str, Any]] = []
+        # Canonical serialized values are immutable after commitment.
+        self.prediction_commitments: dict[str, str] = {}
 
     def observe(self, values: Mapping[str, Any], *, observation_id: str = "",
                 source: str = "external") -> StateRecord:
@@ -75,74 +79,96 @@ class ExpandableWorldModel:
                                      *, target: str,
                                      input_variables: Sequence[str] | None = None,
                                      registry=None) -> dict[str, Any]:
-        """Independent verification of an internal prediction against an external outcome."""
-        reg = registry or self.registry
-        query = {"target_output": target,
-                 "input_variables": list(input_variables or
-                                         [k for k in initial.keys() if k != target]),
-                 "example_observations": [dict(initial)] if target in initial else [],
+        """Legacy unsafe API: the outcome is already available at prediction time."""
+        raise RuntimeError("commit with predict_transition before external execution; then call verify_transition")
+
+    def predict_transition(self, initial: Mapping[str, Any], *, target: str,
+                           input_variables: Sequence[str], initial_observation_id: str,
+                           action: Mapping[str, Any]) -> dict[str, Any]:
+        """Commit a prediction using only explicitly permitted pre-event fields."""
+        allowed = list(input_variables)
+        if not allowed or len(set(allowed)) != len(allowed) or target in allowed:
+            raise ValueError("invalid prediction input contract")
+        if any(key not in initial for key in allowed):
+            raise ValueError("missing pre-event input variable")
+        inputs = {key: copy.deepcopy(initial[key]) for key in allowed}
+        query = {"target_output": target, "input_variables": allowed,
+                 "example_observations": [],
                  "capability_tags": ["world_model_transition"]}
         routed = self.router.route(query)
-        if routed.get("selected_concept_id") is None:
-            rec = StateRecord(kind="unknown", values=dict(external_observation.variables),
-                              transition_status=TransitionStatus.UNKNOWN.value,
-                              source="internal", uncertainty=1.0,
-                              metadata={"reason": "no_known_concept"})
-            self.unknown_transitions.append(rec)
-            return {"status": "UNKNOWN", "prediction": None, "verified": False,
-                    "route": routed, "transition": rec.to_dict()}
-        cid = routed["selected_concept_id"]
-        try:
-            concept = self.registry.get_concept(cid)
-            pred = concept.predict(external_observation.variables)
-            predicted_value = pred.get(target)
-            observed_value = external_observation.variables.get(target)
-            categorical = concept.output_schema.get(target, {}).get("kind") == "categorical"
-            correct = (predicted_value == observed_value) if categorical else (
-                abs(float(predicted_value) - float(observed_value)) <= 0.1)
-            pred_rec = StateRecord(
-                kind="predicted", values={**{k: external_observation.variables[k]
-                                             for k in external_observation.variables
-                                             if k != target}, target: predicted_value},
-                transition_status=TransitionStatus.PREDICTED.value, source="internal",
-                concept_id=cid, uncertainty=0.05 if correct else 0.5,
-                metadata={"internal_only": True, "not_independent_evidence": True})
-            self.predicted_states.append(pred_rec)
-            if correct:
-                val_rec = StateRecord(
-                    kind="validated", values=dict(external_observation.variables),
-                    transition_status=TransitionStatus.VALIDATED.value,
-                    source="external", concept_id=cid,
-                    evidence_ids=[external_observation.observation_id],
-                    metadata={"verified_against": "external_observation"})
-                self.validated_states.append(val_rec)
-                return {"status": "VALIDATED", "prediction": predicted_value,
-                        "observed": observed_value, "concept_id": cid,
-                        "verified": True, "route": routed,
-                        "transition": val_rec.to_dict()}
-            failure = {"concept_id": cid, "prediction": predicted_value,
-                       "observed": observed_value, "target": target,
-                       "observation_id": external_observation.observation_id,
-                       "failure": "prediction_mismatch"}
-            self.prediction_failures.append(failure)
-            unc = StateRecord(
-                kind="uncertain", values=dict(external_observation.variables),
-                transition_status=TransitionStatus.UNCERTAIN.value,
-                source="internal", concept_id=cid, uncertainty=0.8,
-                metadata={"failure": failure, "gap_detected": True})
-            self.uncertain_states.append(unc)
-            return {"status": "PREDICTION_FAILURE", "prediction": predicted_value,
-                    "observed": observed_value, "concept_id": cid,
-                    "verified": False, "failure": failure, "route": routed,
-                    "transition": unc.to_dict()}
-        except Exception as exc:
-            rec = StateRecord(kind="uncertain", values=dict(external_observation.variables),
-                              transition_status=TransitionStatus.UNCERTAIN.value,
-                              source="internal", concept_id=cid, uncertainty=0.9,
-                              metadata={"error": str(exc)})
-            self.uncertain_states.append(rec)
-            return {"status": "UNCERTAIN", "prediction": None, "verified": False,
-                    "error": str(exc), "route": routed}
+        cid = routed.get("selected_concept_id")
+        if cid is None:
+            return {"status": "UNKNOWN", "verified": False, "route": routed}
+        concept = self.registry.get_concept(cid)
+        if set(concept.input_schema) != set(allowed):
+            raise ValueError("routed concept requires different input fields")
+        predicted = concept.predict(inputs)[target]
+        if hasattr(concept, "model"):
+            from seedcode.meshconcept.m5.candidate_training import _state_hash
+            checkpoint_hash = _state_hash(concept.model)
+        else:
+            checkpoint_hash = hashlib.sha256(json.dumps(
+                concept.manifest_fields(), sort_keys=True, default=str).encode()).hexdigest()
+        sequence = len(self.prediction_commitments) + 1
+        record = {"prediction_id": f"prediction-{sequence}",
+                  "initial_observation_id": initial_observation_id,
+                  "model_hash": hashlib.sha256(json.dumps(concept.manifest_fields(),
+                      sort_keys=True, default=str).encode()).hexdigest(),
+                  "checkpoint_hash": checkpoint_hash,
+                  "permitted_input_variables": allowed, "inputs": inputs,
+                  "action": copy.deepcopy(dict(action)), "target": target,
+                  "predicted_outcome": copy.deepcopy(predicted),
+                  "uncertainty": None, "sequence_number": sequence,
+                  "concept_id": cid}
+        commitment = hashlib.sha256(json.dumps(record, sort_keys=True,
+                                  default=str).encode()).hexdigest()
+        record["commitment_sha256"] = commitment
+        self.prediction_commitments[record["prediction_id"]] = json.dumps(
+            record, sort_keys=True, default=str)
+        self.predicted_states.append(StateRecord(kind="predicted",
+            values={**inputs, target: predicted},
+            transition_status=TransitionStatus.PREDICTED.value,
+            source="internal", concept_id=cid,
+            metadata={"prediction_id": record["prediction_id"],
+                      "commitment_sha256": commitment}))
+        return copy.deepcopy(record)
+
+    def verify_transition(self, prediction_id: str,
+                          external_observation: Observation) -> dict[str, Any]:
+        """Compare a stored prediction; never invoke the model during verification."""
+        if prediction_id not in self.prediction_commitments:
+            raise ValueError("unknown prediction commitment")
+        record = json.loads(self.prediction_commitments[prediction_id])
+        sealed = {k: v for k, v in record.items() if k != "commitment_sha256"}
+        if hashlib.sha256(json.dumps(sealed, sort_keys=True,
+                       default=str).encode()).hexdigest() != record["commitment_sha256"]:
+            raise ValueError("prediction commitment was altered")
+        if external_observation.source != "external":
+            raise ValueError("verification requires an external observation")
+        target = record["target"]
+        if target not in external_observation.variables:
+            raise ValueError("external outcome is missing target")
+        observed = external_observation.variables[target]
+        predicted = record["predicted_outcome"]
+        concept = self.registry.get_concept(record["concept_id"])
+        categorical = concept.output_schema.get(target, {}).get("kind") == "categorical"
+        correct = predicted == observed if categorical else abs(float(predicted) - float(observed)) <= 0.1
+        result = {"status": "VALIDATED" if correct else "PREDICTION_FAILURE",
+                  "prediction": predicted, "observed": observed,
+                  "prediction_id": prediction_id,
+                  "commitment_sha256": record["commitment_sha256"],
+                  "observation_id": external_observation.observation_id,
+                  "concept_id": record["concept_id"], "verified": bool(correct)}
+        if correct:
+            self.validated_states.append(StateRecord(kind="validated",
+                values=copy.deepcopy(dict(external_observation.variables)),
+                transition_status=TransitionStatus.VALIDATED.value,
+                source="external", concept_id=record["concept_id"],
+                evidence_ids=[external_observation.observation_id],
+                metadata={"prediction_id": prediction_id}))
+        else:
+            self.prediction_failures.append(copy.deepcopy(result))
+        return result
 
     def apply_concept(self, state: Mapping[str, Any], concept_id: str, *,
                       hypothetical: bool = False) -> StateRecord:

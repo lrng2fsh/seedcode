@@ -531,6 +531,15 @@ def add_mesh_commands(subparsers) -> None:
     p_m5.add_argument("--force", action="store_true", help="Ignore stage cache and rerun")
     p_m5.add_argument("--quiet", action="store_true")
 
+    p_m51 = mesh_sub.add_parser("research-m51", help="Independent MeshConcept M5.1 audit")
+    p_m51.add_argument("--output", default="outputs/meshconcept/m51")
+    p_m51.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
+    p_m51.add_argument("--max-hours", type=float, default=8.0)
+    p_m51.add_argument("--stage", choices=["all"] + list("ABCDEFGHIJ") +
+                       [f"stage_{k.lower()}" for k in "ABCDEFGHIJ"], default="all")
+    p_m51.add_argument("--smoke", action="store_true")
+    p_m51.add_argument("--independent-raw", default=None)
+
 
 # ---------------------------------------------------------------------------
 # M2.1 commands
@@ -812,6 +821,19 @@ def cmd_mesh_research_m5(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_mesh_research_m51(args: argparse.Namespace) -> int:
+    from seedcode.meshconcept.m51.research import run
+    try:
+        summary = run(args.output, stage=args.stage, device=args.device,
+                      smoke=args.smoke, max_hours=args.max_hours,
+                      independent_raw=args.independent_raw)
+    except (RuntimeError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    _print_json(summary)
+    return 0
+
+
 def run_mesh_cli(args: argparse.Namespace) -> int:
     handlers = {
         "init": cmd_mesh_init,
@@ -832,6 +854,7 @@ def run_mesh_cli(args: argparse.Namespace) -> int:
         "research-m3": cmd_mesh_research_m3,
         "research-m4": cmd_mesh_research_m4,
         "research-m5": cmd_mesh_research_m5,
+        "research-m51": cmd_mesh_research_m51,
     }
     command = getattr(args, "mesh_command", None)
     if command not in handlers:

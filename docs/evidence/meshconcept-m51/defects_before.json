@@ -1,0 +1,18 @@
+{
+  "defect_a": {
+    "source_unchanged": true,
+    "trained_hash_before_copy": "349f449c0b4c6e5e7bd9a48ff4d31cf9968f21a3808503b8d1f6585367f92a61",
+    "returned_hash_after_copy": "c76e11243afbd533cf032b01c4aedd36a6e686cdbad5f792bce2d49bc8d62596",
+    "returned_equals_source": true,
+    "training_steps_recorded": 3
+  },
+  "defect_b": {
+    "predict_receives_post_event_variables": true
+  },
+  "defect_c": {
+    "external_plan_check_uses_internal_prediction": true
+  },
+  "defect_d": {
+    "arbitrary_cost_proxy_in_pass_path": true
+  }
+}

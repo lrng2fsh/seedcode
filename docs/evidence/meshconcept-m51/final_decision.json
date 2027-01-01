@@ -1,0 +1,21 @@
+{
+  "decision": "REVISE",
+  "formal_confirmation_complete": false,
+  "historical_m5_decision_preserved": "PROCEED",
+  "basis": [
+    "Original M5 CPU smoke behavior reproduced from fd2192e; smoke is not formal confirmation.",
+    "Confirmed post-event prediction leakage and false external planning verification.",
+    "Original architecture cost pass compared an arbitrary proxy with experiment counts.",
+    "Corrected CPU smoke makes Gates B, F, I and J fail closed due to absent independent evidence.",
+    "Neural related-weight overwrite is a confirmed defect but its path was not called by M5 acquisition."
+  ],
+  "unresolved": [
+    "independent hidden-ground-truth isolation and leakage canaries",
+    "independent false-promotion correctness",
+    "external plan execution",
+    "eleven matched baselines and cumulative resource accounting",
+    "fresh post-freeze confirmation across at least two families and five paired seeds",
+    "targeted retrospective reproduction of M2.3, M3 and M4"
+  ],
+  "m6_justified": false
+}

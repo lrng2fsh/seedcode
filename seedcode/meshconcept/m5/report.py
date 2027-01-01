@@ -26,8 +26,15 @@ def _ci(vals):
     if not clean:
         return {"n": 0, "mean": None, "std": None, "ci95": [None, None], "values": []}
     mean = float(np.mean(clean)); std = float(np.std(clean, ddof=1)) if len(clean) > 1 else 0.0
-    half = 1.96 * std / math.sqrt(len(clean)) if len(clean) > 1 else 0.0
-    return {"n": len(clean), "mean": mean, "std": std, "ci95": [mean - half, mean + half],
+    if all(v in (0.0, 1.0) for v in clean):
+        z = 1.959963984540054; n = len(clean)
+        center = (mean + z*z/(2*n))/(1+z*z/n)
+        half = z*math.sqrt(mean*(1-mean)/n+z*z/(4*n*n))/(1+z*z/n)
+        ci = [max(0.0, center-half), min(1.0, center+half)]
+    else:
+        half = 1.96 * std / math.sqrt(len(clean)) if len(clean) > 1 else 0.0
+        ci = [mean-half, mean+half]
+    return {"n": len(clean), "mean": mean, "std": std, "ci95": ci,
             "values": clean}
 
 
@@ -107,8 +114,9 @@ def evaluate_m5_gates(protocol: Mapping[str, Any], combined: Mapping[str, Any]
             downstream_rate, downstream_rate >= float(thr["gate_b_autonomous_acquisition"][
                 "downstream_reuse_success_min"])),
         "no_human_supplied_identity_or_representation": _check(
-            True, True, all(r["score"].get("trace_has_required_fields", False)
-                            for r in b_records) if b_records else False),
+            True, [r.get("independent_provenance_audit") for r in b_records],
+            bool(b_records) and all(r.get("independent_provenance_audit") is True
+                                    for r in b_records)),
     }
     gates["gate_b_autonomous_acquisition"] = {
         "checks": b_checks, "satisfied": all(c["satisfied"] for c in b_checks.values()),
@@ -183,7 +191,9 @@ def evaluate_m5_gates(protocol: Mapping[str, Any], combined: Mapping[str, Any]
         "heldout_validation": _check(
             True, all(r["score"].get("validation_passed") for r in d_records
                       if r["score"].get("complete_acquisition_success")),
-            bool(d_records)),
+            bool(d_records) and all(r["score"].get("validation_passed") is True
+                                    for r in d_records if r["score"].get(
+                                        "complete_acquisition_success"))),
         "search_cost_and_out_of_language_reported": _check(
             True, {"search_cost_total": search_cost_total,
                    "out_of_language_symbolic_failures": ool_count},
@@ -210,7 +220,13 @@ def evaluate_m5_gates(protocol: Mapping[str, Any], combined: Mapping[str, Any]
     e_savings_rel = avg_metric("related_filtered_concepts_savings_vs_scratch")
     e_reduced = all(bool(m.get("unfiltered_negative_transfer_reduced")) for m in
                     e_metrics_list) if e_metrics_list else False
-    e_compat = any(bool(m.get("compatible_savings_measured")) for m in e_metrics_list)
+    e_compat = bool(e_metrics_list) and all(
+        bool(m.get("compatible_savings_measured")) and
+        m.get("identical_filtered_savings_vs_scratch") is not None and
+        m.get("related_filtered_concepts_savings_vs_scratch") is not None and
+        float(m["identical_filtered_savings_vs_scratch"]) > 0 and
+        float(m["related_filtered_concepts_savings_vs_scratch"]) > 0
+        for m in e_metrics_list)
     e_checks = {
         "incompatible_negative_transfer_reduced_vs_unfiltered": _check(
             True, {"unfiltered_degradation": e_unfilt,
@@ -218,12 +234,17 @@ def evaluate_m5_gates(protocol: Mapping[str, Any], combined: Mapping[str, Any]
             bool(e_outs) and e_reduced),
         "incompatible_degradation_vs_scratch": _check(
             thr["gate_e_context_memory"]["incompatible_degradation_vs_scratch_max"],
-            e_filt, e_filt is not None and e_filt <= float(thr["gate_e_context_memory"][
-                "incompatible_degradation_vs_scratch_max"]) + 1e-9),
+            e_filt, bool(e_metrics_list) and all(
+                m.get("incompatible_filtered_degradation_vs_scratch") is not None and
+                float(m["incompatible_filtered_degradation_vs_scratch"]) <=
+                float(thr["gate_e_context_memory"][
+                    "incompatible_degradation_vs_scratch_max"]) + 1e-9
+                for m in e_metrics_list)),
         "compatible_savings": _check(
             ">0", {"identical_savings": e_savings,
                    "related_filtered_savings": e_savings_rel},
-            bool(e_outs) and e_compat),
+            bool(e_outs) and e_compat and e_savings is not None and
+            e_savings_rel is not None and e_savings > 0 and e_savings_rel > 0),
         "contradictory_evidence_preserved": _check(
             True, all(bool(m.get("contradictory_evidence_preserved")) for m in
                       e_metrics_list) if e_metrics_list else False,
@@ -247,15 +268,12 @@ def evaluate_m5_gates(protocol: Mapping[str, Any], combined: Mapping[str, Any]
     # Gate F
     f_outs = combined.get("stage_f_outputs", []) or []
     c_records_f = _records(combined.get("stage_c_outputs", []))
-    false_promotions = sum(1 for r in b_records + d_records
-                           if r.get("score", {}).get("false_promotion"))
-    for r in c_records_f:
-        tr = r.get("trace", {}) or {}
-        promo = tr.get("promotion_decision", {}) or {}
-        val = tr.get("independent_validation", {}) or {}
-        if promo.get("promoted") and not val.get("passed"):
-            false_promotions += 1
-    promotion_universe = max(1, len(b_records) + len(c_records_f) + len(d_records))
+    independent_promotion_rows = [r for o in f_outs for r in
+                                  (o.get("independent_promotion_evaluation") or [])]
+    promoted_rows = [r for r in independent_promotion_rows if r.get("promoted")]
+    promotion_universe = len(promoted_rows)
+    false_promotions = sum(1 for r in promoted_rows
+                           if r.get("ground_truth_correct") is False)
     f_rates = [o.get("metrics", {}).get("unnecessary_creation_rate", 0.0) for o in f_outs]
     unnecessary_rate = max(f_rates) if f_rates else 0.0
     unident = [r for r in b_records if r.get("profile") == "unidentifiable"]
@@ -267,8 +285,9 @@ def evaluate_m5_gates(protocol: Mapping[str, Any], combined: Mapping[str, Any]
     f_checks = {
         "false_promotion_rate": _check(
             thr["gate_f_safe_promotion"]["false_promotion_rate_max"],
-            false_promotions / promotion_universe,
-            false_promotions / promotion_universe <= float(
+            false_promotions / promotion_universe if promotion_universe else None,
+            bool(promotion_universe) and all(r.get("ground_truth_correct") is not None
+                for r in promoted_rows) and false_promotions / promotion_universe <= float(
                 thr["gate_f_safe_promotion"]["false_promotion_rate_max"])),
         "unnecessary_creation_rate": _check(
             thr["gate_f_safe_promotion"]["unnecessary_creation_rate_max"],
@@ -349,15 +368,15 @@ def evaluate_m5_gates(protocol: Mapping[str, Any], combined: Mapping[str, Any]
     # Gate I
     i = combined.get("stage_i_baselines", {}) or {}
     adv = i.get("architectural_contribution", {}) or {}
+    measured_advantage = (adv.get("measured_cumulative_cost_advantage") is True and
+        bool(i.get("baseline_matrix")) and
+        all(adv.get(key) is not None for key in
+            ("external_queries", "optimizer_updates", "wall_seconds", "peak_memory_bytes")))
     i_checks = {
         "measurable_advantage": _check(
             True, {"cumulative_cost_advantage": adv.get("cumulative_cost_advantage"),
                    "retention_comparison": adv.get("retention_comparison")},
-            bool(adv.get("cumulative_cost_advantage") or
-                 (adv.get("retention_comparison", {}) or {}).get(
-                     "complete_existing_degradation", 1.0) <=
-                 (adv.get("retention_comparison", {}) or {}).get(
-                     "replay_final_accuracy", 0.0) * 0.0 + 0.02)),
+            measured_advantage),
         "strong_conventional_alternatives_compared": _check(
             True, list(i.keys()),
             bool(i.get("fixed_representation_arms")) and
@@ -398,7 +417,7 @@ def evaluate_m5_gates(protocol: Mapping[str, Any], combined: Mapping[str, Any]
             all_j("counterfactual_correct")),
         "planning_success": _check(
             True, [c.get("planning_success") for c in j_checks_all],
-            all_j("planning_success")),
+            all_j("planning_external_goal_verified")),
         "unknown_and_uncertainty_handling": _check(
             True, [c.get("unknown_transition_explicit") for c in j_checks_all],
             all_j("unknown_transition_explicit") and all_j("failure_recognized")),

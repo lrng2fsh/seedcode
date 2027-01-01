@@ -1,0 +1,93 @@
+[
+  {
+    "finding_id": "M51-A", "severity": "HIGH",
+    "source_file_line_range": "seedcode/meshconcept/m5/concept_factory.py:326-340; seedcode/meshconcept/m5/candidate_training.py:202-225 (original fd2192e)",
+    "original_research_claim": "Related-concept initialization improves target learning.",
+    "actual_implementation_behavior": "The source checkpoint replaced the optimized target weights after training; shape was the only compatibility test.",
+    "reproduction_procedure": "python -m seedcode.meshconcept.m51.defect_reproduction, run before correction; see defects_before.json",
+    "expected_behavior": "Compatible source weights initialize the target before optimizer updates; source stays unchanged.",
+    "observed_behavior": "The returned checkpoint hash equaled the source checkpoint hash despite three target training steps.",
+    "affected_research_gates": ["C", "I"],
+    "proposed_correction": "Validate schema, feature order, output encoding, architecture and normalization; initialize before training and select on development rows.",
+    "regression_test": "tests/meshconcept/test_m51_audit.py::test_transfer_precedes_optimization_and_rejects_semantic_mismatch",
+    "resolution_status": "IMPLEMENTED_CPU_TESTED", "remaining_uncertainty": "The M5 acquisition call sites never passed related_concept, and no related_init_from marker appears in preserved evidence. Historical results are not shown to exercise the defective path. Matched-budget neural transfer benefit has not been measured."
+  },
+  {
+    "finding_id": "M51-B", "severity": "CRITICAL",
+    "source_file_line_range": "seedcode/meshconcept/m5/world_model.py:73-105 (original fd2192e)",
+    "original_research_claim": "World-model predictions are independently verified against external observations.",
+    "actual_implementation_behavior": "Prediction called concept.predict on post-event external variables.",
+    "reproduction_procedure": "Inspect defects_before.json and the source line; pass a target-bearing external observation through the original method.",
+    "expected_behavior": "Commit a prediction from permitted pre-event inputs before external execution.",
+    "observed_behavior": "The prediction path could read target and future-state fields.",
+    "affected_research_gates": ["J"],
+    "proposed_correction": "Commit hashed prediction records and verify stored predictions without model invocation.",
+    "regression_test": "tests/meshconcept/test_m51_audit.py::test_prediction_commitment_excludes_future_fields_and_verifier_never_predicts",
+    "resolution_status": "IMPLEMENTED_CPU_TESTED", "remaining_uncertainty": "No formal independent multi-step confirmation yet."
+  },
+  {
+    "finding_id": "M51-C", "severity": "HIGH",
+    "source_file_line_range": "seedcode/meshconcept/m5/experiments.py:1095-1100 (original fd2192e)",
+    "original_research_claim": "Planning succeeds under external verification.",
+    "actual_implementation_behavior": "The alleged external check compared the internally predicted goal state with the goal; no plan actions were executed.",
+    "reproduction_procedure": "Inspect defects_before.json and original stage J trace planning_external_goal_verified derivation.",
+    "expected_behavior": "Execute a committed plan through an environmental action API and compare observed terminal state.",
+    "observed_behavior": "A self-comparison was labeled external verification.",
+    "affected_research_gates": ["J"],
+    "proposed_correction": "Keep concept applications as internal inference and fail external planning until executable actions and external transitions exist.",
+    "regression_test": "Independent gate mutation J: externally_executed=false must fail.",
+    "resolution_status": "CLAIM_DISABLED_NOT_IMPLEMENTED", "remaining_uncertainty": "No environmental plan execution interface exists."
+  },
+  {
+    "finding_id": "M51-D", "severity": "HIGH",
+    "source_file_line_range": "seedcode/meshconcept/m5/experiments.py:1293-1302 (original fd2192e)",
+    "original_research_claim": "MeshConcept has cumulative downstream cost advantage over M4 rediscovery.",
+    "actual_implementation_behavior": "A fabricated floating-point proxy was compared with an experiment count.",
+    "reproduction_procedure": "Inspect defects_before.json and original stage I architectural_contribution fields.",
+    "expected_behavior": "Compare matching resource units including acquisition and failed-candidate costs.",
+    "observed_behavior": "Incompatible units drove a pass condition.",
+    "affected_research_gates": ["I"],
+    "proposed_correction": "Remove proxy from pass logic; require measured baseline resource records.",
+    "regression_test": "Independent gate mutation I: missing external query count must fail.",
+    "resolution_status": "INVALID_PASS_REMOVED", "remaining_uncertainty": "The eleven matched baselines and break-even analysis remain unmeasured."
+  },
+  {
+    "finding_id": "M51-E", "severity": "CRITICAL",
+    "source_file_line_range": "seedcode/meshconcept/m5/report.py:80-113,183-187,201-280,349-409 (original fd2192e)",
+    "original_research_claim": "All M5 scientific gates pass under a frozen protocol.",
+    "actual_implementation_behavior": "Trace-field existence, record existence, self-validation and a cost proxy could satisfy scientific checks.",
+    "reproduction_procedure": "Run historical smoke from fd2192e and independent synthetic gate mutations; inspect raw gate checks.",
+    "expected_behavior": "Scientific gates depend on independently derived correctness and fail when required raw evidence is absent.",
+    "observed_behavior": "Several original checks did not test the claimed property.",
+    "affected_research_gates": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"],
+    "proposed_correction": "Use independent gate calculation from raw records and negative mutations; make unsupported conditions fail closed.",
+    "regression_test": "python -m seedcode.meshconcept.m51.gate_mutation",
+    "resolution_status": "PARTIAL", "remaining_uncertainty": "Synthetic mutation coverage does not establish correctness of benchmark generation or independent ground truth."
+  },
+  {
+    "finding_id": "M51-F", "severity": "HIGH",
+    "source_file_line_range": "seedcode/meshconcept/m5/validation.py:133-170; seedcode/meshconcept/m5/promotion.py:61-102 (original fd2192e)",
+    "original_research_claim": "Promotion correctness is independently validated.",
+    "actual_implementation_behavior": "Validation samples the same scenario seed in a fresh process, and promotion trusts its passed flag and self-reported checks; fresh process is not an unseen task.",
+    "reproduction_procedure": "Read validate_concept_independent and PromotionManager.evaluate; compare scenario_seed and sampling_seed flow.",
+    "expected_behavior": "Independent ground truth, unseen task families and coverage tests determine false promotion.",
+    "observed_behavior": "The reported false-promotion rate is defined relative to the system validation flag, not independent concept correctness.",
+    "affected_research_gates": ["B", "D", "F", "H"],
+    "proposed_correction": "Use evaluator-only truth and adversarial false concepts; report false promotions over independently judged promotions.",
+    "regression_test": "Independent gate mutation F: promoted concept with false independent truth must fail.",
+    "resolution_status": "UNRESOLVED", "remaining_uncertainty": "True false-promotion rate is unknown."
+  },
+  {
+    "finding_id": "M51-G", "severity": "HIGH",
+    "source_file_line_range": "seedcode/meshconcept/m5/environment_client.py:14-18,30-43; seedcode/meshconcept/m5/environment_worker.py:196-266; seedcode/meshconcept/m5/audit.py:164-180 (original fd2192e)",
+    "original_research_claim": "Process isolation establishes no answer leakage.",
+    "actual_implementation_behavior": "The worker's ground-truth implementation lives in the same readable repository; static import and public-command checks do not prove information isolation.",
+    "reproduction_procedure": "Inspect client command whitelist, worker evaluator commands and file permissions; run a leakage canary under the discovery process identity.",
+    "expected_behavior": "Hidden truth files are inaccessible to the discovery identity, with explicit allowed-field contracts and canaries.",
+    "observed_behavior": "No permission boundary prevents the discovery process from reading the worker source; no canary result was found.",
+    "affected_research_gates": ["A", "B", "D", "F", "J"],
+    "proposed_correction": "Move evaluator secrets behind separate permissions and test unauthorized reads and misleading metadata.",
+    "regression_test": "Not yet implemented; static audit is insufficient.",
+    "resolution_status": "UNRESOLVED", "remaining_uncertainty": "No confirmed runtime exploit in the present acquisition path, but isolation claim is unproven."
+  }
+]

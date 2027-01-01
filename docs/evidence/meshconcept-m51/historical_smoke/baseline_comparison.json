@@ -1,0 +1,348 @@
+{
+  "ablation_arms": {
+    "mesh_without_abstraction": "ablation evaluated in Stage D abstraction comparison (repeated primitive execution vs symbolic/neural/hybrid abstraction)",
+    "mesh_without_context_aware_memory": "reported in Stage E (unfiltered memory negative transfer; context filtering recovers scratch performance)",
+    "mesh_without_knowledge_reuse": "no context/hypothesis reuse; equivalent to scratch acquisition cost"
+  },
+  "architectural_contribution": {
+    "complete_downstream_cost_proxy": 0.45,
+    "cumulative_cost_advantage": true,
+    "m4_rediscovery_total_experiments": 213,
+    "primary_mechanism": "persistent heterogeneous concept registry + automatic descriptor routing + reusable acquisition",
+    "report_note": "If symbolic-only matches/exceeds automatic selection on the evaluated suite, that is reported as evidence against the necessity of independent neural models for those exact tasks; neural/hybrid value is assessed separately on noisy/complex outside-symbolic-language relationships.",
+    "retention_comparison": {
+      "complete_existing_degradation": 0.0,
+      "complete_final_accuracy": 0.9999999999999998,
+      "replay_final_accuracy": 1.0
+    },
+    "symbolic_only_matching_or_exceeding": true
+  },
+  "baseline_matrix": {
+    "complete_meshconcept_m5": {
+      "source": "stage_i.complete_m5",
+      "value": {
+        "stage_c_automatic_accuracy": 0.9879581436348684,
+        "stage_c_automatic_success": 1.0,
+        "stage_c_total_training_seconds": 0.3768910998478532,
+        "stage_h_acquisition_success": 1.0,
+        "stage_h_cumulative_wall_seconds": 4.161069199908525
+      }
+    },
+    "conventional_modular_neural_fixed_neural": {
+      "source": "stage_i.fixed_representation_arms.neural",
+      "value": {
+        "accuracy_mean": 0.8818624119233281,
+        "n_applicable": 3,
+        "success_rate": 0.3333333333333333
+      }
+    },
+    "hybrid_registry_fixed_hybrid": {
+      "source": "stage_i.fixed_representation_arms.hybrid",
+      "value": {
+        "accuracy_mean": 0.9788853142236995,
+        "n_applicable": 3,
+        "success_rate": 1.0
+      }
+    },
+    "independent_neural_mesh_per_concept_networks": {
+      "source": "stage_i.fixed_representation_arms.neural (independent network per concept; same candidate training as fixed neural arm)",
+      "value": {
+        "accuracy_mean": 0.8818624119233281,
+        "n_applicable": 3,
+        "success_rate": 0.3333333333333333
+      }
+    },
+    "m4_discovery_without_permanent_acquisition": {
+      "cost": 213,
+      "metric": "downstream_success_rate",
+      "source": "stage_i.m4_discovery_without_acquisition",
+      "value": 1.0
+    },
+    "meshconcept_without_abstraction": {
+      "source": "stage_d.abstraction",
+      "value": {
+        "accepted_abstraction": true,
+        "benefit": {
+          "accuracy_preserved": true,
+          "inference_cost_reduction": -0.0941854578237904,
+          "planning_step_reduction": 0.5,
+          "validation_n": 4
+        }
+      }
+    },
+    "meshconcept_without_context_aware_memory": {
+      "source": "stage_e.metrics.unfiltered_negative_transfer",
+      "value": {
+        "incompatible_filtered_degradation_vs_scratch": 0.0,
+        "incompatible_unfiltered_degradation_vs_scratch": 0.8541666666666666
+      }
+    },
+    "meshconcept_without_knowledge_reuse": {
+      "metric": "total_experiments_sum",
+      "source": "stage_i.m4_discovery_without_acquisition + scratch acquisition",
+      "value": 213
+    },
+    "monolithic_continual_replay": {
+      "source": "stage_i.replay_monolithic",
+      "value": {
+        "cumulative_training_steps": 180,
+        "final_evaluation": {
+          "mean_accuracy": 1.0,
+          "per_task": {
+            "sym_521fa6e881": {
+              "accuracy": 1.0,
+              "n": 16
+            },
+            "sym_952b2ae95c": {
+              "accuracy": 1.0,
+              "n": 16
+            }
+          },
+          "retention": 1.0
+        }
+      }
+    },
+    "monolithic_neural_predictor": {
+      "source": "stage_i.monolithic_neural_predictor",
+      "value": {
+        "accuracy_mean": 0.9449361704087541,
+        "n_scenarios": 3,
+        "success_rate": 0.3333333333333333
+      }
+    },
+    "symbolic_caching_fixed_symbolic": {
+      "source": "stage_i.fixed_representation_arms.symbolic",
+      "value": {
+        "accuracy_mean": 0.9999999999999997,
+        "n_applicable": 2,
+        "success_rate": 1.0
+      }
+    },
+    "symbolic_plus_compositional_abstractions": {
+      "source": "stage_d.abstraction",
+      "value": {
+        "accepted_abstraction": true,
+        "measurable_benefit": {
+          "accuracy_preserved": true,
+          "inference_cost_reduction": -0.0941854578237904,
+          "planning_step_reduction": 0.5,
+          "validation_n": 4
+        }
+      }
+    }
+  },
+  "complete_m5": {
+    "stage_c_automatic_accuracy": 0.9879581436348684,
+    "stage_c_automatic_success": 1.0,
+    "stage_c_total_training_seconds": 0.3768910998478532,
+    "stage_h_acquisition_success": 1.0,
+    "stage_h_cumulative_wall_seconds": 4.161069199908525
+  },
+  "fixed_representation_arms": {
+    "automatic_selection": {
+      "accuracy_mean": 0.9879581436348684,
+      "n_applicable": 3,
+      "success_rate": 1.0
+    },
+    "hybrid": {
+      "accuracy_mean": 0.9788853142236995,
+      "n_applicable": 3,
+      "success_rate": 1.0
+    },
+    "neural": {
+      "accuracy_mean": 0.8818624119233281,
+      "n_applicable": 3,
+      "success_rate": 0.3333333333333333
+    },
+    "symbolic": {
+      "accuracy_mean": 0.9999999999999997,
+      "n_applicable": 2,
+      "success_rate": 1.0
+    }
+  },
+  "m4_discovery_without_acquisition": {
+    "concept_created": false,
+    "downstream_success_rate": 1.0,
+    "n_scenarios": 3,
+    "records": [
+      {
+        "baseline": "m4_discovery_without_permanent_acquisition",
+        "concept_created": false,
+        "downstream_success_rate": 1.0,
+        "n_downstream_tasks": 3,
+        "note": "Each downstream task reruns discovery from scratch; no concept is registered or retrieved.",
+        "task_costs": [
+          {
+            "experiments": 36,
+            "status": "VALIDATED",
+            "success": true,
+            "task": 0,
+            "wall_seconds": 1.9592712000012398
+          },
+          {
+            "experiments": 35,
+            "status": "VALIDATED",
+            "success": true,
+            "task": 1,
+            "wall_seconds": 1.0587742999196053
+          },
+          {
+            "experiments": 34,
+            "status": "VALIDATED",
+            "success": true,
+            "task": 2,
+            "wall_seconds": 1.034510400146246
+          }
+        ],
+        "total_experiments": 105,
+        "wall_seconds": 5.177370900055394
+      },
+      {
+        "baseline": "m4_discovery_without_permanent_acquisition",
+        "concept_created": false,
+        "downstream_success_rate": 1.0,
+        "n_downstream_tasks": 3,
+        "note": "Each downstream task reruns discovery from scratch; no concept is registered or retrieved.",
+        "task_costs": [
+          {
+            "experiments": 18,
+            "status": "VALIDATED",
+            "success": true,
+            "task": 0,
+            "wall_seconds": 0.4853408997878432
+          },
+          {
+            "experiments": 18,
+            "status": "VALIDATED",
+            "success": true,
+            "task": 1,
+            "wall_seconds": 0.4947093001101166
+          },
+          {
+            "experiments": 18,
+            "status": "VALIDATED",
+            "success": true,
+            "task": 2,
+            "wall_seconds": 0.4902218000497669
+          }
+        ],
+        "total_experiments": 54,
+        "wall_seconds": 2.6105563000310212
+      },
+      {
+        "baseline": "m4_discovery_without_permanent_acquisition",
+        "concept_created": false,
+        "downstream_success_rate": 1.0,
+        "n_downstream_tasks": 3,
+        "note": "Each downstream task reruns discovery from scratch; no concept is registered or retrieved.",
+        "task_costs": [
+          {
+            "experiments": 18,
+            "status": "VALIDATED",
+            "success": true,
+            "task": 0,
+            "wall_seconds": 0.49060550006106496
+          },
+          {
+            "experiments": 18,
+            "status": "VALIDATED",
+            "success": true,
+            "task": 1,
+            "wall_seconds": 0.4656334000173956
+          },
+          {
+            "experiments": 18,
+            "status": "VALIDATED",
+            "success": true,
+            "task": 2,
+            "wall_seconds": 0.46606849995441735
+          }
+        ],
+        "total_experiments": 54,
+        "wall_seconds": 2.5812818999402225
+      }
+    ],
+    "total_experiments_mean": 71.0,
+    "total_experiments_sum": 213
+  },
+  "monolithic_neural_predictor": {
+    "accuracy_mean": 0.9449361704087541,
+    "n_scenarios": 3,
+    "records": [
+      {
+        "accuracy": 1.0,
+        "baseline": "conventional_monolithic_neural_predictor",
+        "environment": "categorical",
+        "n_test": 17,
+        "n_train": 67,
+        "parameters": 2116,
+        "rmse": 0.0,
+        "seed": 4010001,
+        "storage_bytes": 16928,
+        "success": true,
+        "target": "v0",
+        "training_examples": 5120,
+        "training_seconds": 0.2708674999885261,
+        "training_steps": 160,
+        "wall_seconds": 0.2749606999568641
+      },
+      {
+        "accuracy": 0.9308062947006831,
+        "baseline": "conventional_monolithic_neural_predictor",
+        "environment": "numerical",
+        "n_test": 18,
+        "n_train": 70,
+        "parameters": 1313,
+        "rmse": 0.06919370529931693,
+        "seed": 4011007,
+        "storage_bytes": 10504,
+        "success": false,
+        "target": "y1",
+        "training_examples": 5120,
+        "training_seconds": 0.2616710001602769,
+        "training_steps": 160,
+        "wall_seconds": 0.26514640008099377
+      },
+      {
+        "accuracy": 0.9040022165255795,
+        "baseline": "conventional_monolithic_neural_predictor",
+        "environment": "numerical",
+        "n_test": 18,
+        "n_train": 70,
+        "parameters": 1313,
+        "rmse": 0.11615856179919805,
+        "seed": 4012003,
+        "storage_bytes": 10504,
+        "success": false,
+        "target": "y0",
+        "training_examples": 5120,
+        "training_seconds": 0.2635371999349445,
+        "training_steps": 160,
+        "wall_seconds": 0.2668402998242527
+      }
+    ],
+    "success_rate": 0.3333333333333333
+  },
+  "replay_monolithic": {
+    "cumulative_training_examples": 4800,
+    "cumulative_training_seconds": 0.3505531002301723,
+    "cumulative_training_steps": 180,
+    "final_evaluation": {
+      "mean_accuracy": 1.0,
+      "per_task": {
+        "sym_521fa6e881": {
+          "accuracy": 1.0,
+          "n": 16
+        },
+        "sym_952b2ae95c": {
+          "accuracy": 1.0,
+          "n": 16
+        }
+      },
+      "retention": 1.0
+    }
+  },
+  "split": "confirmation_combined",
+  "stage": "stage_i_baselines_architecture",
+  "stage_wall_seconds": 12.370603300165385
+}

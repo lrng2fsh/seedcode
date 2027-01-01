@@ -1016,8 +1016,9 @@ def run_stage_j(protocol: Mapping[str, Any], split: str, *, device: str = "cpu",
         pre_desc = pre_client.describe(); pre_initial = pre_client.reset()
     finally:
         pre_client.close()
-    pre_eval = pre_world.evaluate_observed_transition(
-        {}, pre_initial[0], target="v0")
+    pre_eval = pre_world.predict_transition(
+        {"v0": 0}, target="v1", input_variables=["v0"],
+        initial_observation_id="pre-acquisition", action={})
     # Acquire concepts from composition environment.
     reg, router, loop = setup_registry_loop(
         out_dir, f"stage_j_{split}", protocol, device=device, tracker=tracker)
@@ -1054,36 +1055,38 @@ def run_stage_j(protocol: Mapping[str, Any], split: str, *, device: str = "cpu",
             # the true chained outcomes from the environment.
             intervention = {n: init_state[n] for n in names
                             if n not in (c1["target"], c2["target"])}
-            external_obs = external_client.experiment(intervention)
             # World model sequential internal prediction from the same fixed inputs.
             step1 = world.apply_concept(init_state, c1["id"])
             step2 = world.apply_concept(step1.values, c2["id"])
+            pred1 = world.predict_transition(init_state, target=c1["target"],
+                input_variables=c1["inputs"], initial_observation_id="chain-initial",
+                action=intervention)
+            pred2 = world.predict_transition(step1.values, target=c2["target"],
+                input_variables=c2["inputs"], initial_observation_id="predicted-step-1",
+                action=intervention)
+            external_obs = external_client.experiment(intervention)
             predicted_final = step2.values
             actual_c1 = external_obs.variables[c1["target"]]
             actual_c2 = external_obs.variables[c2["target"]]
             multi_correct = (predicted_final.get(c1["target"]) == actual_c1 and
                              predicted_final.get(c2["target"]) == actual_c2)
             # Independent external verification records.
-            val1 = world.evaluate_observed_transition(
-                init_state, external_obs, target=c1["target"],
-                input_variables=c1["inputs"])
-            val2 = world.evaluate_observed_transition(
-                step1.values, external_obs, target=c2["target"],
-                input_variables=c2["inputs"])
+            val1 = world.verify_transition(pred1["prediction_id"], external_obs)
+            val2 = world.verify_transition(pred2["prediction_id"], external_obs)
             # Counterfactual.
             cf_value = int((init_state.get(c1["inputs"][0], 0) + 1) % 4)
             cf_intervention = dict(intervention); cf_intervention[c1["inputs"][0]] = cf_value
             cf_ext_client = IsolatedEnvironmentClient(
                 environment="categorical", scenario_seed=seed,
                 sampling_seed=int(seed) + 99, max_experiments=10)
+            cf_init = dict(init_state); cf_init[c1["inputs"][0]] = cf_value
+            cf_sim = world.counterfactual(cf_init, {}, [c1["id"], c2["id"]])
+            cf_pred_final = cf_sim["trajectory"][-1]["values"]
             try:
                 cf_ext_client.describe(); cf_ext_client.reset()
                 cf_obs = cf_ext_client.experiment(cf_intervention)
             finally:
                 cf_ext_client.close()
-            cf_init = dict(init_state); cf_init[c1["inputs"][0]] = cf_value
-            cf_sim = world.counterfactual(cf_init, {}, [c1["id"], c2["id"]])
-            cf_pred_final = cf_sim["trajectory"][-1]["values"]
             cf_correct = (cf_pred_final.get(c1["target"]) ==
                           cf_obs.variables[c1["target"]] and
                           cf_pred_final.get(c2["target"]) ==
@@ -1094,9 +1097,8 @@ def run_stage_j(protocol: Mapping[str, Any], split: str, *, device: str = "cpu",
                               max_depth=3, beam_width=16)
             # Verify plan externally with a fresh observation if plan found.
             plan_external_verified = False
-            if plan.get("success"):
-                plan_external_verified = bool(
-                    plan.get("predicted_goal_state", {}).get(c2["target"]) == goal_value)
+            # Concept applications are internal inference, not executable actions.
+            # No environmental action interface exists for this plan.
             chain_result = {
                 "chain": chain, "initial_state": init_state,
                 "step1_predicted": step1.values, "step2_predicted": predicted_final,
@@ -1114,10 +1116,14 @@ def run_stage_j(protocol: Mapping[str, Any], split: str, *, device: str = "cpu",
                                 variables={**{n: 0 for n in names},
                                            **({chain[1]["target"]: 3} if chain else {})},
                                 source="external")
-        failure = world.evaluate_observed_transition(
-            {n: 0 for n in names}, wrong_obs,
-            target=chain[1]["target"] if chain else names[0],
-            input_variables=chain[1]["inputs"] if chain else [])
+        if chain:
+            failure_prediction = world.predict_transition(
+                {n: 0 for n in names}, target=chain[1]["target"],
+                input_variables=chain[1]["inputs"],
+                initial_observation_id="failure-initial", action={})
+            failure = world.verify_transition(failure_prediction["prediction_id"], wrong_obs)
+        else:
+            failure = {"status": "UNKNOWN", "verified": False}
         chain_result["unknown_transition"] = unknown.to_dict()
         chain_result["failure_recognition"] = failure
     finally:
@@ -1137,6 +1143,8 @@ def run_stage_j(protocol: Mapping[str, Any], split: str, *, device: str = "cpu",
                 chain_result.get("validation_c2", {}).get("verified")),
             "counterfactual_correct": bool(chain_result.get("counterfactual_correct")),
             "planning_success": bool(chain_result.get("planning", {}).get("success")),
+            "planning_external_goal_verified": bool(
+                chain_result.get("planning_external_goal_verified")),
             "unknown_transition_explicit": chain_result.get(
                 "unknown_transition", {}).get("transition_status") == "UNKNOWN",
             "failure_recognized": chain_result.get("failure_recognition", {}).get(
@@ -1290,16 +1298,13 @@ def run_stage_i_baselines(protocol: Mapping[str, Any], split: str, *,
     # Advantage: permanent acquisition reuse / representation selection / retention vs
     # strong alternatives.  Estimate downstream reuse cost: complete registry route +
     # inference vs M4 rediscovery per task.
-    complete_downstream_cost = float(len(baseline_cases) * 3 * 0.05)
     m4_cost = m4_no_acq_summary.get("total_experiments_sum")
     advantage = {
         "primary_mechanism": "persistent heterogeneous concept registry + automatic "
                              "descriptor routing + reusable acquisition",
         "m4_rediscovery_total_experiments": m4_cost,
-        "complete_downstream_cost_proxy": complete_downstream_cost,
-        "cumulative_cost_advantage": bool(
-            m4_cost is not None and m4_cost > 0 and
-            complete_downstream_cost < m4_cost),
+        "complete_downstream_cost_proxy": None,
+        "cumulative_cost_advantage": None,
         "retention_comparison": {
             "complete_existing_degradation": (stage_h.get("summary", {}) or {}).get(
                 "existing_degradation"),

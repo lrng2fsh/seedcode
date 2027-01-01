@@ -1,0 +1,107 @@
+{
+  "synthetic_only": true,
+  "mutations": [
+    {
+      "gate": "A",
+      "mutation": "checkpoint_after",
+      "rejected": true
+    },
+    {
+      "gate": "A",
+      "mutation": "missing_required_evidence",
+      "rejected": true
+    },
+    {
+      "gate": "B",
+      "mutation": "hidden_answer_inaccessible",
+      "rejected": true
+    },
+    {
+      "gate": "B",
+      "mutation": "missing_required_evidence",
+      "rejected": true
+    },
+    {
+      "gate": "C",
+      "mutation": "automatic_accuracy",
+      "rejected": true
+    },
+    {
+      "gate": "C",
+      "mutation": "missing_required_evidence",
+      "rejected": true
+    },
+    {
+      "gate": "D",
+      "mutation": "heldout_validation_passed",
+      "rejected": true
+    },
+    {
+      "gate": "D",
+      "mutation": "missing_required_evidence",
+      "rejected": true
+    },
+    {
+      "gate": "E",
+      "mutation": "related_savings",
+      "rejected": true
+    },
+    {
+      "gate": "E",
+      "mutation": "missing_required_evidence",
+      "rejected": true
+    },
+    {
+      "gate": "F",
+      "mutation": "ground_truth_correct",
+      "rejected": true
+    },
+    {
+      "gate": "F",
+      "mutation": "missing_required_evidence",
+      "rejected": true
+    },
+    {
+      "gate": "G",
+      "mutation": "existing_retained",
+      "rejected": true
+    },
+    {
+      "gate": "G",
+      "mutation": "missing_required_evidence",
+      "rejected": true
+    },
+    {
+      "gate": "H",
+      "mutation": "duplicates",
+      "rejected": true
+    },
+    {
+      "gate": "H",
+      "mutation": "missing_required_evidence",
+      "rejected": true
+    },
+    {
+      "gate": "I",
+      "mutation": "external_queries",
+      "rejected": true
+    },
+    {
+      "gate": "I",
+      "mutation": "missing_required_evidence",
+      "rejected": true
+    },
+    {
+      "gate": "J",
+      "mutation": "externally_executed",
+      "rejected": true
+    },
+    {
+      "gate": "J",
+      "mutation": "missing_required_evidence",
+      "rejected": true
+    }
+  ],
+  "rejected": 20,
+  "total": 20
+}

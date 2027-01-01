@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import time
 from typing import Any, Mapping, Sequence
 
@@ -38,6 +39,8 @@ def train_neural_candidate(
     early_stopping_patience: int = 30, max_parameters: int = 100000,
     tracker=None, concept_id: str | None = None,
     sample_weight: np.ndarray | None = None,
+    related_concept: NeuralConcept | None = None,
+    selection_rows: Sequence[Mapping[str, Any]] | None = None,
 ) -> tuple[NeuralConcept, dict[str, Any]]:
     started = time.perf_counter()
     torch.manual_seed(int(seed)); np.random.seed(int(seed))
@@ -75,9 +78,20 @@ def train_neural_candidate(
         raise ValueError(f"neural candidate has {params} params > {max_parameters}")
     if tracker is not None:
         tracker.check_model(params)
-    compatible_weights = None
-    # Save initializer weights for deterministic child/scaling checks.
-    initial_state = copy.deepcopy(model.state_dict())
+    transfer = None
+    if related_concept is not None:
+        _check_transfer_compatibility(related_concept, input_schema, output_schema,
+                                      output_var, task_type, categorical_values,
+                                      hidden_dim, n_layers, x_mean, x_std,
+                                      None if task_type == "classification" else y_mean,
+                                      None if task_type == "classification" else y_std)
+        source_hash = _state_hash(related_concept.model)
+        model.load_state_dict(copy.deepcopy(related_concept.model.state_dict()))
+        transfer = {"source_concept_id": related_concept.concept_id,
+                    "source_checkpoint_sha256": source_hash,
+                    "layers_copied": len(model.state_dict())}
+    # Initialization is complete before the optimizer is constructed.
+    initial_hash = _state_hash(model)
     optim = torch.optim.Adam(model.parameters(), lr=float(learning_rate))
     if task_type == "classification":
         xt = torch.tensor(X, dtype=torch.float32, device=target_device)
@@ -88,8 +102,22 @@ def train_neural_candidate(
         yt = torch.tensor(yn.reshape(-1), dtype=torch.float32, device=target_device)
         loss_fn = nn.MSELoss()
     batch = min(32, max(1, len(X)))
+    if not len(X):
+        raise ValueError("training rows are required")
+    eval_rows = list(selection_rows) if selection_rows is not None else list(rows)
+    if not eval_rows:
+        raise ValueError("selection rows are required")
+    eval_x_raw = np.asarray([encode_inputs(row, input_schema) for row in eval_rows],
+                            dtype=np.float32)
+    eval_x = torch.tensor((eval_x_raw - x_mean) / x_std, dtype=torch.float32,
+                          device=target_device)
+    eval_y_raw = _target_array(eval_rows, output_var, task_type, categorical_values)
+    eval_y = torch.tensor(eval_y_raw if task_type == "classification" else
+                          ((eval_y_raw - y_mean) / y_std).reshape(-1),
+                          dtype=torch.int64 if task_type == "classification" else torch.float32,
+                          device=target_device)
     history: list[dict[str, Any]] = []
-    best_loss = float("inf"); best_state = copy.deepcopy(model.state_dict())
+    best_loss = float("inf"); best_state = copy.deepcopy(model.state_dict()); best_step = 0
     patience_counter = 0
     train_started = time.perf_counter()
     model.train()
@@ -103,31 +131,33 @@ def train_neural_candidate(
         if step == 0 or (step + 1) % max(1, int(steps) // 12) == 0 or step == int(steps) - 1:
             model.eval()
             with torch.inference_mode():
-                all_pred = model(xt) if task_type == "classification" else \
-                    model(xt).reshape(-1)
-                full_loss = float(loss_fn(all_pred, yt).item())
+                all_pred = model(eval_x) if task_type == "classification" else \
+                    model(eval_x).reshape(-1)
+                full_loss = float(loss_fn(all_pred, eval_y).item())
                 if task_type == "classification":
-                    acc = float((all_pred.argmax(dim=1) == yt).float().mean().item())
+                    acc = float((all_pred.argmax(dim=1) == eval_y).float().mean().item())
                 else:
                     acc = float(max(0.0, 1.0 - float(torch.sqrt(torch.mean(
-                        (all_pred - yt) ** 2)).item())))
+                        (all_pred - eval_y) ** 2)).item())))
             history.append({"step": step + 1, "loss": full_loss, "metric": acc,
                             "wall_seconds": float(time.perf_counter() - train_started)})
             model.train()
             if full_loss < best_loss - 1e-7:
-                best_loss = full_loss; best_state = copy.deepcopy(model.state_dict())
+                best_loss = full_loss; best_state = copy.deepcopy(model.state_dict()); best_step = step + 1
                 patience_counter = 0
             else:
                 patience_counter += 1
                 if patience_counter >= int(early_stopping_patience):
                     break
     model.load_state_dict(best_state); model.eval()
+    if transfer is not None and _state_hash(related_concept.model) != transfer["source_checkpoint_sha256"]:
+        raise RuntimeError("source checkpoint changed during target training")
     if target_device.type == "cuda":
         torch.cuda.synchronize(target_device)
     train_seconds = time.perf_counter() - started
     if tracker is not None:
-        tracker.record_training(steps=int(steps), examples=int(steps * batch),
-                                flops=float(6 * params * steps * batch), models=1)
+        tracker.record_training(steps=int(step + 1), examples=int((step + 1) * batch),
+                                flops=float(6 * params * (step + 1) * batch), models=1)
     concept = NeuralConcept(
         input_schema=input_schema, output_schema=output_schema, output_var=output_var,
         task_type=task_type, categorical_values=categorical_values,
@@ -137,14 +167,18 @@ def train_neural_candidate(
         output_std=(None if task_type == "classification" else y_std.astype(np.float32)),
         model=model, concept_id=concept_id,
         metadata={"training_steps": step + 1, "params": params,
-                  "initializer_sha": str(hash(str(initial_state.keys())))},
+                  "initializer_sha256": initial_hash,
+                  "checkpoint_sha256": _state_hash(model),
+                  "transfer": transfer},
         computational_requirements={"parameters": params, "training_seconds": train_seconds},
     )
     info = {
         "task_type": task_type, "parameters": params, "training_steps": step + 1,
         "examples_seen": int((step + 1) * batch), "training_seconds": float(train_seconds),
         "estimated_training_flops": float(6 * params * (step + 1) * batch),
-        "train_loss": float(best_loss), "history": history, "device": str(target_device),
+        "selection_loss": float(best_loss), "selected_step": best_step,
+        "initializer_sha256": initial_hash, "checkpoint_sha256": _state_hash(model),
+        "transfer": transfer, "history": history, "device": str(target_device),
     }
     return concept, info
 
@@ -201,7 +235,14 @@ def train_hybrid_candidate(
 
 def related_weight_initialization(target: NeuralConcept, related: NeuralConcept
                                   ) -> NeuralConcept:
-    """Initialize a neural candidate from a related concept's weights where shapes match."""
+    """Compatibility-checked copy; callers must invoke this before optimization."""
+    if target.metadata.get("training_steps"):
+        raise ValueError("cannot initialize an already trained candidate")
+    _check_transfer_compatibility(related, target.input_schema, target.output_schema,
+                                  target.output_var, target.task_type,
+                                  target.categorical_values, target.hidden_dim,
+                                  target.n_layers, target.input_mean, target.input_std,
+                                  target.output_mean, target.output_std)
     new_model = copy.deepcopy(target.model)
     source_state = related.model.state_dict()
     target_state = new_model.state_dict()
@@ -221,3 +262,28 @@ def related_weight_initialization(target: NeuralConcept, related: NeuralConcept
         metadata={**target.metadata, "related_init_from": related.concept_id,
                   "related_layers_copied": copied})
     return concept
+
+
+def _state_hash(model: nn.Module) -> str:
+    digest = hashlib.sha256()
+    for key, value in model.state_dict().items():
+        digest.update(key.encode()); digest.update(value.detach().cpu().numpy().tobytes())
+    return digest.hexdigest()
+
+
+def _check_transfer_compatibility(source: NeuralConcept, input_schema, output_schema,
+                                  output_var, task_type, categorical_values, hidden_dim,
+                                  n_layers, x_mean, x_std, y_mean, y_std) -> None:
+    if list(source.input_schema.items()) != list(input_schema.items()):
+        raise ValueError("transfer input feature order or semantics differ")
+    if source.output_schema != output_schema or source.output_var != output_var:
+        raise ValueError("transfer output representation differs")
+    if source.task_type != task_type or source.categorical_values != list(categorical_values):
+        raise ValueError("transfer task or class encoding differs")
+    if source.hidden_dim != hidden_dim or source.n_layers != n_layers:
+        raise ValueError("transfer architecture differs")
+    for old, new in ((source.input_mean, x_mean), (source.input_std, x_std),
+                     (source.output_mean, y_mean), (source.output_std, y_std)):
+        if (old is None) != (new is None) or (old is not None and
+                not np.array_equal(np.asarray(old).reshape(-1), np.asarray(new).reshape(-1))):
+            raise ValueError("transfer normalization differs")

@@ -1,0 +1,21 @@
+{
+  "scope": "targeted source review only; no independent milestone reproduction",
+  "m23": {
+    "classification": "QUALIFIED",
+    "finding": "The M2.3 protocol explicitly requires the oracle-routing limitation to be documented. Oracle-transition controls in diagnostics.py are labeled diagnostic only. This does not establish autonomous routing or validate matched compute accounting.",
+    "references": ["seedcode/meshconcept/m23/protocol.py:89-99", "seedcode/meshconcept/m23/diagnostics.py:124-159", "seedcode/meshconcept/m23/models.py:1-6"],
+    "unreviewed": ["matched training budgets", "actual weight transfer", "compute to mastery", "out of coverage generalization"]
+  },
+  "m3": {
+    "classification": "NOT AUDITED",
+    "finding": "The knowledge-gap feature list contains goal-observation and verified-success features. Whether benchmark labels or goal state leaked into unavailable-at-decision inputs requires a trace-level review.",
+    "references": ["seedcode/meshconcept/m3/knowledge_gap.py:16-31"],
+    "unreviewed": ["routing shortcuts", "role binding", "incremental registration", "routing costs"]
+  },
+  "m4": {
+    "classification": "QUALIFIED",
+    "finding": "The supplied M4 hypothesis language has finite named categorical and numeric templates. Success within this language is bounded symbolic search, not unrestricted invention. Evidence independence and seed contamination were not reproduced here.",
+    "references": ["seedcode/meshconcept/m4/hypothesis_language.py:1-26", "seedcode/meshconcept/m5/acquisition_loop.py:345-375"],
+    "unreviewed": ["experiment selection fairness", "related priors", "stochastic abstention", "confirmation seed contamination"]
+  }
+}

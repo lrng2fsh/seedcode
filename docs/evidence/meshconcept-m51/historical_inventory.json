@@ -1,0 +1,1163 @@
+{
+  "artifacts": {
+    "meshconcept-m23": [
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\architecture_comparison.json",
+        "sha256": "fa23b624154498b35694cf7e4d7499a43d18300c6941634200c2b3046714e09d",
+        "bytes": 4305028
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\audit_results.json",
+        "sha256": "3867c0e2ea729067089dbb6c63f75d2d6ca1dcdc5de9fb934004f9a40f5c272d",
+        "bytes": 634460
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\baseline_comparison.json",
+        "sha256": "6adba5d62700a11bb8deddd2b08e0c4d581fa2bd4b31b25c47a62bacab31464a",
+        "bytes": 87431
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\composition_depth_results.json",
+        "sha256": "665217630afb69c15fcc2392d5566f1f67ed1784f6ee1edf48ea596e1d63369d",
+        "bytes": 21562
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\confirmation_results.json",
+        "sha256": "2db964eb185d11e7b6037c522f9c7af20292ba30f830e1afb10fe20d10cfd62b",
+        "bytes": 45452
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\dataset_manifest.json",
+        "sha256": "7b5a80f7d991909d3c8a05eb69454728af0e5ecafae9cd7a8b96cc7bcc4a1512",
+        "bytes": 46028
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\development_selection.json",
+        "sha256": "615e19c30abb523f36302d03e49aac640f8bb692a5b9de2b6afac2280fa8cb91",
+        "bytes": 46532
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\diagnostic_results.json",
+        "sha256": "f6b92aa6f029652a58bd729c23cf627cb10d17c99723c85c42ebb4de5526020a",
+        "bytes": 299798
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\efficiency_results.json",
+        "sha256": "626d6d4f86c318277ab4a50137008e7b197e60bc7fcb9fb0f734c4607cff9a86",
+        "bytes": 91353
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\environment.json",
+        "sha256": "8a0281f47ce673568ffb16cc0f9b1de3c3eb7ecd0af21219df732b224a803408",
+        "bytes": 8009
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\failed_experiments.json",
+        "sha256": "084c066c175cb787a4b510d5f2176554120770a5d5bc71f2fe33869ee6dd8faa",
+        "bytes": 8002
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\intervention_ablations.json",
+        "sha256": "35cb4a7b0897d57fd435961cc929dda52f9f4ac2d522db8cee8c788aadead5c5",
+        "bytes": 40206
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\learning_curves.json",
+        "sha256": "b9bf53cc6fcdb295f69cfbbad3bc841ffcc901e7b49e0794bc79c79f8515e644",
+        "bytes": 333602
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\ood_results.json",
+        "sha256": "54b508dc793973076853a75fba25e52ff0a65ddbcc3387ad97b80cd4ddf88b46",
+        "bytes": 31320
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\plots\\efficiency_flops.svg",
+        "sha256": "3bd343e625fd93af4fb3d75c05cb952d6e3a76ea078edcc5957d6ce6de009b35",
+        "bytes": 3203
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\plots\\generalization_accuracy.svg",
+        "sha256": "f33841244a276ec83282ba56376d4c626b248f52e8725b3bc2d6dec5ff265c32",
+        "bytes": 3990
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\plots\\scaling_latency.svg",
+        "sha256": "eca76825bb156c037f9518db3f1e9d66103f7e8d23ceaac095ad3d14ab965f70",
+        "bytes": 2497
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\protocol.json",
+        "sha256": "e3b69c656c3c9ef35515c5e2d378ce669e9cb48cf77a31d503305899d5a8f87a",
+        "bytes": 55129
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\report.md",
+        "sha256": "e10a1bf0cb2e1e9a0e70a5b92ddfa19a8205599dd22ef6d369975f0d33cabf00",
+        "bytes": 19763
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\representation_comparisons.json",
+        "sha256": "d6caff93ed16df3f81c5c0e745a8561d18db2d758f227985ab71370c7557ca0f",
+        "bytes": 6734
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\resource_usage.json",
+        "sha256": "2fb8ddea63ed64f57f5db393c11fc11ec302b2957c26998de428cab90449b9d6",
+        "bytes": 6798
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\results.csv",
+        "sha256": "1ac9a03038d633bd97d26be96a0a5a1b8cc035c67b48cdb89d89c146b3e6e5ca",
+        "bytes": 309412
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\retention_results.json",
+        "sha256": "0a3233ca317545fc7ef6f30572c83ddb3f5b39e3b2c507480e2b0d3284f00859",
+        "bytes": 106042
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\scaling_results.json",
+        "sha256": "f9a3a703cd2d79b70ab5da2bb37ea17f797e3d0985f12398a54808c5fdc18ff7",
+        "bytes": 25722
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\stage_a_root_cause_dev.json",
+        "sha256": "6d777f339828602526893283a2963cc11c31ea7e9c6cc157428000490caea078",
+        "bytes": 23416
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\stage_a_root_cause_report.json",
+        "sha256": "66c15b5e653c68ff9f35f477db9c12044d112e58005e9ffc9b4bc2aa713c8456",
+        "bytes": 29094
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\stage_state.json",
+        "sha256": "e354d8851d2678444dc7d02ba7dfa4e119606231282bf448ae5bc36a67e6784b",
+        "bytes": 2437
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\statistical_analysis.json",
+        "sha256": "950be0086628405be127fc68cdef32b4f885066ad237412ccef2e47008231876",
+        "bytes": 81372
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\training_support_diagnostics.json",
+        "sha256": "de0f2005c39d3f8bd08b95b715dc9de93e5bd8d050886b5a956db5c3bded9012",
+        "bytes": 16037
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\transfer_results.json",
+        "sha256": "7ef2a0d7f16d7f5be1ed6ec1cce124f38acd43997252f4170e42976ca8ef6dd5",
+        "bytes": 904185
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m23\\uncertainty_results.json",
+        "sha256": "8b194bf196003b5fa48b55371dc294388465f4712d0b2eb116db6512a0edfa68",
+        "bytes": 4830
+      }
+    ],
+    "meshconcept-m3": [
+      {
+        "path": "docs\\evidence\\meshconcept-m3\\audit_results.json",
+        "sha256": "4e7e738f54ed468ebbb6a420e87b7b878b00922a3b0432d2232a6ff0355a26cf",
+        "bytes": 2863662
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m3\\baseline_comparison.json",
+        "sha256": "383c46830514ac479303d2cf65e56047c7afb295c1c412378d4e1b94ee7a7c43",
+        "bytes": 42749
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m3\\composition_routing.json",
+        "sha256": "fa606249792edfc4335e150ba36ca0c61365abf0b04e9bcf3924d0911753a358",
+        "bytes": 584692
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m3\\confirmation_results.json",
+        "sha256": "feef4856907b0ba7012d83a99293cfeae6d5c2ee058f4b86196ad688768f85d8",
+        "bytes": 83942
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m3\\dataset_manifest.json",
+        "sha256": "042e9f5141e54eb3569749180b9f29f2af584542e54f0b0698cf184774068d6e",
+        "bytes": 80072
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m3\\development_resource_state.json",
+        "sha256": "bddf9fe4a87805463ddf65c88e6db22df73549378ad0b0809ee9e9c2d548e055",
+        "bytes": 3884
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m3\\development_selection.json",
+        "sha256": "23f411206dd2da4a13a6f5a98b481b53b10a833d37f076d8474d18c77bf4ae7d",
+        "bytes": 69690
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m3\\environment.json",
+        "sha256": "2efc78453ef6f552bae5dd13b1d16e1ce3fa6ceaa308c8b31dd1f413b4b55931",
+        "bytes": 13039
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m3\\failed_experiments.json",
+        "sha256": "790710990dcbc6e8aafb4b38ff781b23b7ae00efe7790f492808c75f6b7d3c26",
+        "bytes": 85770
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m3\\incremental_registration.json",
+        "sha256": "8d144d1311730fd96ea42281d27478f30335eac664e4470710ddaf0090806b6b",
+        "bytes": 958272
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m3\\knowledge_gap_detection.json",
+        "sha256": "62d755732e4227aafd9d81e85aa6e4dcba69357c4a736d4cfe2baf223d44c365",
+        "bytes": 9944590
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m3\\leakage_audit.json",
+        "sha256": "d9be598f36c1ba1176d0b50b148d173871753fcb883d3ec738dcbb23dc8a7b9a",
+        "bytes": 9899
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m3\\learning_curves.json",
+        "sha256": "10fee48f00e3676306114ad0a8efc21a0b1625e42f65214f3cd88543eb5923fe",
+        "bytes": 386043
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m3\\plots\\composition_depth.svg",
+        "sha256": "9dfb05b1c1ac9ba7c9720f956d29853a29f35d01b74531d175eb26232db643ac",
+        "bytes": 2627
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m3\\plots\\routing_accuracy.svg",
+        "sha256": "5af112647adb9f59620525e57cce356f1ac39f6bc2ce99945b0406261b0e8970",
+        "bytes": 3331
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m3\\protocol.json",
+        "sha256": "cbc52f62b07b62d15873b452f6c79179da5940b04a7da1146c5c4a6cfd8e1683",
+        "bytes": 84846
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m3\\report.md",
+        "sha256": "e8ce39ee92e4907c8a0571d017d766e5c230264a029c8018e904b77798981df8",
+        "bytes": 29456
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m3\\resource_usage.json",
+        "sha256": "27c3185ea82c9dcbbae2be3c4d06b8188de121ed152e4289bb5a5249d546aac0",
+        "bytes": 11516
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m3\\results.csv",
+        "sha256": "82d4cb7230b41ded2395e36435a099177e186a45a5d63002ad6447aafb2f22b7",
+        "bytes": 592555
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m3\\role_identification.json",
+        "sha256": "6aaa5030bd1ef0f87cb38beaa93a6f7bb878e7ca4f61faf97a92b2252e39b179",
+        "bytes": 1312273
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m3\\routing_comparisons.json",
+        "sha256": "f5b68922d924d3d627fd37ae0dbe6635f4052ea5d7ddd788ff4c38e62cfb4508",
+        "bytes": 939939
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m3\\sparse_computation.json",
+        "sha256": "3ebf5a39b44bfdc2bc5f1be78ea5f9b2dc5c11ecba2cd79606d173f76b077c68",
+        "bytes": 44869
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m3\\stage_a_reference_report.json",
+        "sha256": "0c39e7028783deb90a9530b616a7dffb0570d5574f24d00d93259a71f8fa5138",
+        "bytes": 16172
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m3\\stage_state.json",
+        "sha256": "6470e537d11333157f00e9e6ae45a6cbb86b7f4fcafef28ea519aede4742da76",
+        "bytes": 2761
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m3\\statistical_analysis.json",
+        "sha256": "6b6cf48ecd0a82cc884ee282daf4068f4b3d078d18bb0d0c7a0c9f14dc9eb1d6",
+        "bytes": 6400
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m3\\world_interface_validation.json",
+        "sha256": "b3782035b4e4211218498ebf39bd0d92a3d9c8405fe23b6def1f6e6cb31ae2f5",
+        "bytes": 36571
+      }
+    ],
+    "meshconcept-m4": [
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\architecture.md",
+        "sha256": "ef32d1e1aa48795e20ddd760216aaa52f5282a19c337ced4673e1e751ff6fd16",
+        "bytes": 3692
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\audit_results.json",
+        "sha256": "76b154042227d0c9ae6abe0d337b478e60c39b1b5ec8567308ecdab68415f47a",
+        "bytes": 186651
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\baseline_comparison.json",
+        "sha256": "db74231003011f0468197cf7f660bb507a6de72348bc73c3ee3210714534262b",
+        "bytes": 74135
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\baselines.md",
+        "sha256": "cc9971deb09ec33572a665d4afc833192a1afd50f01316576bc1a52c61494eb2",
+        "bytes": 2330
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\commit_hashes.md",
+        "sha256": "c4adc3e427d4a12d85f5131f0361865db06c62b0b7a9aef244b25d3ad551532f",
+        "bytes": 675
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\confirmation_results.json",
+        "sha256": "40f4dd03fee1bdc07e0fc3641d916b1f25d2b0c4532f14f76341b02ec35a1987",
+        "bytes": 155560
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\dataset_manifest.json",
+        "sha256": "04baeb5fff96f91aa9e10cd0fb4015af6c428498a15382fed5e62f931e4d6c23",
+        "bytes": 101851
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\dependency_discovery.json",
+        "sha256": "ac32eae860f0c37c3a22d144f7e15a43ecdbfbf0a2bb36a76beaf6df4a80d385",
+        "bytes": 1225575
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\dependency_recovery.md",
+        "sha256": "ec4f377c198ea117cd661a6e3d40d2cf49e978ab7d6e524905e04398eb4298b4",
+        "bytes": 2475
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\development_selection.json",
+        "sha256": "2f3bec41e5c9fd50b27092afdae363e09a28e276cd5dc7dac52a8f751e9e6afc",
+        "bytes": 31557
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\diagnosis_results.json",
+        "sha256": "2de41c8172592862dc1bbd85d2e92160841986761b159699c3729e2bdaac4534",
+        "bytes": 1855935
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\discovery.md",
+        "sha256": "10469a95fbebb63f7f1bf14b65ba64945d1506f168cea82d7ed9faa0aa52768c",
+        "bytes": 4497
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\discovery_results.json",
+        "sha256": "a1443824566578a11ca4c35bdad43c4f713ff6e7343b0e524b5b9c98867a443d",
+        "bytes": 4649532
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\efficiency_curves.json",
+        "sha256": "0d7badabc40683831a24e3e78a7bf2b92fc95d24ecf1880555f448759b69ccd2",
+        "bytes": 96976
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\efficiency_curves.md",
+        "sha256": "a8d44a14fc5d9e468bbeda6b90db8169ba791442b61f5902c877b3edd55e2c44",
+        "bytes": 1675
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\environment.json",
+        "sha256": "f0c90158c651a3e6d3eb4614db4e2193b03c118ae50fb11e92a89dc3432a9308",
+        "bytes": 12337
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\environment_specs.md",
+        "sha256": "fa31a85ed265080dc192ce637711a364c2700b5d4ae7507c857c0ef595210d87",
+        "bytes": 5305
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\experiment_selection.json",
+        "sha256": "1e2ffa6bf10948889c38afad0c05e47815af048e50f4ccd69434667c88de1471",
+        "bytes": 102252
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\experiment_selection.md",
+        "sha256": "d73cb4ab24bf9e3e7fcd1e7dc8a022dc13070b8424f3e3e205687eb8efc429c9",
+        "bytes": 2702
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\failed_experiments.json",
+        "sha256": "b9ad59b35516da32a5ce75349a274b1d6a253ada0987a18681120b2752567cad",
+        "bytes": 5738
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\failed_experiments.md",
+        "sha256": "aca213eef45b87cc97e7466734e55d89fe4ec606a862afa05c2cad4e5c7ecb81",
+        "bytes": 399
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\false_discovery.json",
+        "sha256": "23fcdcfb003bc46dfa56e47224e05a218ddc52834bb6da5e14e32f7e6fd75480",
+        "bytes": 7083
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\false_discovery.md",
+        "sha256": "dc0fb3f607d090a07b7722a87ccc9d1d038f1f8d719c6899f371346808ec6617",
+        "bytes": 1398
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\final_decision.md",
+        "sha256": "c0f71517612e8aa78aee9610c647f2b66ae9ba5d293c42f0fc382616f28c37c7",
+        "bytes": 895
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\frozen_protocol.md",
+        "sha256": "02a10a809e1f64b9160ce74a01e0d703ac11eacf8c33ccc32988a86d3ef5afd4",
+        "bytes": 1098
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\hypothesis_representation.md",
+        "sha256": "84b4afccb2ebbf401fbbbd0a8bb4df9b31742bbde4db332a4756d1231a4ecd14",
+        "bytes": 4191
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\internal_simulation.json",
+        "sha256": "84aed1f33323b28673a16df1bee4299d2abb4de650d1423f98a6545226f11878",
+        "bytes": 1940
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\internal_simulation.md",
+        "sha256": "49aa0482fde03004072f8bb8d9549b0e7527a2d1985da54533efd9b45565acf5",
+        "bytes": 2665
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\investigation_traces.json",
+        "sha256": "5362806580d88d9932176409e51852743511799af75c547df3b176c967ecf9b3",
+        "bytes": 137349
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\isolation_audit.json",
+        "sha256": "9d699b7b106f596ffd6b96f3b2ee31b6be1b823997f963c93dbd1c56e2225c02",
+        "bytes": 28448
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\isolation_audit.md",
+        "sha256": "3eac92b3ffea9ee9bc28d58ebafe385d66c1d5f185c649a2a60ec2b5c8466967",
+        "bytes": 3499
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\knowledge_reuse.json",
+        "sha256": "1fecbd3928d4600565fca6b2a4ef4a39ec0234fe8fd276bf8ee44ed09191d54a",
+        "bytes": 4685135
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\knowledge_reuse.md",
+        "sha256": "cc20638e48a555a719052693bc0ce0393c64b1ad1a696f3169006ec7f1cae954",
+        "bytes": 3010
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\learning_curves.json",
+        "sha256": "c77700364b725a9b7b9c1a811be1d86c37c7d804052ced56ec70368030a24173",
+        "bytes": 33211
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\memory.md",
+        "sha256": "2335f7ef9e300740e4dca20be04fd59c1fc7fb7b7415095ddc11635b6447db04",
+        "bytes": 3187
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\open_ended_results.json",
+        "sha256": "2befd88a3577b589a9ca90b32bff250b47f060611e06f0a86f359ff61368a7ba",
+        "bytes": 2583269
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\open_ended_results.md",
+        "sha256": "064aad703c39361a8caafc6df3cbd47d0aa67d7ca439b95c037c61969a93fffa",
+        "bytes": 1454
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\plots\\discovery_success_by_profile.svg",
+        "sha256": "7daf00a8dc3429d69306965acab1ef9e063f98c0ecdafd0ad7697f404eb03028",
+        "bytes": 3915
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\plots\\experiment_selection_efficiency.svg",
+        "sha256": "dca1bc172fb6c3e519920b71c87867176329cf5cfda20973675cc5ef62ca4634",
+        "bytes": 3095
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\plots\\reuse_experiments.svg",
+        "sha256": "6639992c34c286a68219a0d88e122b8689f922fb95a8f1f3290a556ed0071b8d",
+        "bytes": 2501
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\plots\\selection_efficiency_curves.svg",
+        "sha256": "ab6515c0cc12e1ca200d56cd2cf454f22cd765e27f603b7284790f13f87cbed4",
+        "bytes": 15226
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\protocol.json",
+        "sha256": "70c37fc4c9b35f707e427e56f14a990754cce59117e424d1800652e0d498e717",
+        "bytes": 116377
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\report.md",
+        "sha256": "e69566dfbd189b4cd2bbabf5e5814a2bc95712e70784d3083affadaff45d304f",
+        "bytes": 13765
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\reproduction.md",
+        "sha256": "54431e32d1837a1a317014bf9b1316622f256900af4b95b5be3b58042df600ed",
+        "bytes": 1711
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\resource_usage.json",
+        "sha256": "1bd24f71a5ff7becbe277a9a9af680559f208a26c220867211224a3fa7ae2713",
+        "bytes": 10847
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\resource_usage.md",
+        "sha256": "3ae77855a19bf4e04b65f90c905248bbbff7047c6db5d71d03dabfe7c0cb7bc6",
+        "bytes": 2169
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\results.csv",
+        "sha256": "cadd986ac3eb39324a47bcdb0c8783142bd927458e8da63a398ee76edae667d5",
+        "bytes": 38624
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\scientific_memory.json",
+        "sha256": "65638d58c239a44f5156004f46d937fc748848f575c8ccff4927db269bcd9c38",
+        "bytes": 22453
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\stage_a_reference_report.json",
+        "sha256": "8ce9eb1ebe1949ca1e90f5841917fb3d10d8ce6eba7484e50ded32d0238cc1d9",
+        "bytes": 36181
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\stage_state.json",
+        "sha256": "ba6df296988ff0ed64d1076a647daf2fbb650afd7f461bc3178e69e008f020ca",
+        "bytes": 2682
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\statistical_analysis.json",
+        "sha256": "0fea92866a8f9e706e6e3eafbd9f5b0e463f1acd90c6f20a6356d08cb0493a2c",
+        "bytes": 3718
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\statistical_analysis.md",
+        "sha256": "27053224d0461c7ab061a5c46f16cee162fd42d46389b7efe6c6cba257a9257c",
+        "bytes": 4184
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\traces\\trace_1.json",
+        "sha256": "0bdab10071418c03339ec7402a321eb10ffe782e5df928146f19add0c0ef9789",
+        "bytes": 16859
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\traces\\trace_2.json",
+        "sha256": "f09b58dbd161ae95a07fadb6e00e810c73b79e5c57e6bae89ad2d5db9075a61e",
+        "bytes": 16511
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\traces\\trace_3.json",
+        "sha256": "4e96db064befcad79e26e682303143d5b836306f4317e6b81301235b3a27a082",
+        "bytes": 21230
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\traces\\trace_4.json",
+        "sha256": "44554484c6a065c74ef58f2e303cb6dc7c388c61d8f30d3218897d2efd1a4d6b",
+        "bytes": 26344
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\traces\\trace_5.json",
+        "sha256": "55d2cada741e99bd3af16059c03c7a53c15720bf470283c3ef8e30dfd5076e0d",
+        "bytes": 7308
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\traces\\trace_6.json",
+        "sha256": "afcad51285bbeb838189f9e4593c2a3bb2051b64e15007a3c47f6895ec1f1cd0",
+        "bytes": 6844
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\traces\\trace_7.json",
+        "sha256": "21ac36675c6723093de2afc7556fea1e6b9b44473c4ea1d05e9040fbc5122247",
+        "bytes": 15105
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\traces\\trace_8.json",
+        "sha256": "aaf7bf32363c489d4d1b812a7c4e1a69392ab010aa83dc16f377a8d14fc3297a",
+        "bytes": 7956
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\traces.md",
+        "sha256": "e3b4ef101afce0f6af52fd57d1c36e6435182a1b094003efa1b9d8c71a2ff20a",
+        "bytes": 1501
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\uncertainty_calibration.json",
+        "sha256": "abba29a40661a495bba64fa6add2787427a62d1405ef0ad4cd7cfb6a1786341f",
+        "bytes": 491
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\uncertainty_calibration.md",
+        "sha256": "7aafc174c0156a7eb2f0ce3e50e7389f1e3653f0e8e39a84498afd1f90dc1e07",
+        "bytes": 626
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m4\\validation_memory.json",
+        "sha256": "d4d4275c7acb2f67796fca9e79063d3f95cd27e0b82fe5ab7391a0fb23bf8474",
+        "bytes": 372431
+      }
+    ],
+    "meshconcept-m5": [
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\abstraction.md",
+        "sha256": "f96281e797eff813f0e505d49494ac9a54e7d4b95348435091a21815442608bf",
+        "bytes": 1542
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\abstraction_results.json",
+        "sha256": "aebb2bc24e556f2c82e9728028fc9ba34a2665c2750a24e9b53035f553869f9a",
+        "bytes": 4375
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\acquisition_results.json",
+        "sha256": "12815f1a63c6269726a0380ac1873fd8bec263c0cd6b1360f2292c599e6755ca",
+        "bytes": 3260886
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\acquisition_traces.json",
+        "sha256": "0cd518765c0105e8d3c3190ab684c53223f68729352642fd50d2e77807a70355",
+        "bytes": 487648
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\architecture.md",
+        "sha256": "0706139a251d7da0f2662ec6f3c6feaee4a6e99c827822b259ff1b8828de471b",
+        "bytes": 3221
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\audit_results.json",
+        "sha256": "f2358450c951b5f315f9606a2d2b99fd00fc673ae5506e971433e3457d602e09",
+        "bytes": 77710
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\autonomous_acquisition.md",
+        "sha256": "cab2fc276e96e07eeec72c0882f0160c1e939038927c872ccd582a4309e9773e",
+        "bytes": 2840
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\baseline_comparison.json",
+        "sha256": "46eb35ff6671926560a57142d3009727f6ef221a54c58abb4077246441ccdc0e",
+        "bytes": 15332
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\baselines.md",
+        "sha256": "50479590e2fa25d93624449a1e486d790d80cf85f32446bfef50766dbd45175f",
+        "bytes": 3473
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\commit_hashes.md",
+        "sha256": "9ee9e3a80547f014fcf0bebe7125757a0c78d2e757e0438efe33fd319b4993bf",
+        "bytes": 1288
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\compositional_discovery.json",
+        "sha256": "b599a176c49450aae60a9c7cf5ba9ede0a19e41b3cfd5600f172e458fce2c5b9",
+        "bytes": 1094250
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\compositional_discovery.md",
+        "sha256": "5e6caef0e82889d6d5ccc582c3ce663203790b23986fcd8ea26393ee4efff685",
+        "bytes": 1893
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\compute_to_mastery.json",
+        "sha256": "881f45a7532d0e6056992c149e3ed885716f56caca740f4e285f77309a5ae1dd",
+        "bytes": 12786
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\confirmation_results.json",
+        "sha256": "d83b172ad5cef98b262aa3c214134af67535007fdeed52551c9afc6dcecce10f",
+        "bytes": 1349218
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\context_memory.json",
+        "sha256": "12157039e9e84c75e3dbc4b5df303384e8777d8be0f28b04d84786984a0b1cbd",
+        "bytes": 36904
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\context_memory.md",
+        "sha256": "c5f0e9db48b997c7c849166aa16f82fcfc43ec3ac9845bb9c4461c9ac5591eee",
+        "bytes": 2873
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\dataset_environment_manifests.md",
+        "sha256": "4dc11416ba2262a424502bb89aaa631ce8053285b579b527528f34d616b73102",
+        "bytes": 2222
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\dataset_manifest.json",
+        "sha256": "ae4a63529c5f1e9d245e729db678f89e12b13a2ca3f5dadbf13dbbaf3284cd84",
+        "bytes": 59251
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\demo\\demo_cli_output.txt",
+        "sha256": "94fd9da156d4260a83c63e4c175a96adf66d6865287d2ed15a3cc80ddc2f5476",
+        "bytes": 1658
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\demo\\demo_result.json",
+        "sha256": "bd4798beaaa70bea95b8bbd250584be0262d897b84b875b5fcb633492c98016a",
+        "bytes": 46896
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\development_selection.json",
+        "sha256": "5ea3680173364bba3a4c01642e32155acb8a589d350a1934e7ae8f8cf321d7ec",
+        "bytes": 4545
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\environment.json",
+        "sha256": "150acb90a9f64980e26d1a83d5aae440c43ff5279bbb8c175c322f321217a998",
+        "bytes": 9298
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\failed_experiments.json",
+        "sha256": "a05c3594e950ccb45948ee613bd13dcbc14f1bfe942d116a1bd04daefcb7fa9c",
+        "bytes": 9686
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\failed_experiments.md",
+        "sha256": "3e5b433d60544ba8a1ce2159caa0630796e931f34806c25f8dfe954187c78bc8",
+        "bytes": 1953
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\final_decision.md",
+        "sha256": "2ad3b0228c06abcdd4da5be4af46404a53a40cf936f193f2a1c9688c5ae0ded3",
+        "bytes": 4000
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\frozen_protocol.md",
+        "sha256": "f60f75339111395fc958d847ab0701194ea7a5f0adb2cf89d30c87a3e1283045",
+        "bytes": 1463
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\isolation_audit.json",
+        "sha256": "31a5755c5d2918394832a26b79e3be9dca6d08764e0ca2a1272458287f4a5e8e",
+        "bytes": 67764
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\learning_curves.json",
+        "sha256": "12f4ee5d11a36180928da06b62420e5d97ef8b891f56c9ef790bddd7b5896ab9",
+        "bytes": 68704
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\learning_curves_compute_to_mastery.md",
+        "sha256": "c88977502836dfbad47ec144d6c52d972affdd1bfbf3f9999b07f7f38a8b4196",
+        "bytes": 1591
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\lifelong.md",
+        "sha256": "4263235a7226ada724f3ad05ba3fa0f8571079b3693b1a4dbf5990ee2dfb11a2",
+        "bytes": 2575
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\lifelong_results.json",
+        "sha256": "28805fe97a7df64e1aeebf1bb31c0dcabe7ddd0764bc2eb7ea89cf162a26097d",
+        "bytes": 90202
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\m4_integrity_audit.json",
+        "sha256": "9a95e8ce19a62324a53c074885c5765308c3d70c2e33e5437f50c0589537a8cb",
+        "bytes": 4371
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\m4_integrity_audit.md",
+        "sha256": "9be666efd510a4ea319246a603409d0a989f30fb4ec731674ec1b0682ed1ee56",
+        "bytes": 3029
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\neural_symbolic_hybrid.md",
+        "sha256": "1d86312a20ac6fc5357b0b2e4e6e70643a0d51a07cdff73ee43d1f4a4c64eff7",
+        "bytes": 2603
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\plots\\lifelong_registry_growth.svg",
+        "sha256": "0426e74868527d1f5f756125863d227b783c2b853f73387b3864c741b2330e17",
+        "bytes": 5952
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\plots\\representation_accuracy.svg",
+        "sha256": "9527659acaa7199f3787c06e700ea9b9ecb7cafd076dddba0fe315acc665cbd3",
+        "bytes": 2219
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\promotion_rollback.json",
+        "sha256": "5466f0d9aef58d7339946755ef4c33eb99f1a9186c8030d461e915589a89cdaf",
+        "bytes": 165458
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\promotion_rollback.md",
+        "sha256": "f03f0af5c5d04ab5e3a684da52e2277cbcd3dca95009f90d2e39bff7c69f8de1",
+        "bytes": 1841
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\protocol.json",
+        "sha256": "c2403e91dd5f9565b5d303cd043250726501cf864a19cc7a2fef75209a557a05",
+        "bytes": 71773
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\raw_stages\\confirmation_1_stage_b.json",
+        "sha256": "539a82e6effd28c239b1aba0e004f0af8f50b434e84434569c9eff858f2d8600",
+        "bytes": 1631866
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\raw_stages\\confirmation_1_stage_c.json",
+        "sha256": "7155798ba72372461e301189a906b1eb5fc8882c176cb8d620a88ac3656b7126",
+        "bytes": 512921
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\raw_stages\\confirmation_1_stage_d.json",
+        "sha256": "0c792d15e81c25833ee1acafffb227679be94c7a815fbdfbbab9d1344a6cacf7",
+        "bytes": 550337
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\raw_stages\\confirmation_1_stage_e.json",
+        "sha256": "7cf4c6d7c129a0e35261bed1d5d44b86d6ef017d5b8927d6f64315e9ee5a237d",
+        "bytes": 20043
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\raw_stages\\confirmation_1_stage_f.json",
+        "sha256": "6a8760e4f6af8f34a39433e671b89fe84dc7ff378b295170b972efc42dec6b94",
+        "bytes": 91914
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\raw_stages\\confirmation_1_stage_g.json",
+        "sha256": "9ea68660b8eea47d0838a2e822fef3c27edd7d9451c66168c1ff6548ec31d051",
+        "bytes": 353634
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\raw_stages\\confirmation_1_stage_j.json",
+        "sha256": "d644194fc4d47994c87a1682bcdd43a000f0fbade0c4da77dd2f109992f147d6",
+        "bytes": 59130
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\raw_stages\\confirmation_2_stage_b.json",
+        "sha256": "8e5eb0f6a1bc53349aed6f0756057442908da2355a68f4bce8d8ba637a53b29f",
+        "bytes": 1635649
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\raw_stages\\confirmation_2_stage_c.json",
+        "sha256": "ae440923059e4436a75813ca264815796a443954a396e31878b23f2984fbe35f",
+        "bytes": 515915
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\raw_stages\\confirmation_2_stage_d.json",
+        "sha256": "82ba6f5a7447467128a5e7b53503c5e2427e278ab48db24f117c165efebf2d90",
+        "bytes": 549974
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\raw_stages\\confirmation_2_stage_e.json",
+        "sha256": "dd0aa4863e220a39f7cd436c82bf1457b8f8d79abcc66a2b33681977fe8e91cf",
+        "bytes": 20010
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\raw_stages\\confirmation_2_stage_f.json",
+        "sha256": "ec400a735333cacfd74a91dcac1536b40b40c48a74a311c3b891870ab8b94f87",
+        "bytes": 91785
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\raw_stages\\confirmation_2_stage_g.json",
+        "sha256": "d8ac3baa18cf03b7086a4807f3bf1b321aa0519d325ad77805de44b0a4dd6290",
+        "bytes": 352866
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\raw_stages\\confirmation_2_stage_j.json",
+        "sha256": "62eb61737a3f980b0f0f0ab7df426315058415a9fa097f79187088b374c1a060",
+        "bytes": 59065
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\raw_stages\\lifelong.json",
+        "sha256": "28805fe97a7df64e1aeebf1bb31c0dcabe7ddd0764bc2eb7ea89cf162a26097d",
+        "bytes": 90202
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\raw_stages\\stage_a.json",
+        "sha256": "305de68f5800552010ef8c332b23117e7f9501ebc3033aead05ab7c0e3b6b6aa",
+        "bytes": 128490
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\README.md",
+        "sha256": "de17a6d1700589ad2bdc9d18cfd29edfcf00cbb39284b7bcf14bb560d8e2e2fa",
+        "bytes": 2988
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\registry_growth.json",
+        "sha256": "653594056531b2713e393e6b89e4c54a1bb45cadae8fc4adfb614c5b67859e3a",
+        "bytes": 7083
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\registry_growth.md",
+        "sha256": "801d29f1a7509b597b8c499314d45723e18992b52a83e817abad6469d10245db",
+        "bytes": 1293
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\report.md",
+        "sha256": "f17ad15644e46ee47d5daebbc4ae4f2f021157a42c35ec4e4e962e702d32c4f1",
+        "bytes": 14823
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\representation_comparison.json",
+        "sha256": "52d6672055cb0a8f5dd957e8bae13257f7e3d88e5616c7016ee3a03c41435496",
+        "bytes": 1028085
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\representation_factory.md",
+        "sha256": "b8da1ea4190423412670d3a18e7581e603533a747e0e57731c6497ce8e5b3670",
+        "bytes": 3325
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\reproduction.md",
+        "sha256": "a6b5641da63fcf452558cbcec9b4b85d34fd3650c2f9dca41f411d474127bc0d",
+        "bytes": 3024
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\resource_usage.json",
+        "sha256": "857bb51747e6de9c0cc01305827a9242c457082296d5464919d801d542a49fa6",
+        "bytes": 7991
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\resources.md",
+        "sha256": "8e67bc022c82b79565abcfa38e06aa41165382222118983c1692efe76e6bd20e",
+        "bytes": 2039
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\results.csv",
+        "sha256": "533a09414ba630e6c2c2b14b123505bd3a8f0d38f17461f9e1775462c041f3cd",
+        "bytes": 14232
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\routing_integration.json",
+        "sha256": "8d2f61fe749a4bb1e24b16d271568924476374b1ba5e7938894e3565411d8347",
+        "bytes": 353628
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\routing_integration.md",
+        "sha256": "110b434ddaf07a6564b05caaf14b082b632f9ae6d6665356a1fa7f611e88cfb0",
+        "bytes": 1956
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\smoke\\smoke_cli_output.txt",
+        "sha256": "1f4ab7479fd342a19e250d28fbcba446e544f9a7b847870008b32cf9ee50122e",
+        "bytes": 5480
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\smoke\\smoke_confirmation_results.json",
+        "sha256": "d91dc337c57d86f82b669890c26af708bc74068551de2919a2cf1796c6304d56",
+        "bytes": 344085
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\smoke\\smoke_report.md",
+        "sha256": "6b2228374c8acb8f9e343328cfa0f4f019945e8e876e1638f23570cc3e9dd558",
+        "bytes": 14825
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\smoke\\smoke_resource_usage.json",
+        "sha256": "57774e6f16109d39e96b352cb3ea86056d100cec4efbaff6f5b29125bc15c7e6",
+        "bytes": 4897
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\stage_a_reference_report.json",
+        "sha256": "305de68f5800552010ef8c332b23117e7f9501ebc3033aead05ab7c0e3b6b6aa",
+        "bytes": 128490
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\statistical_analysis.json",
+        "sha256": "0b2f575fbb144454838d3a8f941dba88afebac3d7dda72bee6732f5efeb77c8c",
+        "bytes": 8722
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\statistical_analysis.md",
+        "sha256": "a72c8ca9e2e44aadf986615b1c8b652ba8b6d1b5049152d598dc6b4d43d33988",
+        "bytes": 2035
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\traces\\trace_1.json",
+        "sha256": "b2c6d0e65c34c0f8bef6ec68e8b1b59a6b1c979412d8f92daf6cbf216a4c174c",
+        "bytes": 45493
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\traces\\trace_101.json",
+        "sha256": "382b4a2da9448d325f3d3e65c30d7cd7aeacec883177f7455bbf109d9ddf7caa",
+        "bytes": 43496
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\traces\\trace_2.json",
+        "sha256": "4e41c0ad9200b222956de725b14c5378a43240b7e8f74c3bec8aebbfb3498974",
+        "bytes": 42557
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\traces\\trace_25.json",
+        "sha256": "addd1abff46de4a2a0471df04df72a3858f7c21b19b7aacdb63c31297acef09b",
+        "bytes": 10693
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\traces\\trace_26.json",
+        "sha256": "e848f82977fb070fa6ce6e0d7b9f6c4f82adfa879ef2f896e75f5b018ca896da",
+        "bytes": 7652
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\traces\\trace_27.json",
+        "sha256": "a760ea95830737835707ef3b74719e75ce12bac94995096a4be563153433c165",
+        "bytes": 8872
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\traces\\trace_3.json",
+        "sha256": "04b59820da03d016ffa7991f4246af2c2e64badbd71a12c9320e901259c8819a",
+        "bytes": 43749
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\traces\\trace_4.json",
+        "sha256": "4c75bc02b6b1a5f6f0fc9f997b7e7c6afc762b6e901daabb13aaf9b9dfea292b",
+        "bytes": 43776
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\traces\\trace_5.json",
+        "sha256": "62f5920e9283bc4a2307e07fd82daa4ba0061c169d6cb97215e749a752cd8307",
+        "bytes": 43577
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\traces\\trace_6.json",
+        "sha256": "24971fc77bb6a6a99a33ac19facf51a989217b5f31689b0071e0deac83946798",
+        "bytes": 42590
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\traces\\trace_71.json",
+        "sha256": "1ef214ac641d7af9fc1fee20937698f878f9bd622140d6ac7d0f172cdebb9ad7",
+        "bytes": 43518
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\traces\\trace_72.json",
+        "sha256": "5c63ae4fe326afc8771179a3c7aa0c5d81c0b7b95d835c6b29e583375a9bff9a",
+        "bytes": 43174
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\traces.md",
+        "sha256": "ef006084cf8537fefaa116bb6a29f77d2684f4508474cad9f1cb2700ab92e3a5",
+        "bytes": 3475
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\world_model.md",
+        "sha256": "d0cfc5584282120ceb23c3a09b97c174d8e17aed38894dfb5b65e2551822beb7",
+        "bytes": 1842
+      },
+      {
+        "path": "docs\\evidence\\meshconcept-m5\\world_model_integration.json",
+        "sha256": "80022023fc1ad0f6906111237e651949dbfe4a55271c897fa48c274614355f79",
+        "bytes": 59124
+      }
+    ]
+  },
+  "protocol_hashes": {
+    "configs\\meshconcept\\m21_protocol_v1.json": "7bcf076726a5151dab1cb3e0f00985449200544657a59cebcde5101db432ecd4",
+    "configs\\meshconcept\\m22_protocol_v1.json": "c9a2fdf8ebf47bf1e1aa5c11077017438336e9762bf590121bc081b86932749a",
+    "configs\\meshconcept\\m23_protocol_v1.json": "d25a74f73279e3f8731d5fb31459ca65ab1305abb70043b4ad854b991b6a3736",
+    "configs\\meshconcept\\m3_protocol_v1.json": "90c069a78583ac97f257c77aa17b77cf996158643cfef9ec19cec9fc82acb4db",
+    "configs\\meshconcept\\m4_protocol_v1.json": "12b7fa7e687a4029eff7f21a599d4cd5625517b201f3ea0c2f21819d40c38c51",
+    "configs\\meshconcept\\m51_protocol_v1.json": "926777d276eb2d5b06effb7ac5a38a0047493553dc80a1f65c2edbb36ad084df",
+    "configs\\meshconcept\\m5_protocol_v1.json": "166fa9678f549a43fa16156f58427a1a5d93dcb527687b71911074a7fede23a1",
+    "configs\\meshconcept\\protocol_v1.json": "992e6982ab42bbf79e4157ee8faad5a5232378bd4a5f118095dcd7de21af6979"
+  },
+  "historical_execution_commit": "fd2192e7435cf63e41204739d1d65b51c78becd7",
+  "starting_head": "0387616cccab87b37306527ca689c65cbca1f3fe",
+  "starting_branch": "research/meshconcept",
+  "starting_worktree": "clean",
+  "checkpoint_hashes": [
+    {
+      "path": "outputs\\meshconcept\\m5\\m4_reference_run\\m3_reference\\models\\m3\\library_ds20290101_n10\\0_t0_s1_boost_th1\\v1\\state.pt",
+      "sha256": "670beaf54eba1b8743c7a3297c8fa8aba5e09512346fb6cd9ba16f5f9e93f8f1",
+      "bytes": 8445
+    },
+    {
+      "path": "outputs\\meshconcept\\m5\\m4_reference_run\\m3_reference\\models\\m3\\library_ds20290101_n10\\1_t0_s1_reduce_th1\\v1\\state.pt",
+      "sha256": "f9b7f21e8290a635b7577f95c8374c1bd4104fffeb212c92a5dd24b57589eb94",
+      "bytes": 8445
+    },
+    {
+      "path": "outputs\\meshconcept\\m5\\m4_reference_run\\m3_reference\\models\\m3\\library_ds20290101_n10\\2_t0_s1_set_th1\\v1\\state.pt",
+      "sha256": "f7ca3c1edcdc87d0ce619cb55f0702242c390b3fb4f71ca19a45d54b79b4f4b7",
+      "bytes": 8445
+    },
+    {
+      "path": "outputs\\meshconcept\\m5\\m4_reference_run\\m3_reference\\models\\m3\\library_ds20290101_n10\\3_t1_s2_boost_th1\\v1\\state.pt",
+      "sha256": "c3e4d2c383df5d55aff04ba5b79ce40538abdc11cb54f979dfb9a0aaf57fde8c",
+      "bytes": 8445
+    },
+    {
+      "path": "outputs\\meshconcept\\m5\\m4_reference_run\\m3_reference\\models\\m3\\library_ds20290101_n10\\4_t1_s2_reduce_th1\\v1\\state.pt",
+      "sha256": "2042a72d0fadf3ff0fe2aadcc720e9637b32a22d50da7d67248d62f5d0946d8c",
+      "bytes": 8445
+    },
+    {
+      "path": "outputs\\meshconcept\\m5\\m4_reference_run\\m3_reference\\models\\m3\\library_ds20290101_n10\\5_t1_s2_set_th1\\v1\\state.pt",
+      "sha256": "cf05916e085f9c899a0fb60a7fb09a2696b5627dce75895c3435e4495e84ad7c",
+      "bytes": 8445
+    },
+    {
+      "path": "outputs\\meshconcept\\m5\\m4_reference_run\\m3_reference\\models\\m3\\library_ds20290101_n10\\6_t2_s3_boost_th1\\v1\\state.pt",
+      "sha256": "4a3f5ba84110dcab3ec8d2b0d2e8ab4ed051fc7d695876e6eb88df625af50a18",
+      "bytes": 8445
+    },
+    {
+      "path": "outputs\\meshconcept\\m5\\m4_reference_run\\m3_reference\\models\\m3\\library_ds20290101_n10\\7_t2_s3_reduce_th1\\v1\\state.pt",
+      "sha256": "247583581eae29875e89834e03a54ab18a8b4fd1eae7b8fd80186d26eaff99a4",
+      "bytes": 8445
+    },
+    {
+      "path": "outputs\\meshconcept\\m5\\m4_reference_run\\m3_reference\\models\\m3\\library_ds20290101_n10\\8_t2_s3_set_th1\\v1\\state.pt",
+      "sha256": "4d9b75a326b2d325ce1b3404bcbaca94fc06d2c8fb0147c2ce8862b4f6578ba8",
+      "bytes": 8445
+    },
+    {
+      "path": "outputs\\meshconcept\\m5\\m4_reference_run\\m3_reference\\models\\m3\\library_ds20290101_n10\\9_t3_s4_boost_th1\\v1\\state.pt",
+      "sha256": "677146e915391500b69d7395fe59f6ed2d1f16314d6cd92bfa73096d677894da",
+      "bytes": 8445
+    },
+    {
+      "path": "outputs\\meshconcept\\m5\\m5_registries\\stage_b_confirmation_1\\concepts\\hyb_aa2ea0902e\\v1\\residual\\weights.pt",
+      "sha256": "c5bee1783c2e7a2ad8f4d5ce4ec547a7614fbc7e80565a041f5bc8b4208dc620",
+      "bytes": 2781
+    },
+    {
+      "path": "outputs\\meshconcept\\m5\\m5_registries\\stage_b_confirmation_2\\concepts\\hyb_6db2646314\\v1\\residual\\weights.pt",
+      "sha256": "d6e62bdf7271f4534ffc3103717110ca33cb5706bf84911e0f31918136f5fb93",
+      "bytes": 2781
+    },
+    {
+      "path": "outputs\\meshconcept\\m5\\m5_registries\\stage_c_confirmation_1_5\\concepts\\hyb_0e28e04e23\\v1\\residual\\weights.pt",
+      "sha256": "af3c5ced831e169409e4de7eaba9f83dc51659edea0b79fcfd112b561c68b85f",
+      "bytes": 2781
+    },
+    {
+      "path": "outputs\\meshconcept\\m5\\m5_registries\\stage_c_confirmation_2_5\\concepts\\hyb_e3eb37f8a8\\v1\\residual\\weights.pt",
+      "sha256": "01c48c03428881c2433f471c56467497b680eae08bcda3cfc601a58692882bb2",
+      "bytes": 2781
+    },
+    {
+      "path": "outputs\\meshconcept\\m5\\m5_registries\\stage_c_development_5\\concepts\\hyb_17e922fe3d\\v1\\residual\\weights.pt",
+      "sha256": "5e4016013e5e98170704b2cbbd3b60ab69ee143b3d5b82d19ee6b184300d560d",
+      "bytes": 2717
+    },
+    {
+      "path": "outputs\\meshconcept\\m5\\m5_registries\\stage_g_confirmation_1\\concepts\\hyb_abd27b0024\\v1\\residual\\weights.pt",
+      "sha256": "9d5a4769959ccb6cdd8774e58bc91ee80d833cf7c58a384b445f944b16500b8a",
+      "bytes": 2781
+    },
+    {
+      "path": "outputs\\meshconcept\\m5\\m5_registries\\stage_g_confirmation_2\\concepts\\hyb_8a32143e13\\v1\\residual\\weights.pt",
+      "sha256": "43739ccf05d56e430ced429a7bdf8cb0cc60ef9395109d66a3d1ef58e8ed5338",
+      "bytes": 2781
+    }
+  ]
+}

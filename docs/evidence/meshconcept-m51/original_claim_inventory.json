@@ -1,0 +1,16 @@
+{
+  "source": "docs/evidence/meshconcept-m5/final_decision.md at historical M5 execution commit",
+  "historical_decision": "PROCEED",
+  "claims": [
+    {"gate": "A", "claim": "M3/M4 reference integrity, checkpoint preservation and isolation", "audit_status": "INCONCLUSIVE"},
+    {"gate": "B", "claim": "Autonomous acquisition and downstream reuse across categorical, numerical and physics tasks", "audit_status": "INCONCLUSIVE; provenance gate ineffective"},
+    {"gate": "C", "claim": "Automatic representation selection within 0.02 of best fixed arm", "audit_status": "NOT INDEPENDENTLY REPRODUCED"},
+    {"gate": "D", "claim": "Novel compositional acquisition and held-out validation", "audit_status": "INCONCLUSIVE; original held-out gate used record existence"},
+    {"gate": "E", "claim": "Context filtering reduces negative transfer and related-context reuse saves experiments", "audit_status": "NOT INDEPENDENTLY REPRODUCED; neural weight transfer not exercised"},
+    {"gate": "F", "claim": "False promotion rate zero and safe rollback", "audit_status": "INVALID MEASURE; independent correctness unavailable"},
+    {"gate": "G", "claim": "New concept routing succeeds without degradation or checkpoint changes", "audit_status": "NOT INDEPENDENTLY REPRODUCED"},
+    {"gate": "H", "claim": "25 lifelong opportunities acquired without forgetting or duplication", "audit_status": "NOT INDEPENDENTLY REPRODUCED"},
+    {"gate": "I", "claim": "Cumulative architectural cost advantage against rediscovery and strong alternatives", "audit_status": "INVALID COST COMPARISON"},
+    {"gate": "J", "claim": "External multi-step prediction and planning verification", "audit_status": "INVALID ORIGINAL PREDICTION AND PLANNING VERIFICATION"}
+  ]
+}
