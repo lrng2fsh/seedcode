@@ -704,8 +704,8 @@ def render_m4_report(protocol: Mapping[str, Any], combined: Mapping[str, Any],
         f"- Seeds: {', '.join(str(s) for s in protocol.get('seeds', []))}; development "
         f"base `{protocol.get('dev_seed_base')}`, audit base `{protocol.get('audit_seed_base')}`, "
         f"confirmation bases `{protocol.get('confirmation_seed_bases')}`",
-        f"- Device: `{environment.get('device', 'cpu')}`; git commit "
-        f"`{environment.get('git_commit', 'unknown')}`; Python "
+        f"- Device: `{environment.get('device') or environment.get('resolved_device') or (environment.get('resources', {}).get('totals', {}) or {}).get('device', 'cpu')}`; "
+        f"git commit `{environment.get('git_commit', 'unknown')}`; Python "
         f"`{environment.get('python_version', 'unknown')}`",
         "- M2.1–M3 implementations, protocols, evidence and frozen concept checkpoints "
         "preserved unchanged; M4 compute tracked separately (budget 8 GPU-hours).",
