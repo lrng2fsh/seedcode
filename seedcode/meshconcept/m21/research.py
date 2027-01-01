@@ -135,7 +135,8 @@ def run_m21_development(
     repro_key = fingerprint_mapping({
         "stage": "A", "smoke": smoke, "steps": repro_steps,
         "composition_steps": repro_composition, "batch_size": repro_batch,
-        "eval_every": repro_eval, "multiplier": repro_mult, "phase1_protocol": "v1"})
+        "eval_every": repro_eval, "multiplier": repro_mult, "phase1_protocol": "v1",
+        "repro_summary_version": 2})
     reproduction, _ = _cached(
         cache, output_dir, tracker, stage_name="A_phase1_reproduction",
         file_name="phase1_reproduction", key=repro_key,

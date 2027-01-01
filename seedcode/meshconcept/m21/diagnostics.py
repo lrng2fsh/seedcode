@@ -87,11 +87,13 @@ def _split_prediction(split, pred: np.ndarray, op_name: str) -> dict[str, Any]:
 
 
 def _diagnose_primitive(op_name: str, dataset: Any, model: torch.nn.Module, *,
-                        history: list[dict[str, Any]]) -> dict[str, Any]:
-    test_pred, test_diag = predict_micro_model(model, dataset.test.x)
-    extrap_pred, extrap_diag = predict_micro_model(model, dataset.extrapolation.x)
-    train_pred, _ = predict_micro_model(model, dataset.train.x)
-    val_pred, _ = predict_micro_model(model, dataset.val.x)
+                        history: list[dict[str, Any]],
+                        device: str | torch.device = "cpu") -> dict[str, Any]:
+    test_pred, test_diag = predict_micro_model(model, dataset.test.x, device=device)
+    extrap_pred, extrap_diag = predict_micro_model(model, dataset.extrapolation.x,
+                                                  device=device)
+    train_pred, _ = predict_micro_model(model, dataset.train.x, device=device)
+    val_pred, _ = predict_micro_model(model, dataset.val.x, device=device)
     test = _split_prediction(dataset.test, test_pred, op_name)
     extrap = _split_prediction(dataset.extrapolation, extrap_pred, op_name)
     train = _split_prediction(dataset.train, train_pred, op_name)
@@ -216,7 +218,8 @@ def run_primitive_diagnostics(
         checkpoint_dir = checkpoint_root / op_name / "v1"
         model, manifest = load_micro_model_checkpoint(checkpoint_dir, device=target_device)
         history = list(manifest.get("training_history", []))
-        diagnosis = _diagnose_primitive(op_name, datasets[op_name], model, history=history)
+        diagnosis = _diagnose_primitive(op_name, datasets[op_name], model, history=history,
+                                        device=target_device)
         arity = op_spec(op_name).arity
         diagnosis["interface_accounting"] = {
             "input_dim": 8,
@@ -252,8 +255,10 @@ def run_primitive_diagnostics(
                   f"Phase 1 seed-42 {op_name}: MAE by operand magnitude", "MAE",
                   bin_labels, [("test", test_bins), ("extrapolation", extrap_bins)])
         plot_files.append(f"error_by_magnitude_{op_name}.svg")
-        test_pred, _ = predict_micro_model(model, datasets[op_name].test.x)
-        extrap_pred, _ = predict_micro_model(model, datasets[op_name].extrapolation.x)
+        test_pred, _ = predict_micro_model(model, datasets[op_name].test.x,
+                                           device=target_device)
+        extrap_pred, _ = predict_micro_model(model, datasets[op_name].extrapolation.x,
+                                             device=target_device)
         max_points = 500
         scatter_chart(plot_dir / f"prediction_vs_target_{op_name}.svg",
                       f"Phase 1 seed-42 {op_name}: prediction vs target",

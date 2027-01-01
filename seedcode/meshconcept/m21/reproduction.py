@@ -19,8 +19,7 @@ PHASE1_FULL_METRICS = ROOT / "outputs" / "meshconcept" / "v01" / "metrics.json"
 REPRODUCED_KEYS = (
     "add_sub_in_domain_exact_match", "primitive_test_exact_match",
     "heldout_composition_exact_match", "composition_extrapolation_exact_match",
-    "mul_exact_match", "primitive_extrapolation_exact_match",
-    "m1_communication_exact_match",
+    "primitive_extrapolation_exact_match", "m1_communication_exact_match",
 )
 RETENTION_KEYS = (
     "old_capability_retention", "retention_combined_exact_match", "new_capability_exact_match",
@@ -35,6 +34,9 @@ def _seed42_reference() -> dict[str, Any]:
         mesh = summary.get("arms", {}).get("mesh", {})
         reference["mesh_arm"] = {
             key: mesh.get("per_seed", {}).get("42", {}).get(key) for key in REPRODUCED_KEYS}
+        reference["mesh_arm"]["mul_exact_match"] = (
+            summary.get("arms", {}).get("mesh", {}).get("primitive_by_op", {})
+            .get("mul", {}).get("test_exact_match", {}).get("per_seed", {}).get("42"))
         reference["mesh_retention"] = {
             key: summary.get("retention", {}).get("mesh", {}).get("per_seed", {}).get(
                 "42", {}).get(key) for key in RETENTION_KEYS}
@@ -55,8 +57,25 @@ def run_phase1_reproduction(
         config, seeds=(42,), steps=int(steps), composition_steps=int(composition_steps),
         batch_size=int(batch_size), eval_every=int(eval_every),
         matched_examples_multiplier=int(matched_examples_multiplier))
-    result = run_benchmark(repro_dir, config=config, protocol=phase1_protocol, overwrite=True)
-    metrics = read_json(repro_dir / "metrics.json")
+    metrics_path = repro_dir / "metrics.json"
+    reuse = False
+    if metrics_path.exists():
+        try:
+            existing = read_json(metrics_path)
+            existing_config = existing.get("config", {})
+            reuse = bool(
+                existing_config.get("seeds") == [42]
+                and int(existing_config.get("steps", -1)) == int(steps)
+                and int(existing_config.get("composition_steps", -1)) == int(composition_steps)
+                and int(existing_config.get("batch_size", -1)) == int(batch_size)
+                and int(existing_config.get("matched_examples_multiplier", -1))
+                == int(matched_examples_multiplier)
+                and "42" in existing.get("per_seed", {}))
+        except Exception:
+            reuse = False
+    if not reuse:
+        run_benchmark(repro_dir, config=config, protocol=phase1_protocol, overwrite=True)
+    metrics = read_json(metrics_path)
     environment = read_json(repro_dir / "environment.json")
     manifest = read_json(repro_dir / "dataset_manifest.json")
     seed_payload = metrics["per_seed"]["42"]
@@ -73,6 +92,8 @@ def run_phase1_reproduction(
             } for op, data in seed_payload["arms"]["mesh"]["checkpoint_hashes"].items()},
         "reproducibility": seed_payload.get("reproducibility", {}),
     }
+    reproduced["mesh_arm"]["mul_exact_match"] = (
+        mesh_summary.get("_primitive_by_op", {}).get("mul", {}).get("test_exact_match"))
     reference = _seed42_reference()
     differences: dict[str, Any] = {}
     discrepancies: list[str] = []
@@ -100,9 +121,11 @@ def run_phase1_reproduction(
             "mesh", {}).get("checkpoint_hashes", {})
         for op, data in reproduced["checkpoint_hashes"].items():
             old = old_hashes.get(op, {})
+            # Manifest hashes include creation timestamps and are therefore expected to differ;
+            # tensor and weights-file hashes check weight reproducibility.
             checkpoint_reference_match[op] = bool(
                 old and old.get("tensor_sha256") == data.get("tensor_sha256")
-                and old.get("manifest_sha256") == data.get("manifest_sha256"))
+                and old.get("weights_sha256") == data.get("weights_sha256"))
     reproduced_ok = (bool(reference) and not discrepancies) if not smoke else None
     return {
         "stage": "A_phase1_reproduction",
