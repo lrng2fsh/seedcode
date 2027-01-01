@@ -24,6 +24,11 @@ def _is_m5_env(environment: str) -> bool:
 
 def public_client(environment: str, *, scenario_seed: int, sampling_seed: int | None,
                   max_experiments: int):
+    if str(environment).startswith("m51_adv_"):
+        from seedcode.meshconcept.m51.adversarial_client import make_adversarial_client
+        return make_adversarial_client(environment, scenario_seed=int(scenario_seed),
+                                       sampling_seed=sampling_seed,
+                                       max_experiments=int(max_experiments))
     if _is_m5_env(environment):
         return IsolatedM5Client(environment=environment, scenario_seed=int(scenario_seed),
                                 sampling_seed=sampling_seed,

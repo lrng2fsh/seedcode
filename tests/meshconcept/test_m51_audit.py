@@ -229,6 +229,131 @@ def test_rollback_requires_actual_contradictory_external_observation(tmp_path):
         "observation_id"] == "bad"
 
 
+def test_statistical_intervals_are_finite_for_all_success_and_clustered():
+    from seedcode.meshconcept.m51.statistical_analysis import (
+        cluster_bootstrap_interval, exact_binomial_interval,
+        paired_bootstrap_interval, summarize_binary, wilson_interval,
+    )
+    wilson = wilson_interval(4, 4)
+    assert wilson[0] < 1.0 and wilson[1] == pytest.approx(1.0)
+    exact = exact_binomial_interval(4, 4)
+    assert exact[0] == pytest.approx(0.025 ** 0.25)
+    assert exact[1] == 1.0
+    exact_mid = exact_binomial_interval(5, 6)
+    assert 0.35 < exact_mid[0] < 0.37 and 0.99 < exact_mid[1] < 1.0
+    paired = paired_bootstrap_interval([0.1, 0.2, -0.05, 0.3], n_boot=200)
+    assert paired["ci95"][0] <= paired["mean"] <= paired["ci95"][1]
+    clustered = cluster_bootstrap_interval(
+        [{"family": "a", "success": True}, {"family": "a", "success": False},
+         {"family": "b", "success": True}, {"family": "b", "success": True}],
+        n_boot=200)
+    assert clustered["n_clusters"] == 2
+    assert set(clustered["per_cluster"]) == {"a", "b"}
+    summary = summarize_binary([True] * 4, families=["a"] * 4)
+    assert summary["wilson_95"][0] < 1.0
+    assert summary["exact_binomial_95"][0] < 1.0
+
+
+def test_adversarial_client_transforms_public_schema_and_ignores_decoys():
+    from seedcode.meshconcept.m51.adversarial_client import make_adversarial_client
+    client = make_adversarial_client(
+        "m51_adv_confounding_relationship", scenario_seed=510001,
+        max_experiments=12)
+    try:
+        desc = client.describe()
+        names = desc.variable_names()
+        assert "sigma_decoy" in names
+        assert "delta_irrelevant_a" in names
+        initial = client.reset()
+        assert all("sigma_decoy" in o.variables for o in initial)
+        action = {name: 0 for name in names if name not in
+                  ("sigma_decoy", "delta_irrelevant_a", "delta_irrelevant_b")}
+        action["sigma_decoy"] = 3
+        action["delta_irrelevant_a"] = 2
+        after = client.experiment(action)
+        assert "sigma_decoy" in after.variables
+        assert "hidden_latent" not in after.variables
+    finally:
+        client.close()
+    hidden_client = make_adversarial_client(
+        "m51_adv_hidden_intermediate", scenario_seed=510001, max_experiments=4)
+    try:
+        hdesc = hidden_client.describe()
+        assert "hidden_latent" not in hdesc.variable_names()
+        hidden_client.reset()
+        first = hidden_client.experiment({name: 0 for name in
+                                          hdesc.variable_names()})
+        assert "hidden_latent" in first.variables
+    finally:
+        hidden_client.close()
+
+
+def test_leakage_canaries_and_adversarial_probes():
+    from seedcode.meshconcept.m51.leakage_audit import audit
+    from seedcode.meshconcept.m51.adversarial_benchmarks import (
+        context_incompatible_probe, impossible_goal_probe,
+    )
+    result = audit(".")
+    assert result["all_canaries_passed"] is True
+    assert result["permission_isolation_proven"] is False
+    assert impossible_goal_probe()["expected_behavior_satisfied"] is True
+    probe = context_incompatible_probe(510003, 560002)
+    assert probe["public_context_similarity"] is not None
+
+
+def test_adversarial_benchmark_acquisition_integration(tmp_path):
+    from seedcode.meshconcept.m51.adversarial_benchmarks import (
+        run_family_case,
+    )
+    protocol = json.loads(Path("configs/meshconcept/m51_protocol_v1.json").read_text())
+    case = run_family_case(family="unfamiliar_variables", scenario_seed=510003,
+                           output_dir=tmp_path, protocol=protocol,
+                           max_experiments=60)
+    assert case["expected_behavior_satisfied"] is True
+    assert case["concepts_created"] >= 1
+    assert case["false_promotion"] is False
+
+
+def test_freeze_manifest_detects_hash_changes(tmp_path):
+    from seedcode.meshconcept.m51.protocol import (
+        build_freeze_manifest, verify_freeze_manifest,
+    )
+    manifest = build_freeze_manifest(".")
+    assert verify_freeze_manifest(manifest, ".")["valid"] is True
+    tampered = copy.deepcopy(manifest)
+    first = next(iter(tampered["implementation_file_hashes"]))
+    tampered["implementation_file_hashes"][first] = "0" * 64
+    assert verify_freeze_manifest(tampered, ".")["valid"] is False
+    tampered2 = copy.deepcopy(manifest)
+    tampered2["protocol_sha256"] = "0" * 64
+    assert verify_freeze_manifest(tampered2, ".")["valid"] is False
+
+
+def test_confirmation_seed_manifest_requires_valid_freeze(tmp_path):
+    from seedcode.meshconcept.m51.protocol import build_freeze_manifest
+    from seedcode.meshconcept.m51.confirmation import (
+        generate_confirmation_manifest,
+    )
+    freeze_path = tmp_path / "freeze.json"
+    freeze_path.write_text(json.dumps(build_freeze_manifest(".")))
+    bad = copy.deepcopy(build_freeze_manifest("."))
+    bad["manifest_sha256"] = "0" * 64
+    bad_path = tmp_path / "bad_freeze.json"
+    bad_path.write_text(json.dumps(bad))
+    with pytest.raises(RuntimeError, match="freeze verification failed"):
+        generate_confirmation_manifest(
+            bad_path, tmp_path / "seeds.json", families=("unfamiliar_variables",),
+            paired_seeds=1)
+    manifest = generate_confirmation_manifest(
+        freeze_path, tmp_path / "seeds.json",
+        families=("unfamiliar_variables", "unidentifiable_relationship"),
+        paired_seeds=1, forbidden_seeds=(510001,))
+    assert manifest["generated_after_freeze"] is True
+    assert len(manifest["seeds"]) == 2
+    assert {row["expected_behavior"] for row in manifest["seeds"]} == {
+        "acquire", "abstain"}
+
+
 def test_post_promotion_scorer_excludes_target_and_deduplicates_inputs():
     class FalseConcept:
         input_schema = {"x": {"kind": "categorical"}}

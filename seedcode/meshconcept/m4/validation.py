@@ -177,9 +177,15 @@ def validate_hypothesis_external(
     sampling = int(sampling_seed if sampling_seed is not None else
                    ((int(scenario_seed) * 1009 + 7919 + 17) % (2**31 - 1)))
     budget = max(len(chosen_actions), int(max_experiments or len(chosen_actions)))
-    client = IsolatedEnvironmentClient(
-        environment=environment, scenario_seed=int(scenario_seed),
-        sampling_seed=sampling, max_experiments=budget)
+    if str(environment).startswith("m51_adv_"):
+        from seedcode.meshconcept.m51.adversarial_client import make_adversarial_client
+        client = make_adversarial_client(
+            environment, scenario_seed=int(scenario_seed),
+            sampling_seed=sampling, max_experiments=budget)
+    else:
+        client = IsolatedEnvironmentClient(
+            environment=environment, scenario_seed=int(scenario_seed),
+            sampling_seed=sampling, max_experiments=budget)
     observations: list[Observation] = []
     try:
         client.describe()

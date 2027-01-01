@@ -47,6 +47,11 @@ def _env_kind(environment: str) -> str:
 
 def make_public_client(environment: str, *, scenario_seed: int,
                        sampling_seed: int | None = None, max_experiments: int = 240):
+    if str(environment).startswith("m51_adv_"):
+        from seedcode.meshconcept.m51.adversarial_client import make_adversarial_client
+        return make_adversarial_client(environment, scenario_seed=int(scenario_seed),
+                                       sampling_seed=sampling_seed,
+                                       max_experiments=int(max_experiments))
     if str(environment).startswith("m5_"):
         return IsolatedM5Client(environment=environment, scenario_seed=int(scenario_seed),
                                 sampling_seed=sampling_seed,

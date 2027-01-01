@@ -539,6 +539,9 @@ def add_mesh_commands(subparsers) -> None:
                        [f"stage_{k.lower()}" for k in "ABCDEFGHIJ"], default="all")
     p_m51.add_argument("--smoke", action="store_true")
     p_m51.add_argument("--independent-raw", default=None)
+    p_m51.add_argument("--freeze-manifest", default=None)
+    p_m51.add_argument("--confirmation-manifest", default=None)
+    p_m51.add_argument("--max-experiments", type=int, default=120)
 
 
 # ---------------------------------------------------------------------------
@@ -826,7 +829,10 @@ def cmd_mesh_research_m51(args: argparse.Namespace) -> int:
     try:
         summary = run(args.output, stage=args.stage, device=args.device,
                       smoke=args.smoke, max_hours=args.max_hours,
-                      independent_raw=args.independent_raw)
+                      independent_raw=args.independent_raw,
+                      freeze_manifest=getattr(args, "freeze_manifest", None),
+                      confirmation_manifest=getattr(args, "confirmation_manifest", None),
+                      max_experiments=getattr(args, "max_experiments", 120))
     except (RuntimeError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

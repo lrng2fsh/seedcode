@@ -978,9 +978,17 @@ class Investigator:
         )
         names = desc.variable_names()
         budget = min(64, remaining)
-        fresh = IsolatedEnvironmentClient(
-            environment=desc.environment, scenario_seed=scenario_seed,
-            sampling_seed=sampling, max_experiments=budget)
+        if str(desc.environment).startswith("m51_adv_"):
+            from seedcode.meshconcept.m51.adversarial_client import (
+                make_adversarial_client,
+            )
+            fresh = make_adversarial_client(
+                desc.environment, scenario_seed=scenario_seed,
+                sampling_seed=sampling, max_experiments=budget)
+        else:
+            fresh = IsolatedEnvironmentClient(
+                environment=desc.environment, scenario_seed=scenario_seed,
+                sampling_seed=sampling, max_experiments=budget)
         rows = []
         passed = True
         try:
@@ -2247,9 +2255,17 @@ class Investigator:
             IsolatedEnvironmentClient,
         )
         budget = min(8, remaining)
-        fresh = IsolatedEnvironmentClient(
-            environment=desc.environment, scenario_seed=scenario_seed,
-            sampling_seed=sampling, max_experiments=budget)
+        if str(desc.environment).startswith("m51_adv_"):
+            from seedcode.meshconcept.m51.adversarial_client import (
+                make_adversarial_client,
+            )
+            fresh = make_adversarial_client(
+                desc.environment, scenario_seed=scenario_seed,
+                sampling_seed=sampling, max_experiments=budget)
+        else:
+            fresh = IsolatedEnvironmentClient(
+                environment=desc.environment, scenario_seed=scenario_seed,
+                sampling_seed=sampling, max_experiments=budget)
         actions = []
         specs = {v["name"]: v for v in desc.variables}
         for idx in range(min(4, budget)):
