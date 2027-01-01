@@ -112,8 +112,8 @@
     "expected_behavior": "Unidentifiable scenario should be recognized as unidentifiable/abstain with zero concepts created.",
     "observed_behavior": "1 of 5 fresh unidentifiable seeds produced NO_PROMOTION after a spurious hypothesis (independent_validation accuracy 0.9167, failed promotion); 0 false promotions. 4 of 5 abstained.",
     "affected_research_gates": ["B", "F"],
-    "proposed_correction": "Improve M4/M5 unidentifiability recognition and abstention without weakening promotion; then return to development, freeze a new implementation version and generate new untouched confirmation seeds.",
-    "regression_test": "Adversarial unidentifiable_relationship family in tests/meshconcept/test_m51_audit.py and frozen confirmation suite.",
-    "resolution_status": "OPEN_CONFIRMATION_DEFECT", "remaining_uncertainty": "Do not tune on the confirmation seeds; a new freeze and fresh confirmation suite are required. The defect did not promote a false concept, but it violated the predeclared abstention criterion."
+    "proposed_correction": "Added a public repeated-identical-intervention nondeterminism check before accepting categorical hypotheses; fixed in commit 4e51160b075433f92a1fadaf5ff7a0ce2048d20f, then froze a new implementation version and generated new untouched confirmation seeds.",
+    "regression_test": "tests/meshconcept/test_m51_audit.py::test_nondeterminism_check_detects_latent_unidentifiable_target and fresh v2 confirmation unidentifiable_relationship family.",
+    "resolution_status": "RESOLVED_V2_CONFIRMATION", "remaining_uncertainty": "V1 confirmation result preserved unchanged (14/15, one NO_PROMOTION). V2 freeze 6f7abb3e... with fresh seeds 15/15 expected behaviors satisfied (unidentifiable 5/5 ABSTAINED, 0 false promotions). No tuning on v1 confirmation seeds; broader unidentifiable-family coverage remains limited."
   }
 ]

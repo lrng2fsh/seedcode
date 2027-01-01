@@ -1,0 +1,136 @@
+{
+  "cluster_bootstrap": {
+    "ci95": [
+      1.0,
+      1.0
+    ],
+    "mean": 1.0,
+    "method": "cluster-aware percentile bootstrap",
+    "n": 15,
+    "n_boot": 5000,
+    "n_clusters": 5,
+    "per_cluster": {
+      "1": {
+        "mean": 1.0,
+        "n": 3
+      },
+      "2": {
+        "mean": 1.0,
+        "n": 3
+      },
+      "3": {
+        "mean": 1.0,
+        "n": 3
+      },
+      "4": {
+        "mean": 1.0,
+        "n": 3
+      },
+      "5": {
+        "mean": 1.0,
+        "n": 3
+      }
+    }
+  },
+  "cluster_key": "paired_seed_index (5 clusters of 3 families)",
+  "cluster_level_summary": {
+    "censored_experiments": 0,
+    "cluster_bootstrap": null,
+    "exact_binomial_95": [
+      0.4781762498950184,
+      1.0
+    ],
+    "failed_runs": 0,
+    "missing_observations": 0,
+    "n": 5,
+    "rate": 1.0,
+    "successes": 5,
+    "threshold_sensitivity": {
+      "all_success": true,
+      "wilson_lower_bound": 0.5655175352168251
+    },
+    "wilson_95": [
+      0.5655175352168251,
+      1.0
+    ]
+  },
+  "note": "All-success percentile cluster bootstrap is degenerate ([1,1]) because every resampled cluster succeeded; finite-sample cluster-level Wilson/exact intervals and per-family Wilson/exact intervals are the reported uncertainty. No certainty is claimed.",
+  "rows": [
+    {
+      "family": "1",
+      "scenario_family": "unfamiliar_variables",
+      "success": true
+    },
+    {
+      "family": "1",
+      "scenario_family": "misleading_correlation",
+      "success": true
+    },
+    {
+      "family": "1",
+      "scenario_family": "unidentifiable_relationship",
+      "success": true
+    },
+    {
+      "family": "2",
+      "scenario_family": "unfamiliar_variables",
+      "success": true
+    },
+    {
+      "family": "2",
+      "scenario_family": "misleading_correlation",
+      "success": true
+    },
+    {
+      "family": "2",
+      "scenario_family": "unidentifiable_relationship",
+      "success": true
+    },
+    {
+      "family": "3",
+      "scenario_family": "unfamiliar_variables",
+      "success": true
+    },
+    {
+      "family": "3",
+      "scenario_family": "misleading_correlation",
+      "success": true
+    },
+    {
+      "family": "3",
+      "scenario_family": "unidentifiable_relationship",
+      "success": true
+    },
+    {
+      "family": "4",
+      "scenario_family": "unfamiliar_variables",
+      "success": true
+    },
+    {
+      "family": "4",
+      "scenario_family": "misleading_correlation",
+      "success": true
+    },
+    {
+      "family": "4",
+      "scenario_family": "unidentifiable_relationship",
+      "success": true
+    },
+    {
+      "family": "5",
+      "scenario_family": "unfamiliar_variables",
+      "success": true
+    },
+    {
+      "family": "5",
+      "scenario_family": "misleading_correlation",
+      "success": true
+    },
+    {
+      "family": "5",
+      "scenario_family": "unidentifiable_relationship",
+      "success": true
+    }
+  ],
+  "source": "docs/evidence/meshconcept-m51/confirmation_results_v2.json"
+}

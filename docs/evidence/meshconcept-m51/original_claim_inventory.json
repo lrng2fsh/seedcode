@@ -2,7 +2,7 @@
   "source": "docs/evidence/meshconcept-m5/final_decision.md at historical M5 execution commit",
   "historical_decision": "PROCEED",
   "statistical_claim": "Original all-success binary confidence intervals overstated certainty by reporting 100%-100%; corrected Wilson, exact Clopper-Pearson and cluster-aware bootstrap results are recorded in statistical_audit.json and confirmation_statistical_analysis.json.",
-  "m51_formal_confirmation": "Fresh post-freeze adversarial confirmation (5 paired seeds x 3 families): 14/15 expected behaviors satisfied, 0 false promotions, 1 unidentifiable scenario NO_PROMOTION instead of ABSTAINED (defect M51-I).",
+  "m51_formal_confirmation": "V1 fresh post-freeze adversarial confirmation (5 paired seeds x 3 families): 14/15 expected behaviors satisfied, 0 false promotions, 1 unidentifiable scenario NO_PROMOTION instead of ABSTAINED (defect M51-I). V2 after nondeterminism fix and new freeze: 15/15 satisfied, 0 false promotions, unidentifiable 5/5 ABSTAINED.",
   "claims": [
     {"gate": "A", "claim": "M3/M4 reference integrity, checkpoint preservation and isolation", "audit_status": "INCONCLUSIVE"},
     {"gate": "B", "claim": "Autonomous acquisition and downstream reuse across categorical, numerical and physics tasks", "audit_status": "INCONCLUSIVE; provenance gate ineffective"},

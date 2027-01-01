@@ -1,0 +1,170 @@
+{
+  "families": [
+    "unfamiliar_variables",
+    "misleading_correlation",
+    "unidentifiable_relationship"
+  ],
+  "forbidden_development_seeds": [
+    510001,
+    510002,
+    510003,
+    510004,
+    510005,
+    510006,
+    510007,
+    510014,
+    510017,
+    510018,
+    560002,
+    906221522,
+    906221523,
+    906221527,
+    906221533,
+    1076217587,
+    1076217590,
+    1076217618,
+    1076217623,
+    1150196008,
+    1150196009,
+    1150196014,
+    1150196030,
+    1214096239,
+    1214096240,
+    1214096241,
+    1214096247,
+    1327130949,
+    1327130956,
+    1327130960,
+    1327130965
+  ],
+  "freeze_manifest_sha256": "6f7abb3e8748457424a1c6d97514ad86bc13fa0ada413544bb691051473d0030",
+  "generated_after_freeze": true,
+  "generated_at_epoch": 1798830721.2695677,
+  "implementation_commit": "4e51160b075433f92a1fadaf5ff7a0ce2048d20f",
+  "manifest_sha256": "d2d84387390c067923f8dcd0a4f9547191a7dc462e0126a7794fe4835f6c52b7",
+  "paired_seeds": 5,
+  "schema_version": "meshconcept-m51-confirmation-seeds-v1",
+  "seed_source": "secrets.randbelow in a separate evaluator process",
+  "seeds": [
+    {
+      "base_seed": 1391018390,
+      "expected_behavior": "acquire",
+      "family": "unfamiliar_variables",
+      "paired_seed_index": 1,
+      "profile": "in_language_atomic",
+      "scenario_seed": 1391018402
+    },
+    {
+      "base_seed": 1391018390,
+      "expected_behavior": "acquire",
+      "family": "misleading_correlation",
+      "paired_seed_index": 1,
+      "profile": "misleading",
+      "scenario_seed": 1391018397
+    },
+    {
+      "base_seed": 1391018390,
+      "expected_behavior": "abstain",
+      "family": "unidentifiable_relationship",
+      "paired_seed_index": 1,
+      "profile": "unidentifiable",
+      "scenario_seed": 1391018395
+    },
+    {
+      "base_seed": 1360989488,
+      "expected_behavior": "acquire",
+      "family": "unfamiliar_variables",
+      "paired_seed_index": 2,
+      "profile": "in_language_atomic",
+      "scenario_seed": 1360989500
+    },
+    {
+      "base_seed": 1360989488,
+      "expected_behavior": "acquire",
+      "family": "misleading_correlation",
+      "paired_seed_index": 2,
+      "profile": "misleading",
+      "scenario_seed": 1360989496
+    },
+    {
+      "base_seed": 1360989488,
+      "expected_behavior": "abstain",
+      "family": "unidentifiable_relationship",
+      "paired_seed_index": 2,
+      "profile": "unidentifiable",
+      "scenario_seed": 1360989499
+    },
+    {
+      "base_seed": 1260151552,
+      "expected_behavior": "acquire",
+      "family": "unfamiliar_variables",
+      "paired_seed_index": 3,
+      "profile": "in_language_atomic",
+      "scenario_seed": 1260151561
+    },
+    {
+      "base_seed": 1260151552,
+      "expected_behavior": "acquire",
+      "family": "misleading_correlation",
+      "paired_seed_index": 3,
+      "profile": "misleading",
+      "scenario_seed": 1260151578
+    },
+    {
+      "base_seed": 1260151552,
+      "expected_behavior": "abstain",
+      "family": "unidentifiable_relationship",
+      "paired_seed_index": 3,
+      "profile": "unidentifiable",
+      "scenario_seed": 1260151557
+    },
+    {
+      "base_seed": 1304684703,
+      "expected_behavior": "acquire",
+      "family": "unfamiliar_variables",
+      "paired_seed_index": 4,
+      "profile": "in_language_atomic",
+      "scenario_seed": 1304684711
+    },
+    {
+      "base_seed": 1304684703,
+      "expected_behavior": "acquire",
+      "family": "misleading_correlation",
+      "paired_seed_index": 4,
+      "profile": "misleading",
+      "scenario_seed": 1304684741
+    },
+    {
+      "base_seed": 1304684703,
+      "expected_behavior": "abstain",
+      "family": "unidentifiable_relationship",
+      "paired_seed_index": 4,
+      "profile": "unidentifiable",
+      "scenario_seed": 1304684724
+    },
+    {
+      "base_seed": 1174872038,
+      "expected_behavior": "acquire",
+      "family": "unfamiliar_variables",
+      "paired_seed_index": 5,
+      "profile": "in_language_atomic",
+      "scenario_seed": 1174872039
+    },
+    {
+      "base_seed": 1174872038,
+      "expected_behavior": "acquire",
+      "family": "misleading_correlation",
+      "paired_seed_index": 5,
+      "profile": "misleading",
+      "scenario_seed": 1174872055
+    },
+    {
+      "base_seed": 1174872038,
+      "expected_behavior": "abstain",
+      "family": "unidentifiable_relationship",
+      "paired_seed_index": 5,
+      "profile": "unidentifiable",
+      "scenario_seed": 1174872040
+    }
+  ]
+}

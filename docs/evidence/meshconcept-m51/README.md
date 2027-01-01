@@ -7,7 +7,8 @@ The original M5 PROCEED decision remains at `docs/evidence/meshconcept-m5/final_
 - Formal historical source: `fd2192e7435cf63e41204739d1d65b51c78becd7`.
 - Audit starting HEAD: `0387616cccab87b37306527ca689c65cbca1f3fe` on `research/meshconcept`; starting tree was clean.
 - Audited correction and evidence commit: `8a1e0bde78f81f4c8e34c964c25d68655b411887`.
-- Implementation freeze commit for adversarial confirmation: `e1899462137e75296b4566e4ac7b2ecf456ae83c`; freeze manifest SHA-256 `ed99359f597a503f99fc074056a3cc1b95a05fd474d2255499a0b3454325748e`; confirmation seed manifest SHA-256 `434795fac30e63bc4ce73fa2de9e76cfafe5182e9be0a916c7191a7f0f700b60`.
+- V1 implementation freeze commit: `e1899462137e75296b4566e4ac7b2ecf456ae83c`; freeze manifest SHA-256 `ed99359f...`; confirmation seed manifest SHA-256 `434795fa...`; v1 result 14/15 (M51-I).
+- M51-I fix commit and v2 freeze: `4e51160b075433f92a1fadaf5ff7a0ce2048d20f`; freeze manifest v2 SHA-256 `6f7abb3e8748457424a1c6d97514ad86bc13fa0ada413544bb691051473d0030`; confirmation seed manifest v2 SHA-256 `d2d84387390c067923f8dcd0a4f9547191a7dc462e0126a7794fe4835f6c52b7`; v2 result 15/15, 0 false promotions.
 - Audit branch: `research/meshconcept-m51-audit`.
 - `historical_inventory.json` lists file hashes for M2.3, M3, M4 and M5 evidence, protocol hashes and available M5 checkpoint hashes. `audit_environment.json` lists the actual CUDA Python environment and dependency versions.
 
@@ -43,10 +44,12 @@ Do not reuse `confirmation_seed_manifest.json` seeds after changing implementati
 
 `adversarial_dev/adversarial_benchmarks.json` contains one-seed development coverage of the fresh adversarial families. `historical_foundation_audit.json` contains targeted M2.3/M3/M4 source checks and recorded test runs (10/10, 10/10, 17/17), classified QUALIFIED rather than fully reproduced.
 
-`freeze_manifest.json` freezes the implementation and benchmark generator hashes at commit `e1899462137e75296b4566e4ac7b2ecf456ae83c`. `confirmation_seed_manifest.json` contains 15 fresh seeds generated after the freeze by a separate evaluator process (5 paired seeds x 3 families). `confirmation_results.json` is the frozen run: 14/15 expected behaviors satisfied, 0 false promotions, one unidentifiable scenario produced `NO_PROMOTION` instead of `ABSTAINED` (defect M51-I).
+`freeze_manifest.json` freezes the implementation and benchmark generator hashes at commit `e1899462137e75296b4566e4ac7b2ecf456ae83c`. `confirmation_seed_manifest.json` contains 15 fresh seeds generated after the freeze by a separate evaluator process (5 paired seeds x 3 families). `confirmation_results.json` is the v1 frozen run: 14/15 expected behaviors satisfied, 0 false promotions, one unidentifiable scenario produced `NO_PROMOTION` instead of `ABSTAINED` (defect M51-I). It is preserved unchanged.
+
+`freeze_manifest_v2.json`, `confirmation_seed_manifest_v2.json`, `confirmation_results_v2.json` and `confirmation_statistical_analysis_v2.json` record the M51-I fix freeze at commit `4e51160...` and fresh untouched confirmation seeds: 15/15 expected behaviors satisfied, 0 false promotions, unidentifiable 5/5 `ABSTAINED`. V1 seeds were not reused.
 
 The independent gate calculation source is `seedcode/meshconcept/m51/independent_evaluator.py`; it takes an M5.1 raw-evidence contract and never imports M5's reporter. `gate_mutation.json` contains synthetic test mutations. These tests check fail-closed behavior only; they do not establish the truth of a scientific claim.
 
 ## Limitations
 
-OS-level hidden-truth permission isolation, an eleven-baseline measured resource study, multi-family formal planning/promotion confirmation and full retrospective M2.3/M3/M4 reproduction remain absent. The post-freeze confirmation revealed M51-I and cannot be tuned on; a new development fix, freeze and untouched confirmation suite are required. No claim of M6 readiness follows from this package.
+OS-level hidden-truth permission isolation, an eleven-baseline measured resource study, multi-family formal planning/promotion confirmation, historical-suite confirmation and full retrospective M2.3/M3/M4 reproduction remain absent. The v2 confirmation resolved M51-I on fresh seeds, but broader unidentifiable-family coverage and all other unresolved findings remain. No claim of M6 readiness follows from this package.

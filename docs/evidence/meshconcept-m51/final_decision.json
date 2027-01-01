@@ -1,12 +1,13 @@
 {
   "decision": "REVISE",
   "audit_code_and_evidence_commit": "8a1e0bde78f81f4c8e34c964c25d68655b411887",
-  "implementation_freeze_commit": "e1899462137e75296b4566e4ac7b2ecf456ae83c",
-  "freeze_manifest_sha256": "ed99359f597a503f99fc074056a3cc1b95a05fd474d2255499a0b3454325748e",
-  "confirmation_seed_manifest_sha256": "434795fac30e63bc4ce73fa2de9e76cfafe5182e9be0a916c7191a7f0f700b60",
+  "implementation_freeze_commit": "4e51160b075433f92a1fadaf5ff7a0ce2048d20f",
+  "freeze_manifest_sha256": "6f7abb3e8748457424a1c6d97514ad86bc13fa0ada413544bb691051473d0030",
+  "confirmation_seed_manifest_sha256": "d2d84387390c067923f8dcd0a4f9547191a7dc462e0126a7794fe4835f6c52b7",
   "formal_confirmation_complete": true,
-  "formal_confirmation_scope": "fresh post-freeze adversarial acquisition/abstention confirmation: 5 paired seeds x 3 families = 15 episodes; not the historical M5 suite",
-  "formal_confirmation_result": "14/15 expected-behavior satisfied (Wilson 95% 0.702-0.988, exact 0.681-0.998, cluster bootstrap 0.80-1.00); 0 false promotions; 1 unidentifiable seed yielded NO_PROMOTION instead of ABSTAINED",
+  "formal_confirmation_scope": "v2 fresh post-freeze adversarial acquisition/abstention confirmation after M51-I fix: 5 paired seeds x 3 families = 15 episodes; v1 confirmation preserved separately",
+  "formal_confirmation_result": "15/15 expected-behavior satisfied (Wilson 95% 0.796-1.000, exact 0.782-1.000; all-success cluster bootstrap degenerate, cluster-level Wilson 0.566-1.000); 0 false promotions; unidentifiable 5/5 ABSTAINED",
+  "v1_confirmation_preserved": "v1 freeze e189946... / manifest ed99359... / seeds 434795... produced 14/15 with 1 unidentifiable NO_PROMOTION instead of ABSTAINED (defect M51-I); preserved in confirmation_results.json",
   "historical_m5_decision_preserved": "PROCEED",
   "basis": [
     "Original M5 CPU smoke behavior reproduced from fd2192e; smoke is not formal confirmation.",
@@ -16,15 +17,15 @@
     "Corrected CPU smoke makes Gates B, F, I and J fail closed due to absent independent evidence.",
     "Neural related-weight overwrite is a confirmed defect but its path was not called by M5 acquisition.",
     "A five-seed single-family development comparison found no related-initialization extrapolation benefit.",
-    "Fresh post-freeze adversarial confirmation satisfied 14/15 expected behaviors with zero false promotions; one unidentifiable scenario produced NO_PROMOTION rather than abstention, recording a new defect M51-I."
+    "V1 post-freeze confirmation exposed M51-I (14/15, one unidentifiable NO_PROMOTION). A public repeated-identical-intervention nondeterminism check was added in commit 4e51160, a new freeze was made, and fresh untouched seeds were generated: v2 confirmation satisfied 15/15 expected behaviors with 0 false promotions (unidentifiable 5/5 ABSTAINED)."
   ],
   "unresolved": [
     "OS-level hidden-ground-truth permission isolation (same-identity reads remain possible; canaries pass)",
-    "M51-I unidentifiable abstention defect; requires development fix, new freeze and new untouched confirmation seeds",
     "independent false-promotion correctness across enough concepts and environment families",
     "multi-family formal confirmation of external plan execution and failure controls",
     "eleven matched baselines and measured cold/warm cumulative resource accounting",
-    "targeted retrospective reproduction of M2.3, M3 and M4 formal results beyond source checks and test runs"
+    "targeted retrospective reproduction of M2.3, M3 and M4 formal results beyond source checks and test runs",
+    "original historical M5 acquisition thresholds not re-confirmed under corrected evaluation"
   ],
   "m6_justified": false
 }
