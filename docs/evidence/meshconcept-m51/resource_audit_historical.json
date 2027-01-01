@@ -1,0 +1,51 @@
+{
+  "source": "historical M5 CPU smoke baseline_comparison.json",
+  "historical_baselines": [
+    "complete_meshconcept_m5",
+    "conventional_modular_neural_fixed_neural",
+    "hybrid_registry_fixed_hybrid",
+    "independent_neural_mesh_per_concept_networks",
+    "m4_discovery_without_permanent_acquisition",
+    "meshconcept_without_abstraction",
+    "meshconcept_without_context_aware_memory",
+    "meshconcept_without_knowledge_reuse",
+    "monolithic_continual_replay",
+    "monolithic_neural_predictor",
+    "symbolic_caching_fixed_symbolic",
+    "symbolic_plus_compositional_abstractions"
+  ],
+  "audit": {
+    "valid": false,
+    "advantage": null,
+    "issues": [
+      "eleven baselines need exactly one cold and warm record each",
+      "row 0 missing: external_queries, training_examples, optimizer_updates, candidate_models_trained, search_candidates_evaluated, failed_candidate_count, rejected_hypothesis_count, active_parameters, total_parameters, storage_bytes, training_seconds, inference_seconds, routing_seconds, registration_indexing_seconds, validation_seconds, model_loading_seconds, failed_candidate_seconds, rejected_hypothesis_seconds, acquisition_seconds, reuse_seconds, wall_seconds, peak_cpu_bytes, peak_gpu_bytes, estimated_flops, accuracy, cold_start, information_access_hash, budget_id, acquisition_included",
+      "row 0 omits acquisition cost",
+      "row 1 missing: external_queries, training_examples, optimizer_updates, candidate_models_trained, search_candidates_evaluated, failed_candidate_count, rejected_hypothesis_count, active_parameters, total_parameters, storage_bytes, training_seconds, inference_seconds, routing_seconds, registration_indexing_seconds, validation_seconds, model_loading_seconds, failed_candidate_seconds, rejected_hypothesis_seconds, acquisition_seconds, reuse_seconds, wall_seconds, peak_cpu_bytes, peak_gpu_bytes, estimated_flops, accuracy, cold_start, information_access_hash, budget_id, acquisition_included",
+      "row 1 omits acquisition cost",
+      "row 2 missing: external_queries, training_examples, optimizer_updates, candidate_models_trained, search_candidates_evaluated, failed_candidate_count, rejected_hypothesis_count, active_parameters, total_parameters, storage_bytes, training_seconds, inference_seconds, routing_seconds, registration_indexing_seconds, validation_seconds, model_loading_seconds, failed_candidate_seconds, rejected_hypothesis_seconds, acquisition_seconds, reuse_seconds, wall_seconds, peak_cpu_bytes, peak_gpu_bytes, estimated_flops, accuracy, cold_start, information_access_hash, budget_id, acquisition_included",
+      "row 2 omits acquisition cost",
+      "row 3 missing: external_queries, training_examples, optimizer_updates, candidate_models_trained, search_candidates_evaluated, failed_candidate_count, rejected_hypothesis_count, active_parameters, total_parameters, storage_bytes, training_seconds, inference_seconds, routing_seconds, registration_indexing_seconds, validation_seconds, model_loading_seconds, failed_candidate_seconds, rejected_hypothesis_seconds, acquisition_seconds, reuse_seconds, wall_seconds, peak_cpu_bytes, peak_gpu_bytes, estimated_flops, accuracy, cold_start, information_access_hash, budget_id, acquisition_included",
+      "row 3 omits acquisition cost",
+      "row 4 missing: external_queries, training_examples, optimizer_updates, candidate_models_trained, search_candidates_evaluated, failed_candidate_count, rejected_hypothesis_count, active_parameters, total_parameters, storage_bytes, training_seconds, inference_seconds, routing_seconds, registration_indexing_seconds, validation_seconds, model_loading_seconds, failed_candidate_seconds, rejected_hypothesis_seconds, acquisition_seconds, reuse_seconds, wall_seconds, peak_cpu_bytes, peak_gpu_bytes, estimated_flops, accuracy, cold_start, information_access_hash, budget_id, acquisition_included",
+      "row 4 omits acquisition cost",
+      "row 5 missing: external_queries, training_examples, optimizer_updates, candidate_models_trained, search_candidates_evaluated, failed_candidate_count, rejected_hypothesis_count, active_parameters, total_parameters, storage_bytes, training_seconds, inference_seconds, routing_seconds, registration_indexing_seconds, validation_seconds, model_loading_seconds, failed_candidate_seconds, rejected_hypothesis_seconds, acquisition_seconds, reuse_seconds, wall_seconds, peak_cpu_bytes, peak_gpu_bytes, estimated_flops, accuracy, cold_start, information_access_hash, budget_id, acquisition_included",
+      "row 5 omits acquisition cost",
+      "row 6 missing: external_queries, training_examples, optimizer_updates, candidate_models_trained, search_candidates_evaluated, failed_candidate_count, rejected_hypothesis_count, active_parameters, total_parameters, storage_bytes, training_seconds, inference_seconds, routing_seconds, registration_indexing_seconds, validation_seconds, model_loading_seconds, failed_candidate_seconds, rejected_hypothesis_seconds, acquisition_seconds, reuse_seconds, wall_seconds, peak_cpu_bytes, peak_gpu_bytes, estimated_flops, accuracy, cold_start, information_access_hash, budget_id, acquisition_included",
+      "row 6 omits acquisition cost",
+      "row 7 missing: external_queries, training_examples, optimizer_updates, candidate_models_trained, search_candidates_evaluated, failed_candidate_count, rejected_hypothesis_count, active_parameters, total_parameters, storage_bytes, training_seconds, inference_seconds, routing_seconds, registration_indexing_seconds, validation_seconds, model_loading_seconds, failed_candidate_seconds, rejected_hypothesis_seconds, acquisition_seconds, reuse_seconds, wall_seconds, peak_cpu_bytes, peak_gpu_bytes, estimated_flops, accuracy, cold_start, information_access_hash, budget_id, acquisition_included",
+      "row 7 omits acquisition cost",
+      "row 8 missing: external_queries, training_examples, optimizer_updates, candidate_models_trained, search_candidates_evaluated, failed_candidate_count, rejected_hypothesis_count, active_parameters, total_parameters, storage_bytes, training_seconds, inference_seconds, routing_seconds, registration_indexing_seconds, validation_seconds, model_loading_seconds, failed_candidate_seconds, rejected_hypothesis_seconds, acquisition_seconds, reuse_seconds, wall_seconds, peak_cpu_bytes, peak_gpu_bytes, estimated_flops, accuracy, cold_start, information_access_hash, budget_id, acquisition_included",
+      "row 8 omits acquisition cost",
+      "row 9 missing: external_queries, training_examples, optimizer_updates, candidate_models_trained, search_candidates_evaluated, failed_candidate_count, rejected_hypothesis_count, active_parameters, total_parameters, storage_bytes, training_seconds, inference_seconds, routing_seconds, registration_indexing_seconds, validation_seconds, model_loading_seconds, failed_candidate_seconds, rejected_hypothesis_seconds, acquisition_seconds, reuse_seconds, wall_seconds, peak_cpu_bytes, peak_gpu_bytes, estimated_flops, accuracy, cold_start, information_access_hash, budget_id, acquisition_included",
+      "row 9 omits acquisition cost",
+      "row 10 missing: external_queries, training_examples, optimizer_updates, candidate_models_trained, search_candidates_evaluated, failed_candidate_count, rejected_hypothesis_count, active_parameters, total_parameters, storage_bytes, training_seconds, inference_seconds, routing_seconds, registration_indexing_seconds, validation_seconds, model_loading_seconds, failed_candidate_seconds, rejected_hypothesis_seconds, acquisition_seconds, reuse_seconds, wall_seconds, peak_cpu_bytes, peak_gpu_bytes, estimated_flops, accuracy, cold_start, information_access_hash, budget_id, acquisition_included",
+      "row 10 omits acquisition cost",
+      "row 11 missing: external_queries, training_examples, optimizer_updates, candidate_models_trained, search_candidates_evaluated, failed_candidate_count, rejected_hypothesis_count, active_parameters, total_parameters, storage_bytes, training_seconds, inference_seconds, routing_seconds, registration_indexing_seconds, validation_seconds, model_loading_seconds, failed_candidate_seconds, rejected_hypothesis_seconds, acquisition_seconds, reuse_seconds, wall_seconds, peak_cpu_bytes, peak_gpu_bytes, estimated_flops, accuracy, cold_start, information_access_hash, budget_id, acquisition_included",
+      "row 11 omits acquisition cost",
+      "information access and resource budgets differ or are absent"
+    ],
+    "break_even_reuse_count": null
+  },
+  "note": "No measured architectural advantage can be derived from this matrix."
+}

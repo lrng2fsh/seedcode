@@ -9,12 +9,13 @@
     "Original architecture cost pass compared an arbitrary proxy with experiment counts.",
     "Original binary all-success confidence intervals collapsed to 100%-100%; Wilson correction is present but cluster-aware inference is pending.",
     "Corrected CPU smoke makes Gates B, F, I and J fail closed due to absent independent evidence.",
-    "Neural related-weight overwrite is a confirmed defect but its path was not called by M5 acquisition."
+    "Neural related-weight overwrite is a confirmed defect but its path was not called by M5 acquisition.",
+    "A five-seed single-family development comparison found no related-initialization extrapolation benefit."
   ],
   "unresolved": [
     "independent hidden-ground-truth isolation and leakage canaries",
-    "independent false-promotion correctness",
-    "external plan execution",
+    "independent false-promotion correctness across enough concepts and environment families",
+    "multi-family formal confirmation of external plan execution and failure controls",
     "eleven matched baselines and cumulative resource accounting",
     "fresh post-freeze confirmation across at least two families and five paired seeds",
     "targeted retrospective reproduction of M2.3, M3 and M4"

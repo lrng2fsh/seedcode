@@ -10,7 +10,7 @@
     "affected_research_gates": ["C", "I"],
     "proposed_correction": "Validate schema, feature order, output encoding, architecture and normalization; initialize before training and select on development rows.",
     "regression_test": "tests/meshconcept/test_m51_audit.py::test_transfer_precedes_optimization_and_rejects_semantic_mismatch",
-    "resolution_status": "IMPLEMENTED_CPU_TESTED", "remaining_uncertainty": "The M5 acquisition call sites never passed related_concept, and no related_init_from marker appears in preserved evidence. Historical results are not shown to exercise the defective path. Matched-budget neural transfer benefit has not been measured."
+    "resolution_status": "IMPLEMENTED_DEV_STUDY", "remaining_uncertainty": "The M5 acquisition call sites never passed related_concept, and no related_init_from marker appears in preserved evidence. A five-seed single-family development comparison found no related-init extrapolation benefit; this is not multi-family confirmation."
   },
   {
     "finding_id": "M51-B", "severity": "CRITICAL",
@@ -36,7 +36,7 @@
     "affected_research_gates": ["J"],
     "proposed_correction": "Keep concept applications as internal inference and fail external planning until executable actions and external transitions exist.",
     "regression_test": "Independent gate mutation J: externally_executed=false must fail.",
-    "resolution_status": "CLAIM_DISABLED_NOT_IMPLEMENTED", "remaining_uncertainty": "No environmental plan execution interface exists."
+    "resolution_status": "IMPLEMENTED_DEV_SMOKE", "remaining_uncertainty": "A corrected development smoke externally executed one committed intervention successfully. Negative controls are unit-tested, but multi-family formal confirmation and a hardened evaluator boundary remain absent."
   },
   {
     "finding_id": "M51-D", "severity": "CRITICAL",
@@ -49,7 +49,7 @@
     "affected_research_gates": ["I"],
     "proposed_correction": "Remove proxy from pass logic; require measured baseline resource records.",
     "regression_test": "Independent gate mutation I: missing external query count must fail.",
-    "resolution_status": "INVALID_PASS_REMOVED", "remaining_uncertainty": "The eleven matched baselines and break-even analysis remain unmeasured."
+    "resolution_status": "INVALID_PASS_REMOVED", "remaining_uncertainty": "A strict resource matrix validator now rejects missing or incomparable records, but the eleven matched baselines and measured break-even analysis remain absent."
   },
   {
     "finding_id": "M51-E", "severity": "CRITICAL",
@@ -75,7 +75,7 @@
     "affected_research_gates": ["B", "D", "F", "H"],
     "proposed_correction": "Use evaluator-only truth and adversarial false concepts; report false promotions over independently judged promotions.",
     "regression_test": "Independent gate mutation F: promoted concept with false independent truth must fail.",
-    "resolution_status": "UNRESOLVED", "remaining_uncertainty": "True false-promotion rate is unknown."
+    "resolution_status": "PARTIAL_DEV_EVIDENCE", "remaining_uncertainty": "One promoted concept was correct on four unique fresh same-scenario external inputs, a false control failed, and a deliberately defective concept was quarantined after a real contradictory observation. This is too small and narrow to estimate a general false-promotion rate; Gate F requires at least five concepts across two environment families."
   },
   {
     "finding_id": "M51-G", "severity": "HIGH",

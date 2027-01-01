@@ -14,6 +14,16 @@ BASELINES = {"symbolic_cached", "symbolic_abstractions", "monolithic_neural",
              "monolithic_replay", "modular_neural", "independent_neural",
              "hybrid_symbolic_neural", "mesh_full", "mesh_no_memory",
              "mesh_no_transfer", "mesh_no_composition"}
+RESOURCE_FIELDS = ("external_queries", "training_examples", "optimizer_updates",
+                   "candidate_models_trained", "search_candidates_evaluated",
+                   "training_seconds", "inference_seconds", "routing_seconds",
+                   "registration_indexing_seconds", "validation_seconds",
+                   "model_loading_seconds", "peak_cpu_bytes", "peak_gpu_bytes",
+                   "storage_bytes", "active_parameters", "total_parameters",
+                   "estimated_flops", "failed_candidate_count",
+                   "failed_candidate_seconds", "rejected_hypothesis_count",
+                   "rejected_hypothesis_seconds", "acquisition_seconds",
+                   "reuse_seconds", "wall_seconds")
 
 
 def _all(rows, predicate):
@@ -42,7 +52,7 @@ def evaluate(raw: dict, protocol: dict) -> dict:
     mesh = comparison.get("mesh_full", {})
     alternatives = [r for name, r in comparison.items() if name != "mesh_full"]
     measured_advantage = bool(mesh and alternatives) and all(
-        mesh.get("correctness", -1) >= r.get("correctness", 2) - 0.02
+        mesh.get("accuracy", -1) >= r.get("accuracy", 2) - 0.02
         for r in alternatives) and mesh.get("wall_seconds", float("inf")) < min(
         r.get("wall_seconds", 0) for r in alternatives)
     checks = {
@@ -72,10 +82,13 @@ def evaluate(raw: dict, protocol: dict) -> dict:
                   and r.get("related_savings") is not None
                   and r["related_savings"] > 0)
              and len({r.get("family") for r in e}) >= 2,
-        "F": _all(f, lambda r: r.get("ground_truth_correct") is not None
+        "F": len(f) >= 5 and len({r.get("family") for r in f}) >= 2 and
+             _all(f, lambda r: r.get("ground_truth_correct") is not None
                   and (not r.get("promoted") or r["ground_truth_correct"] is True)
                   and r.get("rollback_from_real_observation") is True
-                  and r.get("duplicate_control_passed") is True),
+                  and r.get("duplicate_control_passed") is True
+                  and r.get("false_control_rejected") is True
+                  and r.get("unique_external_queries", 0) >= 4),
         "G": _all(g, lambda r: r.get("new_routing_correct") is True
                   and r.get("existing_retained") is True
                   and r.get("checkpoint_before") == r.get("checkpoint_after")
@@ -86,17 +99,18 @@ def evaluate(raw: dict, protocol: dict) -> dict:
                   and r.get("duplicates") == 0
                   and r.get("downstream_correct") is True),
         "I": _all(i, lambda r: r.get("baseline") in BASELINES
-                  and r.get("external_queries") is not None
-                  and r.get("optimizer_updates") is not None
-                  and r.get("wall_seconds") is not None
-                  and r.get("peak_memory_bytes") is not None
-                  and r.get("correctness") is not None
+                  and all(r.get(field) is not None for field in RESOURCE_FIELDS)
+                  and r.get("accuracy") is not None
                   and r.get("cold_start") is not None
                   and r.get("acquisition_included") is True
-                  and r.get("information_access_hash") is not None)
+                  and r.get("wall_seconds", -1) >= r.get("acquisition_seconds", float("inf"))
+                  and r.get("information_access_hash") is not None
+                  and r.get("budget_id") is not None)
              and {r.get("baseline") for r in i} == BASELINES
              and all({r.get("cold_start") for r in i if r.get("baseline") == name}
                      == {True, False} for name in BASELINES)
+             and len({r.get("information_access_hash") for r in i}) == 1
+             and len({r.get("budget_id") for r in i}) == 1
              and measured_advantage,
         "J": _all(j, lambda r: r.get("prediction_committed_before_outcome") is True
                   and r.get("permitted_fields_only") is True

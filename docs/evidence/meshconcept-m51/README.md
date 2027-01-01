@@ -24,6 +24,14 @@ From the repository root using `.venv/Scripts/python.exe`:
 
 `original_claim_inventory.json` maps the historical Gate A–J claims to the current audit disposition. `audit_ledger.json` provides source references, reproduction procedures, correction status and unresolved uncertainty for each finding.
 
+`planning_dev/` contains one corrected development smoke with a committed environmental intervention and observed external terminal goal. It is not part of the frozen historical confirmation and is not evidence of general planning reliability.
+
+`promotion_dev.json` contains a single-case development probe with post-promotion external observations, a deliberately false control and a real-observation rollback. It does not estimate a general false-promotion rate.
+
+`transfer_development.json` contains five paired development seeds for scratch, related, unrelated and frozen-feature initialization. Its one synthetic family is insufficient for a transfer-learning benefit claim.
+
+`resource_audit_historical.json` shows why the preserved M5 smoke baseline matrix cannot support a measured cost-advantage claim under the complete M5.1 resource contract.
+
 The independent gate calculation source is `seedcode/meshconcept/m51/independent_evaluator.py`; it takes an M5.1 raw-evidence contract and never imports M5's reporter. `gate_mutation.json` contains synthetic test mutations. These tests check fail-closed behavior only; they do not establish the truth of a scientific claim.
 
 ## Limitations

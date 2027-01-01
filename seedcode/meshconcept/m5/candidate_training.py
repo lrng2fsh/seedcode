@@ -41,6 +41,7 @@ def train_neural_candidate(
     sample_weight: np.ndarray | None = None,
     related_concept: NeuralConcept | None = None,
     selection_rows: Sequence[Mapping[str, Any]] | None = None,
+    freeze_features: bool = False,
 ) -> tuple[NeuralConcept, dict[str, Any]]:
     started = time.perf_counter()
     torch.manual_seed(int(seed)); np.random.seed(int(seed))
@@ -90,9 +91,17 @@ def train_neural_candidate(
         transfer = {"source_concept_id": related_concept.concept_id,
                     "source_checkpoint_sha256": source_hash,
                     "layers_copied": len(model.state_dict())}
+    if freeze_features:
+        if related_concept is None:
+            raise ValueError("frozen-feature transfer requires a compatible source")
+        linear_layers = [layer for layer in model if isinstance(layer, nn.Linear)]
+        for layer in linear_layers[:-1]:
+            for parameter in layer.parameters():
+                parameter.requires_grad_(False)
     # Initialization is complete before the optimizer is constructed.
     initial_hash = _state_hash(model)
-    optim = torch.optim.Adam(model.parameters(), lr=float(learning_rate))
+    optim = torch.optim.Adam((p for p in model.parameters() if p.requires_grad),
+                             lr=float(learning_rate))
     if task_type == "classification":
         xt = torch.tensor(X, dtype=torch.float32, device=target_device)
         yt = torch.tensor(y_raw, dtype=torch.int64, device=target_device)
@@ -174,6 +183,8 @@ def train_neural_candidate(
     )
     info = {
         "task_type": task_type, "parameters": params, "training_steps": step + 1,
+        "trainable_parameters": int(sum(p.numel() for p in model.parameters()
+                                        if p.requires_grad)),
         "examples_seen": int((step + 1) * batch), "training_seconds": float(train_seconds),
         "estimated_training_flops": float(6 * params * (step + 1) * batch),
         "selection_loss": float(best_loss), "selected_step": best_step,

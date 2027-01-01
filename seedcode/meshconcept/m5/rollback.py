@@ -83,6 +83,30 @@ class RollbackManager:
         self.rollbacks.append(result)
         return result
 
+    def handle_observation(self, concept_id: str, observation, *, target: str,
+                           tolerance: float = 0.05) -> RollbackResult | None:
+        """Quarantine only after a genuine external prediction contradiction."""
+        if observation.source != "external" or not observation.observation_id:
+            raise ValueError("rollback requires identified external evidence")
+        concept = self.registry.get_concept(concept_id)
+        if target not in observation.variables:
+            raise ValueError("external observation is missing target")
+        if any(name not in observation.variables for name in concept.input_schema):
+            raise ValueError("external observation is missing concept inputs")
+        inputs = {name: observation.variables[name] for name in concept.input_schema}
+        predicted = concept.predict(inputs)[target]
+        actual = observation.variables[target]
+        categorical = concept.output_schema.get(target, {}).get("kind") == "categorical"
+        agrees = predicted == actual if categorical else abs(float(predicted) - float(actual)) <= tolerance
+        if agrees:
+            return None
+        return self.handle_failure(concept_id, reason="external observation contradicts concept",
+                                   evidence={"observation_id": observation.observation_id,
+                                             "intervention": dict(observation.intervention),
+                                             "inputs": inputs, "target": target,
+                                             "predicted": predicted, "observed": actual,
+                                             "source": "external"})
+
     def evaluate_quarantined(self, concept_id: str) -> dict[str, Any]:
         rec = self.registry.get_record(concept_id)
         return {

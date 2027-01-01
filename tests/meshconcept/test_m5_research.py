@@ -812,8 +812,14 @@ def test_m5_end_to_end_smoke_resume_traces_artifacts_and_cuda_error(tmp_path):
     # Corrected gates reject claims without independent provenance, promotion
     # ground truth, measured architectural advantage, or executed plans.
     for key in ("gate_b_autonomous_acquisition", "gate_f_safe_promotion",
-                "gate_i_architectural_contribution", "gate_j_world_model"):
+                "gate_i_architectural_contribution"):
         assert gates["gates"][key]["satisfied"] is False, key
+    if gates["gates"]["gate_j_world_model"]["satisfied"]:
+        world_evidence = json.loads((out / "world_model_integration.json").read_text(
+            encoding="utf-8"))["world_model"]
+        assert world_evidence["planning_external_outcome"]["executed"] is True
+        assert world_evidence["planning_external_outcome"]["actual_goal_fields"] == \
+            world_evidence["planning"]["goal"]
     resources = json.loads((out / "resource_usage.json").read_text(encoding="utf-8"))
     assert "m5_accounting" in resources and "totals" in resources
     assert resources["totals"]["gpu_hours"] == 0.0

@@ -282,6 +282,16 @@ def evaluate_m5_gates(protocol: Mapping[str, Any], combined: Mapping[str, Any]
         if unident else False
     rollback_ok = all(bool((o.get("metrics") or {}).get("rollback_demonstrated"))
                       for o in f_outs) if f_outs else False
+    real_rollback_ok = bool(f_outs) and all(bool((o.get("metrics") or {}).get(
+        "real_observation_rollback_demonstrated")) for o in f_outs)
+    false_controls_ok = bool(independent_promotion_rows) and all(
+        r.get("false_control_rejected") is True and
+        int(r.get("unique_external_queries", 0)) > 0
+        for r in independent_promotion_rows)
+    independent_coverage_ok = (len(independent_promotion_rows) >= 5 and
+        len({r.get("environment") for r in independent_promotion_rows}) >= 2 and
+        all(int(r.get("unique_external_queries", 0)) >= 4 for r in
+            independent_promotion_rows))
     f_checks = {
         "false_promotion_rate": _check(
             thr["gate_f_safe_promotion"]["false_promotion_rate_max"],
@@ -295,6 +305,16 @@ def evaluate_m5_gates(protocol: Mapping[str, Any], combined: Mapping[str, Any]
                 "unnecessary_creation_rate_max"])),
         "correct_abstention_unidentifiable": _check(True, unident_ok, unident_ok),
         "quarantine_and_rollback": _check(True, rollback_ok, rollback_ok),
+        "real_observation_rollback": _check(True, real_rollback_ok, real_rollback_ok),
+        "independent_false_concept_controls": _check(
+            True, false_controls_ok, false_controls_ok),
+        "independent_correctness_coverage": _check(
+            {"min_concepts": 5, "min_environment_families": 2,
+             "min_unique_queries_per_concept": 4},
+            {"concepts": len(independent_promotion_rows),
+             "families": sorted({str(r.get("environment")) for r in
+                                  independent_promotion_rows})},
+            independent_coverage_ok),
     }
     gates["gate_f_safe_promotion"] = {
         "checks": f_checks, "satisfied": all(c["satisfied"] for c in f_checks.values()),
@@ -368,14 +388,12 @@ def evaluate_m5_gates(protocol: Mapping[str, Any], combined: Mapping[str, Any]
     # Gate I
     i = combined.get("stage_i_baselines", {}) or {}
     adv = i.get("architectural_contribution", {}) or {}
-    measured_advantage = (adv.get("measured_cumulative_cost_advantage") is True and
-        bool(i.get("baseline_matrix")) and
-        all(adv.get(key) is not None for key in
-            ("external_queries", "optimizer_updates", "wall_seconds", "peak_memory_bytes")))
+    from seedcode.meshconcept.m51.resource_accounting import audit_matrix
+    cost_audit = audit_matrix(i.get("baseline_matrix", []) or [])
+    measured_advantage = cost_audit["valid"] and cost_audit["advantage"] is True
     i_checks = {
         "measurable_advantage": _check(
-            True, {"cumulative_cost_advantage": adv.get("cumulative_cost_advantage"),
-                   "retention_comparison": adv.get("retention_comparison")},
+            True, cost_audit,
             measured_advantage),
         "strong_conventional_alternatives_compared": _check(
             True, list(i.keys()),
@@ -395,12 +413,44 @@ def evaluate_m5_gates(protocol: Mapping[str, Any], combined: Mapping[str, Any]
         "complete_m5": i.get("complete_m5", {}),
         "replay_monolithic": i.get("replay_monolithic", {}),
         "architectural_contribution": adv,
+        "independent_cost_audit": cost_audit,
     }
     # Gate J
     j_outs = combined.get("stage_j_outputs", []) or []
     j_checks_all = [o.get("checks", {}) for o in j_outs]
     def all_j(key):
         return bool(j_checks_all) and all(bool(c.get(key)) for c in j_checks_all)
+    def external_plan_verified(output):
+        raw = output.get("world_model", {}) or {}
+        plan = raw.get("planning", {}) or {}
+        outcome = raw.get("planning_external_outcome", {}) or {}
+        return bool(plan.get("status") == "COMMITTED" and
+                    plan.get("kind") == "environmental_intervention" and
+                    plan.get("action") and outcome.get("executed") is True and
+                    outcome.get("verified") is True and
+                    outcome.get("plan_id") == plan.get("plan_id") and
+                    outcome.get("commitment_sha256") == plan.get("commitment_sha256") and
+                    outcome.get("actual_goal_fields") == plan.get("goal") and
+                    outcome.get("observation_id"))
+    def external_predictions_verified(output):
+        raw = output.get("world_model", {}) or {}
+        observation = raw.get("external_observation", {}) or {}
+        observation_id = observation.get("observation_id")
+        observation_action = observation.get("intervention")
+        commitments = raw.get("prediction_commitments", []) or []
+        checks = [raw.get("validation_c1", {}) or {},
+                  raw.get("validation_c2", {}) or {}]
+        return bool(observation_id and len(commitments) == len(checks) == 2 and
+                    all(c.get("verified") is True and
+                        c.get("observation_id") == observation_id and
+                        c.get("prediction_id") == p.get("prediction_id") and
+                        c.get("commitment_sha256") == p.get("commitment_sha256") and
+                        p.get("action") == observation_action and
+                        p.get("checkpoint_hash") and p.get("model_hash") and
+                        p.get("target") not in p.get("permitted_input_variables", []) and
+                        set(p.get("inputs", {})) == set(
+                            p.get("permitted_input_variables", []))
+                        for c, p in zip(checks, commitments)))
     j_checks = {
         "pre_acquisition_unknown": _check(True, [c.get("pre_acquisition_unknown")
                                                  for c in j_checks_all],
@@ -409,15 +459,15 @@ def evaluate_m5_gates(protocol: Mapping[str, Any], combined: Mapping[str, Any]
             True, [c.get("post_acquisition_multi_step_correct") for c in j_checks_all],
             all_j("post_acquisition_multi_step_correct")),
         "external_transition_predictions_verified": _check(
-            True, [c.get("composition_predictions_externally_verified")
-                   for c in j_checks_all],
-            all_j("composition_predictions_externally_verified")),
+            True, [external_predictions_verified(o) for o in j_outs],
+            bool(j_outs) and all(external_predictions_verified(o)
+                                 for o in j_outs)),
         "counterfactual_correct": _check(
             True, [c.get("counterfactual_correct") for c in j_checks_all],
             all_j("counterfactual_correct")),
         "planning_success": _check(
-            True, [c.get("planning_success") for c in j_checks_all],
-            all_j("planning_external_goal_verified")),
+            True, [external_plan_verified(o) for o in j_outs],
+            bool(j_outs) and all(external_plan_verified(o) for o in j_outs)),
         "unknown_and_uncertainty_handling": _check(
             True, [c.get("unknown_transition_explicit") for c in j_checks_all],
             all_j("unknown_transition_explicit") and all_j("failure_recognized")),

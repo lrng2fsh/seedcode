@@ -6,7 +6,20 @@ import pytest
 from seedcode.meshconcept.m4.observation import Observation
 from seedcode.meshconcept.m5.candidate_training import _state_hash, train_neural_candidate
 from seedcode.meshconcept.m5.world_model import ExpandableWorldModel
-from seedcode.meshconcept.m5.report import _ci
+from seedcode.meshconcept.m5.report import _ci, evaluate_m5_gates
+from seedcode.meshconcept.m5.registry_integration import UnifiedConceptRegistry
+from seedcode.meshconcept.m5.rollback import RollbackManager
+from seedcode.meshconcept.m5.symbolic_concept import SymbolicConcept
+from seedcode.meshconcept.m51.external_planning import (
+    commit_intervention_plan, execute_and_verify_plan,
+)
+from seedcode.meshconcept.m51.resource_accounting import (
+    BASELINES, COUNT_FIELDS, MEMORY_FIELDS, TIME_FIELDS, audit_matrix,
+)
+from seedcode.meshconcept.m51.independent_promotion import score_external_rows
+from types import SimpleNamespace
+import json
+from pathlib import Path
 
 
 def test_transfer_precedes_optimization_and_rejects_semantic_mismatch():
@@ -90,3 +103,143 @@ def test_binary_success_interval_is_not_certain_for_finite_all_successes():
     interval = _ci([True] * 10)
     assert interval["ci95"][0] < 1.0
     assert interval["ci95"][1] == pytest.approx(1.0)
+
+
+class PlanningWorld:
+    prediction_commitments = {}
+
+    def apply_concept(self, state, cid):
+        result = dict(state)
+        if cid == "c1":
+            result["y"] = (result["x"] + 1) % 4
+        elif cid == "c2":
+            result["z"] = (3 - result["y"]) % 4
+        else:
+            return SimpleNamespace(transition_status="UNKNOWN", values=result)
+        return SimpleNamespace(transition_status="PREDICTED", values=result)
+
+
+class PlanningClient:
+    def __init__(self, *, changed=False, reject=False):
+        self.changed = changed
+        self.reject = reject
+        self.actions = []
+
+    def experiment(self, action):
+        self.actions.append(dict(action))
+        if self.reject:
+            raise ValueError("environmental constraint violated")
+        actual = (2 - action["x"]) % 4 if not self.changed else 0
+        return Observation(observation_id="executed", variables={"x": action["x"],
+                           "z": actual}, source="external")
+
+
+def test_external_planning_executes_committed_action_and_rejects_negative_controls():
+    world = PlanningWorld()
+    args = dict(initial={"x": 0}, initial_observation_id="initial", goal={"z": 1},
+                controllable="x", values=[0, 1, 2, 3], fixed_inputs=["x"],
+                concept_ids=["c1", "c2"], endogenous_targets=["y", "z"])
+    plan = commit_intervention_plan(world, **args)
+    client = PlanningClient()
+    result = execute_and_verify_plan(plan, client, permitted_actions=["x"])
+    assert result["verified"] and result["executed"]
+    assert client.actions == [plan["action"]]
+    changed = execute_and_verify_plan(plan, PlanningClient(changed=True),
+                                      permitted_actions=["x"])
+    assert changed["status"] == "GOAL_MISMATCH"
+    rejected = execute_and_verify_plan(plan, PlanningClient(reject=True),
+                                       permitted_actions=["x"])
+    assert rejected["status"] == "ACTION_FAILED"
+    invalid = execute_and_verify_plan(plan, PlanningClient(), permitted_actions=[])
+    assert invalid["status"] == "INVALID_ACTION"
+    unreachable = commit_intervention_plan(world, **{**args, "goal": {"z": 9}})
+    assert execute_and_verify_plan(unreachable, PlanningClient(),
+                                   permitted_actions=["x"])["status"] == "NO_PLAN"
+    tampered = dict(plan); tampered["goal"] = {"z": 2}
+    with pytest.raises(ValueError, match="commitment changed"):
+        execute_and_verify_plan(tampered, PlanningClient(), permitted_actions=["x"])
+
+
+def test_m5_world_gate_reads_executed_outcome_not_planner_success_flag():
+    protocol = json.loads(Path("configs/meshconcept/m5_protocol_v1.json").read_text())
+    checks = {name: True for name in (
+        "pre_acquisition_unknown", "post_acquisition_multi_step_correct",
+        "composition_predictions_externally_verified", "counterfactual_correct",
+        "planning_success", "planning_external_goal_verified",
+        "unknown_transition_explicit", "failure_recognized",
+        "internal_not_independent_evidence")}
+    plan = {"status": "COMMITTED", "kind": "environmental_intervention",
+            "action": {"x": 1}, "goal": {"z": 1}, "plan_id": "p",
+            "commitment_sha256": "sha"}
+    outcome = {"executed": True, "verified": True, "plan_id": "p",
+               "commitment_sha256": "sha", "actual_goal_fields": {"z": 1},
+               "observation_id": "external"}
+    row = {"checks": checks, "world_model": {"planning": plan,
+           "planning_external_outcome": outcome}}
+    assert evaluate_m5_gates(protocol, {"stage_j_outputs": [row]})[
+        "gates"]["gate_j_world_model"]["checks"]["planning_success"]["satisfied"]
+    row["world_model"]["planning_external_outcome"] = {**outcome,
+                                                   "actual_goal_fields": {"z": 2}}
+    assert not evaluate_m5_gates(protocol, {"stage_j_outputs": [row]})[
+        "gates"]["gate_j_world_model"]["checks"]["planning_success"]["satisfied"]
+
+
+def test_cost_gate_requires_comparable_measured_units_and_full_baselines():
+    assert not audit_matrix({"symbolic": {}})["valid"]
+    rows = []
+    for name in BASELINES:
+        for cold in (True, False):
+            row = {key: 1 for key in COUNT_FIELDS + TIME_FIELDS + MEMORY_FIELDS}
+            row.update(baseline=name, cold_start=cold, estimated_flops=1,
+                       accuracy=1.0, information_access_hash="same",
+                       budget_id="same", acquisition_included=True,
+                       wall_seconds=2.0 if name == "mesh_full" else 3.0,
+                       acquisition_seconds=1.0, reuse_seconds=0.5)
+            rows.append(row)
+    assert audit_matrix(rows)["valid"]
+    assert audit_matrix(rows)["advantage"]
+    rows[0]["external_queries"] = None
+    assert not audit_matrix(rows)["valid"]
+    rows[0]["external_queries"] = 1
+    rows[0]["information_access_hash"] = "different"
+    assert not audit_matrix(rows)["valid"]
+
+
+def test_rollback_requires_actual_contradictory_external_observation(tmp_path):
+    registry = UnifiedConceptRegistry(tmp_path / "registry")
+    concept = SymbolicConcept(expression_kind="constant",
+        expression_spec={"value": 0},
+        input_schema={"x": {"kind": "categorical", "values": [0, 1]}},
+        output_schema={"y": {"kind": "categorical", "values": [0, 1]}})
+    rec = registry.register(concept, lifecycle_status="ACTIVE")
+    rollback = RollbackManager(registry)
+    good = Observation(observation_id="good", variables={"x": 0, "y": 0})
+    assert rollback.handle_observation(rec.concept_id, good, target="y") is None
+    assert registry.get_record(rec.concept_id).lifecycle_status == "ACTIVE"
+    with pytest.raises(ValueError, match="external evidence"):
+        rollback.handle_observation(rec.concept_id,
+            Observation(observation_id="internal", variables={"x": 0, "y": 1},
+                        source="internal"), target="y")
+    bad = Observation(observation_id="bad", variables={"x": 0, "y": 1},
+                      intervention={"x": 0})
+    result = rollback.handle_observation(rec.concept_id, bad, target="y")
+    assert result.quarantined
+    assert registry.get_record(rec.concept_id).lifecycle_status == "QUARANTINED"
+    assert registry.get_record(rec.concept_id).provenance["quarantine_evidence"][
+        "observation_id"] == "bad"
+
+
+def test_post_promotion_scorer_excludes_target_and_deduplicates_inputs():
+    class FalseConcept:
+        input_schema = {"x": {"kind": "categorical"}}
+        output_schema = {"y": {"kind": "categorical"}}
+        def predict(self, inputs):
+            assert set(inputs) == {"x"}
+            return {"y": 0}
+    scored = score_external_rows(FalseConcept(), [
+        {"x": 1, "y": 1, "future": 99},
+        {"x": 1, "y": 1, "future": -99},
+        {"x": 2, "y": 1}], target="y")
+    assert scored["n_unique"] == 2
+    assert scored["accuracy"] == 0.0
+    assert not scored["all_correct"]

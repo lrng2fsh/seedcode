@@ -1,0 +1,20 @@
+{
+  "scope": "current process identity; no separate discovery account",
+  "hidden_sources": [
+    {
+      "path": "seedcode\\meshconcept\\m5\\environment_worker.py",
+      "same_identity_can_read": true
+    },
+    {
+      "path": "seedcode\\meshconcept\\m4\\environments\\hidden_specs.py",
+      "same_identity_can_read": true
+    },
+    {
+      "path": "seedcode\\meshconcept\\m4\\environments\\oracle.py",
+      "same_identity_can_read": true
+    }
+  ],
+  "permission_isolation_proven": false,
+  "process_separation_sufficient": false,
+  "note": "A public-command whitelist does not deny filesystem reads of hidden source."
+}

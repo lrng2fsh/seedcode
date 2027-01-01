@@ -41,8 +41,15 @@ from seedcode.meshconcept.m5.representation_selector import evaluate_concept_on_
 from seedcode.meshconcept.m5.rollback import RollbackManager
 from seedcode.meshconcept.m5.routing_integration import M3RouterBridge, UnifiedRouter
 from seedcode.meshconcept.m5.symbolic_concept import SymbolicConcept
-from seedcode.meshconcept.m5.validation import validate_concept_independent
+from seedcode.meshconcept.m5.validation import (
+    collect_external_validation_data, validate_concept_independent,
+    validation_actions,
+)
 from seedcode.meshconcept.m5.world_model import ExpandableWorldModel
+from seedcode.meshconcept.m51.independent_promotion import score_external_rows
+from seedcode.meshconcept.m51.external_planning import (
+    commit_intervention_plan, execute_and_verify_plan,
+)
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -728,9 +735,48 @@ def run_stage_f(protocol: Mapping[str, Any], split: str, *, device: str = "cpu",
     reg, router, loop = setup_registry_loop(out_dir, f"stage_f_{split}", protocol,
                                            device=device, tracker=tracker)
     duplicate_records = []
+    independent_promotion_evaluation = []
     for item in suite.get("duplicates", []):
         env = item["environment"]; seed = int(item["seed"])
         first = loop.acquire_episode(env, seed)
+        for cid in first.get("concept_ids_created", []):
+            concept = reg.get_concept(cid)
+            target = next(iter(concept.output_schema))
+            client = make_public_client(env, scenario_seed=seed,
+                                        sampling_seed=seed + 51551,
+                                        max_experiments=12)
+            try:
+                description = client.describe(); client.reset()
+            finally:
+                client.close()
+            actions = validation_actions(description, target=target, n=12,
+                                         seed=seed + 773)
+            rows, evidence = collect_external_validation_data(
+                environment=env, scenario_seed=seed,
+                sampling_seed=seed + 51551, description=description,
+                target=target, input_vars=list(concept.input_schema),
+                actions=actions, max_experiments=12)
+            scored = score_external_rows(concept, rows, target=target)
+            # A deliberately false control cannot satisfy categorical or
+            # continuous targets. It probes the evaluator, not the learner.
+            class FalseControl:
+                input_schema = concept.input_schema
+                output_schema = concept.output_schema
+                def predict(self, inputs):
+                    return {target: -999 if description.schema == "categorical" else 1e12}
+            false_score = score_external_rows(FalseControl(), rows, target=target)
+            independent_promotion_evaluation.append({
+                "concept_id": cid, "environment": env, "scenario_seed": seed,
+                "promoted": reg.get_record(cid).lifecycle_status ==
+                    LifecycleStatus.ACTIVE.value,
+                "ground_truth_correct": scored["all_correct"],
+                "independent_accuracy": scored["accuracy"],
+                "unique_external_queries": scored["n_unique"],
+                "false_control_rejected": false_score["all_correct"] is False and
+                    false_score["n_unique"] > 0,
+                "evidence_ids": evidence["observation_ids"],
+                "same_scenario_fresh_sample_only": True,
+                "rows": scored["rows"]})
         before_count = len(reg.records)
         second = loop.acquire_episode(env, seed)
         after_count = len(reg.records)
@@ -744,6 +790,7 @@ def run_stage_f(protocol: Mapping[str, Any], split: str, *, device: str = "cpu",
             "second_trace": BENCH.sanitize_trace(second),
         })
     rollback_records = []
+    real_observation_rollback_records = []
     for item in suite.get("rollback", []):
         env = item["environment"]; seed = int(item["seed"])
         trace = loop.acquire_episode(env, seed)
@@ -753,6 +800,38 @@ def run_stage_f(protocol: Mapping[str, Any], split: str, *, device: str = "cpu",
                                      "success": False, "reason": "no_concept_created"})
             continue
         cid = created[0]
+        original_concept = reg.get_concept(cid)
+        target = next(iter(original_concept.output_schema))
+        fault_registry = UnifiedConceptRegistry(
+            out_dir / f"stage_f_fault_control_{split}_{seed}")
+        false_concept = SymbolicConcept(
+            expression_kind="constant",
+            expression_spec={"value": -999 if
+                             original_concept.output_schema[target].get("kind") ==
+                             "categorical" else 1e12},
+            input_schema=original_concept.input_schema,
+            output_schema=original_concept.output_schema)
+        false_record = fault_registry.register(false_concept,
+                                               lifecycle_status="ACTIVE")
+        fault_client = make_public_client(env, scenario_seed=seed,
+                                          sampling_seed=seed + 51552,
+                                          max_experiments=3)
+        try:
+            fault_desc = fault_client.describe(); fault_client.reset()
+            fault_action = validation_actions(fault_desc, target=target, n=1,
+                                              seed=seed + 774)[0]
+            fault_observation = fault_client.experiment(fault_action)
+        finally:
+            fault_client.close()
+        fault_rollback = RollbackManager(fault_registry).handle_observation(
+            false_record.concept_id, fault_observation, target=target)
+        real_observation_rollback_records.append({
+            "concept_id": false_record.concept_id,
+            "deliberately_defective": True,
+            "observation_id": fault_observation.observation_id,
+            "observation_source": fault_observation.source,
+            "quarantined": bool(fault_rollback and fault_rollback.quarantined),
+            "status": fault_registry.get_record(false_record.concept_id).lifecycle_status})
         before_active = [r.concept_id for r in reg.active_records()]
         rb = RollbackManager(reg)
         result = rb.handle_failure(
@@ -817,13 +896,19 @@ def run_stage_f(protocol: Mapping[str, Any], split: str, *, device: str = "cpu",
     return jsonable({
         "stage": "stage_f_safe_promotion", "split": split,
         "duplicate_records": duplicate_records,
+        "independent_promotion_evaluation": independent_promotion_evaluation,
         "rollback_records": rollback_records,
+        "real_observation_rollback_records": real_observation_rollback_records,
         "metrics": {
             "duplicate_cases": len(duplicate_records),
             "unnecessary_creations": unnecessary,
             "unnecessary_creation_rate": unnecessary / max(1, len(duplicate_records)),
             "rollback_demonstrated": all(r["success"] for r in rollback_records)
             if rollback_records else False,
+            "real_observation_rollback_demonstrated": bool(
+                real_observation_rollback_records) and all(
+                    r["quarantined"] and r["observation_source"] == "external"
+                    for r in real_observation_rollback_records),
             "quarantine_and_rollback_checks": [
                 r.get("checks", {}) for r in rollback_records],
             "false_promotion_count_from_acquisition_traces": sum(
@@ -1091,22 +1176,53 @@ def run_stage_j(protocol: Mapping[str, Any], split: str, *, device: str = "cpu",
                           cf_obs.variables[c1["target"]] and
                           cf_pred_final.get(c2["target"]) ==
                           cf_obs.variables[c2["target"]])
-            # Planning from initial state to goal c2 value via internal model only.
-            goal_value = int(cf_obs.variables[c2["target"]])
-            plan = world.plan(cf_init, {c2["target"]: goal_value}, [c2["id"], c1["id"]],
-                              max_depth=3, beam_width=16)
-            # Verify plan externally with a fresh observation if plan found.
-            plan_external_verified = False
-            # Concept applications are internal inference, not executable actions.
-            # No environmental action interface exists for this plan.
+            # The evaluator specifies a reachable goal from a separate witness
+            # experiment. Its witness action is never passed to the planner.
+            goal_rng = np.random.default_rng([seed, 5518])
+            goal_witness_action = {n: int(goal_rng.integers(0, 4))
+                                   for n in names if n not in
+                                   (c1["target"], c2["target"])}
+            goal_client = IsolatedEnvironmentClient(
+                environment="categorical", scenario_seed=seed,
+                sampling_seed=int(seed) + 199, max_experiments=5)
+            try:
+                goal_client.describe(); goal_client.reset()
+                goal_witness = goal_client.experiment(goal_witness_action)
+                goal_value = int(goal_witness.variables[c2["target"]])
+                goal_evidence_id = goal_witness.observation_id
+            finally:
+                goal_client.close()
+            del goal_witness, goal_witness_action
+            # A concept application is inference; the committed plan is an
+            # intervention. Only the goal value reaches the planning function.
+            plan = commit_intervention_plan(
+                world, initial=cf_init, initial_observation_id="planning-initial",
+                goal={c2["target"]: goal_value},
+                controllable=c1["inputs"][0], values=(0, 1, 2, 3),
+                fixed_inputs=list(intervention),
+                concept_ids=[c1["id"], c2["id"]],
+                endogenous_targets=[c1["target"], c2["target"]])
+            plan_client = IsolatedEnvironmentClient(
+                environment="categorical", scenario_seed=seed,
+                sampling_seed=int(seed) + 200, max_experiments=5)
+            try:
+                plan_client.describe(); plan_client.reset()
+                plan_outcome = execute_and_verify_plan(
+                    plan, plan_client, permitted_actions=desc.manipulable)
+            finally:
+                plan_client.close()
+            plan_external_verified = bool(plan_outcome["verified"])
             chain_result = {
                 "chain": chain, "initial_state": init_state,
                 "step1_predicted": step1.values, "step2_predicted": predicted_final,
                 "external_observation": external_obs.to_dict(),
                 "multi_step_prediction_correct": bool(multi_correct),
                 "validation_c1": val1, "validation_c2": val2,
+                "prediction_commitments": [pred1, pred2],
                 "counterfactual_correct": bool(cf_correct),
                 "planning": plan,
+                "planning_goal_evidence_id": goal_evidence_id,
+                "planning_external_outcome": plan_outcome,
                 "planning_external_goal_verified": plan_external_verified,
                 "unknown_transition_handled": True,
             }
@@ -1142,14 +1258,14 @@ def run_stage_j(protocol: Mapping[str, Any], split: str, *, device: str = "cpu",
                 chain_result.get("validation_c1", {}).get("verified") and
                 chain_result.get("validation_c2", {}).get("verified")),
             "counterfactual_correct": bool(chain_result.get("counterfactual_correct")),
-            "planning_success": bool(chain_result.get("planning", {}).get("success")),
+            "planning_success": bool(chain_result.get("planning_external_goal_verified")),
             "planning_external_goal_verified": bool(
                 chain_result.get("planning_external_goal_verified")),
             "unknown_transition_explicit": chain_result.get(
                 "unknown_transition", {}).get("transition_status") == "UNKNOWN",
             "failure_recognized": chain_result.get("failure_recognition", {}).get(
                 "status") in ("PREDICTION_FAILURE", "UNCERTAIN"),
-            "internal_not_independent_evidence": True,
+            "internal_not_independent_evidence": None,
         },
         "stage_wall_seconds": float(time.perf_counter() - started),
     })

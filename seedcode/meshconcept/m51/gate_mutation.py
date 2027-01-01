@@ -5,7 +5,7 @@ import copy
 import json
 from pathlib import Path
 
-from .independent_evaluator import BASELINES, evaluate
+from .independent_evaluator import BASELINES, RESOURCE_FIELDS, evaluate
 
 
 def fixture() -> dict:
@@ -23,18 +23,22 @@ def fixture() -> dict:
         "E": [{"family": family, "negative_transfer_reduced": True,
                "contradictions_preserved": True, "filtered_degradation": 0.0,
                "related_savings": 0.1} for family in ("one", "two")],
-        "F": [{"ground_truth_correct": True, "promoted": True,
-               "rollback_from_real_observation": True, "duplicate_control_passed": True}],
+        "F": [{"family": "one" if i < 3 else "two",
+               "ground_truth_correct": True, "promoted": True,
+               "rollback_from_real_observation": True, "duplicate_control_passed": True,
+               "false_control_rejected": True, "unique_external_queries": 4}
+              for i in range(5)],
         "G": [{"new_routing_correct": True, "existing_retained": True,
                "checkpoint_before": "a", "checkpoint_after": "a",
                "routing_time_seconds": 0.1}],
         "H": [{"acquisition_correct": True, "existing_retained": True,
                "duplicates": 0, "downstream_correct": True} for _ in range(25)],
-        "I": [{"baseline": name, "external_queries": 1, "optimizer_updates": 1,
-               "wall_seconds": 0.5 if name == "mesh_full" else 1.0,
-               "peak_memory_bytes": 1, "correctness": 1.0,
+        "I": [{**{field: 1 for field in RESOURCE_FIELDS},
+               "baseline": name,
+               "wall_seconds": 2.0 if name == "mesh_full" else 3.0,
+               "accuracy": 1.0,
                "cold_start": cold, "acquisition_included": True,
-               "information_access_hash": "same"}
+               "information_access_hash": "same", "budget_id": "same"}
               for name in sorted(BASELINES) for cold in (True, False)],
         "J": [{"prediction_committed_before_outcome": True,
                "permitted_fields_only": True, "externally_executed": True,
