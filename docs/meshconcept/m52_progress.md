@@ -44,10 +44,29 @@
   access/budget scenario keys; mutation harness now 66/66 rejected and base fixture passes
   all gates (verified before formal freeze).
 
+## Formal v1 run and defect fix
+
+- Freeze v1 (`freeze_manifest.json`, SHA-256 `eb15d866…`) and fresh confirmation seeds
+  (`confirmation_seed_manifest.json`, SHA-256 `645d44b3…`) were generated and the formal
+  CUDA run completed all stages A–J plus post-freeze confirmation (2254 ledger entries
+  each, integrity manifests valid; wall ~1.35 h, CUDA-synchronised elapsed ~1.35 h,
+  within 8 GPU-hours / 24 wall hours).
+- Formal v1 was preserved as a failed infrastructure run under
+  `docs/evidence/meshconcept-m52/failed_runs/formal_v1/` and
+  `outputs/meshconcept/m52_formal_v1_failed/`. Its strict evaluator reported 21
+  development and 19 confirmation record-integrity failures: `mesh_no_memory` warm runs
+  intentionally re-acquire (no cache) and overwrote the cold-run artifact directory,
+  invalidating previously hashed cold artifacts. Because integrity failed, all strict
+  gates failed closed (`BLOCKED`); this is not treated as scientific evidence.
+- Fixed the defect in `baseline_registry.py` by giving `mesh_no_memory` warm
+  re-acquisitions a separate artifact directory so cold artifact hashes remain valid.
+  Added a regression test covering cold+warm `mesh_no_memory` records. Thresholds,
+  benchmarks, learner algorithms and evaluator criteria were not changed. V1 confirmation
+  seeds are forbidden for v2.
+
 ## Pending
 
-- Freeze committed implementation/protocol, generate fresh confirmation seeds in a
-  separate process, run formal CUDA confirmation within 8 GPU-hours / 24 wall hours, and
-  archive evidence/reviewer package. Final decision will be derived by the independent
-  evaluator and reported in `m52_independent_validation.md`; negative gate results will be
-  preserved.
+- Commit the defect fix, build freeze v2, generate fresh v2 confirmation seeds after
+  freeze, rerun the formal CUDA confirmation, and archive evidence/reviewer package. Final
+  decision will be derived by the independent evaluator and reported in
+  `m52_independent_validation.md`; negative gate results will be preserved.

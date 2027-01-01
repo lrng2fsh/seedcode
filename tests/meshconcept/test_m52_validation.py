@@ -111,6 +111,15 @@ def test_baseline_record_validates_and_cold_warm_are_separate(tmp_path):
     result = evaluate({"E": [cold, warm]}, protocol, root=tmp_path)
     assert result["record_issues"] == []
     assert result["gate_checks"]["E"]["complete"] is False  # only one baseline
+    # mesh_no_memory warm reacquires; it must not overwrite cold artifacts.
+    nm_cold = fit_and_evaluate("mesh_no_memory", task, seed=42, workdir=tmp_path,
+                               root=tmp_path, implementation_commit="test",
+                               cold_start=True, budget_steps=4, hidden_dim=4)
+    nm_warm = fit_and_evaluate("mesh_no_memory", task, seed=42, workdir=tmp_path,
+                               root=tmp_path, implementation_commit="test",
+                               cold_start=False, budget_steps=4, hidden_dim=4)
+    nm_eval = evaluate({"E": [nm_cold, nm_warm]}, protocol, root=tmp_path)
+    assert nm_eval["record_issues"] == []
     ledger = AppendOnlyLedger(tmp_path / "evidence_ledger.jsonl")
     assert ledger.verify()["valid"] is True
 

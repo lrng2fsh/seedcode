@@ -430,8 +430,13 @@ def fit_and_evaluate(
     workdir = Path(workdir); root = Path(root)
     task_public = public_view(task)
     identity_config = f"{config_id}:{'cold' if cold_start else 'warm'}"
-    artifact_dir = workdir / "artifacts" / architecture / task["task_id"] / \
+    base_artifact_dir = workdir / "artifacts" / architecture / task["task_id"] / \
         f"seed_{seed}_{config_id}"
+    # mesh_no_memory intentionally re-acquires on warm runs; keep its reacquired
+    # artifacts separate so cold evidence hashes remain valid.
+    artifact_dir = base_artifact_dir
+    if (not cold_start) and architecture == "mesh_no_memory":
+        artifact_dir = base_artifact_dir.with_name(base_artifact_dir.name + "_reacquire")
     started_wall = time.perf_counter()
     tracemalloc.start()
     before_rss = _peak_rss_bytes()
