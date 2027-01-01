@@ -1,0 +1,532 @@
+{
+  "failures": [
+    {
+      "check": "no_material_accuracy_regression",
+      "details": {
+        "max_regression": 0.01,
+        "mesh_accuracy": 0.9233333333333332,
+        "modular_accuracy": 0.9939999999999998,
+        "monolithic_accuracy": 0.8724999999999999,
+        "satisfied": false
+      },
+      "gate": "gate_b_efficiency",
+      "type": "gate_check_failed"
+    },
+    {
+      "check": "paired_seed_consistency",
+      "details": {
+        "min_fraction": 0.8,
+        "observed_fraction": 0.0,
+        "satisfied": false
+      },
+      "gate": "gate_b_efficiency",
+      "type": "gate_check_failed"
+    },
+    {
+      "check": "independent_dataset_consistency",
+      "details": {
+        "per_dataset": {
+          "20280101": {
+            "mean_accuracy_ok": 0.0,
+            "mean_flops_ratio": 2.1575067024128685,
+            "mean_wall_ratio": 3.336047993311724
+          },
+          "20280111": {
+            "mean_accuracy_ok": 0.0,
+            "mean_flops_ratio": 2.1575067024128685,
+            "mean_wall_ratio": 3.3013488311698524
+          }
+        },
+        "satisfied": false
+      },
+      "gate": "gate_b_efficiency",
+      "type": "gate_check_failed"
+    },
+    {
+      "check": "mixed_old_new_sequence_accuracy",
+      "details": {
+        "observed": 0.8986666666666666,
+        "satisfied": false,
+        "threshold": 0.9
+      },
+      "gate": "gate_c_continual",
+      "type": "gate_check_failed"
+    },
+    {
+      "check": "seq10_depth_accuracy",
+      "details": {
+        "observed": 0.8906666666666666,
+        "satisfied": false,
+        "threshold": 0.9
+      },
+      "gate": "gate_e_composition",
+      "type": "gate_check_failed"
+    },
+    {
+      "check": "ood_initial_state_accuracy",
+      "details": {
+        "observed": 0.37066666666666664,
+        "satisfied": false,
+        "threshold": 0.8
+      },
+      "gate": "gate_e_composition",
+      "type": "gate_check_failed"
+    },
+    {
+      "dataset_seed": 20280101,
+      "mastered_fraction": 0.0,
+      "mean_test_accuracy_clean": 0.8593333542346955,
+      "model_seed": 42,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "distillation"
+    },
+    {
+      "dataset_seed": 20280101,
+      "mastered_fraction": 0.0,
+      "mean_test_accuracy_clean": 0.6422500252723694,
+      "model_seed": 42,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "distillation_unrelated"
+    },
+    {
+      "dataset_seed": 20280101,
+      "mastered_fraction": 0.5,
+      "mean_test_accuracy_clean": 0.9810833513736725,
+      "model_seed": 42,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "from_scratch"
+    },
+    {
+      "dataset_seed": 20280101,
+      "mastered_fraction": 0.9,
+      "mean_test_accuracy_clean": 0.990666675567627,
+      "model_seed": 42,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "related_weight_init"
+    },
+    {
+      "dataset_seed": 20280101,
+      "mastered_fraction": 0.1,
+      "mean_test_accuracy_clean": 0.7765833497047424,
+      "model_seed": 42,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "unrelated_weight_init"
+    },
+    {
+      "dataset_seed": 20280101,
+      "mastered_fraction": 0.0,
+      "mean_test_accuracy_clean": 0.8797500193119049,
+      "model_seed": 43,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "distillation"
+    },
+    {
+      "dataset_seed": 20280101,
+      "mastered_fraction": 0.0,
+      "mean_test_accuracy_clean": 0.6582500100135803,
+      "model_seed": 43,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "distillation_unrelated"
+    },
+    {
+      "dataset_seed": 20280101,
+      "mastered_fraction": 0.6,
+      "mean_test_accuracy_clean": 0.9835000157356262,
+      "model_seed": 43,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "from_scratch"
+    },
+    {
+      "dataset_seed": 20280101,
+      "mastered_fraction": 0.8,
+      "mean_test_accuracy_clean": 0.9895000100135803,
+      "model_seed": 43,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "related_weight_init"
+    },
+    {
+      "dataset_seed": 20280101,
+      "mastered_fraction": 0.1,
+      "mean_test_accuracy_clean": 0.8000833570957184,
+      "model_seed": 43,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "unrelated_weight_init"
+    },
+    {
+      "dataset_seed": 20280101,
+      "mastered_fraction": 0.0,
+      "mean_test_accuracy_clean": 0.8759166836738587,
+      "model_seed": 44,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "distillation"
+    },
+    {
+      "dataset_seed": 20280101,
+      "mastered_fraction": 0.0,
+      "mean_test_accuracy_clean": 0.6398333489894867,
+      "model_seed": 44,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "distillation_unrelated"
+    },
+    {
+      "dataset_seed": 20280101,
+      "mastered_fraction": 0.5,
+      "mean_test_accuracy_clean": 0.9809166848659515,
+      "model_seed": 44,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "from_scratch"
+    },
+    {
+      "dataset_seed": 20280101,
+      "mastered_fraction": 0.1,
+      "mean_test_accuracy_clean": 0.7922500163316727,
+      "model_seed": 44,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "unrelated_weight_init"
+    },
+    {
+      "dataset_seed": 20280101,
+      "mastered_fraction": 0.0,
+      "mean_test_accuracy_clean": 0.8772500216960907,
+      "model_seed": 45,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "distillation"
+    },
+    {
+      "dataset_seed": 20280101,
+      "mastered_fraction": 0.0,
+      "mean_test_accuracy_clean": 0.7003333508968353,
+      "model_seed": 45,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "distillation_unrelated"
+    },
+    {
+      "dataset_seed": 20280101,
+      "mastered_fraction": 0.7,
+      "mean_test_accuracy_clean": 0.9874166786670685,
+      "model_seed": 45,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "from_scratch"
+    },
+    {
+      "dataset_seed": 20280101,
+      "mastered_fraction": 0.1,
+      "mean_test_accuracy_clean": 0.7894166886806488,
+      "model_seed": 45,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "unrelated_weight_init"
+    },
+    {
+      "dataset_seed": 20280101,
+      "mastered_fraction": 0.0,
+      "mean_test_accuracy_clean": 0.8615833520889282,
+      "model_seed": 46,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "distillation"
+    },
+    {
+      "dataset_seed": 20280101,
+      "mastered_fraction": 0.0,
+      "mean_test_accuracy_clean": 0.658000010251999,
+      "model_seed": 46,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "distillation_unrelated"
+    },
+    {
+      "dataset_seed": 20280101,
+      "mastered_fraction": 0.7,
+      "mean_test_accuracy_clean": 0.985750013589859,
+      "model_seed": 46,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "from_scratch"
+    },
+    {
+      "dataset_seed": 20280101,
+      "mastered_fraction": 0.1,
+      "mean_test_accuracy_clean": 0.7688333511352539,
+      "model_seed": 46,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "unrelated_weight_init"
+    },
+    {
+      "dataset_seed": 20280111,
+      "mastered_fraction": 0.0,
+      "mean_test_accuracy_clean": 0.8700000226497651,
+      "model_seed": 42,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "distillation"
+    },
+    {
+      "dataset_seed": 20280111,
+      "mastered_fraction": 0.0,
+      "mean_test_accuracy_clean": 0.6397500038146973,
+      "model_seed": 42,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "distillation_unrelated"
+    },
+    {
+      "dataset_seed": 20280111,
+      "mastered_fraction": 0.5,
+      "mean_test_accuracy_clean": 0.9812500178813934,
+      "model_seed": 42,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "from_scratch"
+    },
+    {
+      "dataset_seed": 20280111,
+      "mastered_fraction": 0.1,
+      "mean_test_accuracy_clean": 0.7866666853427887,
+      "model_seed": 42,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "unrelated_weight_init"
+    },
+    {
+      "dataset_seed": 20280111,
+      "mastered_fraction": 0.0,
+      "mean_test_accuracy_clean": 0.8712500274181366,
+      "model_seed": 43,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "distillation"
+    },
+    {
+      "dataset_seed": 20280111,
+      "mastered_fraction": 0.0,
+      "mean_test_accuracy_clean": 0.645000022649765,
+      "model_seed": 43,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "distillation_unrelated"
+    },
+    {
+      "dataset_seed": 20280111,
+      "mastered_fraction": 0.5,
+      "mean_test_accuracy_clean": 0.9829166829586029,
+      "model_seed": 43,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "from_scratch"
+    },
+    {
+      "dataset_seed": 20280111,
+      "mastered_fraction": 0.9,
+      "mean_test_accuracy_clean": 0.995083338022232,
+      "model_seed": 43,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "related_weight_init"
+    },
+    {
+      "dataset_seed": 20280111,
+      "mastered_fraction": 0.1,
+      "mean_test_accuracy_clean": 0.8050833523273468,
+      "model_seed": 43,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "unrelated_weight_init"
+    },
+    {
+      "dataset_seed": 20280111,
+      "mastered_fraction": 0.0,
+      "mean_test_accuracy_clean": 0.8920833528041839,
+      "model_seed": 44,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "distillation"
+    },
+    {
+      "dataset_seed": 20280111,
+      "mastered_fraction": 0.0,
+      "mean_test_accuracy_clean": 0.6620000123977661,
+      "model_seed": 44,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "distillation_unrelated"
+    },
+    {
+      "dataset_seed": 20280111,
+      "mastered_fraction": 0.4,
+      "mean_test_accuracy_clean": 0.9809166848659515,
+      "model_seed": 44,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "from_scratch"
+    },
+    {
+      "dataset_seed": 20280111,
+      "mastered_fraction": 0.1,
+      "mean_test_accuracy_clean": 0.8063333451747894,
+      "model_seed": 44,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "unrelated_weight_init"
+    },
+    {
+      "dataset_seed": 20280111,
+      "mastered_fraction": 0.0,
+      "mean_test_accuracy_clean": 0.8941666901111602,
+      "model_seed": 45,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "distillation"
+    },
+    {
+      "dataset_seed": 20280111,
+      "mastered_fraction": 0.0,
+      "mean_test_accuracy_clean": 0.6920833647251129,
+      "model_seed": 45,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "distillation_unrelated"
+    },
+    {
+      "dataset_seed": 20280111,
+      "mastered_fraction": 0.4,
+      "mean_test_accuracy_clean": 0.9815833508968353,
+      "model_seed": 45,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "from_scratch"
+    },
+    {
+      "dataset_seed": 20280111,
+      "mastered_fraction": 0.7,
+      "mean_test_accuracy_clean": 0.9931666731834412,
+      "model_seed": 45,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "related_weight_init"
+    },
+    {
+      "dataset_seed": 20280111,
+      "mastered_fraction": 0.1,
+      "mean_test_accuracy_clean": 0.7918333590030671,
+      "model_seed": 45,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "unrelated_weight_init"
+    },
+    {
+      "dataset_seed": 20280111,
+      "mastered_fraction": 0.0,
+      "mean_test_accuracy_clean": 0.8631666839122772,
+      "model_seed": 46,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "distillation"
+    },
+    {
+      "dataset_seed": 20280111,
+      "mastered_fraction": 0.0,
+      "mean_test_accuracy_clean": 0.6415833473205567,
+      "model_seed": 46,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "distillation_unrelated"
+    },
+    {
+      "dataset_seed": 20280111,
+      "mastered_fraction": 0.6,
+      "mean_test_accuracy_clean": 0.9840833485126496,
+      "model_seed": 46,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "from_scratch"
+    },
+    {
+      "dataset_seed": 20280111,
+      "mastered_fraction": 0.8,
+      "mean_test_accuracy_clean": 0.9921666741371155,
+      "model_seed": 46,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "related_weight_init"
+    },
+    {
+      "dataset_seed": 20280111,
+      "mastered_fraction": 0.2,
+      "mean_test_accuracy_clean": 0.7992500185966491,
+      "model_seed": 46,
+      "note": "Under the frozen transfer budget some concepts did not reach the 0.99 validation mastery threshold; censored values are used in Gate D.",
+      "type": "transfer_variant_not_fully_mastered",
+      "variant": "unrelated_weight_init"
+    },
+    {
+      "dataset_seed": 20280101,
+      "mastered_fraction": 0.96,
+      "model_seed": 43,
+      "n_concepts": 50,
+      "type": "scaling_concepts_not_all_mastered"
+    },
+    {
+      "dataset_seed": 20280101,
+      "mastered_fraction": 0.98,
+      "model_seed": 43,
+      "n_concepts": 100,
+      "type": "scaling_concepts_not_all_mastered"
+    },
+    {
+      "dataset_seed": 20280101,
+      "mastered_fraction": 0.99,
+      "model_seed": 45,
+      "n_concepts": 100,
+      "type": "scaling_concepts_not_all_mastered"
+    },
+    {
+      "dataset_seed": 20280101,
+      "mastered_fraction": 0.98,
+      "model_seed": 46,
+      "n_concepts": 50,
+      "type": "scaling_concepts_not_all_mastered"
+    },
+    {
+      "dataset_seed": 20280101,
+      "mastered_fraction": 0.99,
+      "model_seed": 46,
+      "n_concepts": 100,
+      "type": "scaling_concepts_not_all_mastered"
+    },
+    {
+      "dataset_seed": 20280111,
+      "mastered_fraction": 0.98,
+      "model_seed": 43,
+      "n_concepts": 50,
+      "type": "scaling_concepts_not_all_mastered"
+    },
+    {
+      "dataset_seed": 20280111,
+      "mastered_fraction": 0.99,
+      "model_seed": 43,
+      "n_concepts": 100,
+      "type": "scaling_concepts_not_all_mastered"
+    }
+  ],
+  "note": "All failed runs and configurations encountered in the frozen confirmation are preserved; failed stages are never silently discarded.",
+  "schema_version": "meshconcept-m22-failed-experiments-v1"
+}

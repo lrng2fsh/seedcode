@@ -1,0 +1,1297 @@
+{
+  "confirmation_dataset_seeds": [
+    20280101,
+    20280111
+  ],
+  "decision": "REVISE",
+  "formal_protocol_run": true,
+  "gate_status": {
+    "gate_a_reproduction": true,
+    "gate_b_efficiency": false,
+    "gate_c_continual": false,
+    "gate_d_transfer": true,
+    "gate_e_composition": false,
+    "gate_f_scalability": true
+  },
+  "gates": {
+    "gate_a_reproduction": {
+      "checks": {
+        "mesh_reproduction_min": {
+          "observed": 1.0,
+          "satisfied": true,
+          "threshold": 0.98
+        },
+        "mesh_vs_m21_reference": {
+          "observed_abs_difference": 0.0,
+          "satisfied": true,
+          "threshold": 0.02
+        },
+        "modular_flops_ratio_matches_m21": {
+          "observed": 2.388201712654614,
+          "reference": 2.39,
+          "satisfied": true
+        },
+        "modular_reproduction_min": {
+          "observed": 1.0,
+          "satisfied": true,
+          "threshold": 0.98
+        },
+        "monolithic_flops_ratio_matches_m21": {
+          "observed": 10.060093144373779,
+          "reference": 10.06,
+          "satisfied": true
+        },
+        "monolithic_reproduction_min": {
+          "observed": 1.0,
+          "satisfied": true,
+          "threshold": 0.98
+        }
+      },
+      "runs": 10,
+      "satisfied": true
+    },
+    "gate_b_efficiency": {
+      "checks": {
+        "flops_reduction_vs_modular": {
+          "condition": "matched_example_training_budget",
+          "monolithic_over_mesh": 10.03485254691689,
+          "observed_modular_over_mesh": 2.1575067024128685,
+          "satisfied": true,
+          "secondary_compute_to_mastery_flops_ratio": 0.6684185997148302,
+          "threshold_min_ratio": 2.0
+        },
+        "independent_dataset_consistency": {
+          "per_dataset": {
+            "20280101": {
+              "mean_accuracy_ok": 0.0,
+              "mean_flops_ratio": 2.1575067024128685,
+              "mean_wall_ratio": 3.336047993311724
+            },
+            "20280111": {
+              "mean_accuracy_ok": 0.0,
+              "mean_flops_ratio": 2.1575067024128685,
+              "mean_wall_ratio": 3.3013488311698524
+            }
+          },
+          "satisfied": false
+        },
+        "no_material_accuracy_regression": {
+          "max_regression": 0.01,
+          "mesh_accuracy": 0.9233333333333332,
+          "modular_accuracy": 0.9939999999999998,
+          "monolithic_accuracy": 0.8724999999999999,
+          "satisfied": false
+        },
+        "paired_seed_consistency": {
+          "min_fraction": 0.8,
+          "observed_fraction": 0.0,
+          "satisfied": false
+        },
+        "positive_wall_clock_efficiency": {
+          "observed_modular_over_mesh": 3.3108575182147693,
+          "satisfied": true,
+          "threshold_min_ratio": 1.0
+        }
+      },
+      "matched_flops_controls": {
+        "mesh_accuracy": 0.9233333333333332,
+        "modular_matched_flops_accuracy": 1.0,
+        "monolithic_matched_flops_accuracy": 0.3948583333333333,
+        "note": "Matched-FLOPs controls train dense baselines from scratch for the same estimated FLOPs as mesh; their accuracy is reported for the matched-FLOPs condition, not used for the matched-examples efficiency gate above."
+      },
+      "paired_runs": [
+        {
+          "accuracy_ok": false,
+          "dataset_seed": 20280101,
+          "efficiency_ok": false,
+          "flops_ratio_modular_over_mesh": 2.1575067024128685,
+          "model_seed": 42,
+          "wall_ratio_modular_over_mesh": 3.2906634877365106
+        },
+        {
+          "accuracy_ok": false,
+          "dataset_seed": 20280101,
+          "efficiency_ok": false,
+          "flops_ratio_modular_over_mesh": 2.1575067024128685,
+          "model_seed": 43,
+          "wall_ratio_modular_over_mesh": 3.338955794343993
+        },
+        {
+          "accuracy_ok": false,
+          "dataset_seed": 20280101,
+          "efficiency_ok": false,
+          "flops_ratio_modular_over_mesh": 2.1575067024128685,
+          "model_seed": 44,
+          "wall_ratio_modular_over_mesh": 3.4334424380235538
+        },
+        {
+          "accuracy_ok": false,
+          "dataset_seed": 20280101,
+          "efficiency_ok": false,
+          "flops_ratio_modular_over_mesh": 2.1575067024128685,
+          "model_seed": 45,
+          "wall_ratio_modular_over_mesh": 3.3464215517750255
+        },
+        {
+          "accuracy_ok": false,
+          "dataset_seed": 20280101,
+          "efficiency_ok": false,
+          "flops_ratio_modular_over_mesh": 2.1575067024128685,
+          "model_seed": 46,
+          "wall_ratio_modular_over_mesh": 3.2707566946795374
+        },
+        {
+          "accuracy_ok": false,
+          "dataset_seed": 20280111,
+          "efficiency_ok": false,
+          "flops_ratio_modular_over_mesh": 2.1575067024128685,
+          "model_seed": 42,
+          "wall_ratio_modular_over_mesh": 3.0718170485504483
+        },
+        {
+          "accuracy_ok": false,
+          "dataset_seed": 20280111,
+          "efficiency_ok": false,
+          "flops_ratio_modular_over_mesh": 2.1575067024128685,
+          "model_seed": 43,
+          "wall_ratio_modular_over_mesh": 3.263288621970399
+        },
+        {
+          "accuracy_ok": false,
+          "dataset_seed": 20280111,
+          "efficiency_ok": false,
+          "flops_ratio_modular_over_mesh": 2.1575067024128685,
+          "model_seed": 44,
+          "wall_ratio_modular_over_mesh": 3.4220156911805795
+        },
+        {
+          "accuracy_ok": false,
+          "dataset_seed": 20280111,
+          "efficiency_ok": false,
+          "flops_ratio_modular_over_mesh": 2.1575067024128685,
+          "model_seed": 45,
+          "wall_ratio_modular_over_mesh": 3.342726899362535
+        },
+        {
+          "accuracy_ok": false,
+          "dataset_seed": 20280111,
+          "efficiency_ok": false,
+          "flops_ratio_modular_over_mesh": 2.1575067024128685,
+          "model_seed": 46,
+          "wall_ratio_modular_over_mesh": 3.4068958947853014
+        }
+      ],
+      "satisfied": false
+    },
+    "gate_c_continual": {
+      "checks": {
+        "cumulative_flops_vs_replay": {
+          "comparator": "monolithic_replay",
+          "mesh_cumulative_flops": 17517846528.0,
+          "observed_ratio": 0.062099616844885776,
+          "replay_cumulative_flops": 282092666880.0,
+          "satisfied": true,
+          "threshold_max_ratio": 1.25
+        },
+        "mixed_old_new_sequence_accuracy": {
+          "observed": 0.8986666666666666,
+          "satisfied": false,
+          "threshold": 0.9
+        },
+        "new_concept_accuracy": {
+          "observed": 0.9999666666666667,
+          "satisfied": true,
+          "threshold": 0.95
+        },
+        "old_accuracy_degradation": {
+          "observed": 0.0,
+          "satisfied": true,
+          "threshold_max": 0.02
+        },
+        "old_checkpoints_unchanged": {
+          "observed": true,
+          "satisfied": true
+        }
+      },
+      "satisfied": false
+    },
+    "gate_d_transfer": {
+      "best_mechanism": "related_weight_init",
+      "checks": {
+        "old_knowledge_preserved": {
+          "observed": true,
+          "satisfied": true
+        },
+        "transfer_advantage_over_random_and_unrelated": {
+          "distillation_satisfied": false,
+          "satisfied": true,
+          "weight_init_satisfied": true
+        }
+      },
+      "distillation_mechanism": {
+        "mastered_fraction": {
+          "distillation": 0.0,
+          "distillation_unrelated": 0.0,
+          "from_scratch": 0.54
+        },
+        "mean_censored_examples": {
+          "distillation": 81920.0,
+          "distillation_unrelated": 81920.0,
+          "from_scratch": 61286.4
+        },
+        "mean_censored_flops": {
+          "distillation": 977797120.0,
+          "distillation_unrelated": 977797120.0,
+          "from_scratch": 548635852.8
+        },
+        "mean_censored_steps": {
+          "distillation": 80.0,
+          "distillation_unrelated": 80.0,
+          "from_scratch": 59.85
+        },
+        "mean_test_accuracy": {
+          "distillation": 0.8744500207901,
+          "distillation_unrelated": 0.6579083496332169,
+          "from_scratch": 0.9829416829347611
+        },
+        "mechanism": "distillation",
+        "min_positive_fraction": 0.8,
+        "min_required_reduction": 0.25,
+        "old_knowledge_preserved": true,
+        "paired_runs": [
+          {
+            "dataset_seed": 20280101,
+            "model_seed": 42,
+            "reduction_vs_random": -0.36752136752136755,
+            "reduction_vs_unrelated": 0.0
+          },
+          {
+            "dataset_seed": 20280101,
+            "model_seed": 43,
+            "reduction_vs_random": -0.34453781512605053,
+            "reduction_vs_unrelated": 0.0
+          },
+          {
+            "dataset_seed": 20280101,
+            "model_seed": 44,
+            "reduction_vs_random": -0.33333333333333326,
+            "reduction_vs_unrelated": 0.0
+          },
+          {
+            "dataset_seed": 20280101,
+            "model_seed": 45,
+            "reduction_vs_random": -0.4814814814814814,
+            "reduction_vs_unrelated": 0.0
+          },
+          {
+            "dataset_seed": 20280101,
+            "model_seed": 46,
+            "reduction_vs_random": -0.34453781512605053,
+            "reduction_vs_unrelated": 0.0
+          },
+          {
+            "dataset_seed": 20280111,
+            "model_seed": 42,
+            "reduction_vs_random": -0.30081300813008127,
+            "reduction_vs_unrelated": 0.0
+          },
+          {
+            "dataset_seed": 20280111,
+            "model_seed": 43,
+            "reduction_vs_random": -0.29032258064516125,
+            "reduction_vs_unrelated": 0.0
+          },
+          {
+            "dataset_seed": 20280111,
+            "model_seed": 44,
+            "reduction_vs_random": -0.25,
+            "reduction_vs_unrelated": 0.0
+          },
+          {
+            "dataset_seed": 20280111,
+            "model_seed": 45,
+            "reduction_vs_random": -0.26984126984126977,
+            "reduction_vs_unrelated": 0.0
+          },
+          {
+            "dataset_seed": 20280111,
+            "model_seed": 46,
+            "reduction_vs_random": -0.415929203539823,
+            "reduction_vs_unrelated": 0.0
+          }
+        ],
+        "positive_paired_fraction": 0.0,
+        "random_control": "from_scratch",
+        "reduction_examples_vs_random": -0.3366750208855471,
+        "reduction_examples_vs_unrelated": 0.0,
+        "reduction_flops_vs_random": -0.7822333611807297,
+        "satisfied": false,
+        "unrelated_control": "distillation_unrelated"
+      },
+      "old_knowledge_preserved": true,
+      "satisfied": true,
+      "shared_encoder_variant": {
+        "new_concepts_accuracy": {
+          "ci95": [
+            0.4877509890507937,
+            0.5444990109492064
+          ],
+          "ci95_halfwidth": 0.028374010949206302,
+          "mean": 0.5161250000000001,
+          "n": 10,
+          "std": 0.04577882701737147,
+          "values": [
+            0.6255833333333334,
+            0.46575,
+            0.4850833333333333,
+            0.4885,
+            0.5355,
+            0.5074166666666666,
+            0.5465,
+            0.5009166666666667,
+            0.48475,
+            0.52125
+          ]
+        },
+        "note": "Exploratory separate variant; reusable representation trained on old concepts, trunk and old heads frozen, new heads trained on related concepts. No unrelated-shared-encoder control was run, so it is not used to satisfy Gate D.",
+        "old_degradation": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "ci95_halfwidth": 0.0,
+          "mean": 0.0,
+          "n": 10,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "variants": {
+        "distillation": {
+          "mastered_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "ci95_halfwidth": 0.0,
+            "mean": 0.0,
+            "n": 10,
+            "std": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_censored_examples": {
+            "ci95": [
+              81920.0,
+              81920.0
+            ],
+            "ci95_halfwidth": 0.0,
+            "mean": 81920.0,
+            "n": 10,
+            "std": 0.0,
+            "values": [
+              81920.0,
+              81920.0,
+              81920.0,
+              81920.0,
+              81920.0,
+              81920.0,
+              81920.0,
+              81920.0,
+              81920.0,
+              81920.0
+            ]
+          },
+          "mean_censored_flops": {
+            "ci95": [
+              977797120.0,
+              977797120.0
+            ],
+            "ci95_halfwidth": 0.0,
+            "mean": 977797120.0,
+            "n": 10,
+            "std": 0.0,
+            "values": [
+              977797120.0,
+              977797120.0,
+              977797120.0,
+              977797120.0,
+              977797120.0,
+              977797120.0,
+              977797120.0,
+              977797120.0,
+              977797120.0,
+              977797120.0
+            ]
+          },
+          "mean_censored_steps": {
+            "ci95": [
+              80.0,
+              80.0
+            ],
+            "ci95_halfwidth": 0.0,
+            "mean": 80.0,
+            "n": 10,
+            "std": 0.0,
+            "values": [
+              80.0,
+              80.0,
+              80.0,
+              80.0,
+              80.0,
+              80.0,
+              80.0,
+              80.0,
+              80.0,
+              80.0
+            ]
+          },
+          "mean_test_accuracy": {
+            "ci95": [
+              0.8670319294645205,
+              0.8818681121156796
+            ],
+            "ci95_halfwidth": 0.007418091325579554,
+            "mean": 0.8744500207901,
+            "n": 10,
+            "std": 0.011968400244882176,
+            "values": [
+              0.8593333542346955,
+              0.8797500193119049,
+              0.8759166836738587,
+              0.8772500216960907,
+              0.8615833520889282,
+              0.8700000226497651,
+              0.8712500274181366,
+              0.8920833528041839,
+              0.8941666901111602,
+              0.8631666839122772
+            ]
+          }
+        },
+        "distillation_unrelated": {
+          "mastered_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "ci95_halfwidth": 0.0,
+            "mean": 0.0,
+            "n": 10,
+            "std": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_censored_examples": {
+            "ci95": [
+              81920.0,
+              81920.0
+            ],
+            "ci95_halfwidth": 0.0,
+            "mean": 81920.0,
+            "n": 10,
+            "std": 0.0,
+            "values": [
+              81920.0,
+              81920.0,
+              81920.0,
+              81920.0,
+              81920.0,
+              81920.0,
+              81920.0,
+              81920.0,
+              81920.0,
+              81920.0
+            ]
+          },
+          "mean_censored_flops": {
+            "ci95": [
+              977797120.0,
+              977797120.0
+            ],
+            "ci95_halfwidth": 0.0,
+            "mean": 977797120.0,
+            "n": 10,
+            "std": 0.0,
+            "values": [
+              977797120.0,
+              977797120.0,
+              977797120.0,
+              977797120.0,
+              977797120.0,
+              977797120.0,
+              977797120.0,
+              977797120.0,
+              977797120.0,
+              977797120.0
+            ]
+          },
+          "mean_censored_steps": {
+            "ci95": [
+              80.0,
+              80.0
+            ],
+            "ci95_halfwidth": 0.0,
+            "mean": 80.0,
+            "n": 10,
+            "std": 0.0,
+            "values": [
+              80.0,
+              80.0,
+              80.0,
+              80.0,
+              80.0,
+              80.0,
+              80.0,
+              80.0,
+              80.0,
+              80.0
+            ]
+          },
+          "mean_test_accuracy": {
+            "ci95": [
+              0.6443299764202418,
+              0.6714867228461919
+            ],
+            "ci95_halfwidth": 0.01357837321297509,
+            "mean": 0.6579083496332169,
+            "n": 10,
+            "std": 0.021907441975928508,
+            "values": [
+              0.6422500252723694,
+              0.6582500100135803,
+              0.6398333489894867,
+              0.7003333508968353,
+              0.658000010251999,
+              0.6397500038146973,
+              0.645000022649765,
+              0.6620000123977661,
+              0.6920833647251129,
+              0.6415833473205567
+            ]
+          }
+        },
+        "from_scratch": {
+          "mastered_fraction": {
+            "ci95": [
+              0.4733728116890543,
+              0.6066271883109458
+            ],
+            "ci95_halfwidth": 0.0666271883109457,
+            "mean": 0.54,
+            "n": 10,
+            "std": 0.10749676997731397,
+            "values": [
+              0.5,
+              0.6,
+              0.5,
+              0.7,
+              0.7,
+              0.5,
+              0.5,
+              0.4,
+              0.4,
+              0.6
+            ]
+          },
+          "mean_censored_examples": {
+            "ci95": [
+              59370.34534614531,
+              63202.45465385469
+            ],
+            "ci95_halfwidth": 1916.0546538546917,
+            "mean": 61286.4,
+            "n": 10,
+            "std": 3091.375932421606,
+            "values": [
+              59904.0,
+              60928.0,
+              61440.0,
+              55296.0,
+              60928.0,
+              62976.0,
+              63488.0,
+              65536.0,
+              64512.0,
+              57856.0
+            ]
+          },
+          "mean_censored_flops": {
+            "ci95": [
+              531483331.5386928,
+              565788374.0613072
+            ],
+            "ci95_halfwidth": 17152521.2613072,
+            "mean": 548635852.8,
+            "n": 10,
+            "std": 27673997.34703822,
+            "values": [
+              536260608.0,
+              545427456.0,
+              550010880.0,
+              495009792.0,
+              545427456.0,
+              563761152.0,
+              568344576.0,
+              586678272.0,
+              577511424.0,
+              517926912.0
+            ]
+          },
+          "mean_censored_steps": {
+            "ci95": [
+              57.97885287709503,
+              61.72114712290497
+            ],
+            "ci95_halfwidth": 1.8711471229049723,
+            "mean": 59.85,
+            "n": 10,
+            "std": 3.018921809005475,
+            "values": [
+              58.5,
+              59.5,
+              60.0,
+              54.0,
+              59.5,
+              61.5,
+              62.0,
+              64.0,
+              63.0,
+              56.5
+            ]
+          },
+          "mean_test_accuracy": {
+            "ci95": [
+              0.9815421231345696,
+              0.9843412427349527
+            ],
+            "ci95_halfwidth": 0.0013995598001915702,
+            "mean": 0.9829416829347611,
+            "n": 10,
+            "std": 0.0022580595358242467,
+            "values": [
+              0.9810833513736725,
+              0.9835000157356262,
+              0.9809166848659515,
+              0.9874166786670685,
+              0.985750013589859,
+              0.9812500178813934,
+              0.9829166829586029,
+              0.9809166848659515,
+              0.9815833508968353,
+              0.9840833485126496
+            ]
+          }
+        },
+        "related_weight_init": {
+          "mastered_fraction": {
+            "ci95": [
+              0.8417899974751176,
+              0.9782100025248822
+            ],
+            "ci95_halfwidth": 0.06821000252488225,
+            "mean": 0.9099999999999999,
+            "n": 10,
+            "std": 0.11005049346146119,
+            "values": [
+              0.9,
+              0.8,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.9,
+              1.0,
+              0.7,
+              0.8
+            ]
+          },
+          "mean_censored_examples": {
+            "ci95": [
+              33616.805361085164,
+              39291.99463891484
+            ],
+            "ci95_halfwidth": 2837.594638914837,
+            "mean": 36454.4,
+            "n": 10,
+            "std": 4578.1949669663,
+            "values": [
+              41984.0,
+              40448.0,
+              30208.0,
+              30720.0,
+              33792.0,
+              34816.0,
+              36864.0,
+              34816.0,
+              44032.0,
+              36864.0
+            ]
+          },
+          "mean_censored_flops": {
+            "ci95": [
+              300937641.5924344,
+              351741936.0075656
+            ],
+            "ci95_halfwidth": 25402147.20756562,
+            "mean": 326339788.8,
+            "n": 10,
+            "std": 40984001.344282314,
+            "values": [
+              375840768.0,
+              362090496.0,
+              270422016.0,
+              275005440.0,
+              302505984.0,
+              311672832.0,
+              330006528.0,
+              311672832.0,
+              394174464.0,
+              330006528.0
+            ]
+          },
+          "mean_censored_steps": {
+            "ci95": [
+              32.82891148543473,
+              38.37108851456527
+            ],
+            "ci95_halfwidth": 2.7710885145652706,
+            "mean": 35.6,
+            "n": 10,
+            "std": 4.470893522428027,
+            "values": [
+              41.0,
+              39.5,
+              29.5,
+              30.0,
+              33.0,
+              34.0,
+              36.0,
+              34.0,
+              43.0,
+              36.0
+            ]
+          },
+          "mean_test_accuracy": {
+            "ci95": [
+              0.9919828098113997,
+              0.9948505360786454
+            ],
+            "ci95_halfwidth": 0.0014338631336228086,
+            "mean": 0.9934166729450226,
+            "n": 10,
+            "std": 0.0023134047730583858,
+            "values": [
+              0.990666675567627,
+              0.9895000100135803,
+              0.9937500059604645,
+              0.9975833356380462,
+              0.9947500050067901,
+              0.9929166734218597,
+              0.995083338022232,
+              0.9945833384990692,
+              0.9931666731834412,
+              0.9921666741371155
+            ]
+          }
+        },
+        "unrelated_weight_init": {
+          "mastered_fraction": {
+            "ci95": [
+              0.09040000000000002,
+              0.12960000000000002
+            ],
+            "ci95_halfwidth": 0.019599999999999996,
+            "mean": 0.11000000000000001,
+            "n": 10,
+            "std": 0.03162277660168379,
+            "values": [
+              0.1,
+              0.1,
+              0.1,
+              0.1,
+              0.1,
+              0.1,
+              0.1,
+              0.1,
+              0.1,
+              0.2
+            ]
+          },
+          "mean_censored_examples": {
+            "ci95": [
+              77551.33759169592,
+              78915.86240830409
+            ],
+            "ci95_halfwidth": 682.262408304084,
+            "mean": 78233.6,
+            "n": 10,
+            "std": 1100.7669245676952,
+            "values": [
+              78336.0,
+              77824.0,
+              80896.0,
+              77824.0,
+              77312.0,
+              78336.0,
+              78336.0,
+              78848.0,
+              77824.0,
+              76800.0
+            ]
+          },
+          "mean_censored_flops": {
+            "ci95": [
+              694239574.1208619,
+              706454800.2791382
+            ],
+            "ci95_halfwidth": 6107613.079138162,
+            "mean": 700347187.2,
+            "n": 10,
+            "std": 9854065.50873001,
+            "values": [
+              701263872.0,
+              696680448.0,
+              724180992.0,
+              696680448.0,
+              692097024.0,
+              701263872.0,
+              701263872.0,
+              705847296.0,
+              696680448.0,
+              687513600.0
+            ]
+          },
+          "mean_censored_steps": {
+            "ci95": [
+              75.73372811689055,
+              77.06627188310947
+            ],
+            "ci95_halfwidth": 0.6662718831094571,
+            "mean": 76.4,
+            "n": 10,
+            "std": 1.0749676997731399,
+            "values": [
+              76.5,
+              76.0,
+              79.0,
+              76.0,
+              75.5,
+              76.5,
+              76.5,
+              77.0,
+              76.0,
+              75.0
+            ]
+          },
+          "mean_test_accuracy": {
+            "ci95": [
+              0.7841763235743825,
+              0.7990903811041531
+            ],
+            "ci95_halfwidth": 0.007457028764885292,
+            "mean": 0.7916333523392678,
+            "n": 10,
+            "std": 0.01203122218083151,
+            "values": [
+              0.7765833497047424,
+              0.8000833570957184,
+              0.7922500163316727,
+              0.7894166886806488,
+              0.7688333511352539,
+              0.7866666853427887,
+              0.8050833523273468,
+              0.8063333451747894,
+              0.7918333590030671,
+              0.7992500185966491
+            ]
+          }
+        }
+      },
+      "weight_initialization_mechanism": {
+        "mastered_fraction": {
+          "from_scratch": 0.54,
+          "related_weight_init": 0.9099999999999999,
+          "unrelated_weight_init": 0.11000000000000001
+        },
+        "mean_censored_examples": {
+          "from_scratch": 61286.4,
+          "related_weight_init": 36454.4,
+          "unrelated_weight_init": 78233.6
+        },
+        "mean_censored_flops": {
+          "from_scratch": 548635852.8,
+          "related_weight_init": 326339788.8,
+          "unrelated_weight_init": 700347187.2
+        },
+        "mean_censored_steps": {
+          "from_scratch": 59.85,
+          "related_weight_init": 35.6,
+          "unrelated_weight_init": 76.4
+        },
+        "mean_test_accuracy": {
+          "from_scratch": 0.9829416829347611,
+          "related_weight_init": 0.9934166729450226,
+          "unrelated_weight_init": 0.7916333523392678
+        },
+        "mechanism": "related_weight_init",
+        "min_positive_fraction": 0.8,
+        "min_required_reduction": 0.25,
+        "old_knowledge_preserved": true,
+        "paired_runs": [
+          {
+            "dataset_seed": 20280101,
+            "model_seed": 42,
+            "reduction_vs_random": 0.2991452991452992,
+            "reduction_vs_unrelated": 0.46405228758169936
+          },
+          {
+            "dataset_seed": 20280101,
+            "model_seed": 43,
+            "reduction_vs_random": 0.33613445378151263,
+            "reduction_vs_unrelated": 0.48026315789473684
+          },
+          {
+            "dataset_seed": 20280101,
+            "model_seed": 44,
+            "reduction_vs_random": 0.5083333333333333,
+            "reduction_vs_unrelated": 0.6265822784810127
+          },
+          {
+            "dataset_seed": 20280101,
+            "model_seed": 45,
+            "reduction_vs_random": 0.4444444444444444,
+            "reduction_vs_unrelated": 0.6052631578947368
+          },
+          {
+            "dataset_seed": 20280101,
+            "model_seed": 46,
+            "reduction_vs_random": 0.4453781512605042,
+            "reduction_vs_unrelated": 0.5629139072847682
+          },
+          {
+            "dataset_seed": 20280111,
+            "model_seed": 42,
+            "reduction_vs_random": 0.44715447154471544,
+            "reduction_vs_unrelated": 0.5555555555555556
+          },
+          {
+            "dataset_seed": 20280111,
+            "model_seed": 43,
+            "reduction_vs_random": 0.4193548387096774,
+            "reduction_vs_unrelated": 0.5294117647058824
+          },
+          {
+            "dataset_seed": 20280111,
+            "model_seed": 44,
+            "reduction_vs_random": 0.46875,
+            "reduction_vs_unrelated": 0.5584415584415585
+          },
+          {
+            "dataset_seed": 20280111,
+            "model_seed": 45,
+            "reduction_vs_random": 0.31746031746031744,
+            "reduction_vs_unrelated": 0.4342105263157895
+          },
+          {
+            "dataset_seed": 20280111,
+            "model_seed": 46,
+            "reduction_vs_random": 0.36283185840707965,
+            "reduction_vs_unrelated": 0.52
+          }
+        ],
+        "positive_paired_fraction": 1.0,
+        "random_control": "from_scratch",
+        "reduction_examples_vs_random": 0.40517961570593153,
+        "reduction_examples_vs_unrelated": 0.5340314136125655,
+        "reduction_flops_vs_random": 0.4051796157059314,
+        "satisfied": true,
+        "unrelated_control": "unrelated_weight_init"
+      }
+    },
+    "gate_e_composition": {
+      "checks": {
+        "heldout_composition_accuracy": {
+          "observed": 0.9248000000000001,
+          "satisfied": true,
+          "threshold": 0.9
+        },
+        "ood_initial_state_accuracy": {
+          "observed": 0.37066666666666664,
+          "satisfied": false,
+          "threshold": 0.8
+        },
+        "seq10_depth_accuracy": {
+          "observed": 0.8906666666666666,
+          "satisfied": false,
+          "threshold": 0.9
+        },
+        "seq5_depth_accuracy": {
+          "observed": 0.9560000000000001,
+          "satisfied": true,
+          "threshold": 0.9
+        }
+      },
+      "conventional_baseline_heldout": {
+        "modular": 0.9934666666666667,
+        "monolithic": 0.8736
+      },
+      "mesh_depth_suite_accuracy": {
+        "seq10": 0.8906666666666666,
+        "seq15": 0.883,
+        "seq5": 0.9560000000000001
+      },
+      "mesh_heldout_composition_mean": 0.9248000000000001,
+      "mesh_minus_strongest_baseline": -0.06866666666666665,
+      "satisfied": false,
+      "strongest_conventional_baseline": {
+        "arm": "modular",
+        "mean": 0.9934666666666667
+      }
+    },
+    "gate_f_scalability": {
+      "checks": {
+        "accuracy_at_100_concepts": {
+          "observed_composition": 0.921,
+          "observed_individual": 0.9993083333333335,
+          "satisfied": true,
+          "threshold_composition": 0.9,
+          "threshold_individual": 0.9
+        },
+        "active_inference_compute_bounded": {
+          "observed_ratio": 1.0,
+          "satisfied": true,
+          "threshold_max_ratio": 1.01
+        },
+        "concept_counts_present": {
+          "present": [
+            "10",
+            "25",
+            "50",
+            "100"
+          ],
+          "required": [
+            "10",
+            "25",
+            "50",
+            "100"
+          ],
+          "satisfied": true
+        },
+        "measured_latency_ratio_100_vs_10": {
+          "observed_ratio": 1.037053720438648,
+          "satisfied": true,
+          "threshold_max_ratio": 1.5
+        },
+        "oracle_routing_limitation_documented": {
+          "note": "All M2.2 scaling uses bounded oracle routing; no learned router is implemented (M3 deferred). Linear capability scan cost is reported.",
+          "observed": true,
+          "satisfied": true
+        }
+      },
+      "satisfied": true,
+      "scaling": {
+        "10": {
+          "composition_mean_accuracy": {
+            "mean": 0.9039999999999999,
+            "n": 10,
+            "runs_total": 10,
+            "std": 0.009944289260117542
+          },
+          "fixed_seq5_active_params_per_step": {
+            "mean": 1492.0,
+            "n": 10,
+            "runs_total": 10,
+            "std": 0.0
+          },
+          "fixed_seq5_latency_ms_per_sequence": {
+            "mean": 0.10566549992654473,
+            "n": 10,
+            "runs_total": 10,
+            "std": 0.010261483673151392
+          },
+          "individual_mean_accuracy": {
+            "mean": 0.9992666666666666,
+            "n": 10,
+            "runs_total": 10,
+            "std": 0.0007241427456305674
+          },
+          "linear_scan_ms_per_step": {
+            "mean": 0.00019619939848780632,
+            "n": 10,
+            "runs_total": 10,
+            "std": 5.061850702796306e-05
+          },
+          "oracle_dict_lookup_ms_per_step": {
+            "mean": 0.00011840024963021279,
+            "n": 10,
+            "runs_total": 10,
+            "std": 3.54464323713179e-05
+          },
+          "training": null
+        },
+        "100": {
+          "composition_mean_accuracy": {
+            "mean": 0.921,
+            "n": 10,
+            "runs_total": 10,
+            "std": 0.005993823981893864
+          },
+          "fixed_seq5_active_params_per_step": {
+            "mean": 1492.0,
+            "n": 10,
+            "runs_total": 10,
+            "std": 0.0
+          },
+          "fixed_seq5_latency_ms_per_sequence": {
+            "mean": 0.10958079982083291,
+            "n": 10,
+            "runs_total": 10,
+            "std": 0.0058046244316526255
+          },
+          "individual_mean_accuracy": {
+            "mean": 0.9993083333333335,
+            "n": 10,
+            "runs_total": 10,
+            "std": 0.0003022293708305142
+          },
+          "linear_scan_ms_per_step": {
+            "mean": 0.00013940036296844482,
+            "n": 10,
+            "runs_total": 10,
+            "std": 5.661199524276323e-06
+          },
+          "oracle_dict_lookup_ms_per_step": {
+            "mean": 8.324012160301208e-05,
+            "n": 10,
+            "runs_total": 10,
+            "std": 1.911131485523347e-05
+          },
+          "training": null
+        },
+        "25": {
+          "composition_mean_accuracy": {
+            "mean": 0.9205,
+            "n": 10,
+            "runs_total": 10,
+            "std": 0.011838679022072252
+          },
+          "fixed_seq5_active_params_per_step": {
+            "mean": 1492.0,
+            "n": 10,
+            "runs_total": 10,
+            "std": 0.0
+          },
+          "fixed_seq5_latency_ms_per_sequence": {
+            "mean": 0.10611185024026781,
+            "n": 10,
+            "runs_total": 10,
+            "std": 0.005924275462080005
+          },
+          "individual_mean_accuracy": {
+            "mean": 0.9990966666666667,
+            "n": 10,
+            "runs_total": 10,
+            "std": 0.0006481597882552522
+          },
+          "linear_scan_ms_per_step": {
+            "mean": 0.00014380039647221565,
+            "n": 10,
+            "runs_total": 10,
+            "std": 4.663791691193721e-06
+          },
+          "oracle_dict_lookup_ms_per_step": {
+            "mean": 8.476004004478454e-05,
+            "n": 10,
+            "runs_total": 10,
+            "std": 1.8837924758937794e-05
+          },
+          "training": null
+        },
+        "50": {
+          "composition_mean_accuracy": {
+            "mean": 0.9194999999999999,
+            "n": 10,
+            "runs_total": 10,
+            "std": 0.008890624830491025
+          },
+          "fixed_seq5_active_params_per_step": {
+            "mean": 1492.0,
+            "n": 10,
+            "runs_total": 10,
+            "std": 0.0
+          },
+          "fixed_seq5_latency_ms_per_sequence": {
+            "mean": 0.1123137001413852,
+            "n": 10,
+            "runs_total": 10,
+            "std": 0.010761409861375477
+          },
+          "individual_mean_accuracy": {
+            "mean": 0.999095,
+            "n": 10,
+            "runs_total": 10,
+            "std": 0.0005619108711891221
+          },
+          "linear_scan_ms_per_step": {
+            "mean": 0.0001876000314950943,
+            "n": 10,
+            "runs_total": 10,
+            "std": 0.00014495299073866128
+          },
+          "oracle_dict_lookup_ms_per_step": {
+            "mean": 0.00010255994275212287,
+            "n": 10,
+            "runs_total": 10,
+            "std": 5.160880761973833e-05
+          },
+          "training": null
+        }
+      }
+    }
+  },
+  "protocol_id": "meshconcept-m22-v1",
+  "protocol_sha256": "f9d1357e646db40e76c7b41cb360dcd89d7663f2d5ab5d8365de6f1241f48b03",
+  "reasons": [
+    "Failed gates: gate_b_efficiency, gate_c_continual, gate_e_composition. At least one hypothesis has a meaningful signal, but not all essential hypotheses are proven; a narrowly defined follow-up under a new frozen protocol is required."
+  ],
+  "recommendation": "REVISE",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ]
+}

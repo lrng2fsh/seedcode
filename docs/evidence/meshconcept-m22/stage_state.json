@@ -1,0 +1,47 @@
+{
+  "dev_concept_config_screening": {
+    "artifact": "stages/dev_concept_config_screening.json",
+    "extra": {},
+    "key": "73b7c32f464d66efa3deba2834b0b0ffe4cf794898fa7151f3eb52a2a8c07cf9"
+  },
+  "dev_dense_baseline_check": {
+    "artifact": "stages/dev_dense_baseline_check.json",
+    "extra": {},
+    "key": "57742ca21aae97f13de0b4aecc4525e6e7ee13166333b19ebc37daf0bdf32236"
+  },
+  "dev_transfer_pilot": {
+    "artifact": "stages/dev_transfer_pilot.json",
+    "extra": {},
+    "key": "ab585fbca2d7f9fe73327d6ba3efe0bfe1c8fe53b0092dad473c8bca1905bf96"
+  },
+  "m22_env_a": {
+    "artifact": "stages/env_a.json",
+    "extra": {},
+    "key": "cfbfdf3d7cc1f3b788375b075735974f952cd800e812ffca792da72ff6578e6f"
+  },
+  "m22_env_b": {
+    "artifact": "stages/env_b.json",
+    "extra": {},
+    "key": "f76bf042f55f7c41fa0b33ade59fb2156d4cdcbc0f5f1c0206f8d05461e95962"
+  },
+  "m22_env_c": {
+    "artifact": "stages/env_c.json",
+    "extra": {},
+    "key": "f76bf042f55f7c41fa0b33ade59fb2156d4cdcbc0f5f1c0206f8d05461e95962"
+  },
+  "m22_env_d": {
+    "artifact": "stages/env_d.json",
+    "extra": {},
+    "key": "b41567d3991b138ce74b08c16b4c9c699762355f7c46bb3c1b4949c20685c10e"
+  },
+  "m22_env_e": {
+    "artifact": "stages/env_e.json",
+    "extra": {},
+    "key": "bed63bce6a67d433a09678483c9b4b73aa242bc7fa503104fa3b587379a164d0"
+  },
+  "m22_env_f": {
+    "artifact": "stages/env_f.json",
+    "extra": {},
+    "key": "c992b2b5e8c1d04ee6c879d1be30dcabf122dca746ecd108931004928b9c90d0"
+  }
+}

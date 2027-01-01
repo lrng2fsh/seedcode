@@ -1,0 +1,1921 @@
+{
+  "aggregate": {
+    "10": {
+      "active_params_per_call": {
+        "mean": 1492.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "bytes_per_model": {
+        "mean": 9331.4,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "composition_mean_accuracy": {
+        "mean": 0.9039999999999999,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.009944289260117542
+      },
+      "estimated_training_flops": {
+        "mean": 5115101184.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 182315576.23105976
+      },
+      "examples_total": {
+        "mean": 571392.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 20365.904404720706
+      },
+      "fixed_seq5_activated_param_work": {
+        "mean": 7460.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "fixed_seq5_active_params_per_step": {
+        "mean": 1492.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "fixed_seq5_final_state_accuracy": {
+        "mean": 0.9365,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.01313392553656366
+      },
+      "fixed_seq5_latency_ms_per_sequence": {
+        "mean": 0.10566549992654473,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.010261483673151392
+      },
+      "individual_mean_accuracy": {
+        "mean": 0.9992666666666666,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0007241427456305674
+      },
+      "linear_scan_ms_per_step": {
+        "mean": 0.00019619939848780632,
+        "n": 10,
+        "runs_total": 10,
+        "std": 5.061850702796306e-05
+      },
+      "load_all_models_ms": {
+        "mean": 30.46189993619919,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "load_one_model_ms": {
+        "mean": 2.9297000728547573,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "mastered_fraction": {
+        "mean": 1.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "oracle_dict_lookup_ms_per_step": {
+        "mean": 0.00011840024963021279,
+        "n": 10,
+        "runs_total": 10,
+        "std": 3.54464323713179e-05
+      },
+      "param_count_per_model": {
+        "mean": 1492.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "param_count_total": {
+        "mean": 14920.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "storage_bytes_total": {
+        "mean": 93314.0,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "total_steps": {
+        "mean": 558.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 19.888578520235065
+      },
+      "train_seconds": {
+        "mean": 1.5620609799632803,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.09007164710073397
+      }
+    },
+    "100": {
+      "active_params_per_call": {
+        "mean": 1492.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "bytes_per_model": {
+        "mean": 9332.24,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "composition_mean_accuracy": {
+        "mean": 0.921,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.005993823981893864
+      },
+      "estimated_training_flops": {
+        "mean": 51847692288.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 1007148833.147564
+      },
+      "examples_total": {
+        "mean": 5791744.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 112505.45499861082
+      },
+      "fixed_seq5_activated_param_work": {
+        "mean": 7460.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "fixed_seq5_active_params_per_step": {
+        "mean": 1492.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "fixed_seq5_final_state_accuracy": {
+        "mean": 0.9365,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.01313392553656366
+      },
+      "fixed_seq5_latency_ms_per_sequence": {
+        "mean": 0.10958079982083291,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0058046244316526255
+      },
+      "individual_mean_accuracy": {
+        "mean": 0.9993083333333335,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0003022293708305142
+      },
+      "linear_scan_ms_per_step": {
+        "mean": 0.00013940036296844482,
+        "n": 10,
+        "runs_total": 10,
+        "std": 5.661199524276323e-06
+      },
+      "load_all_models_ms": {
+        "mean": 266.0856998991221,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "load_one_model_ms": {
+        "mean": 2.7716001495718956,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "mastered_fraction": {
+        "mean": 0.9949999999999999,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.007071067811865481
+      },
+      "oracle_dict_lookup_ms_per_step": {
+        "mean": 8.324012160301208e-05,
+        "n": 10,
+        "runs_total": 10,
+        "std": 1.911131485523347e-05
+      },
+      "param_count_per_model": {
+        "mean": 1492.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "param_count_total": {
+        "mean": 149200.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "storage_bytes_total": {
+        "mean": 933224.0,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "total_steps": {
+        "mean": 5656.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 109.86860839708088
+      },
+      "train_seconds": {
+        "mean": 15.904053190047852,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.9716239716198765
+      }
+    },
+    "25": {
+      "active_params_per_call": {
+        "mean": 1492.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "bytes_per_model": {
+        "mean": 9331.96,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "composition_mean_accuracy": {
+        "mean": 0.9205,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.011838679022072252
+      },
+      "estimated_training_flops": {
+        "mean": 12870254592.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 332486967.28016126
+      },
+      "examples_total": {
+        "mean": 1437696.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 37141.08213585358
+      },
+      "fixed_seq5_activated_param_work": {
+        "mean": 7460.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "fixed_seq5_active_params_per_step": {
+        "mean": 1492.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "fixed_seq5_final_state_accuracy": {
+        "mean": 0.9365,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.01313392553656366
+      },
+      "fixed_seq5_latency_ms_per_sequence": {
+        "mean": 0.10611185024026781,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.005924275462080005
+      },
+      "individual_mean_accuracy": {
+        "mean": 0.9990966666666667,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0006481597882552522
+      },
+      "linear_scan_ms_per_step": {
+        "mean": 0.00014380039647221565,
+        "n": 10,
+        "runs_total": 10,
+        "std": 4.663791691193721e-06
+      },
+      "load_all_models_ms": {
+        "mean": 66.78650015965104,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "load_one_model_ms": {
+        "mean": 2.9878998175263405,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "mastered_fraction": {
+        "mean": 1.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "oracle_dict_lookup_ms_per_step": {
+        "mean": 8.476004004478454e-05,
+        "n": 10,
+        "runs_total": 10,
+        "std": 1.8837924758937794e-05
+      },
+      "param_count_per_model": {
+        "mean": 1492.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "param_count_total": {
+        "mean": 37300.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "storage_bytes_total": {
+        "mean": 233299.0,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "total_steps": {
+        "mean": 1404.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 36.270588023294515
+      },
+      "train_seconds": {
+        "mean": 3.9007364200195296,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.21085635285746812
+      }
+    },
+    "50": {
+      "active_params_per_call": {
+        "mean": 1492.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "bytes_per_model": {
+        "mean": 9332.2,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "composition_mean_accuracy": {
+        "mean": 0.9194999999999999,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.008890624830491025
+      },
+      "estimated_training_flops": {
+        "mean": 26125516800.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 600333291.4165277
+      },
+      "examples_total": {
+        "mean": 2918400.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 67061.35963097941
+      },
+      "fixed_seq5_activated_param_work": {
+        "mean": 7460.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "fixed_seq5_active_params_per_step": {
+        "mean": 1492.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "fixed_seq5_final_state_accuracy": {
+        "mean": 0.9365,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.01313392553656366
+      },
+      "fixed_seq5_latency_ms_per_sequence": {
+        "mean": 0.1123137001413852,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.010761409861375477
+      },
+      "individual_mean_accuracy": {
+        "mean": 0.999095,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0005619108711891221
+      },
+      "linear_scan_ms_per_step": {
+        "mean": 0.0001876000314950943,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.00014495299073866128
+      },
+      "load_all_models_ms": {
+        "mean": 168.35679998621345,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "load_one_model_ms": {
+        "mean": 2.7183000929653645,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "mastered_fraction": {
+        "mean": 0.992,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.013984117975602034
+      },
+      "oracle_dict_lookup_ms_per_step": {
+        "mean": 0.00010255994275212287,
+        "n": 10,
+        "runs_total": 10,
+        "std": 5.160880761973833e-05
+      },
+      "param_count_per_model": {
+        "mean": 1492.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "param_count_total": {
+        "mean": 74600.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "storage_bytes_total": {
+        "mean": 466610.0,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "total_steps": {
+        "mean": 2850.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 65.48960901462833
+      },
+      "train_seconds": {
+        "mean": 7.926737600006163,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.39960274670444434
+      }
+    }
+  },
+  "counts": [
+    10,
+    25,
+    50,
+    100
+  ],
+  "dataset_pairs": [
+    [
+      20280101,
+      0
+    ],
+    [
+      20280111,
+      1
+    ]
+  ],
+  "description": "Scaling 10/25/50/100 independent concept models under bounded oracle routing. Active inference compute for a fixed 5-transition sequence must remain bounded; router is an oracle dict lookup, not learned.",
+  "limitations": "Oracle routing only; no learned routing (M3 not implemented). Linear capability scan grows with N and is reported separately.",
+  "model_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "runs": [
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.9166666666666666,
+        "unseen_combinations": 0.9066666666666666
+      },
+      "composition_mean_accuracy": 0.9116666666666666,
+      "dataset_seed": 20280101,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.93,
+      "fixed_seq5_latency_ms_per_sequence": 0.11943649966269732,
+      "individual_mean_accuracy": 0.9978333333333333,
+      "model_seed": 42,
+      "n_concepts": 10,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.00017199665307998657,
+        "oracle_dict_lookup_ms_per_step": 8.720066398382187e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": 9331.4,
+        "estimated_training_flops": 4950097920.0,
+        "examples_total": 552960,
+        "load_all_models_ms": 30.46189993619919,
+        "load_one_model_ms": 2.9297000728547573,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 14920,
+        "storage_bytes_total": 93314,
+        "total_steps": 540,
+        "train_seconds": 1.7723292000591755
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.94,
+        "unseen_combinations": 0.8833333333333333
+      },
+      "composition_mean_accuracy": 0.9116666666666666,
+      "dataset_seed": 20280101,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.93,
+      "fixed_seq5_latency_ms_per_sequence": 0.10528950020670891,
+      "individual_mean_accuracy": 0.9977333333333334,
+      "model_seed": 42,
+      "n_concepts": 25,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.0001459987834095955,
+        "oracle_dict_lookup_ms_per_step": 7.960014045238495e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": 9331.96,
+        "estimated_training_flops": 12466913280.0,
+        "examples_total": 1392640,
+        "load_all_models_ms": 66.78650015965104,
+        "load_one_model_ms": 2.9878998175263405,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 37300,
+        "storage_bytes_total": 233299,
+        "total_steps": 1360,
+        "train_seconds": 4.446141199907288
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.9633333333333334,
+        "unseen_combinations": 0.8833333333333333
+      },
+      "composition_mean_accuracy": 0.9233333333333333,
+      "dataset_seed": 20280101,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.93,
+      "fixed_seq5_latency_ms_per_sequence": 0.10501950047910213,
+      "individual_mean_accuracy": 0.9987666666666667,
+      "model_seed": 42,
+      "n_concepts": 50,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.00014800112694501877,
+        "oracle_dict_lookup_ms_per_step": 8.639972656965256e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": 9332.2,
+        "estimated_training_flops": 25117163520.0,
+        "examples_total": 2805760,
+        "load_all_models_ms": 168.35679998621345,
+        "load_one_model_ms": 2.7183000929653645,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 74600,
+        "storage_bytes_total": 466610,
+        "total_steps": 2740,
+        "train_seconds": 8.992773399921134
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.9066666666666666,
+        "unseen_combinations": 0.9433333333333334
+      },
+      "composition_mean_accuracy": 0.925,
+      "dataset_seed": 20280101,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.93,
+      "fixed_seq5_latency_ms_per_sequence": 0.10500849923118949,
+      "individual_mean_accuracy": 0.9991666666666666,
+      "model_seed": 42,
+      "n_concepts": 100,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.00013600103557109833,
+        "oracle_dict_lookup_ms_per_step": 7.640011608600616e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": 9332.24,
+        "estimated_training_flops": 51151011840.0,
+        "examples_total": 5713920,
+        "load_all_models_ms": 266.0856998991221,
+        "load_one_model_ms": 2.7716001495718956,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 149200,
+        "storage_bytes_total": 933224,
+        "total_steps": 5580,
+        "train_seconds": 18.382940500043333
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.9066666666666666,
+        "unseen_combinations": 0.9033333333333333
+      },
+      "composition_mean_accuracy": 0.905,
+      "dataset_seed": 20280101,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.915,
+      "fixed_seq5_latency_ms_per_sequence": 0.09650299907661974,
+      "individual_mean_accuracy": 0.99975,
+      "model_seed": 43,
+      "n_concepts": 10,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.00022399704903364182,
+        "oracle_dict_lookup_ms_per_step": 0.0001384001225233078,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 4950097920.0,
+        "examples_total": 552960,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 14920,
+        "storage_bytes_total": null,
+        "total_steps": 540,
+        "train_seconds": 1.4807347001042217
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.9233333333333333,
+        "unseen_combinations": 0.89
+      },
+      "composition_mean_accuracy": 0.9066666666666667,
+      "dataset_seed": 20280101,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.915,
+      "fixed_seq5_latency_ms_per_sequence": 0.10459850076586008,
+      "individual_mean_accuracy": 0.9989333333333333,
+      "model_seed": 43,
+      "n_concepts": 25,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.0001400010660290718,
+        "oracle_dict_lookup_ms_per_step": 7.67996534705162e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 12466913280.0,
+        "examples_total": 1392640,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 37300,
+        "storage_bytes_total": null,
+        "total_steps": 1360,
+        "train_seconds": 3.7458287000190467
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.9466666666666667,
+        "unseen_combinations": 0.91
+      },
+      "composition_mean_accuracy": 0.9283333333333333,
+      "dataset_seed": 20280101,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.915,
+      "fixed_seq5_latency_ms_per_sequence": 0.11423349962569773,
+      "individual_mean_accuracy": 0.9982166666666666,
+      "model_seed": 43,
+      "n_concepts": 50,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.0001380033791065216,
+        "oracle_dict_lookup_ms_per_step": 7.600057870149612e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 26583859200.0,
+        "examples_total": 2969600,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 0.96,
+        "param_count_per_model": 1492,
+        "param_count_total": 74600,
+        "storage_bytes_total": null,
+        "total_steps": 2900,
+        "train_seconds": 7.972119000041857
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.8933333333333333,
+        "unseen_combinations": 0.94
+      },
+      "composition_mean_accuracy": 0.9166666666666666,
+      "dataset_seed": 20280101,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.915,
+      "fixed_seq5_latency_ms_per_sequence": 0.11245099944062531,
+      "individual_mean_accuracy": 0.9989083333333333,
+      "model_seed": 43,
+      "n_concepts": 100,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.00013799872249364853,
+        "oracle_dict_lookup_ms_per_step": 7.599964737892151e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 52251033600.0,
+        "examples_total": 5836800,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 0.98,
+        "param_count_per_model": 1492,
+        "param_count_total": 149200,
+        "storage_bytes_total": null,
+        "total_steps": 5700,
+        "train_seconds": 15.516444500070065
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.9166666666666666,
+        "unseen_combinations": 0.9
+      },
+      "composition_mean_accuracy": 0.9083333333333333,
+      "dataset_seed": 20280101,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.94,
+      "fixed_seq5_latency_ms_per_sequence": 0.10679000057280064,
+      "individual_mean_accuracy": 0.9989166666666667,
+      "model_seed": 44,
+      "n_concepts": 10,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.000141998752951622,
+        "oracle_dict_lookup_ms_per_step": 7.920060306787491e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 5316771840.0,
+        "examples_total": 593920,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 14920,
+        "storage_bytes_total": null,
+        "total_steps": 580,
+        "train_seconds": 1.6049156999215484
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.9333333333333333,
+        "unseen_combinations": 0.9133333333333333
+      },
+      "composition_mean_accuracy": 0.9233333333333333,
+      "dataset_seed": 20280101,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.94,
+      "fixed_seq5_latency_ms_per_sequence": 0.10524400044232607,
+      "individual_mean_accuracy": 0.999,
+      "model_seed": 44,
+      "n_concepts": 25,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.000141998752951622,
+        "oracle_dict_lookup_ms_per_step": 7.560010999441147e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 12650250240.0,
+        "examples_total": 1413120,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 37300,
+        "storage_bytes_total": null,
+        "total_steps": 1380,
+        "train_seconds": 3.755559700075537
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.96,
+        "unseen_combinations": 0.9033333333333333
+      },
+      "composition_mean_accuracy": 0.9316666666666666,
+      "dataset_seed": 20280101,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.94,
+      "fixed_seq5_latency_ms_per_sequence": 0.10672250064089894,
+      "individual_mean_accuracy": 0.9993333333333333,
+      "model_seed": 44,
+      "n_concepts": 50,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.000599999912083149,
+        "oracle_dict_lookup_ms_per_step": 0.00023239944130182266,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 25483837440.0,
+        "examples_total": 2846720,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 74600,
+        "storage_bytes_total": null,
+        "total_steps": 2780,
+        "train_seconds": 7.566078300122172
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.9,
+        "unseen_combinations": 0.92
+      },
+      "composition_mean_accuracy": 0.91,
+      "dataset_seed": 20280101,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.94,
+      "fixed_seq5_latency_ms_per_sequence": 0.1101914991158992,
+      "individual_mean_accuracy": 0.9995166666666667,
+      "model_seed": 44,
+      "n_concepts": 100,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.000141998752951622,
+        "oracle_dict_lookup_ms_per_step": 7.83996656537056e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 50417664000.0,
+        "examples_total": 5632000,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 149200,
+        "storage_bytes_total": null,
+        "total_steps": 5500,
+        "train_seconds": 15.041206100024283
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.9,
+        "unseen_combinations": 0.8933333333333333
+      },
+      "composition_mean_accuracy": 0.8966666666666667,
+      "dataset_seed": 20280101,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.93,
+      "fixed_seq5_latency_ms_per_sequence": 0.10396199999377131,
+      "individual_mean_accuracy": 0.9999166666666667,
+      "model_seed": 45,
+      "n_concepts": 10,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.000141998752951622,
+        "oracle_dict_lookup_ms_per_step": 8.040014654397964e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 5500108800.0,
+        "examples_total": 614400,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 14920,
+        "storage_bytes_total": null,
+        "total_steps": 600,
+        "train_seconds": 1.6232396999839693
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.94,
+        "unseen_combinations": 0.94
+      },
+      "composition_mean_accuracy": 0.94,
+      "dataset_seed": 20280101,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.93,
+      "fixed_seq5_latency_ms_per_sequence": 0.11151599930599332,
+      "individual_mean_accuracy": 0.9994666666666666,
+      "model_seed": 45,
+      "n_concepts": 25,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.00015000347048044205,
+        "oracle_dict_lookup_ms_per_step": 7.75996595621109e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 13200261120.0,
+        "examples_total": 1474560,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 37300,
+        "storage_bytes_total": null,
+        "total_steps": 1440,
+        "train_seconds": 3.895750399911776
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.95,
+        "unseen_combinations": 0.8766666666666667
+      },
+      "composition_mean_accuracy": 0.9133333333333333,
+      "dataset_seed": 20280101,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.93,
+      "fixed_seq5_latency_ms_per_sequence": 0.11594300041906536,
+      "individual_mean_accuracy": 0.9995,
+      "model_seed": 45,
+      "n_concepts": 50,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.00013799872249364853,
+        "oracle_dict_lookup_ms_per_step": 7.480010390281677e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 26583859200.0,
+        "examples_total": 2969600,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 74600,
+        "storage_bytes_total": null,
+        "total_steps": 2900,
+        "train_seconds": 7.888638899894431
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.9166666666666666,
+        "unseen_combinations": 0.9233333333333333
+      },
+      "composition_mean_accuracy": 0.9199999999999999,
+      "dataset_seed": 20280101,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.93,
+      "fixed_seq5_latency_ms_per_sequence": 0.11199899949133396,
+      "individual_mean_accuracy": 0.9993333333333333,
+      "model_seed": 45,
+      "n_concepts": 100,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.0001400010660290718,
+        "oracle_dict_lookup_ms_per_step": 7.600057870149612e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 53901066240.0,
+        "examples_total": 6021120,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 0.99,
+        "param_count_per_model": 1492,
+        "param_count_total": 149200,
+        "storage_bytes_total": null,
+        "total_steps": 5880,
+        "train_seconds": 16.075917500071228
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.92,
+        "unseen_combinations": 0.9133333333333333
+      },
+      "composition_mean_accuracy": 0.9166666666666667,
+      "dataset_seed": 20280101,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.94,
+      "fixed_seq5_latency_ms_per_sequence": 0.11640200042165816,
+      "individual_mean_accuracy": 0.9999166666666667,
+      "model_seed": 46,
+      "n_concepts": 10,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.00021200161427259445,
+        "oracle_dict_lookup_ms_per_step": 0.00013479962944984436,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 5133434880.0,
+        "examples_total": 573440,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 14920,
+        "storage_bytes_total": null,
+        "total_steps": 560,
+        "train_seconds": 1.5278041998390108
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.9433333333333334,
+        "unseen_combinations": 0.9033333333333333
+      },
+      "composition_mean_accuracy": 0.9233333333333333,
+      "dataset_seed": 20280101,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.94,
+      "fixed_seq5_latency_ms_per_sequence": 0.09733750019222498,
+      "individual_mean_accuracy": 0.9990666666666667,
+      "model_seed": 46,
+      "n_concepts": 25,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.0001440010964870453,
+        "oracle_dict_lookup_ms_per_step": 7.919967174530029e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 12650250240.0,
+        "examples_total": 1413120,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 37300,
+        "storage_bytes_total": null,
+        "total_steps": 1380,
+        "train_seconds": 3.791302900062874
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.9366666666666666,
+        "unseen_combinations": 0.91
+      },
+      "composition_mean_accuracy": 0.9233333333333333,
+      "dataset_seed": 20280101,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.94,
+      "fixed_seq5_latency_ms_per_sequence": 0.09880849975161254,
+      "individual_mean_accuracy": 0.99885,
+      "model_seed": 46,
+      "n_concepts": 50,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.00013799872249364853,
+        "oracle_dict_lookup_ms_per_step": 0.00015560071915388107,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 26950533120.0,
+        "examples_total": 3010560,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 0.98,
+        "param_count_per_model": 1492,
+        "param_count_total": 74600,
+        "storage_bytes_total": null,
+        "total_steps": 2940,
+        "train_seconds": 7.99861459992826
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.9166666666666666,
+        "unseen_combinations": 0.9466666666666667
+      },
+      "composition_mean_accuracy": 0.9316666666666666,
+      "dataset_seed": 20280101,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.94,
+      "fixed_seq5_latency_ms_per_sequence": 0.11081999982707202,
+      "individual_mean_accuracy": 0.99915,
+      "model_seed": 46,
+      "n_concepts": 100,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.00015200115740299225,
+        "oracle_dict_lookup_ms_per_step": 8.600018918514252e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 52984381440.0,
+        "examples_total": 5918720,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 0.99,
+        "param_count_per_model": 1492,
+        "param_count_total": 149200,
+        "storage_bytes_total": null,
+        "total_steps": 5780,
+        "train_seconds": 15.833263200009242
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.9033333333333333,
+        "unseen_combinations": 0.8733333333333333
+      },
+      "composition_mean_accuracy": 0.8883333333333333,
+      "dataset_seed": 20280111,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.935,
+      "fixed_seq5_latency_ms_per_sequence": 0.12292749946936965,
+      "individual_mean_accuracy": 0.9998333333333334,
+      "model_seed": 42,
+      "n_concepts": 10,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.00021600164473056793,
+        "oracle_dict_lookup_ms_per_step": 0.00014480017125606537,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 5133434880.0,
+        "examples_total": 573440,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 14920,
+        "storage_bytes_total": null,
+        "total_steps": 560,
+        "train_seconds": 1.5426578999031335
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.9433333333333334,
+        "unseen_combinations": 0.9366666666666666
+      },
+      "composition_mean_accuracy": 0.94,
+      "dataset_seed": 20280111,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.935,
+      "fixed_seq5_latency_ms_per_sequence": 0.1069645001552999,
+      "individual_mean_accuracy": 0.9999,
+      "model_seed": 42,
+      "n_concepts": 25,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.0001420034095644951,
+        "oracle_dict_lookup_ms_per_step": 7.840059697628021e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 13016924160.0,
+        "examples_total": 1454080,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 37300,
+        "storage_bytes_total": null,
+        "total_steps": 1420,
+        "train_seconds": 3.885313999839127
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.9366666666666666,
+        "unseen_combinations": 0.91
+      },
+      "composition_mean_accuracy": 0.9233333333333333,
+      "dataset_seed": 20280111,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.935,
+      "fixed_seq5_latency_ms_per_sequence": 0.13897700002416968,
+      "individual_mean_accuracy": 0.99955,
+      "model_seed": 42,
+      "n_concepts": 50,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.000141998752951622,
+        "oracle_dict_lookup_ms_per_step": 8.159969002008438e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 25850511360.0,
+        "examples_total": 2887680,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 74600,
+        "storage_bytes_total": null,
+        "total_steps": 2820,
+        "train_seconds": 7.683017699979246
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.9066666666666666,
+        "unseen_combinations": 0.93
+      },
+      "composition_mean_accuracy": 0.9183333333333333,
+      "dataset_seed": 20280111,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.935,
+      "fixed_seq5_latency_ms_per_sequence": 0.116468999767676,
+      "individual_mean_accuracy": 0.999575,
+      "model_seed": 42,
+      "n_concepts": 100,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.00013799872249364853,
+        "oracle_dict_lookup_ms_per_step": 7.560010999441147e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 51151011840.0,
+        "examples_total": 5713920,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 149200,
+        "storage_bytes_total": null,
+        "total_steps": 5580,
+        "train_seconds": 15.550227400148287
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.9066666666666666,
+        "unseen_combinations": 0.88
+      },
+      "composition_mean_accuracy": 0.8933333333333333,
+      "dataset_seed": 20280111,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.92,
+      "fixed_seq5_latency_ms_per_sequence": 0.09733700077049434,
+      "individual_mean_accuracy": 0.9991666666666666,
+      "model_seed": 43,
+      "n_concepts": 10,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.00019600149244070053,
+        "oracle_dict_lookup_ms_per_step": 0.00011280085891485214,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 4950097920.0,
+        "examples_total": 552960,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 14920,
+        "storage_bytes_total": null,
+        "total_steps": 540,
+        "train_seconds": 1.4858381000813097
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.9133333333333333,
+        "unseen_combinations": 0.9
+      },
+      "composition_mean_accuracy": 0.9066666666666667,
+      "dataset_seed": 20280111,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.92,
+      "fixed_seq5_latency_ms_per_sequence": 0.10078950086608529,
+      "individual_mean_accuracy": 0.9986666666666667,
+      "model_seed": 43,
+      "n_concepts": 25,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.00015000347048044205,
+        "oracle_dict_lookup_ms_per_step": 7.880013436079025e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 13016924160.0,
+        "examples_total": 1454080,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 37300,
+        "storage_bytes_total": null,
+        "total_steps": 1420,
+        "train_seconds": 3.896948300069198
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.9333333333333333,
+        "unseen_combinations": 0.8966666666666666
+      },
+      "composition_mean_accuracy": 0.915,
+      "dataset_seed": 20280111,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.92,
+      "fixed_seq5_latency_ms_per_sequence": 0.10837299982085824,
+      "individual_mean_accuracy": 0.9982333333333333,
+      "model_seed": 43,
+      "n_concepts": 50,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.0001440010964870453,
+        "oracle_dict_lookup_ms_per_step": 7.800012826919556e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 26400522240.0,
+        "examples_total": 2949120,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 0.98,
+        "param_count_per_model": 1492,
+        "param_count_total": 74600,
+        "storage_bytes_total": null,
+        "total_steps": 2880,
+        "train_seconds": 7.812357099959627
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.9066666666666666,
+        "unseen_combinations": 0.9333333333333333
+      },
+      "composition_mean_accuracy": 0.9199999999999999,
+      "dataset_seed": 20280111,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.92,
+      "fixed_seq5_latency_ms_per_sequence": 0.1175370009150356,
+      "individual_mean_accuracy": 0.9988583333333333,
+      "model_seed": 43,
+      "n_concepts": 100,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.00013400334864854813,
+        "oracle_dict_lookup_ms_per_step": 7.520057260990143e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 51334348800.0,
+        "examples_total": 5734400,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 0.99,
+        "param_count_per_model": 1492,
+        "param_count_total": 149200,
+        "storage_bytes_total": null,
+        "total_steps": 5600,
+        "train_seconds": 15.261489100055769
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.9066666666666666,
+        "unseen_combinations": 0.89
+      },
+      "composition_mean_accuracy": 0.8983333333333333,
+      "dataset_seed": 20280111,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.95,
+      "fixed_seq5_latency_ms_per_sequence": 0.0977785000577569,
+      "individual_mean_accuracy": 0.9989166666666667,
+      "model_seed": 44,
+      "n_concepts": 10,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.00020999927073717117,
+        "oracle_dict_lookup_ms_per_step": 0.0001368001103401184,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 5133434880.0,
+        "examples_total": 573440,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 14920,
+        "storage_bytes_total": null,
+        "total_steps": 560,
+        "train_seconds": 1.5089406999759376
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.9233333333333333,
+        "unseen_combinations": 0.9133333333333333
+      },
+      "composition_mean_accuracy": 0.9183333333333333,
+      "dataset_seed": 20280111,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.95,
+      "fixed_seq5_latency_ms_per_sequence": 0.10618550004437566,
+      "individual_mean_accuracy": 0.9994,
+      "model_seed": 44,
+      "n_concepts": 25,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.00013999640941619873,
+        "oracle_dict_lookup_ms_per_step": 7.960014045238495e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 13200261120.0,
+        "examples_total": 1474560,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 37300,
+        "storage_bytes_total": null,
+        "total_steps": 1440,
+        "train_seconds": 3.8671313000377268
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.94,
+        "unseen_combinations": 0.8966666666666666
+      },
+      "composition_mean_accuracy": 0.9183333333333332,
+      "dataset_seed": 20280111,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.95,
+      "fixed_seq5_latency_ms_per_sequence": 0.1159264997113496,
+      "individual_mean_accuracy": 0.9997,
+      "model_seed": 44,
+      "n_concepts": 50,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.00014800112694501877,
+        "oracle_dict_lookup_ms_per_step": 8.399970829486847e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 26400522240.0,
+        "examples_total": 2949120,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 74600,
+        "storage_bytes_total": null,
+        "total_steps": 2880,
+        "train_seconds": 7.846828500041738
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.9133333333333333,
+        "unseen_combinations": 0.9233333333333333
+      },
+      "composition_mean_accuracy": 0.9183333333333333,
+      "dataset_seed": 20280111,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.95,
+      "fixed_seq5_latency_ms_per_sequence": 0.10264449985697865,
+      "individual_mean_accuracy": 0.9995666666666667,
+      "model_seed": 44,
+      "n_concepts": 100,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.0001440010964870453,
+        "oracle_dict_lookup_ms_per_step": 0.0001368001103401184,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 51517685760.0,
+        "examples_total": 5754880,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 149200,
+        "storage_bytes_total": null,
+        "total_steps": 5620,
+        "train_seconds": 15.412721700035036
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.9133333333333333,
+        "unseen_combinations": 0.8933333333333333
+      },
+      "composition_mean_accuracy": 0.9033333333333333,
+      "dataset_seed": 20280111,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.95,
+      "fixed_seq5_latency_ms_per_sequence": 0.09754849947057664,
+      "individual_mean_accuracy": 0.9999166666666667,
+      "model_seed": 45,
+      "n_concepts": 10,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.0003060000017285347,
+        "oracle_dict_lookup_ms_per_step": 0.0001852000132203102,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 4950097920.0,
+        "examples_total": 552960,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 14920,
+        "storage_bytes_total": null,
+        "total_steps": 540,
+        "train_seconds": 1.4861839998047799
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.93,
+        "unseen_combinations": 0.9066666666666666
+      },
+      "composition_mean_accuracy": 0.9183333333333333,
+      "dataset_seed": 20280111,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.95,
+      "fixed_seq5_latency_ms_per_sequence": 0.10395699995569885,
+      "individual_mean_accuracy": 0.9999666666666667,
+      "model_seed": 45,
+      "n_concepts": 25,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.00013599637895822525,
+        "oracle_dict_lookup_ms_per_step": 0.00013800058513879776,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 12650250240.0,
+        "examples_total": 1413120,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 37300,
+        "storage_bytes_total": null,
+        "total_steps": 1380,
+        "train_seconds": 3.7182124000974
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.9166666666666666,
+        "unseen_combinations": 0.8833333333333333
+      },
+      "composition_mean_accuracy": 0.8999999999999999,
+      "dataset_seed": 20280111,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.95,
+      "fixed_seq5_latency_ms_per_sequence": 0.11097250040620565,
+      "individual_mean_accuracy": 0.9997,
+      "model_seed": 45,
+      "n_concepts": 50,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.00013999640941619873,
+        "oracle_dict_lookup_ms_per_step": 7.639918476343155e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 25483837440.0,
+        "examples_total": 2846720,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 74600,
+        "storage_bytes_total": null,
+        "total_steps": 2780,
+        "train_seconds": 7.646123599959537
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.92,
+        "unseen_combinations": 0.9333333333333333
+      },
+      "composition_mean_accuracy": 0.9266666666666667,
+      "dataset_seed": 20280111,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.95,
+      "fixed_seq5_latency_ms_per_sequence": 0.09921399992890656,
+      "individual_mean_accuracy": 0.9997833333333334,
+      "model_seed": 45,
+      "n_concepts": 100,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.0001380033791065216,
+        "oracle_dict_lookup_ms_per_step": 7.800012826919556e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 51701022720.0,
+        "examples_total": 5775360,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 149200,
+        "storage_bytes_total": null,
+        "total_steps": 5640,
+        "train_seconds": 15.421779700089246
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.91,
+        "unseen_combinations": 0.9266666666666666
+      },
+      "composition_mean_accuracy": 0.9183333333333333,
+      "dataset_seed": 20280111,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.955,
+      "fixed_seq5_latency_ms_per_sequence": 0.09796999976970255,
+      "individual_mean_accuracy": 0.9985,
+      "model_seed": 46,
+      "n_concepts": 10,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.000141998752951622,
+        "oracle_dict_lookup_ms_per_step": 8.440017700195312e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 5133434880.0,
+        "examples_total": 573440,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 14920,
+        "storage_bytes_total": null,
+        "total_steps": 560,
+        "train_seconds": 1.5879655999597162
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.9166666666666666,
+        "unseen_combinations": 0.9166666666666666
+      },
+      "composition_mean_accuracy": 0.9166666666666666,
+      "dataset_seed": 20280111,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.955,
+      "fixed_seq5_latency_ms_per_sequence": 0.11923650046810508,
+      "individual_mean_accuracy": 0.9988333333333334,
+      "model_seed": 46,
+      "n_concepts": 25,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.00014800112694501877,
+        "oracle_dict_lookup_ms_per_step": 8.399970829486847e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 13383598080.0,
+        "examples_total": 1495040,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 37300,
+        "storage_bytes_total": null,
+        "total_steps": 1460,
+        "train_seconds": 4.005175300175324
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.93,
+        "unseen_combinations": 0.9066666666666666
+      },
+      "composition_mean_accuracy": 0.9183333333333333,
+      "dataset_seed": 20280111,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.955,
+      "fixed_seq5_latency_ms_per_sequence": 0.10816100053489208,
+      "individual_mean_accuracy": 0.9991,
+      "model_seed": 46,
+      "n_concepts": 50,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.0001400010660290718,
+        "oracle_dict_lookup_ms_per_step": 8.040014654397964e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 26400522240.0,
+        "examples_total": 2949120,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 74600,
+        "storage_bytes_total": null,
+        "total_steps": 2880,
+        "train_seconds": 7.860824900213629
+      }
+    },
+    {
+      "composition_accuracy": {
+        "seq5_heldout": 0.92,
+        "unseen_combinations": 0.9266666666666666
+      },
+      "composition_mean_accuracy": 0.9233333333333333,
+      "dataset_seed": 20280111,
+      "fixed_seq5_activated_param_work": 7460.0,
+      "fixed_seq5_active_params_per_step": 1492.0,
+      "fixed_seq5_final_state_accuracy": 0.955,
+      "fixed_seq5_latency_ms_per_sequence": 0.10947350063361228,
+      "individual_mean_accuracy": 0.999225,
+      "model_seed": 46,
+      "n_concepts": 100,
+      "routing": {
+        "learned_routing": false,
+        "linear_scan_ms_per_step": 0.00013199634850025177,
+        "oracle_dict_lookup_ms_per_step": 7.400009781122208e-05,
+        "oracle_routing_used": true
+      },
+      "training": {
+        "active_params_per_call": 1492,
+        "bytes_per_model": null,
+        "estimated_training_flops": 52067696640.0,
+        "examples_total": 5816320,
+        "load_all_models_ms": null,
+        "load_one_model_ms": null,
+        "mastered_fraction": 1.0,
+        "param_count_per_model": 1492,
+        "param_count_total": 149200,
+        "storage_bytes_total": null,
+        "total_steps": 5680,
+        "train_seconds": 16.54454219993204
+      }
+    }
+  ],
+  "smoke": false,
+  "stage": "F_scaling"
+}

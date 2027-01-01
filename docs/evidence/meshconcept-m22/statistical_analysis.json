@@ -1,0 +1,355 @@
+{
+  "environment_b": {
+    "mesh_minus_modular_seq5_seq10_accuracy": {
+      "ci95": [
+        -0.08396003343359217,
+        -0.05737329989974112
+      ],
+      "ci95_halfwidth": 0.013293366766925522,
+      "mean": -0.07066666666666664,
+      "n": 10,
+      "std": 0.02144761058952721,
+      "values": [
+        -0.06333333333333324,
+        -0.06499999999999995,
+        -0.06333333333333324,
+        -0.08333333333333326,
+        -0.061666666666666536,
+        -0.04500000000000004,
+        -0.053333333333333455,
+        -0.08833333333333337,
+        -0.12,
+        -0.06333333333333335
+      ]
+    },
+    "modular_over_mesh_flops_ratio": {
+      "ci95": [
+        2.1575067024128676,
+        2.1575067024128685
+      ],
+      "ci95_halfwidth": 2.9013828376870757e-16,
+      "mean": 2.157506702412868,
+      "n": 10,
+      "std": 4.681111291435602e-16,
+      "values": [
+        2.1575067024128685,
+        2.1575067024128685,
+        2.1575067024128685,
+        2.1575067024128685,
+        2.1575067024128685,
+        2.1575067024128685,
+        2.1575067024128685,
+        2.1575067024128685,
+        2.1575067024128685,
+        2.1575067024128685
+      ]
+    },
+    "modular_over_mesh_wall_ratio": {
+      "ci95": [
+        3.253208216478985,
+        3.3841886080025922
+      ],
+      "ci95_halfwidth": 0.06549019576180376,
+      "mean": 3.3186984122407885,
+      "n": 10,
+      "std": 0.10566233827428873,
+      "values": [
+        3.2906634877365106,
+        3.338955794343993,
+        3.4334424380235538,
+        3.3464215517750255,
+        3.2707566946795374,
+        3.0718170485504483,
+        3.263288621970399,
+        3.4220156911805795,
+        3.342726899362535,
+        3.4068958947853014
+      ]
+    }
+  },
+  "environment_b_transfer_paired_reductions": {
+    "distillation": [
+      {
+        "dataset_seed": 20280101,
+        "model_seed": 42,
+        "reduction_vs_random": -0.36752136752136755,
+        "reduction_vs_unrelated": 0.0
+      },
+      {
+        "dataset_seed": 20280101,
+        "model_seed": 43,
+        "reduction_vs_random": -0.34453781512605053,
+        "reduction_vs_unrelated": 0.0
+      },
+      {
+        "dataset_seed": 20280101,
+        "model_seed": 44,
+        "reduction_vs_random": -0.33333333333333326,
+        "reduction_vs_unrelated": 0.0
+      },
+      {
+        "dataset_seed": 20280101,
+        "model_seed": 45,
+        "reduction_vs_random": -0.4814814814814814,
+        "reduction_vs_unrelated": 0.0
+      },
+      {
+        "dataset_seed": 20280101,
+        "model_seed": 46,
+        "reduction_vs_random": -0.34453781512605053,
+        "reduction_vs_unrelated": 0.0
+      },
+      {
+        "dataset_seed": 20280111,
+        "model_seed": 42,
+        "reduction_vs_random": -0.30081300813008127,
+        "reduction_vs_unrelated": 0.0
+      },
+      {
+        "dataset_seed": 20280111,
+        "model_seed": 43,
+        "reduction_vs_random": -0.29032258064516125,
+        "reduction_vs_unrelated": 0.0
+      },
+      {
+        "dataset_seed": 20280111,
+        "model_seed": 44,
+        "reduction_vs_random": -0.25,
+        "reduction_vs_unrelated": 0.0
+      },
+      {
+        "dataset_seed": 20280111,
+        "model_seed": 45,
+        "reduction_vs_random": -0.26984126984126977,
+        "reduction_vs_unrelated": 0.0
+      },
+      {
+        "dataset_seed": 20280111,
+        "model_seed": 46,
+        "reduction_vs_random": -0.415929203539823,
+        "reduction_vs_unrelated": 0.0
+      }
+    ],
+    "related_weight_init": [
+      {
+        "dataset_seed": 20280101,
+        "model_seed": 42,
+        "reduction_vs_random": 0.2991452991452992,
+        "reduction_vs_unrelated": 0.46405228758169936
+      },
+      {
+        "dataset_seed": 20280101,
+        "model_seed": 43,
+        "reduction_vs_random": 0.33613445378151263,
+        "reduction_vs_unrelated": 0.48026315789473684
+      },
+      {
+        "dataset_seed": 20280101,
+        "model_seed": 44,
+        "reduction_vs_random": 0.5083333333333333,
+        "reduction_vs_unrelated": 0.6265822784810127
+      },
+      {
+        "dataset_seed": 20280101,
+        "model_seed": 45,
+        "reduction_vs_random": 0.4444444444444444,
+        "reduction_vs_unrelated": 0.6052631578947368
+      },
+      {
+        "dataset_seed": 20280101,
+        "model_seed": 46,
+        "reduction_vs_random": 0.4453781512605042,
+        "reduction_vs_unrelated": 0.5629139072847682
+      },
+      {
+        "dataset_seed": 20280111,
+        "model_seed": 42,
+        "reduction_vs_random": 0.44715447154471544,
+        "reduction_vs_unrelated": 0.5555555555555556
+      },
+      {
+        "dataset_seed": 20280111,
+        "model_seed": 43,
+        "reduction_vs_random": 0.4193548387096774,
+        "reduction_vs_unrelated": 0.5294117647058824
+      },
+      {
+        "dataset_seed": 20280111,
+        "model_seed": 44,
+        "reduction_vs_random": 0.46875,
+        "reduction_vs_unrelated": 0.5584415584415585
+      },
+      {
+        "dataset_seed": 20280111,
+        "model_seed": 45,
+        "reduction_vs_random": 0.31746031746031744,
+        "reduction_vs_unrelated": 0.4342105263157895
+      },
+      {
+        "dataset_seed": 20280111,
+        "model_seed": 46,
+        "reduction_vs_random": 0.36283185840707965,
+        "reduction_vs_unrelated": 0.52
+      }
+    ]
+  },
+  "environment_c": {
+    "mesh_heldout_composition_mean": {
+      "ci95": [
+        0.9094469910199746,
+        0.9401530089800255
+      ],
+      "ci95_halfwidth": 0.015353008980025422,
+      "mean": 0.9248000000000001,
+      "n": 10,
+      "std": 0.02477065169076475,
+      "values": [
+        0.9356666666666668,
+        0.9359999999999999,
+        0.929,
+        0.9063333333333332,
+        0.9413333333333334,
+        0.9443333333333334,
+        0.9406666666666667,
+        0.9076666666666666,
+        0.866,
+        0.9410000000000001
+      ]
+    },
+    "modular_heldout_composition_mean": {
+      "ci95": [
+        0.9895259117349183,
+        0.9974074215984151
+      ],
+      "ci95_halfwidth": 0.003940754931748345,
+      "mean": 0.9934666666666667,
+      "n": 10,
+      "std": 0.006358041471870488,
+      "values": [
+        0.9936666666666666,
+        1.0,
+        0.982,
+        0.9983333333333334,
+        0.9953333333333333,
+        0.9923333333333332,
+        0.9966666666666667,
+        0.998,
+        0.9823333333333333,
+        0.9960000000000001
+      ]
+    },
+    "monolithic_heldout_composition_mean": {
+      "ci95": [
+        0.8617793399862574,
+        0.8854206600137426
+      ],
+      "ci95_halfwidth": 0.011820660013742657,
+      "mean": 0.8736,
+      "n": 10,
+      "std": 0.019071535249951047,
+      "values": [
+        0.875,
+        0.8960000000000001,
+        0.8739999999999999,
+        0.9023333333333333,
+        0.8826666666666666,
+        0.86,
+        0.8856666666666667,
+        0.866,
+        0.8409999999999999,
+        0.8533333333333333
+      ]
+    }
+  },
+  "environment_d": {
+    "mesh_frozen_cumulative_flops": {
+      "ci95": [
+        17177262047.411987,
+        17858431008.588013
+      ],
+      "ci95_halfwidth": 340584480.588012,
+      "mean": 17517846528.0,
+      "n": 10,
+      "std": 549501374.675266,
+      "values": [
+        17004503040.0,
+        17004503040.0,
+        17646182400.0,
+        17325342720.0,
+        18608701440.0,
+        17646182400.0,
+        17967022080.0,
+        17004503040.0,
+        17004503040.0,
+        17967022080.0
+      ]
+    },
+    "mesh_frozen_old_degradation": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "ci95_halfwidth": 0.0,
+      "mean": 0.0,
+      "n": 10,
+      "std": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "modular_replay_cumulative_flops": {
+      "ci95": [
+        652732416000.0,
+        652732416000.0
+      ],
+      "ci95_halfwidth": 0.0,
+      "mean": 652732416000.0,
+      "n": 10,
+      "std": 0.0,
+      "values": [
+        652732416000.0,
+        652732416000.0,
+        652732416000.0,
+        652732416000.0,
+        652732416000.0,
+        652732416000.0,
+        652732416000.0,
+        652732416000.0,
+        652732416000.0,
+        652732416000.0
+      ]
+    },
+    "monolithic_replay_cumulative_flops": {
+      "ci95": [
+        270073066291.2,
+        294112267468.8
+      ],
+      "ci95_halfwidth": 12019600588.8,
+      "mean": 282092666880.0,
+      "n": 10,
+      "std": 19392507360.259663,
+      "values": [
+        275960217600.0,
+        275960217600.0,
+        306622464000.0,
+        275960217600.0,
+        275960217600.0,
+        245297971200.0,
+        275960217600.0,
+        306622464000.0,
+        275960217600.0,
+        306622464000.0
+      ]
+    }
+  },
+  "method": "Paired by (confirmation dataset seed, model seed). Report mean, sample standard deviation (ddof=1) and normal-approximation 95% CI half-width 1.96*std/sqrt(n) across paired runs. Small-n (10 runs) intervals are descriptive, not high-powered significance tests."
+}

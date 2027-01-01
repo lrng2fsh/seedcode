@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430">
+<rect width="100%" height="100%" fill="white"/>
+<text x="380.0" y="22" text-anchor="middle" font-family="sans-serif" font-size="16">M2.2 transfer: censored steps to mastery</text>
+<line x1="60" y1="350.0" x2="740" y2="350.0" stroke="#dddddd"/>
+<text x="54" y="354.0" text-anchor="end" font-family="sans-serif" font-size="11">-6.4</text>
+<line x1="60" y1="270.0" x2="740" y2="270.0" stroke="#dddddd"/>
+<text x="54" y="274.0" text-anchor="end" font-family="sans-serif" font-size="11">16.8</text>
+<line x1="60" y1="190.0" x2="740" y2="190.0" stroke="#dddddd"/>
+<text x="54" y="194.0" text-anchor="end" font-family="sans-serif" font-size="11">40</text>
+<line x1="60" y1="110.0" x2="740" y2="110.0" stroke="#dddddd"/>
+<text x="54" y="114.0" text-anchor="end" font-family="sans-serif" font-size="11">63.2</text>
+<line x1="60" y1="30.0" x2="740" y2="30.0" stroke="#dddddd"/>
+<text x="54" y="34.0" text-anchor="end" font-family="sans-serif" font-size="11">86.4</text>
+<rect x="73.6" y="121.6" width="107.8" height="228.4" fill="#1f77b4"/>
+<text x="128.0" y="368" text-anchor="end" transform="rotate(-30 128.0 368)" font-family="sans-serif" font-size="11">from_scratch</text>
+<rect x="209.6" y="205.2" width="107.8" height="144.8" fill="#1f77b4"/>
+<text x="264.0" y="368" text-anchor="end" transform="rotate(-30 264.0 368)" font-family="sans-serif" font-size="11">related_weight_init</text>
+<rect x="345.6" y="64.5" width="107.8" height="285.5" fill="#1f77b4"/>
+<text x="400.0" y="368" text-anchor="end" transform="rotate(-30 400.0 368)" font-family="sans-serif" font-size="11">unrelated_weight_init</text>
+<rect x="481.6" y="52.1" width="107.8" height="297.9" fill="#1f77b4"/>
+<text x="536.0" y="368" text-anchor="end" transform="rotate(-30 536.0 368)" font-family="sans-serif" font-size="11">distillation</text>
+<rect x="617.6" y="52.1" width="107.8" height="297.9" fill="#1f77b4"/>
+<text x="672.0" y="368" text-anchor="end" transform="rotate(-30 672.0 368)" font-family="sans-serif" font-size="11">distillation_unrelated</text>
+<line x1="60" y1="350" x2="740" y2="350" stroke="#333333"/>
+<text x="16" y="190.0" text-anchor="middle" transform="rotate(-90 16 190.0)" font-family="sans-serif" font-size="12">steps</text>
+<rect x="590" y="34" width="10" height="10" fill="#1f77b4"/>
+<text x="606" y="43" font-family="sans-serif" font-size="11">steps</text>
+</svg>

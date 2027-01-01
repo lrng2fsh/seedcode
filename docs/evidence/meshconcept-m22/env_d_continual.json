@@ -1,0 +1,3291 @@
+{
+  "aggregate": {
+    "mesh_frozen": {
+      "cumulative_flops": {
+        "mean": 17517846528.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 549501374.675266
+      },
+      "cumulative_steps": {
+        "mean": 1911.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 59.94441870043727
+      },
+      "cumulative_train_seconds": {
+        "mean": 5.122882610070519,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.7766300688759333
+      },
+      "mixed_stage2_final_state_accuracy": {
+        "mean": 0.916,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0164654520469713
+      },
+      "mixed_stage3_error_boundary_rate": {
+        "mean": 0.01738888888888889,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0030882093577082885
+      },
+      "mixed_stage3_final_state_accuracy": {
+        "mean": 0.8986666666666666,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.01988857852023507
+      },
+      "mixed_stage3_step_accuracy": {
+        "mean": 0.9612222222222222,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.007732673449921931
+      },
+      "old_accuracy_degradation": {
+        "mean": 0.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "old_checkpoints_unchanged": true,
+      "stage1_old_after_stage2": {
+        "mean": 0.9994916666666669,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0010329823179201986
+      },
+      "stage1_old_after_stage3": {
+        "mean": 0.9994916666666669,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0010329823179201986
+      },
+      "stage1_old_before": {
+        "mean": 0.9994916666666669,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0010329823179201986
+      },
+      "stage2_after_stage3": {
+        "mean": 0.9995749999999999,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0009761428882451605
+      },
+      "stage2_before_stage3": {
+        "mean": 0.9995749999999999,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0009761428882451605
+      },
+      "stage3_new_accuracy": {
+        "mean": 0.9999666666666667,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.00010540925533893437
+      },
+      "total_parameters": {
+        "mean": 44760.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      }
+    },
+    "modular_replay": {
+      "cumulative_flops": {
+        "mean": 652732416000.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "cumulative_steps": {
+        "mean": 8400.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "cumulative_train_seconds": {
+        "mean": 43.81121451004874,
+        "n": 10,
+        "runs_total": 10,
+        "std": 7.416030015475021
+      },
+      "mixed_stage2_final_state_accuracy": {
+        "mean": null,
+        "n": 0,
+        "runs_total": 10,
+        "std": null
+      },
+      "mixed_stage3_error_boundary_rate": {
+        "mean": 0.15744444444444444,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.00783138492535697
+      },
+      "mixed_stage3_final_state_accuracy": {
+        "mean": 0.15533333333333332,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.028768981924768462
+      },
+      "mixed_stage3_step_accuracy": {
+        "mean": 0.3522222222222222,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.03786120055603864
+      },
+      "old_accuracy_degradation": {
+        "mean": 0.0004250000000000087,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0010411665466090582
+      },
+      "old_checkpoints_unchanged": false,
+      "stage1_old_after_stage2": {
+        "mean": 0.9012416666666667,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.029758634238291157
+      },
+      "stage1_old_after_stage3": {
+        "mean": 0.9005000000000001,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.029633356247126923
+      },
+      "stage1_old_before": {
+        "mean": 0.8966666666666667,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.03093372046373335
+      },
+      "stage2_after_stage3": {
+        "mean": 0.6633749999999999,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.08560929273791729
+      },
+      "stage2_before_stage3": {
+        "mean": 0.6619833333333334,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.08372395301609913
+      },
+      "stage3_new_accuracy": {
+        "mean": 0.49381666666666657,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.05264591421896495
+      },
+      "total_parameters": {
+        "mean": 24950.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      }
+    },
+    "modular_sequential": {
+      "cumulative_flops": {
+        "mean": 391639449600.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "cumulative_steps": {
+        "mean": 8400.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "cumulative_train_seconds": {
+        "mean": 42.27860879998188,
+        "n": 10,
+        "runs_total": 10,
+        "std": 7.083467854624889
+      },
+      "mixed_stage2_final_state_accuracy": {
+        "mean": null,
+        "n": 0,
+        "runs_total": 10,
+        "std": null
+      },
+      "mixed_stage3_error_boundary_rate": {
+        "mean": 0.18094444444444446,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0025799958528693527
+      },
+      "mixed_stage3_final_state_accuracy": {
+        "mean": 0.058666666666666666,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.007403702777314525
+      },
+      "mixed_stage3_step_accuracy": {
+        "mean": 0.18566666666666667,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.007790113674154023
+      },
+      "old_accuracy_degradation": {
+        "mean": 0.4360583333333333,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.04762444792460545
+      },
+      "old_checkpoints_unchanged": false,
+      "stage1_old_after_stage2": {
+        "mean": 0.5196500000000001,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.02529617157390215
+      },
+      "stage1_old_after_stage3": {
+        "mean": 0.46060833333333334,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.049993179318733684
+      },
+      "stage1_old_before": {
+        "mean": 0.8966666666666667,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.03093372046373335
+      },
+      "stage2_after_stage3": {
+        "mean": 0.4773833333333334,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.04762526044126966
+      },
+      "stage2_before_stage3": {
+        "mean": 0.6420166666666666,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.043869999451240614
+      },
+      "stage3_new_accuracy": {
+        "mean": 0.45438333333333336,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.07609576284824794
+      },
+      "total_parameters": {
+        "mean": 24950.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      }
+    },
+    "monolithic_replay": {
+      "cumulative_flops": {
+        "mean": 282092666880.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 19392507360.259663
+      },
+      "cumulative_steps": {
+        "mean": 2240.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 126.49110640673517
+      },
+      "cumulative_train_seconds": {
+        "mean": 16.73076837004628,
+        "n": 10,
+        "runs_total": 10,
+        "std": 3.0787819768294042
+      },
+      "mixed_stage2_final_state_accuracy": {
+        "mean": null,
+        "n": 0,
+        "runs_total": 10,
+        "std": null
+      },
+      "mixed_stage3_error_boundary_rate": {
+        "mean": 0.025166666666666664,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.004074494927757762
+      },
+      "mixed_stage3_final_state_accuracy": {
+        "mean": 0.8563333333333333,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.022795386147850847
+      },
+      "mixed_stage3_step_accuracy": {
+        "mean": 0.9405000000000001,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.012879226902136153
+      },
+      "old_accuracy_degradation": {
+        "mean": 0.00010000000000000009,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0003162277660168382
+      },
+      "old_checkpoints_unchanged": false,
+      "stage1_old_after_stage2": {
+        "mean": 0.998375,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0007246220811525369
+      },
+      "stage1_old_after_stage3": {
+        "mean": 0.998075,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0010514907113471556
+      },
+      "stage1_old_before": {
+        "mean": 0.9932916666666666,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.00335231861902427
+      },
+      "stage2_after_stage3": {
+        "mean": 0.9971500000000001,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0009795753678173787
+      },
+      "stage2_before_stage3": {
+        "mean": 0.9933,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.002599026408408526
+      },
+      "stage3_new_accuracy": {
+        "mean": 0.99535,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0015829921659726888
+      },
+      "total_parameters": {
+        "mean": 24953.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      }
+    },
+    "monolithic_sequential": {
+      "cumulative_flops": {
+        "mean": 154844344320.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 8702654013.213932
+      },
+      "cumulative_steps": {
+        "mean": 2020.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 113.52924243950935
+      },
+      "cumulative_train_seconds": {
+        "mean": 14.362676690076478,
+        "n": 10,
+        "runs_total": 10,
+        "std": 2.533875139818557
+      },
+      "mixed_stage2_final_state_accuracy": {
+        "mean": null,
+        "n": 0,
+        "runs_total": 10,
+        "std": null
+      },
+      "mixed_stage3_error_boundary_rate": {
+        "mean": 0.15744444444444447,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0038418674014488673
+      },
+      "mixed_stage3_final_state_accuracy": {
+        "mean": 0.12233333333333334,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.02043055083465464
+      },
+      "mixed_stage3_step_accuracy": {
+        "mean": 0.33566666666666667,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.030664564250709177
+      },
+      "old_accuracy_degradation": {
+        "mean": 0.44305000000000005,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.02872007836400464
+      },
+      "old_checkpoints_unchanged": false,
+      "stage1_old_after_stage2": {
+        "mean": 0.8296166666666667,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.022087096115488213
+      },
+      "stage1_old_after_stage3": {
+        "mean": 0.5502416666666666,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.02930510663163261
+      },
+      "stage1_old_before": {
+        "mean": 0.9932916666666666,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.00335231861902427
+      },
+      "stage2_after_stage3": {
+        "mean": 0.6816166666666665,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.01407975518866858
+      },
+      "stage2_before_stage3": {
+        "mean": 0.9937333333333334,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.002585811236940258
+      },
+      "stage3_new_accuracy": {
+        "mean": 0.994525,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.002349169146530824
+      },
+      "total_parameters": {
+        "mean": 24953.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      }
+    }
+  },
+  "dataset_pairs": [
+    [
+      20280101,
+      0
+    ],
+    [
+      20280111,
+      1
+    ]
+  ],
+  "description": "Three sequential 10-concept stages (old base, related, unrelated) with matched per-concept examples per stage. Arms: frozen independent mesh, monolithic sequential/replay, conventional modular sequential/replay.",
+  "model_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "runs": [
+    {
+      "arms": {
+        "mesh_frozen": {
+          "cumulative_flops": 17004503040.0,
+          "cumulative_steps": 1855,
+          "cumulative_train_seconds": 4.926321600563824,
+          "mixed_stage2_final_state_accuracy": 0.9266666666666666,
+          "mixed_stage3_error_boundary_rate": 0.015555555555555555,
+          "mixed_stage3_final_state_accuracy": 0.91,
+          "mixed_stage3_step_accuracy": 0.9644444444444444,
+          "old_accuracy_degradation": 0.0,
+          "old_checkpoints_unchanged": true,
+          "parameter_growth_by_stage": [
+            14920,
+            14920,
+            14920
+          ],
+          "stage1_old_after_stage2": 0.99925,
+          "stage1_old_after_stage3": 0.99925,
+          "stage1_old_before": 0.99925,
+          "stage2_after_stage3": 0.9998333333333334,
+          "stage2_before_stage3": 0.9998333333333334,
+          "stage3_new_accuracy": 1.0,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 6095953920.0,
+              "examples_total": 680960,
+              "parameter_growth": 14920,
+              "stage": 1,
+              "steps_total": 665,
+              "train_seconds": 1.6329459000844508,
+              "wall_seconds_total_including_build_and_io": 2.102267999900505
+            },
+            {
+              "estimated_training_flops": 5454274560.0,
+              "examples_total": 609280,
+              "parameter_growth": 14920,
+              "stage": 2,
+              "steps_total": 595,
+              "train_seconds": 1.474301800597459,
+              "wall_seconds_total_including_build_and_io": 1.925556399859488
+            },
+            {
+              "estimated_training_flops": 5454274560.0,
+              "examples_total": 609280,
+              "parameter_growth": 14920,
+              "stage": 3,
+              "steps_total": 595,
+              "train_seconds": 1.8190738998819143,
+              "wall_seconds_total_including_build_and_io": 2.3463865001685917
+            }
+          ],
+          "total_parameters": 44760
+        },
+        "modular_replay": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "head_hidden": 3,
+            "param_count": 24950,
+            "relative_deviation": -0.0010409993593850095,
+            "resource_param_cap": 25000,
+            "target_params": 24976,
+            "target_params_requested": 44760,
+            "trunk_hidden": 106,
+            "trunk_layers": 2
+          },
+          "cumulative_flops": 652732416000.0,
+          "cumulative_steps": 8400,
+          "cumulative_train_seconds": 56.94649190013297,
+          "mixed_stage3_error_boundary_rate": 0.16444444444444445,
+          "mixed_stage3_final_state_accuracy": 0.12666666666666668,
+          "mixed_stage3_step_accuracy": 0.32555555555555554,
+          "old_accuracy_degradation": 0.0,
+          "old_checkpoints_unchanged": false,
+          "replay_used": true,
+          "stage1_old_after_stage2": 0.92125,
+          "stage1_old_after_stage3": 0.922,
+          "stage1_old_before": 0.9078333333333334,
+          "stage2_after_stage3": 0.6834166666666667,
+          "stage2_before_stage3": 0.6836666666666666,
+          "stage3_new_accuracy": 0.44325,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 1,
+              "steps": 2800,
+              "train_seconds": 19.115073000080884,
+              "wall_seconds_total_including_eval": 19.12431380013004
+            },
+            {
+              "estimated_training_flops": 261092966400.0,
+              "examples_seen": 2867200,
+              "stage": 2,
+              "steps": 2800,
+              "train_seconds": 17.89507960015908,
+              "wall_seconds_total_including_eval": 17.903438200009987
+            },
+            {
+              "estimated_training_flops": 261092966400.0,
+              "examples_seen": 2867200,
+              "stage": 3,
+              "steps": 2800,
+              "train_seconds": 19.936339299893007,
+              "wall_seconds_total_including_eval": 19.948061499977484
+            }
+          ],
+          "total_parameters": 24950
+        },
+        "modular_sequential": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "head_hidden": 3,
+            "param_count": 24950,
+            "relative_deviation": -0.0010409993593850095,
+            "resource_param_cap": 25000,
+            "target_params": 24976,
+            "target_params_requested": 44760,
+            "trunk_hidden": 106,
+            "trunk_layers": 2
+          },
+          "cumulative_flops": 391639449600.0,
+          "cumulative_steps": 8400,
+          "cumulative_train_seconds": 56.37812239979394,
+          "mixed_stage3_error_boundary_rate": 0.1811111111111111,
+          "mixed_stage3_final_state_accuracy": 0.06333333333333334,
+          "mixed_stage3_step_accuracy": 0.17722222222222223,
+          "old_accuracy_degradation": 0.4635833333333334,
+          "old_checkpoints_unchanged": false,
+          "replay_used": false,
+          "stage1_old_after_stage2": 0.5200833333333333,
+          "stage1_old_after_stage3": 0.44425,
+          "stage1_old_before": 0.9078333333333334,
+          "stage2_after_stage3": 0.47758333333333336,
+          "stage2_before_stage3": 0.611,
+          "stage3_new_accuracy": 0.38958333333333334,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 1,
+              "steps": 2800,
+              "train_seconds": 20.111279499949887,
+              "wall_seconds_total_including_eval": 20.12002360005863
+            },
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 2,
+              "steps": 2800,
+              "train_seconds": 16.843282899819314,
+              "wall_seconds_total_including_eval": 16.859013400040567
+            },
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 3,
+              "steps": 2800,
+              "train_seconds": 19.423560000024736,
+              "wall_seconds_total_including_eval": 19.43608480016701
+            }
+          ],
+          "total_parameters": 24950
+        },
+        "monolithic_replay": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "hidden_dim": 117,
+            "num_hidden_layers": 2,
+            "param_count": 24953,
+            "relative_deviation": -0.00188,
+            "resource_param_cap": 25000,
+            "target_params": 25000,
+            "target_params_requested": 44760
+          },
+          "cumulative_flops": 275960217600.0,
+          "cumulative_steps": 2200,
+          "cumulative_train_seconds": 24.025610100012273,
+          "mixed_stage3_error_boundary_rate": 0.016666666666666666,
+          "mixed_stage3_final_state_accuracy": 0.9,
+          "mixed_stage3_step_accuracy": 0.9594444444444444,
+          "old_accuracy_degradation": 0.0,
+          "old_checkpoints_unchanged": false,
+          "replay_used": true,
+          "stage1_old_after_stage2": 0.9979166666666667,
+          "stage1_old_after_stage3": 0.99925,
+          "stage1_old_before": 0.99075,
+          "stage2_after_stage3": 0.9988333333333334,
+          "stage2_before_stage3": 0.9915,
+          "stage3_new_accuracy": 0.9959166666666667,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 61324492800.0,
+              "examples_seen": 409600,
+              "stage": 1,
+              "steps": 800,
+              "train_seconds": 8.375575700076297,
+              "wall_seconds_total_including_eval": 8.400117099983618
+            },
+            {
+              "estimated_training_flops": 91986739200.0,
+              "examples_seen": 614400,
+              "stage": 2,
+              "steps": 600,
+              "train_seconds": 6.553744399920106,
+              "wall_seconds_total_including_eval": 6.5663699000142515
+            },
+            {
+              "estimated_training_flops": 122648985600.0,
+              "examples_seen": 819200,
+              "stage": 3,
+              "steps": 800,
+              "train_seconds": 9.09629000001587,
+              "wall_seconds_total_including_eval": 9.109573799883947
+            }
+          ],
+          "total_parameters": 24953
+        },
+        "monolithic_sequential": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "hidden_dim": 117,
+            "num_hidden_layers": 2,
+            "param_count": 24953,
+            "relative_deviation": -0.00188,
+            "resource_param_cap": 25000,
+            "target_params": 25000,
+            "target_params_requested": 44760
+          },
+          "cumulative_flops": 153311232000.0,
+          "cumulative_steps": 2000,
+          "cumulative_train_seconds": 18.643614600179717,
+          "mixed_stage3_error_boundary_rate": 0.1527777777777778,
+          "mixed_stage3_final_state_accuracy": 0.12333333333333334,
+          "mixed_stage3_step_accuracy": 0.37722222222222224,
+          "old_accuracy_degradation": 0.39325,
+          "old_checkpoints_unchanged": false,
+          "replay_used": false,
+          "stage1_old_after_stage2": 0.8180833333333334,
+          "stage1_old_after_stage3": 0.5975,
+          "stage1_old_before": 0.99075,
+          "stage2_after_stage3": 0.6855,
+          "stage2_before_stage3": 0.9918333333333333,
+          "stage3_new_accuracy": 0.9914166666666666,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 61324492800.0,
+              "examples_seen": 409600,
+              "stage": 1,
+              "steps": 800,
+              "train_seconds": 5.978489000117406,
+              "wall_seconds_total_including_eval": 5.984831700101495
+            },
+            {
+              "estimated_training_flops": 45993369600.0,
+              "examples_seen": 307200,
+              "stage": 2,
+              "steps": 600,
+              "train_seconds": 6.260623200098053,
+              "wall_seconds_total_including_eval": 6.3073231999296695
+            },
+            {
+              "estimated_training_flops": 45993369600.0,
+              "examples_seen": 307200,
+              "stage": 3,
+              "steps": 600,
+              "train_seconds": 6.404502399964258,
+              "wall_seconds_total_including_eval": 6.414680100046098
+            }
+          ],
+          "total_parameters": 24953
+        }
+      },
+      "dataset_seed": 20280101,
+      "model_seed": 42
+    },
+    {
+      "arms": {
+        "mesh_frozen": {
+          "cumulative_flops": 17004503040.0,
+          "cumulative_steps": 1855,
+          "cumulative_train_seconds": 7.046588500728831,
+          "mixed_stage2_final_state_accuracy": 0.9033333333333333,
+          "mixed_stage3_error_boundary_rate": 0.015555555555555555,
+          "mixed_stage3_final_state_accuracy": 0.9133333333333333,
+          "mixed_stage3_step_accuracy": 0.9677777777777777,
+          "old_accuracy_degradation": 0.0,
+          "old_checkpoints_unchanged": true,
+          "parameter_growth_by_stage": [
+            14920,
+            14920,
+            14920
+          ],
+          "stage1_old_after_stage2": 0.99975,
+          "stage1_old_after_stage3": 0.99975,
+          "stage1_old_before": 0.99975,
+          "stage2_after_stage3": 1.0,
+          "stage2_before_stage3": 1.0,
+          "stage3_new_accuracy": 1.0,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 5454274560.0,
+              "examples_total": 609280,
+              "parameter_growth": 14920,
+              "stage": 1,
+              "steps_total": 595,
+              "train_seconds": 2.2973399001639336,
+              "wall_seconds_total_including_build_and_io": 2.9944130000658333
+            },
+            {
+              "estimated_training_flops": 5454274560.0,
+              "examples_total": 609280,
+              "parameter_growth": 14920,
+              "stage": 2,
+              "steps_total": 595,
+              "train_seconds": 2.223326500505209,
+              "wall_seconds_total_including_build_and_io": 2.9665168998762965
+            },
+            {
+              "estimated_training_flops": 6095953920.0,
+              "examples_total": 680960,
+              "parameter_growth": 14920,
+              "stage": 3,
+              "steps_total": 665,
+              "train_seconds": 2.525922100059688,
+              "wall_seconds_total_including_build_and_io": 3.2077832999639213
+            }
+          ],
+          "total_parameters": 44760
+        },
+        "modular_replay": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "head_hidden": 3,
+            "param_count": 24950,
+            "relative_deviation": -0.0010409993593850095,
+            "resource_param_cap": 25000,
+            "target_params": 24976,
+            "target_params_requested": 44760,
+            "trunk_hidden": 106,
+            "trunk_layers": 2
+          },
+          "cumulative_flops": 652732416000.0,
+          "cumulative_steps": 8400,
+          "cumulative_train_seconds": 58.65363899990916,
+          "mixed_stage3_error_boundary_rate": 0.16555555555555557,
+          "mixed_stage3_final_state_accuracy": 0.13333333333333333,
+          "mixed_stage3_step_accuracy": 0.31722222222222224,
+          "old_accuracy_degradation": 0.0,
+          "old_checkpoints_unchanged": false,
+          "replay_used": true,
+          "stage1_old_after_stage2": 0.87025,
+          "stage1_old_after_stage3": 0.8705,
+          "stage1_old_before": 0.8703333333333333,
+          "stage2_after_stage3": 0.6373333333333333,
+          "stage2_before_stage3": 0.6374166666666666,
+          "stage3_new_accuracy": 0.43766666666666665,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 1,
+              "steps": 2800,
+              "train_seconds": 18.90634119999595,
+              "wall_seconds_total_including_eval": 18.91868619993329
+            },
+            {
+              "estimated_training_flops": 261092966400.0,
+              "examples_seen": 2867200,
+              "stage": 2,
+              "steps": 2800,
+              "train_seconds": 19.57946539996192,
+              "wall_seconds_total_including_eval": 19.587443799944595
+            },
+            {
+              "estimated_training_flops": 261092966400.0,
+              "examples_seen": 2867200,
+              "stage": 3,
+              "steps": 2800,
+              "train_seconds": 20.167832399951294,
+              "wall_seconds_total_including_eval": 20.18819350004196
+            }
+          ],
+          "total_parameters": 24950
+        },
+        "modular_sequential": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "head_hidden": 3,
+            "param_count": 24950,
+            "relative_deviation": -0.0010409993593850095,
+            "resource_param_cap": 25000,
+            "target_params": 24976,
+            "target_params_requested": 44760,
+            "trunk_hidden": 106,
+            "trunk_layers": 2
+          },
+          "cumulative_flops": 391639449600.0,
+          "cumulative_steps": 8400,
+          "cumulative_train_seconds": 55.014320199843496,
+          "mixed_stage3_error_boundary_rate": 0.185,
+          "mixed_stage3_final_state_accuracy": 0.04666666666666667,
+          "mixed_stage3_step_accuracy": 0.19555555555555557,
+          "old_accuracy_degradation": 0.4691666666666666,
+          "old_checkpoints_unchanged": false,
+          "replay_used": false,
+          "stage1_old_after_stage2": 0.49383333333333335,
+          "stage1_old_after_stage3": 0.40116666666666667,
+          "stage1_old_before": 0.8703333333333333,
+          "stage2_after_stage3": 0.45525,
+          "stage2_before_stage3": 0.735,
+          "stage3_new_accuracy": 0.5561666666666667,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 1,
+              "steps": 2800,
+              "train_seconds": 19.072185300057754,
+              "wall_seconds_total_including_eval": 19.08590509998612
+            },
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 2,
+              "steps": 2800,
+              "train_seconds": 19.37539239996113,
+              "wall_seconds_total_including_eval": 19.383770199958235
+            },
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 3,
+              "steps": 2800,
+              "train_seconds": 16.566742499824613,
+              "wall_seconds_total_including_eval": 16.577056900132447
+            }
+          ],
+          "total_parameters": 24950
+        },
+        "monolithic_replay": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "hidden_dim": 117,
+            "num_hidden_layers": 2,
+            "param_count": 24953,
+            "relative_deviation": -0.00188,
+            "resource_param_cap": 25000,
+            "target_params": 25000,
+            "target_params_requested": 44760
+          },
+          "cumulative_flops": 275960217600.0,
+          "cumulative_steps": 2200,
+          "cumulative_train_seconds": 20.09617940010503,
+          "mixed_stage3_error_boundary_rate": 0.023333333333333334,
+          "mixed_stage3_final_state_accuracy": 0.8666666666666667,
+          "mixed_stage3_step_accuracy": 0.9527777777777777,
+          "old_accuracy_degradation": 0.0,
+          "old_checkpoints_unchanged": false,
+          "replay_used": true,
+          "stage1_old_after_stage2": 0.9970833333333333,
+          "stage1_old_after_stage3": 0.9983333333333333,
+          "stage1_old_before": 0.995,
+          "stage2_after_stage3": 0.998,
+          "stage2_before_stage3": 0.9934166666666666,
+          "stage3_new_accuracy": 0.99575,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 61324492800.0,
+              "examples_seen": 409600,
+              "stage": 1,
+              "steps": 800,
+              "train_seconds": 5.978999100159854,
+              "wall_seconds_total_including_eval": 5.987484300043434
+            },
+            {
+              "estimated_training_flops": 91986739200.0,
+              "examples_seen": 614400,
+              "stage": 2,
+              "steps": 600,
+              "train_seconds": 5.458936099894345,
+              "wall_seconds_total_including_eval": 5.464872900163755
+            },
+            {
+              "estimated_training_flops": 122648985600.0,
+              "examples_seen": 819200,
+              "stage": 3,
+              "steps": 800,
+              "train_seconds": 8.65824420005083,
+              "wall_seconds_total_including_eval": 8.671089900191873
+            }
+          ],
+          "total_parameters": 24953
+        },
+        "monolithic_sequential": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "hidden_dim": 117,
+            "num_hidden_layers": 2,
+            "param_count": 24953,
+            "relative_deviation": -0.00188,
+            "resource_param_cap": 25000,
+            "target_params": 25000,
+            "target_params_requested": 44760
+          },
+          "cumulative_flops": 153311232000.0,
+          "cumulative_steps": 2000,
+          "cumulative_train_seconds": 19.259156899992377,
+          "mixed_stage3_error_boundary_rate": 0.16277777777777777,
+          "mixed_stage3_final_state_accuracy": 0.11,
+          "mixed_stage3_step_accuracy": 0.35333333333333333,
+          "old_accuracy_degradation": 0.42425,
+          "old_checkpoints_unchanged": false,
+          "replay_used": false,
+          "stage1_old_after_stage2": 0.85,
+          "stage1_old_after_stage3": 0.57075,
+          "stage1_old_before": 0.995,
+          "stage2_after_stage3": 0.6843333333333333,
+          "stage2_before_stage3": 0.9975,
+          "stage3_new_accuracy": 0.9929166666666667,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 61324492800.0,
+              "examples_seen": 409600,
+              "stage": 1,
+              "steps": 800,
+              "train_seconds": 7.683318299939856,
+              "wall_seconds_total_including_eval": 7.699881099862978
+            },
+            {
+              "estimated_training_flops": 45993369600.0,
+              "examples_seen": 307200,
+              "stage": 2,
+              "steps": 600,
+              "train_seconds": 5.822504800045863,
+              "wall_seconds_total_including_eval": 5.870173800038174
+            },
+            {
+              "estimated_training_flops": 45993369600.0,
+              "examples_seen": 307200,
+              "stage": 3,
+              "steps": 600,
+              "train_seconds": 5.753333800006658,
+              "wall_seconds_total_including_eval": 5.784228200092912
+            }
+          ],
+          "total_parameters": 24953
+        }
+      },
+      "dataset_seed": 20280101,
+      "model_seed": 43
+    },
+    {
+      "arms": {
+        "mesh_frozen": {
+          "cumulative_flops": 17646182400.0,
+          "cumulative_steps": 1925,
+          "cumulative_train_seconds": 5.853020799579099,
+          "mixed_stage2_final_state_accuracy": 0.8933333333333333,
+          "mixed_stage3_error_boundary_rate": 0.018333333333333333,
+          "mixed_stage3_final_state_accuracy": 0.8933333333333333,
+          "mixed_stage3_step_accuracy": 0.9566666666666667,
+          "old_accuracy_degradation": 0.0,
+          "old_checkpoints_unchanged": true,
+          "parameter_growth_by_stage": [
+            14920,
+            14920,
+            14920
+          ],
+          "stage1_old_after_stage2": 0.9993333333333333,
+          "stage1_old_after_stage3": 0.9993333333333333,
+          "stage1_old_before": 0.9993333333333333,
+          "stage2_after_stage3": 0.9969166666666667,
+          "stage2_before_stage3": 0.9969166666666667,
+          "stage3_new_accuracy": 1.0,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 6095953920.0,
+              "examples_total": 680960,
+              "parameter_growth": 14920,
+              "stage": 1,
+              "steps_total": 665,
+              "train_seconds": 2.4475111002102494,
+              "wall_seconds_total_including_build_and_io": 3.1099291001446545
+            },
+            {
+              "estimated_training_flops": 6095953920.0,
+              "examples_total": 680960,
+              "parameter_growth": 14920,
+              "stage": 2,
+              "steps_total": 665,
+              "train_seconds": 1.9505545999854803,
+              "wall_seconds_total_including_build_and_io": 2.465849599801004
+            },
+            {
+              "estimated_training_flops": 5454274560.0,
+              "examples_total": 609280,
+              "parameter_growth": 14920,
+              "stage": 3,
+              "steps_total": 595,
+              "train_seconds": 1.454955099383369,
+              "wall_seconds_total_including_build_and_io": 1.906643400201574
+            }
+          ],
+          "total_parameters": 44760
+        },
+        "modular_replay": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "head_hidden": 3,
+            "param_count": 24950,
+            "relative_deviation": -0.0010409993593850095,
+            "resource_param_cap": 25000,
+            "target_params": 24976,
+            "target_params_requested": 44760,
+            "trunk_hidden": 106,
+            "trunk_layers": 2
+          },
+          "cumulative_flops": 652732416000.0,
+          "cumulative_steps": 8400,
+          "cumulative_train_seconds": 39.990856599994004,
+          "mixed_stage3_error_boundary_rate": 0.165,
+          "mixed_stage3_final_state_accuracy": 0.12666666666666668,
+          "mixed_stage3_step_accuracy": 0.315,
+          "old_accuracy_degradation": 0.0,
+          "old_checkpoints_unchanged": false,
+          "replay_used": true,
+          "stage1_old_after_stage2": 0.8614166666666667,
+          "stage1_old_after_stage3": 0.8613333333333333,
+          "stage1_old_before": 0.8613333333333333,
+          "stage2_after_stage3": 0.63875,
+          "stage2_before_stage3": 0.6346666666666667,
+          "stage3_new_accuracy": 0.4633333333333333,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 1,
+              "steps": 2800,
+              "train_seconds": 12.733742899959907,
+              "wall_seconds_total_including_eval": 12.740282699931413
+            },
+            {
+              "estimated_training_flops": 261092966400.0,
+              "examples_seen": 2867200,
+              "stage": 2,
+              "steps": 2800,
+              "train_seconds": 13.507182399975136,
+              "wall_seconds_total_including_eval": 13.514028100064024
+            },
+            {
+              "estimated_training_flops": 261092966400.0,
+              "examples_seen": 2867200,
+              "stage": 3,
+              "steps": 2800,
+              "train_seconds": 13.749931300058961,
+              "wall_seconds_total_including_eval": 13.756482500117272
+            }
+          ],
+          "total_parameters": 24950
+        },
+        "modular_sequential": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "head_hidden": 3,
+            "param_count": 24950,
+            "relative_deviation": -0.0010409993593850095,
+            "resource_param_cap": 25000,
+            "target_params": 24976,
+            "target_params_requested": 44760,
+            "trunk_hidden": 106,
+            "trunk_layers": 2
+          },
+          "cumulative_flops": 391639449600.0,
+          "cumulative_steps": 8400,
+          "cumulative_train_seconds": 38.90057759988122,
+          "mixed_stage3_error_boundary_rate": 0.18555555555555556,
+          "mixed_stage3_final_state_accuracy": 0.06333333333333334,
+          "mixed_stage3_step_accuracy": 0.18055555555555555,
+          "old_accuracy_degradation": 0.4399166666666666,
+          "old_checkpoints_unchanged": false,
+          "replay_used": false,
+          "stage1_old_after_stage2": 0.4821666666666667,
+          "stage1_old_after_stage3": 0.42141666666666666,
+          "stage1_old_before": 0.8613333333333333,
+          "stage2_after_stage3": 0.44425,
+          "stage2_before_stage3": 0.6533333333333333,
+          "stage3_new_accuracy": 0.46841666666666665,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 1,
+              "steps": 2800,
+              "train_seconds": 13.099287000019103,
+              "wall_seconds_total_including_eval": 13.10563199990429
+            },
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 2,
+              "steps": 2800,
+              "train_seconds": 12.897454499965534,
+              "wall_seconds_total_including_eval": 12.903833399992436
+            },
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 3,
+              "steps": 2800,
+              "train_seconds": 12.90383609989658,
+              "wall_seconds_total_including_eval": 12.910007299855351
+            }
+          ],
+          "total_parameters": 24950
+        },
+        "monolithic_replay": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "hidden_dim": 117,
+            "num_hidden_layers": 2,
+            "param_count": 24953,
+            "relative_deviation": -0.00188,
+            "resource_param_cap": 25000,
+            "target_params": 25000,
+            "target_params_requested": 44760
+          },
+          "cumulative_flops": 306622464000.0,
+          "cumulative_steps": 2400,
+          "cumulative_train_seconds": 16.647868500323966,
+          "mixed_stage3_error_boundary_rate": 0.027777777777777776,
+          "mixed_stage3_final_state_accuracy": 0.8366666666666667,
+          "mixed_stage3_step_accuracy": 0.9383333333333334,
+          "old_accuracy_degradation": 0.0,
+          "old_checkpoints_unchanged": false,
+          "replay_used": true,
+          "stage1_old_after_stage2": 0.9984166666666666,
+          "stage1_old_after_stage3": 0.9979166666666667,
+          "stage1_old_before": 0.9915833333333334,
+          "stage2_after_stage3": 0.9968333333333333,
+          "stage2_before_stage3": 0.99625,
+          "stage3_new_accuracy": 0.9961666666666666,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 61324492800.0,
+              "examples_seen": 409600,
+              "stage": 1,
+              "steps": 800,
+              "train_seconds": 5.1620428001042455,
+              "wall_seconds_total_including_eval": 5.168044399935752
+            },
+            {
+              "estimated_training_flops": 122648985600.0,
+              "examples_seen": 819200,
+              "stage": 2,
+              "steps": 800,
+              "train_seconds": 5.763819800224155,
+              "wall_seconds_total_including_eval": 5.769632899900898
+            },
+            {
+              "estimated_training_flops": 122648985600.0,
+              "examples_seen": 819200,
+              "stage": 3,
+              "steps": 800,
+              "train_seconds": 5.722005899995565,
+              "wall_seconds_total_including_eval": 5.728754700161517
+            }
+          ],
+          "total_parameters": 24953
+        },
+        "monolithic_sequential": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "hidden_dim": 117,
+            "num_hidden_layers": 2,
+            "param_count": 24953,
+            "relative_deviation": -0.00188,
+            "resource_param_cap": 25000,
+            "target_params": 25000,
+            "target_params_requested": 44760
+          },
+          "cumulative_flops": 153311232000.0,
+          "cumulative_steps": 2000,
+          "cumulative_train_seconds": 13.191135300323367,
+          "mixed_stage3_error_boundary_rate": 0.15555555555555556,
+          "mixed_stage3_final_state_accuracy": 0.13666666666666666,
+          "mixed_stage3_step_accuracy": 0.3561111111111111,
+          "old_accuracy_degradation": 0.44191666666666674,
+          "old_checkpoints_unchanged": false,
+          "replay_used": false,
+          "stage1_old_after_stage2": 0.7845833333333333,
+          "stage1_old_after_stage3": 0.5496666666666666,
+          "stage1_old_before": 0.9915833333333334,
+          "stage2_after_stage3": 0.7116666666666667,
+          "stage2_before_stage3": 0.99525,
+          "stage3_new_accuracy": 0.9935833333333334,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 61324492800.0,
+              "examples_seen": 409600,
+              "stage": 1,
+              "steps": 800,
+              "train_seconds": 5.160334400134161,
+              "wall_seconds_total_including_eval": 5.166531200055033
+            },
+            {
+              "estimated_training_flops": 45993369600.0,
+              "examples_seen": 307200,
+              "stage": 2,
+              "steps": 600,
+              "train_seconds": 4.120292100124061,
+              "wall_seconds_total_including_eval": 4.127046500099823
+            },
+            {
+              "estimated_training_flops": 45993369600.0,
+              "examples_seen": 307200,
+              "stage": 3,
+              "steps": 600,
+              "train_seconds": 3.910508800065145,
+              "wall_seconds_total_including_eval": 3.9170812000520527
+            }
+          ],
+          "total_parameters": 24953
+        }
+      },
+      "dataset_seed": 20280101,
+      "model_seed": 44
+    },
+    {
+      "arms": {
+        "mesh_frozen": {
+          "cumulative_flops": 17325342720.0,
+          "cumulative_steps": 1890,
+          "cumulative_train_seconds": 4.601980799576268,
+          "mixed_stage2_final_state_accuracy": 0.93,
+          "mixed_stage3_error_boundary_rate": 0.01611111111111111,
+          "mixed_stage3_final_state_accuracy": 0.91,
+          "mixed_stage3_step_accuracy": 0.965,
+          "old_accuracy_degradation": 0.0,
+          "old_checkpoints_unchanged": true,
+          "parameter_growth_by_stage": [
+            14920,
+            14920,
+            14920
+          ],
+          "stage1_old_after_stage2": 1.0,
+          "stage1_old_after_stage3": 1.0,
+          "stage1_old_before": 1.0,
+          "stage2_after_stage3": 1.0,
+          "stage2_before_stage3": 1.0,
+          "stage3_new_accuracy": 1.0,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 5775114240.0,
+              "examples_total": 645120,
+              "parameter_growth": 14920,
+              "stage": 1,
+              "steps_total": 630,
+              "train_seconds": 1.5577877997420728,
+              "wall_seconds_total_including_build_and_io": 2.0100074000656605
+            },
+            {
+              "estimated_training_flops": 5454274560.0,
+              "examples_total": 609280,
+              "parameter_growth": 14920,
+              "stage": 2,
+              "steps_total": 595,
+              "train_seconds": 1.4576320999767631,
+              "wall_seconds_total_including_build_and_io": 1.9320056999567896
+            },
+            {
+              "estimated_training_flops": 6095953920.0,
+              "examples_total": 680960,
+              "parameter_growth": 14920,
+              "stage": 3,
+              "steps_total": 665,
+              "train_seconds": 1.5865608998574317,
+              "wall_seconds_total_including_build_and_io": 2.0643998000305146
+            }
+          ],
+          "total_parameters": 44760
+        },
+        "modular_replay": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "head_hidden": 3,
+            "param_count": 24950,
+            "relative_deviation": -0.0010409993593850095,
+            "resource_param_cap": 25000,
+            "target_params": 24976,
+            "target_params_requested": 44760,
+            "trunk_hidden": 106,
+            "trunk_layers": 2
+          },
+          "cumulative_flops": 652732416000.0,
+          "cumulative_steps": 8400,
+          "cumulative_train_seconds": 41.93073389981873,
+          "mixed_stage3_error_boundary_rate": 0.16,
+          "mixed_stage3_final_state_accuracy": 0.13666666666666666,
+          "mixed_stage3_step_accuracy": 0.34944444444444445,
+          "old_accuracy_degradation": 0.0,
+          "old_checkpoints_unchanged": false,
+          "replay_used": true,
+          "stage1_old_after_stage2": 0.91175,
+          "stage1_old_after_stage3": 0.9118333333333334,
+          "stage1_old_before": 0.9115,
+          "stage2_after_stage3": 0.6551666666666667,
+          "stage2_before_stage3": 0.6548333333333334,
+          "stage3_new_accuracy": 0.4708333333333333,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 1,
+              "steps": 2800,
+              "train_seconds": 13.29243339993991,
+              "wall_seconds_total_including_eval": 13.299928900087252
+            },
+            {
+              "estimated_training_flops": 261092966400.0,
+              "examples_seen": 2867200,
+              "stage": 2,
+              "steps": 2800,
+              "train_seconds": 14.312350299907848,
+              "wall_seconds_total_including_eval": 14.319786299951375
+            },
+            {
+              "estimated_training_flops": 261092966400.0,
+              "examples_seen": 2867200,
+              "stage": 3,
+              "steps": 2800,
+              "train_seconds": 14.325950199970976,
+              "wall_seconds_total_including_eval": 14.335089599946514
+            }
+          ],
+          "total_parameters": 24950
+        },
+        "modular_sequential": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "head_hidden": 3,
+            "param_count": 24950,
+            "relative_deviation": -0.0010409993593850095,
+            "resource_param_cap": 25000,
+            "target_params": 24976,
+            "target_params_requested": 44760,
+            "trunk_hidden": 106,
+            "trunk_layers": 2
+          },
+          "cumulative_flops": 391639449600.0,
+          "cumulative_steps": 8400,
+          "cumulative_train_seconds": 38.6835602002684,
+          "mixed_stage3_error_boundary_rate": 0.18,
+          "mixed_stage3_final_state_accuracy": 0.056666666666666664,
+          "mixed_stage3_step_accuracy": 0.17833333333333334,
+          "old_accuracy_degradation": 0.42133333333333334,
+          "old_checkpoints_unchanged": false,
+          "replay_used": false,
+          "stage1_old_after_stage2": 0.5355,
+          "stage1_old_after_stage3": 0.49016666666666664,
+          "stage1_old_before": 0.9115,
+          "stage2_after_stage3": 0.4643333333333333,
+          "stage2_before_stage3": 0.6365,
+          "stage3_new_accuracy": 0.43466666666666665,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 1,
+              "steps": 2800,
+              "train_seconds": 12.901717400178313,
+              "wall_seconds_total_including_eval": 12.909069299930707
+            },
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 2,
+              "steps": 2800,
+              "train_seconds": 12.928981499979272,
+              "wall_seconds_total_including_eval": 12.936259400099516
+            },
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 3,
+              "steps": 2800,
+              "train_seconds": 12.852861300110817,
+              "wall_seconds_total_including_eval": 12.860327099915594
+            }
+          ],
+          "total_parameters": 24950
+        },
+        "monolithic_replay": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "hidden_dim": 117,
+            "num_hidden_layers": 2,
+            "param_count": 24953,
+            "relative_deviation": -0.00188,
+            "resource_param_cap": 25000,
+            "target_params": 25000,
+            "target_params_requested": 44760
+          },
+          "cumulative_flops": 275960217600.0,
+          "cumulative_steps": 2200,
+          "cumulative_train_seconds": 14.977371299872175,
+          "mixed_stage3_error_boundary_rate": 0.02277777777777778,
+          "mixed_stage3_final_state_accuracy": 0.8666666666666667,
+          "mixed_stage3_step_accuracy": 0.945,
+          "old_accuracy_degradation": 0.0,
+          "old_checkpoints_unchanged": false,
+          "replay_used": true,
+          "stage1_old_after_stage2": 0.9983333333333333,
+          "stage1_old_after_stage3": 0.9986666666666667,
+          "stage1_old_before": 0.9945833333333334,
+          "stage2_after_stage3": 0.99825,
+          "stage2_before_stage3": 0.995,
+          "stage3_new_accuracy": 0.9966666666666667,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 61324492800.0,
+              "examples_seen": 409600,
+              "stage": 1,
+              "steps": 800,
+              "train_seconds": 5.171742599923164,
+              "wall_seconds_total_including_eval": 5.1781223001889884
+            },
+            {
+              "estimated_training_flops": 91986739200.0,
+              "examples_seen": 614400,
+              "stage": 2,
+              "steps": 600,
+              "train_seconds": 4.128772200085223,
+              "wall_seconds_total_including_eval": 4.134604499908164
+            },
+            {
+              "estimated_training_flops": 122648985600.0,
+              "examples_seen": 819200,
+              "stage": 3,
+              "steps": 800,
+              "train_seconds": 5.6768564998637885,
+              "wall_seconds_total_including_eval": 5.683891300112009
+            }
+          ],
+          "total_parameters": 24953
+        },
+        "monolithic_sequential": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "hidden_dim": 117,
+            "num_hidden_layers": 2,
+            "param_count": 24953,
+            "relative_deviation": -0.00188,
+            "resource_param_cap": 25000,
+            "target_params": 25000,
+            "target_params_requested": 44760
+          },
+          "cumulative_flops": 137980108800.0,
+          "cumulative_steps": 1800,
+          "cumulative_train_seconds": 11.658752900082618,
+          "mixed_stage3_error_boundary_rate": 0.16277777777777777,
+          "mixed_stage3_final_state_accuracy": 0.11666666666666667,
+          "mixed_stage3_step_accuracy": 0.3322222222222222,
+          "old_accuracy_degradation": 0.4621666666666667,
+          "old_checkpoints_unchanged": false,
+          "replay_used": false,
+          "stage1_old_after_stage2": 0.8391666666666666,
+          "stage1_old_after_stage3": 0.5324166666666666,
+          "stage1_old_before": 0.9945833333333334,
+          "stage2_after_stage3": 0.6705833333333333,
+          "stage2_before_stage3": 0.9880833333333333,
+          "stage3_new_accuracy": 0.9941666666666666,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 61324492800.0,
+              "examples_seen": 409600,
+              "stage": 1,
+              "steps": 800,
+              "train_seconds": 5.161166500067338,
+              "wall_seconds_total_including_eval": 5.167377999983728
+            },
+            {
+              "estimated_training_flops": 30662246400.0,
+              "examples_seen": 204800,
+              "stage": 2,
+              "steps": 400,
+              "train_seconds": 2.5768363000825047,
+              "wall_seconds_total_including_eval": 2.5830555998254567
+            },
+            {
+              "estimated_training_flops": 45993369600.0,
+              "examples_seen": 307200,
+              "stage": 3,
+              "steps": 600,
+              "train_seconds": 3.920750099932775,
+              "wall_seconds_total_including_eval": 3.927326299948618
+            }
+          ],
+          "total_parameters": 24953
+        }
+      },
+      "dataset_seed": 20280101,
+      "model_seed": 45
+    },
+    {
+      "arms": {
+        "mesh_frozen": {
+          "cumulative_flops": 18608701440.0,
+          "cumulative_steps": 2030,
+          "cumulative_train_seconds": 5.162479100283235,
+          "mixed_stage2_final_state_accuracy": 0.93,
+          "mixed_stage3_error_boundary_rate": 0.011111111111111112,
+          "mixed_stage3_final_state_accuracy": 0.9366666666666666,
+          "mixed_stage3_step_accuracy": 0.9772222222222222,
+          "old_accuracy_degradation": 0.0,
+          "old_checkpoints_unchanged": true,
+          "parameter_growth_by_stage": [
+            14920,
+            14920,
+            14920
+          ],
+          "stage1_old_after_stage2": 0.9966666666666667,
+          "stage1_old_after_stage3": 0.9966666666666667,
+          "stage1_old_before": 0.9966666666666667,
+          "stage2_after_stage3": 1.0,
+          "stage2_before_stage3": 1.0,
+          "stage3_new_accuracy": 1.0,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 7058472960.0,
+              "examples_total": 788480,
+              "parameter_growth": 14920,
+              "stage": 1,
+              "steps_total": 770,
+              "train_seconds": 1.8879117001779377,
+              "wall_seconds_total_including_build_and_io": 2.3475794999394566
+            },
+            {
+              "estimated_training_flops": 5775114240.0,
+              "examples_total": 645120,
+              "parameter_growth": 14920,
+              "stage": 2,
+              "steps_total": 630,
+              "train_seconds": 1.7197243000846356,
+              "wall_seconds_total_including_build_and_io": 2.1920941998250782
+            },
+            {
+              "estimated_training_flops": 5775114240.0,
+              "examples_total": 645120,
+              "parameter_growth": 14920,
+              "stage": 3,
+              "steps_total": 630,
+              "train_seconds": 1.554843100020662,
+              "wall_seconds_total_including_build_and_io": 2.0184023999609053
+            }
+          ],
+          "total_parameters": 44760
+        },
+        "modular_replay": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "head_hidden": 3,
+            "param_count": 24950,
+            "relative_deviation": -0.0010409993593850095,
+            "resource_param_cap": 25000,
+            "target_params": 24976,
+            "target_params_requested": 44760,
+            "trunk_hidden": 106,
+            "trunk_layers": 2
+          },
+          "cumulative_flops": 652732416000.0,
+          "cumulative_steps": 8400,
+          "cumulative_train_seconds": 41.11586510017514,
+          "mixed_stage3_error_boundary_rate": 0.1511111111111111,
+          "mixed_stage3_final_state_accuracy": 0.17666666666666667,
+          "mixed_stage3_step_accuracy": 0.35944444444444446,
+          "old_accuracy_degradation": 0.0010000000000000009,
+          "old_checkpoints_unchanged": false,
+          "replay_used": true,
+          "stage1_old_after_stage2": 0.9238333333333333,
+          "stage1_old_after_stage3": 0.9228333333333333,
+          "stage1_old_before": 0.9238333333333333,
+          "stage2_after_stage3": 0.6320833333333333,
+          "stage2_before_stage3": 0.6316666666666667,
+          "stage3_new_accuracy": 0.5356666666666666,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 1,
+              "steps": 2800,
+              "train_seconds": 13.489134700037539,
+              "wall_seconds_total_including_eval": 13.538436699891463
+            },
+            {
+              "estimated_training_flops": 261092966400.0,
+              "examples_seen": 2867200,
+              "stage": 2,
+              "steps": 2800,
+              "train_seconds": 13.681466999929398,
+              "wall_seconds_total_including_eval": 13.68782850005664
+            },
+            {
+              "estimated_training_flops": 261092966400.0,
+              "examples_seen": 2867200,
+              "stage": 3,
+              "steps": 2800,
+              "train_seconds": 13.945263400208205,
+              "wall_seconds_total_including_eval": 13.951367700006813
+            }
+          ],
+          "total_parameters": 24950
+        },
+        "modular_sequential": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "head_hidden": 3,
+            "param_count": 24950,
+            "relative_deviation": -0.0010409993593850095,
+            "resource_param_cap": 25000,
+            "target_params": 24976,
+            "target_params_requested": 44760,
+            "trunk_hidden": 106,
+            "trunk_layers": 2
+          },
+          "cumulative_flops": 391639449600.0,
+          "cumulative_steps": 8400,
+          "cumulative_train_seconds": 39.49371430044994,
+          "mixed_stage3_error_boundary_rate": 0.18222222222222223,
+          "mixed_stage3_final_state_accuracy": 0.05,
+          "mixed_stage3_step_accuracy": 0.19166666666666668,
+          "old_accuracy_degradation": 0.46183333333333326,
+          "old_checkpoints_unchanged": false,
+          "replay_used": false,
+          "stage1_old_after_stage2": 0.54375,
+          "stage1_old_after_stage3": 0.462,
+          "stage1_old_before": 0.9238333333333333,
+          "stage2_after_stage3": 0.4810833333333333,
+          "stage2_before_stage3": 0.6630833333333334,
+          "stage3_new_accuracy": 0.4355833333333333,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 1,
+              "steps": 2800,
+              "train_seconds": 13.224915600148961,
+              "wall_seconds_total_including_eval": 13.231563500128686
+            },
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 2,
+              "steps": 2800,
+              "train_seconds": 13.235256400192156,
+              "wall_seconds_total_including_eval": 13.242319999961182
+            },
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 3,
+              "steps": 2800,
+              "train_seconds": 13.03354230010882,
+              "wall_seconds_total_including_eval": 13.042337900027633
+            }
+          ],
+          "total_parameters": 24950
+        },
+        "monolithic_replay": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "hidden_dim": 117,
+            "num_hidden_layers": 2,
+            "param_count": 24953,
+            "relative_deviation": -0.00188,
+            "resource_param_cap": 25000,
+            "target_params": 25000,
+            "target_params_requested": 44760
+          },
+          "cumulative_flops": 275960217600.0,
+          "cumulative_steps": 2200,
+          "cumulative_train_seconds": 15.224155500065535,
+          "mixed_stage3_error_boundary_rate": 0.02277777777777778,
+          "mixed_stage3_final_state_accuracy": 0.8766666666666667,
+          "mixed_stage3_step_accuracy": 0.9516666666666667,
+          "old_accuracy_degradation": 0.0,
+          "old_checkpoints_unchanged": false,
+          "replay_used": true,
+          "stage1_old_after_stage2": 0.9985,
+          "stage1_old_after_stage3": 0.9975833333333334,
+          "stage1_old_before": 0.98825,
+          "stage2_after_stage3": 0.9969166666666667,
+          "stage2_before_stage3": 0.9893333333333333,
+          "stage3_new_accuracy": 0.99625,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 61324492800.0,
+              "examples_seen": 409600,
+              "stage": 1,
+              "steps": 800,
+              "train_seconds": 5.270065400050953,
+              "wall_seconds_total_including_eval": 5.275781199801713
+            },
+            {
+              "estimated_training_flops": 91986739200.0,
+              "examples_seen": 614400,
+              "stage": 2,
+              "steps": 600,
+              "train_seconds": 4.277351500000805,
+              "wall_seconds_total_including_eval": 4.285344399977475
+            },
+            {
+              "estimated_training_flops": 122648985600.0,
+              "examples_seen": 819200,
+              "stage": 3,
+              "steps": 800,
+              "train_seconds": 5.676738600013778,
+              "wall_seconds_total_including_eval": 5.682816800195724
+            }
+          ],
+          "total_parameters": 24953
+        },
+        "monolithic_sequential": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "hidden_dim": 117,
+            "num_hidden_layers": 2,
+            "param_count": 24953,
+            "relative_deviation": -0.00188,
+            "resource_param_cap": 25000,
+            "target_params": 25000,
+            "target_params_requested": 44760
+          },
+          "cumulative_flops": 153311232000.0,
+          "cumulative_steps": 2000,
+          "cumulative_train_seconds": 13.079903500154614,
+          "mixed_stage3_error_boundary_rate": 0.1527777777777778,
+          "mixed_stage3_final_state_accuracy": 0.15333333333333332,
+          "mixed_stage3_step_accuracy": 0.35444444444444445,
+          "old_accuracy_degradation": 0.4634166666666666,
+          "old_checkpoints_unchanged": false,
+          "replay_used": false,
+          "stage1_old_after_stage2": 0.8194166666666667,
+          "stage1_old_after_stage3": 0.5248333333333334,
+          "stage1_old_before": 0.98825,
+          "stage2_after_stage3": 0.6688333333333333,
+          "stage2_before_stage3": 0.994,
+          "stage3_new_accuracy": 0.9941666666666666,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 61324492800.0,
+              "examples_seen": 409600,
+              "stage": 1,
+              "steps": 800,
+              "train_seconds": 5.232862599892542,
+              "wall_seconds_total_including_eval": 5.238976499997079
+            },
+            {
+              "estimated_training_flops": 45993369600.0,
+              "examples_seen": 307200,
+              "stage": 2,
+              "steps": 600,
+              "train_seconds": 3.9263002001680434,
+              "wall_seconds_total_including_eval": 3.9324965002015233
+            },
+            {
+              "estimated_training_flops": 45993369600.0,
+              "examples_seen": 307200,
+              "stage": 3,
+              "steps": 600,
+              "train_seconds": 3.9207407000940293,
+              "wall_seconds_total_including_eval": 3.9271674000192434
+            }
+          ],
+          "total_parameters": 24953
+        }
+      },
+      "dataset_seed": 20280101,
+      "model_seed": 46
+    },
+    {
+      "arms": {
+        "mesh_frozen": {
+          "cumulative_flops": 17646182400.0,
+          "cumulative_steps": 1925,
+          "cumulative_train_seconds": 4.793631499633193,
+          "mixed_stage2_final_state_accuracy": 0.91,
+          "mixed_stage3_error_boundary_rate": 0.021666666666666667,
+          "mixed_stage3_final_state_accuracy": 0.87,
+          "mixed_stage3_step_accuracy": 0.9527777777777777,
+          "old_accuracy_degradation": 0.0,
+          "old_checkpoints_unchanged": true,
+          "parameter_growth_by_stage": [
+            14920,
+            14920,
+            14920
+          ],
+          "stage1_old_after_stage2": 1.0,
+          "stage1_old_after_stage3": 1.0,
+          "stage1_old_before": 1.0,
+          "stage2_after_stage3": 0.9999166666666667,
+          "stage2_before_stage3": 0.9999166666666667,
+          "stage3_new_accuracy": 1.0,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 6095953920.0,
+              "examples_total": 680960,
+              "parameter_growth": 14920,
+              "stage": 1,
+              "steps_total": 665,
+              "train_seconds": 1.6626834999769926,
+              "wall_seconds_total_including_build_and_io": 2.1845803998876363
+            },
+            {
+              "estimated_training_flops": 6095953920.0,
+              "examples_total": 680960,
+              "parameter_growth": 14920,
+              "stage": 2,
+              "steps_total": 665,
+              "train_seconds": 1.6230223993770778,
+              "wall_seconds_total_including_build_and_io": 2.090042000170797
+            },
+            {
+              "estimated_training_flops": 5454274560.0,
+              "examples_total": 609280,
+              "parameter_growth": 14920,
+              "stage": 3,
+              "steps_total": 595,
+              "train_seconds": 1.5079256002791226,
+              "wall_seconds_total_including_build_and_io": 1.9544452999252826
+            }
+          ],
+          "total_parameters": 44760
+        },
+        "modular_replay": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "head_hidden": 3,
+            "param_count": 24950,
+            "relative_deviation": -0.0010409993593850095,
+            "resource_param_cap": 25000,
+            "target_params": 24976,
+            "target_params_requested": 44760,
+            "trunk_hidden": 106,
+            "trunk_layers": 2
+          },
+          "cumulative_flops": 652732416000.0,
+          "cumulative_steps": 8400,
+          "cumulative_train_seconds": 39.82759590004571,
+          "mixed_stage3_error_boundary_rate": 0.1622222222222222,
+          "mixed_stage3_final_state_accuracy": 0.16,
+          "mixed_stage3_step_accuracy": 0.35055555555555556,
+          "old_accuracy_degradation": 0.0,
+          "old_checkpoints_unchanged": false,
+          "replay_used": true,
+          "stage1_old_after_stage2": 0.9545833333333333,
+          "stage1_old_after_stage3": 0.95325,
+          "stage1_old_before": 0.95125,
+          "stage2_after_stage3": 0.5254166666666666,
+          "stage2_before_stage3": 0.5260833333333333,
+          "stage3_new_accuracy": 0.5310833333333334,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 1,
+              "steps": 2800,
+              "train_seconds": 12.938369399867952,
+              "wall_seconds_total_including_eval": 12.945059499936178
+            },
+            {
+              "estimated_training_flops": 261092966400.0,
+              "examples_seen": 2867200,
+              "stage": 2,
+              "steps": 2800,
+              "train_seconds": 13.351877300068736,
+              "wall_seconds_total_including_eval": 13.358705899911001
+            },
+            {
+              "estimated_training_flops": 261092966400.0,
+              "examples_seen": 2867200,
+              "stage": 3,
+              "steps": 2800,
+              "train_seconds": 13.53734920010902,
+              "wall_seconds_total_including_eval": 13.544514500070363
+            }
+          ],
+          "total_parameters": 24950
+        },
+        "modular_sequential": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "head_hidden": 3,
+            "param_count": 24950,
+            "relative_deviation": -0.0010409993593850095,
+            "resource_param_cap": 25000,
+            "target_params": 24976,
+            "target_params_requested": 44760,
+            "trunk_hidden": 106,
+            "trunk_layers": 2
+          },
+          "cumulative_flops": 391639449600.0,
+          "cumulative_steps": 8400,
+          "cumulative_train_seconds": 38.87250279984437,
+          "mixed_stage3_error_boundary_rate": 0.18,
+          "mixed_stage3_final_state_accuracy": 0.06,
+          "mixed_stage3_step_accuracy": 0.19944444444444445,
+          "old_accuracy_degradation": 0.5101666666666667,
+          "old_checkpoints_unchanged": false,
+          "replay_used": false,
+          "stage1_old_after_stage2": 0.56375,
+          "stage1_old_after_stage3": 0.4410833333333333,
+          "stage1_old_before": 0.95125,
+          "stage2_after_stage3": 0.40825,
+          "stage2_before_stage3": 0.5655833333333333,
+          "stage3_new_accuracy": 0.5726666666666667,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 1,
+              "steps": 2800,
+              "train_seconds": 13.080200599972159,
+              "wall_seconds_total_including_eval": 13.086938800057396
+            },
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 2,
+              "steps": 2800,
+              "train_seconds": 12.928354599978775,
+              "wall_seconds_total_including_eval": 12.935211000032723
+            },
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 3,
+              "steps": 2800,
+              "train_seconds": 12.863947599893436,
+              "wall_seconds_total_including_eval": 12.87092739995569
+            }
+          ],
+          "total_parameters": 24950
+        },
+        "monolithic_replay": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "hidden_dim": 117,
+            "num_hidden_layers": 2,
+            "param_count": 24953,
+            "relative_deviation": -0.00188,
+            "resource_param_cap": 25000,
+            "target_params": 25000,
+            "target_params_requested": 44760
+          },
+          "cumulative_flops": 245297971200.0,
+          "cumulative_steps": 2000,
+          "cumulative_train_seconds": 13.848588000051677,
+          "mixed_stage3_error_boundary_rate": 0.03,
+          "mixed_stage3_final_state_accuracy": 0.8266666666666667,
+          "mixed_stage3_step_accuracy": 0.9183333333333333,
+          "old_accuracy_degradation": 0.0010000000000000009,
+          "old_checkpoints_unchanged": false,
+          "replay_used": true,
+          "stage1_old_after_stage2": 0.99875,
+          "stage1_old_after_stage3": 0.9955,
+          "stage1_old_before": 0.9965,
+          "stage2_after_stage3": 0.9958333333333333,
+          "stage2_before_stage3": 0.9904166666666666,
+          "stage3_new_accuracy": 0.9913333333333333,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 61324492800.0,
+              "examples_seen": 409600,
+              "stage": 1,
+              "steps": 800,
+              "train_seconds": 5.467744000023231,
+              "wall_seconds_total_including_eval": 5.47657769988291
+            },
+            {
+              "estimated_training_flops": 91986739200.0,
+              "examples_seen": 614400,
+              "stage": 2,
+              "steps": 600,
+              "train_seconds": 4.164035300025716,
+              "wall_seconds_total_including_eval": 4.17063990002498
+            },
+            {
+              "estimated_training_flops": 91986739200.0,
+              "examples_seen": 614400,
+              "stage": 3,
+              "steps": 600,
+              "train_seconds": 4.21680870000273,
+              "wall_seconds_total_including_eval": 4.222657899837941
+            }
+          ],
+          "total_parameters": 24953
+        },
+        "monolithic_sequential": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "hidden_dim": 117,
+            "num_hidden_layers": 2,
+            "param_count": 24953,
+            "relative_deviation": -0.00188,
+            "resource_param_cap": 25000,
+            "target_params": 25000,
+            "target_params_requested": 44760
+          },
+          "cumulative_flops": 153311232000.0,
+          "cumulative_steps": 2000,
+          "cumulative_train_seconds": 13.24391849967651,
+          "mixed_stage3_error_boundary_rate": 0.15611111111111112,
+          "mixed_stage3_final_state_accuracy": 0.11666666666666667,
+          "mixed_stage3_step_accuracy": 0.31555555555555553,
+          "old_accuracy_degradation": 0.4301666666666667,
+          "old_checkpoints_unchanged": false,
+          "replay_used": false,
+          "stage1_old_after_stage2": 0.8380833333333333,
+          "stage1_old_after_stage3": 0.5663333333333334,
+          "stage1_old_before": 0.9965,
+          "stage2_after_stage3": 0.6915833333333333,
+          "stage2_before_stage3": 0.9955,
+          "stage3_new_accuracy": 0.9928333333333333,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 61324492800.0,
+              "examples_seen": 409600,
+              "stage": 1,
+              "steps": 800,
+              "train_seconds": 5.415351699804887,
+              "wall_seconds_total_including_eval": 5.421123899985105
+            },
+            {
+              "estimated_training_flops": 45993369600.0,
+              "examples_seen": 307200,
+              "stage": 2,
+              "steps": 600,
+              "train_seconds": 3.9184208000078797,
+              "wall_seconds_total_including_eval": 3.924307300010696
+            },
+            {
+              "estimated_training_flops": 45993369600.0,
+              "examples_seen": 307200,
+              "stage": 3,
+              "steps": 600,
+              "train_seconds": 3.910145999863744,
+              "wall_seconds_total_including_eval": 3.916599899996072
+            }
+          ],
+          "total_parameters": 24953
+        }
+      },
+      "dataset_seed": 20280111,
+      "model_seed": 42
+    },
+    {
+      "arms": {
+        "mesh_frozen": {
+          "cumulative_flops": 17967022080.0,
+          "cumulative_steps": 1960,
+          "cumulative_train_seconds": 4.835961900418624,
+          "mixed_stage2_final_state_accuracy": 0.9033333333333333,
+          "mixed_stage3_error_boundary_rate": 0.01888888888888889,
+          "mixed_stage3_final_state_accuracy": 0.89,
+          "mixed_stage3_step_accuracy": 0.9555555555555556,
+          "old_accuracy_degradation": 0.0,
+          "old_checkpoints_unchanged": true,
+          "parameter_growth_by_stage": [
+            14920,
+            14920,
+            14920
+          ],
+          "stage1_old_after_stage2": 1.0,
+          "stage1_old_after_stage3": 1.0,
+          "stage1_old_before": 1.0,
+          "stage2_after_stage3": 0.9990833333333333,
+          "stage2_before_stage3": 0.9990833333333333,
+          "stage3_new_accuracy": 1.0,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 5454274560.0,
+              "examples_total": 609280,
+              "parameter_growth": 14920,
+              "stage": 1,
+              "steps_total": 595,
+              "train_seconds": 1.4659017999656498,
+              "wall_seconds_total_including_build_and_io": 2.0165613999124616
+            },
+            {
+              "estimated_training_flops": 6095953920.0,
+              "examples_total": 680960,
+              "parameter_growth": 14920,
+              "stage": 2,
+              "steps_total": 665,
+              "train_seconds": 1.6202817000448704,
+              "wall_seconds_total_including_build_and_io": 2.0886527001857758
+            },
+            {
+              "estimated_training_flops": 6416793600.0,
+              "examples_total": 716800,
+              "parameter_growth": 14920,
+              "stage": 3,
+              "steps_total": 700,
+              "train_seconds": 1.749778400408104,
+              "wall_seconds_total_including_build_and_io": 2.2017767000943422
+            }
+          ],
+          "total_parameters": 44760
+        },
+        "modular_replay": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "head_hidden": 3,
+            "param_count": 24950,
+            "relative_deviation": -0.0010409993593850095,
+            "resource_param_cap": 25000,
+            "target_params": 24976,
+            "target_params_requested": 44760,
+            "trunk_hidden": 106,
+            "trunk_layers": 2
+          },
+          "cumulative_flops": 652732416000.0,
+          "cumulative_steps": 8400,
+          "cumulative_train_seconds": 39.99736370006576,
+          "mixed_stage3_error_boundary_rate": 0.1527777777777778,
+          "mixed_stage3_final_state_accuracy": 0.17333333333333334,
+          "mixed_stage3_step_accuracy": 0.385,
+          "old_accuracy_degradation": 0.003250000000000086,
+          "old_checkpoints_unchanged": false,
+          "replay_used": true,
+          "stage1_old_after_stage2": 0.9179166666666667,
+          "stage1_old_after_stage3": 0.91675,
+          "stage1_old_before": 0.92,
+          "stage2_after_stage3": 0.8259166666666666,
+          "stage2_before_stage3": 0.81875,
+          "stage3_new_accuracy": 0.43433333333333335,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 1,
+              "steps": 2800,
+              "train_seconds": 12.89267299999483,
+              "wall_seconds_total_including_eval": 12.899670700076967
+            },
+            {
+              "estimated_training_flops": 261092966400.0,
+              "examples_seen": 2867200,
+              "stage": 2,
+              "steps": 2800,
+              "train_seconds": 13.440919399959967,
+              "wall_seconds_total_including_eval": 13.44823809992522
+            },
+            {
+              "estimated_training_flops": 261092966400.0,
+              "examples_seen": 2867200,
+              "stage": 3,
+              "steps": 2800,
+              "train_seconds": 13.663771300110966,
+              "wall_seconds_total_including_eval": 13.67071589990519
+            }
+          ],
+          "total_parameters": 24950
+        },
+        "modular_sequential": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "head_hidden": 3,
+            "param_count": 24950,
+            "relative_deviation": -0.0010409993593850095,
+            "resource_param_cap": 25000,
+            "target_params": 24976,
+            "target_params_requested": 44760,
+            "trunk_hidden": 106,
+            "trunk_layers": 2
+          },
+          "cumulative_flops": 391639449600.0,
+          "cumulative_steps": 8400,
+          "cumulative_train_seconds": 38.954121799906716,
+          "mixed_stage3_error_boundary_rate": 0.17777777777777778,
+          "mixed_stage3_final_state_accuracy": 0.05333333333333334,
+          "mixed_stage3_step_accuracy": 0.18777777777777777,
+          "old_accuracy_degradation": 0.3716666666666667,
+          "old_checkpoints_unchanged": false,
+          "replay_used": false,
+          "stage1_old_after_stage2": 0.5160833333333333,
+          "stage1_old_after_stage3": 0.5483333333333333,
+          "stage1_old_before": 0.92,
+          "stage2_after_stage3": 0.5373333333333333,
+          "stage2_before_stage3": 0.6123333333333333,
+          "stage3_new_accuracy": 0.353,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 1,
+              "steps": 2800,
+              "train_seconds": 13.02378540020436,
+              "wall_seconds_total_including_eval": 13.029675599886104
+            },
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 2,
+              "steps": 2800,
+              "train_seconds": 12.913794899825007,
+              "wall_seconds_total_including_eval": 12.91954810009338
+            },
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 3,
+              "steps": 2800,
+              "train_seconds": 13.016541499877349,
+              "wall_seconds_total_including_eval": 13.023533099796623
+            }
+          ],
+          "total_parameters": 24950
+        },
+        "monolithic_replay": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "hidden_dim": 117,
+            "num_hidden_layers": 2,
+            "param_count": 24953,
+            "relative_deviation": -0.00188,
+            "resource_param_cap": 25000,
+            "target_params": 25000,
+            "target_params_requested": 44760
+          },
+          "cumulative_flops": 275960217600.0,
+          "cumulative_steps": 2200,
+          "cumulative_train_seconds": 14.842322999844328,
+          "mixed_stage3_error_boundary_rate": 0.025,
+          "mixed_stage3_final_state_accuracy": 0.8633333333333333,
+          "mixed_stage3_step_accuracy": 0.9455555555555556,
+          "old_accuracy_degradation": 0.0,
+          "old_checkpoints_unchanged": false,
+          "replay_used": true,
+          "stage1_old_after_stage2": 0.9974166666666666,
+          "stage1_old_after_stage3": 0.999,
+          "stage1_old_before": 0.99275,
+          "stage2_after_stage3": 0.9969166666666667,
+          "stage2_before_stage3": 0.9916666666666667,
+          "stage3_new_accuracy": 0.9954166666666666,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 61324492800.0,
+              "examples_seen": 409600,
+              "stage": 1,
+              "steps": 800,
+              "train_seconds": 5.111279400065541,
+              "wall_seconds_total_including_eval": 5.1174932001158595
+            },
+            {
+              "estimated_training_flops": 91986739200.0,
+              "examples_seen": 614400,
+              "stage": 2,
+              "steps": 600,
+              "train_seconds": 4.105805899947882,
+              "wall_seconds_total_including_eval": 4.111818099860102
+            },
+            {
+              "estimated_training_flops": 122648985600.0,
+              "examples_seen": 819200,
+              "stage": 3,
+              "steps": 800,
+              "train_seconds": 5.625237699830905,
+              "wall_seconds_total_including_eval": 5.631180600030348
+            }
+          ],
+          "total_parameters": 24953
+        },
+        "monolithic_sequential": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "hidden_dim": 117,
+            "num_hidden_layers": 2,
+            "param_count": 24953,
+            "relative_deviation": -0.00188,
+            "resource_param_cap": 25000,
+            "target_params": 25000,
+            "target_params_requested": 44760
+          },
+          "cumulative_flops": 153311232000.0,
+          "cumulative_steps": 2000,
+          "cumulative_train_seconds": 12.94579440006055,
+          "mixed_stage3_error_boundary_rate": 0.15666666666666668,
+          "mixed_stage3_final_state_accuracy": 0.14333333333333334,
+          "mixed_stage3_step_accuracy": 0.3477777777777778,
+          "old_accuracy_degradation": 0.4267500000000001,
+          "old_checkpoints_unchanged": false,
+          "replay_used": false,
+          "stage1_old_after_stage2": 0.85725,
+          "stage1_old_after_stage3": 0.566,
+          "stage1_old_before": 0.99275,
+          "stage2_after_stage3": 0.6893333333333334,
+          "stage2_before_stage3": 0.993,
+          "stage3_new_accuracy": 0.994,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 61324492800.0,
+              "examples_seen": 409600,
+              "stage": 1,
+              "steps": 800,
+              "train_seconds": 5.205866100033745,
+              "wall_seconds_total_including_eval": 5.211664000060409
+            },
+            {
+              "estimated_training_flops": 45993369600.0,
+              "examples_seen": 307200,
+              "stage": 2,
+              "steps": 600,
+              "train_seconds": 3.8629866000264883,
+              "wall_seconds_total_including_eval": 3.869561999803409
+            },
+            {
+              "estimated_training_flops": 45993369600.0,
+              "examples_seen": 307200,
+              "stage": 3,
+              "steps": 600,
+              "train_seconds": 3.876941700000316,
+              "wall_seconds_total_including_eval": 3.8831486999988556
+            }
+          ],
+          "total_parameters": 24953
+        }
+      },
+      "dataset_seed": 20280111,
+      "model_seed": 43
+    },
+    {
+      "arms": {
+        "mesh_frozen": {
+          "cumulative_flops": 17004503040.0,
+          "cumulative_steps": 1855,
+          "cumulative_train_seconds": 4.597557600354776,
+          "mixed_stage2_final_state_accuracy": 0.9266666666666666,
+          "mixed_stage3_error_boundary_rate": 0.021111111111111112,
+          "mixed_stage3_final_state_accuracy": 0.8733333333333333,
+          "mixed_stage3_step_accuracy": 0.9522222222222222,
+          "old_accuracy_degradation": 0.0,
+          "old_checkpoints_unchanged": true,
+          "parameter_growth_by_stage": [
+            14920,
+            14920,
+            14920
+          ],
+          "stage1_old_after_stage2": 1.0,
+          "stage1_old_after_stage3": 1.0,
+          "stage1_old_before": 1.0,
+          "stage2_after_stage3": 1.0,
+          "stage2_before_stage3": 1.0,
+          "stage3_new_accuracy": 1.0,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 6095953920.0,
+              "examples_total": 680960,
+              "parameter_growth": 14920,
+              "stage": 1,
+              "steps_total": 665,
+              "train_seconds": 1.6378345000557601,
+              "wall_seconds_total_including_build_and_io": 2.099883200135082
+            },
+            {
+              "estimated_training_flops": 5454274560.0,
+              "examples_total": 609280,
+              "parameter_growth": 14920,
+              "stage": 2,
+              "steps_total": 595,
+              "train_seconds": 1.4902339002583176,
+              "wall_seconds_total_including_build_and_io": 1.9492808999493718
+            },
+            {
+              "estimated_training_flops": 5454274560.0,
+              "examples_total": 609280,
+              "parameter_growth": 14920,
+              "stage": 3,
+              "steps_total": 595,
+              "train_seconds": 1.469489200040698,
+              "wall_seconds_total_including_build_and_io": 1.9308062999043614
+            }
+          ],
+          "total_parameters": 44760
+        },
+        "modular_replay": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "head_hidden": 3,
+            "param_count": 24950,
+            "relative_deviation": -0.0010409993593850095,
+            "resource_param_cap": 25000,
+            "target_params": 24976,
+            "target_params_requested": 44760,
+            "trunk_hidden": 106,
+            "trunk_layers": 2
+          },
+          "cumulative_flops": 652732416000.0,
+          "cumulative_steps": 8400,
+          "cumulative_train_seconds": 39.765287400223315,
+          "mixed_stage3_error_boundary_rate": 0.14222222222222222,
+          "mixed_stage3_final_state_accuracy": 0.21333333333333335,
+          "mixed_stage3_step_accuracy": 0.43666666666666665,
+          "old_accuracy_degradation": 0.0,
+          "old_checkpoints_unchanged": false,
+          "replay_used": true,
+          "stage1_old_after_stage2": 0.8868333333333334,
+          "stage1_old_after_stage3": 0.88325,
+          "stage1_old_before": 0.87575,
+          "stage2_after_stage3": 0.768,
+          "stage2_before_stage3": 0.7659166666666667,
+          "stage3_new_accuracy": 0.592,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 1,
+              "steps": 2800,
+              "train_seconds": 12.801324300002307,
+              "wall_seconds_total_including_eval": 12.808285999810323
+            },
+            {
+              "estimated_training_flops": 261092966400.0,
+              "examples_seen": 2867200,
+              "stage": 2,
+              "steps": 2800,
+              "train_seconds": 13.423504800070077,
+              "wall_seconds_total_including_eval": 13.429206799948588
+            },
+            {
+              "estimated_training_flops": 261092966400.0,
+              "examples_seen": 2867200,
+              "stage": 3,
+              "steps": 2800,
+              "train_seconds": 13.54045830015093,
+              "wall_seconds_total_including_eval": 13.54746469995007
+            }
+          ],
+          "total_parameters": 24950
+        },
+        "modular_sequential": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "head_hidden": 3,
+            "param_count": 24950,
+            "relative_deviation": -0.0010409993593850095,
+            "resource_param_cap": 25000,
+            "target_params": 24976,
+            "target_params_requested": 44760,
+            "trunk_hidden": 106,
+            "trunk_layers": 2
+          },
+          "cumulative_flops": 391639449600.0,
+          "cumulative_steps": 8400,
+          "cumulative_train_seconds": 38.624322599731386,
+          "mixed_stage3_error_boundary_rate": 0.17888888888888888,
+          "mixed_stage3_final_state_accuracy": 0.06666666666666667,
+          "mixed_stage3_step_accuracy": 0.17888888888888888,
+          "old_accuracy_degradation": 0.449,
+          "old_checkpoints_unchanged": false,
+          "replay_used": false,
+          "stage1_old_after_stage2": 0.52025,
+          "stage1_old_after_stage3": 0.42675,
+          "stage1_old_before": 0.87575,
+          "stage2_after_stage3": 0.4661666666666667,
+          "stage2_before_stage3": 0.6481666666666667,
+          "stage3_new_accuracy": 0.49266666666666664,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 1,
+              "steps": 2800,
+              "train_seconds": 12.745736999902874,
+              "wall_seconds_total_including_eval": 12.752749900100753
+            },
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 2,
+              "steps": 2800,
+              "train_seconds": 12.958446099888533,
+              "wall_seconds_total_including_eval": 12.965706600109115
+            },
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 3,
+              "steps": 2800,
+              "train_seconds": 12.920139499939978,
+              "wall_seconds_total_including_eval": 12.92659640009515
+            }
+          ],
+          "total_parameters": 24950
+        },
+        "monolithic_replay": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "hidden_dim": 117,
+            "num_hidden_layers": 2,
+            "param_count": 24953,
+            "relative_deviation": -0.00188,
+            "resource_param_cap": 25000,
+            "target_params": 25000,
+            "target_params_requested": 44760
+          },
+          "cumulative_flops": 306622464000.0,
+          "cumulative_steps": 2400,
+          "cumulative_train_seconds": 16.239748200168833,
+          "mixed_stage3_error_boundary_rate": 0.030555555555555555,
+          "mixed_stage3_final_state_accuracy": 0.83,
+          "mixed_stage3_step_accuracy": 0.9261111111111111,
+          "old_accuracy_degradation": 0.0,
+          "old_checkpoints_unchanged": false,
+          "replay_used": true,
+          "stage1_old_after_stage2": 0.9994166666666666,
+          "stage1_old_after_stage3": 0.9986666666666667,
+          "stage1_old_before": 0.9974166666666666,
+          "stage2_after_stage3": 0.9973333333333333,
+          "stage2_before_stage3": 0.9971666666666666,
+          "stage3_new_accuracy": 0.9945,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 61324492800.0,
+              "examples_seen": 409600,
+              "stage": 1,
+              "steps": 800,
+              "train_seconds": 5.166384800104424,
+              "wall_seconds_total_including_eval": 5.173039500135928
+            },
+            {
+              "estimated_training_flops": 122648985600.0,
+              "examples_seen": 819200,
+              "stage": 2,
+              "steps": 800,
+              "train_seconds": 5.45070799998939,
+              "wall_seconds_total_including_eval": 5.456624499987811
+            },
+            {
+              "estimated_training_flops": 122648985600.0,
+              "examples_seen": 819200,
+              "stage": 3,
+              "steps": 800,
+              "train_seconds": 5.622655400075018,
+              "wall_seconds_total_including_eval": 5.628567000152543
+            }
+          ],
+          "total_parameters": 24953
+        },
+        "monolithic_sequential": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "hidden_dim": 117,
+            "num_hidden_layers": 2,
+            "param_count": 24953,
+            "relative_deviation": -0.00188,
+            "resource_param_cap": 25000,
+            "target_params": 25000,
+            "target_params_requested": 44760
+          },
+          "cumulative_flops": 153311232000.0,
+          "cumulative_steps": 2000,
+          "cumulative_train_seconds": 12.989670899929479,
+          "mixed_stage3_error_boundary_rate": 0.15444444444444444,
+          "mixed_stage3_final_state_accuracy": 0.13,
+          "mixed_stage3_step_accuracy": 0.3383333333333333,
+          "old_accuracy_degradation": 0.4245833333333333,
+          "old_checkpoints_unchanged": false,
+          "replay_used": false,
+          "stage1_old_after_stage2": 0.8089166666666666,
+          "stage1_old_after_stage3": 0.5728333333333333,
+          "stage1_old_before": 0.9974166666666666,
+          "stage2_after_stage3": 0.6651666666666667,
+          "stage2_before_stage3": 0.9935833333333334,
+          "stage3_new_accuracy": 0.9951666666666666,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 61324492800.0,
+              "examples_seen": 409600,
+              "stage": 1,
+              "steps": 800,
+              "train_seconds": 5.158147900132462,
+              "wall_seconds_total_including_eval": 5.164300400065258
+            },
+            {
+              "estimated_training_flops": 45993369600.0,
+              "examples_seen": 307200,
+              "stage": 2,
+              "steps": 600,
+              "train_seconds": 3.961228600004688,
+              "wall_seconds_total_including_eval": 3.9668146001640707
+            },
+            {
+              "estimated_training_flops": 45993369600.0,
+              "examples_seen": 307200,
+              "stage": 3,
+              "steps": 600,
+              "train_seconds": 3.8702943997923285,
+              "wall_seconds_total_including_eval": 3.87621990009211
+            }
+          ],
+          "total_parameters": 24953
+        }
+      },
+      "dataset_seed": 20280111,
+      "model_seed": 44
+    },
+    {
+      "arms": {
+        "mesh_frozen": {
+          "cumulative_flops": 17004503040.0,
+          "cumulative_steps": 1855,
+          "cumulative_train_seconds": 4.520947699202225,
+          "mixed_stage2_final_state_accuracy": 0.8966666666666666,
+          "mixed_stage3_error_boundary_rate": 0.01888888888888889,
+          "mixed_stage3_final_state_accuracy": 0.89,
+          "mixed_stage3_step_accuracy": 0.9583333333333334,
+          "old_accuracy_degradation": 0.0,
+          "old_checkpoints_unchanged": true,
+          "parameter_growth_by_stage": [
+            14920,
+            14920,
+            14920
+          ],
+          "stage1_old_after_stage2": 1.0,
+          "stage1_old_after_stage3": 1.0,
+          "stage1_old_before": 1.0,
+          "stage2_after_stage3": 1.0,
+          "stage2_before_stage3": 1.0,
+          "stage3_new_accuracy": 1.0,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 5454274560.0,
+              "examples_total": 609280,
+              "parameter_growth": 14920,
+              "stage": 1,
+              "steps_total": 595,
+              "train_seconds": 1.434120899764821,
+              "wall_seconds_total_including_build_and_io": 1.9147295001894236
+            },
+            {
+              "estimated_training_flops": 5775114240.0,
+              "examples_total": 645120,
+              "parameter_growth": 14920,
+              "stage": 2,
+              "steps_total": 630,
+              "train_seconds": 1.5564933996647596,
+              "wall_seconds_total_including_build_and_io": 2.0143673000857234
+            },
+            {
+              "estimated_training_flops": 5775114240.0,
+              "examples_total": 645120,
+              "parameter_growth": 14920,
+              "stage": 3,
+              "steps_total": 630,
+              "train_seconds": 1.530333399772644,
+              "wall_seconds_total_including_build_and_io": 1.9920212998986244
+            }
+          ],
+          "total_parameters": 44760
+        },
+        "modular_replay": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "head_hidden": 3,
+            "param_count": 24950,
+            "relative_deviation": -0.0010409993593850095,
+            "resource_param_cap": 25000,
+            "target_params": 24976,
+            "target_params_requested": 44760,
+            "trunk_hidden": 106,
+            "trunk_layers": 2
+          },
+          "cumulative_flops": 652732416000.0,
+          "cumulative_steps": 8400,
+          "cumulative_train_seconds": 40.053402200108394,
+          "mixed_stage3_error_boundary_rate": 0.15055555555555555,
+          "mixed_stage3_final_state_accuracy": 0.17333333333333334,
+          "mixed_stage3_step_accuracy": 0.365,
+          "old_accuracy_degradation": 0.0,
+          "old_checkpoints_unchanged": false,
+          "replay_used": true,
+          "stage1_old_after_stage2": 0.8955833333333333,
+          "stage1_old_after_stage3": 0.8943333333333333,
+          "stage1_old_before": 0.8874166666666666,
+          "stage2_after_stage3": 0.68425,
+          "stage2_before_stage3": 0.6825,
+          "stage3_new_accuracy": 0.53175,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 1,
+              "steps": 2800,
+              "train_seconds": 12.879862000001594,
+              "wall_seconds_total_including_eval": 12.885927699971944
+            },
+            {
+              "estimated_training_flops": 261092966400.0,
+              "examples_seen": 2867200,
+              "stage": 2,
+              "steps": 2800,
+              "train_seconds": 13.48323250003159,
+              "wall_seconds_total_including_eval": 13.49051919998601
+            },
+            {
+              "estimated_training_flops": 261092966400.0,
+              "examples_seen": 2867200,
+              "stage": 3,
+              "steps": 2800,
+              "train_seconds": 13.69030770007521,
+              "wall_seconds_total_including_eval": 13.69816270004958
+            }
+          ],
+          "total_parameters": 24950
+        },
+        "modular_sequential": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "head_hidden": 3,
+            "param_count": 24950,
+            "relative_deviation": -0.0010409993593850095,
+            "resource_param_cap": 25000,
+            "target_params": 24976,
+            "target_params_requested": 44760,
+            "trunk_hidden": 106,
+            "trunk_layers": 2
+          },
+          "cumulative_flops": 391639449600.0,
+          "cumulative_steps": 8400,
+          "cumulative_train_seconds": 38.71745939995162,
+          "mixed_stage3_error_boundary_rate": 0.17944444444444443,
+          "mixed_stage3_final_state_accuracy": 0.056666666666666664,
+          "mixed_stage3_step_accuracy": 0.1811111111111111,
+          "old_accuracy_degradation": 0.348,
+          "old_checkpoints_unchanged": false,
+          "replay_used": false,
+          "stage1_old_after_stage2": 0.5296666666666666,
+          "stage1_old_after_stage3": 0.5394166666666667,
+          "stage1_old_before": 0.8874166666666666,
+          "stage2_after_stage3": 0.577,
+          "stage2_before_stage3": 0.6355833333333333,
+          "stage3_new_accuracy": 0.355,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 1,
+              "steps": 2800,
+              "train_seconds": 12.908949000062421,
+              "wall_seconds_total_including_eval": 12.914956000167876
+            },
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 2,
+              "steps": 2800,
+              "train_seconds": 12.877713900059462,
+              "wall_seconds_total_including_eval": 12.884742899797857
+            },
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 3,
+              "steps": 2800,
+              "train_seconds": 12.93079649982974,
+              "wall_seconds_total_including_eval": 12.937021899968386
+            }
+          ],
+          "total_parameters": 24950
+        },
+        "monolithic_replay": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "hidden_dim": 117,
+            "num_hidden_layers": 2,
+            "param_count": 24953,
+            "relative_deviation": -0.00188,
+            "resource_param_cap": 25000,
+            "target_params": 25000,
+            "target_params_requested": 44760
+          },
+          "cumulative_flops": 275960217600.0,
+          "cumulative_steps": 2200,
+          "cumulative_train_seconds": 14.931237500160933,
+          "mixed_stage3_error_boundary_rate": 0.026111111111111113,
+          "mixed_stage3_final_state_accuracy": 0.85,
+          "mixed_stage3_step_accuracy": 0.9305555555555556,
+          "old_accuracy_degradation": 0.0,
+          "old_checkpoints_unchanged": false,
+          "replay_used": true,
+          "stage1_old_after_stage2": 0.999,
+          "stage1_old_after_stage3": 0.9979166666666667,
+          "stage1_old_before": 0.9971666666666666,
+          "stage2_after_stage3": 0.99675,
+          "stage2_before_stage3": 0.9929166666666667,
+          "stage3_new_accuracy": 0.9966666666666667,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 61324492800.0,
+              "examples_seen": 409600,
+              "stage": 1,
+              "steps": 800,
+              "train_seconds": 5.172233999939635,
+              "wall_seconds_total_including_eval": 5.178267300128937
+            },
+            {
+              "estimated_training_flops": 91986739200.0,
+              "examples_seen": 614400,
+              "stage": 2,
+              "steps": 600,
+              "train_seconds": 4.1395489000715315,
+              "wall_seconds_total_including_eval": 4.145110500045121
+            },
+            {
+              "estimated_training_flops": 122648985600.0,
+              "examples_seen": 819200,
+              "stage": 3,
+              "steps": 800,
+              "train_seconds": 5.619454600149766,
+              "wall_seconds_total_including_eval": 5.625261300010607
+            }
+          ],
+          "total_parameters": 24953
+        },
+        "monolithic_sequential": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "hidden_dim": 117,
+            "num_hidden_layers": 2,
+            "param_count": 24953,
+            "relative_deviation": -0.00188,
+            "resource_param_cap": 25000,
+            "target_params": 25000,
+            "target_params_requested": 44760
+          },
+          "cumulative_flops": 168642355200.0,
+          "cumulative_steps": 2200,
+          "cumulative_train_seconds": 14.346856100019068,
+          "mixed_stage3_error_boundary_rate": 0.15944444444444444,
+          "mixed_stage3_final_state_accuracy": 0.11333333333333333,
+          "mixed_stage3_step_accuracy": 0.3138888888888889,
+          "old_accuracy_degradation": 0.48291666666666666,
+          "old_checkpoints_unchanged": false,
+          "replay_used": false,
+          "stage1_old_after_stage2": 0.84825,
+          "stage1_old_after_stage3": 0.51425,
+          "stage1_old_before": 0.9971666666666666,
+          "stage2_after_stage3": 0.6793333333333333,
+          "stage2_before_stage3": 0.9956666666666667,
+          "stage3_new_accuracy": 0.99775,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 61324492800.0,
+              "examples_seen": 409600,
+              "stage": 1,
+              "steps": 800,
+              "train_seconds": 5.201552800135687,
+              "wall_seconds_total_including_eval": 5.207226300146431
+            },
+            {
+              "estimated_training_flops": 45993369600.0,
+              "examples_seen": 307200,
+              "stage": 2,
+              "steps": 600,
+              "train_seconds": 3.924216100014746,
+              "wall_seconds_total_including_eval": 3.930064600193873
+            },
+            {
+              "estimated_training_flops": 61324492800.0,
+              "examples_seen": 409600,
+              "stage": 3,
+              "steps": 800,
+              "train_seconds": 5.221087199868634,
+              "wall_seconds_total_including_eval": 5.227385399863124
+            }
+          ],
+          "total_parameters": 24953
+        }
+      },
+      "dataset_seed": 20280111,
+      "model_seed": 45
+    },
+    {
+      "arms": {
+        "mesh_frozen": {
+          "cumulative_flops": 17967022080.0,
+          "cumulative_steps": 1960,
+          "cumulative_train_seconds": 4.890336600365117,
+          "mixed_stage2_final_state_accuracy": 0.94,
+          "mixed_stage3_error_boundary_rate": 0.016666666666666666,
+          "mixed_stage3_final_state_accuracy": 0.9,
+          "mixed_stage3_step_accuracy": 0.9622222222222222,
+          "old_accuracy_degradation": 0.0,
+          "old_checkpoints_unchanged": true,
+          "parameter_growth_by_stage": [
+            14920,
+            14920,
+            14920
+          ],
+          "stage1_old_after_stage2": 0.9999166666666667,
+          "stage1_old_after_stage3": 0.9999166666666667,
+          "stage1_old_before": 0.9999166666666667,
+          "stage2_after_stage3": 1.0,
+          "stage2_before_stage3": 1.0,
+          "stage3_new_accuracy": 0.9996666666666667,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 6737633280.0,
+              "examples_total": 752640,
+              "parameter_growth": 14920,
+              "stage": 1,
+              "steps_total": 735,
+              "train_seconds": 1.8435829002410173,
+              "wall_seconds_total_including_build_and_io": 2.3113194000907242
+            },
+            {
+              "estimated_training_flops": 5454274560.0,
+              "examples_total": 609280,
+              "parameter_growth": 14920,
+              "stage": 2,
+              "steps_total": 595,
+              "train_seconds": 1.4869462000206113,
+              "wall_seconds_total_including_build_and_io": 1.9658589998725802
+            },
+            {
+              "estimated_training_flops": 5775114240.0,
+              "examples_total": 645120,
+              "parameter_growth": 14920,
+              "stage": 3,
+              "steps_total": 630,
+              "train_seconds": 1.5598075001034886,
+              "wall_seconds_total_including_build_and_io": 2.0084776000585407
+            }
+          ],
+          "total_parameters": 44760
+        },
+        "modular_replay": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "head_hidden": 3,
+            "param_count": 24950,
+            "relative_deviation": -0.0010409993593850095,
+            "resource_param_cap": 25000,
+            "target_params": 24976,
+            "target_params_requested": 44760,
+            "trunk_hidden": 106,
+            "trunk_layers": 2
+          },
+          "cumulative_flops": 652732416000.0,
+          "cumulative_steps": 8400,
+          "cumulative_train_seconds": 39.83090940001421,
+          "mixed_stage3_error_boundary_rate": 0.16055555555555556,
+          "mixed_stage3_final_state_accuracy": 0.13333333333333333,
+          "mixed_stage3_step_accuracy": 0.31833333333333336,
+          "old_accuracy_degradation": 0.0,
+          "old_checkpoints_unchanged": false,
+          "replay_used": true,
+          "stage1_old_after_stage2": 0.869,
+          "stage1_old_after_stage3": 0.8689166666666667,
+          "stage1_old_before": 0.8574166666666667,
+          "stage2_after_stage3": 0.5834166666666667,
+          "stage2_before_stage3": 0.5843333333333334,
+          "stage3_new_accuracy": 0.49825,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 1,
+              "steps": 2800,
+              "train_seconds": 12.805179700022563,
+              "wall_seconds_total_including_eval": 12.812034599948674
+            },
+            {
+              "estimated_training_flops": 261092966400.0,
+              "examples_seen": 2867200,
+              "stage": 2,
+              "steps": 2800,
+              "train_seconds": 13.384808900067583,
+              "wall_seconds_total_including_eval": 13.391616600099951
+            },
+            {
+              "estimated_training_flops": 261092966400.0,
+              "examples_seen": 2867200,
+              "stage": 3,
+              "steps": 2800,
+              "train_seconds": 13.64092079992406,
+              "wall_seconds_total_including_eval": 13.647603700170293
+            }
+          ],
+          "total_parameters": 24950
+        },
+        "modular_sequential": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "head_hidden": 3,
+            "param_count": 24950,
+            "relative_deviation": -0.0010409993593850095,
+            "resource_param_cap": 25000,
+            "target_params": 24976,
+            "target_params_requested": 44760,
+            "trunk_hidden": 106,
+            "trunk_layers": 2
+          },
+          "cumulative_flops": 391639449600.0,
+          "cumulative_steps": 8400,
+          "cumulative_train_seconds": 39.14738670014776,
+          "mixed_stage3_error_boundary_rate": 0.17944444444444443,
+          "mixed_stage3_final_state_accuracy": 0.07,
+          "mixed_stage3_step_accuracy": 0.18611111111111112,
+          "old_accuracy_degradation": 0.4259166666666667,
+          "old_checkpoints_unchanged": false,
+          "replay_used": false,
+          "stage1_old_after_stage2": 0.49141666666666667,
+          "stage1_old_after_stage3": 0.4315,
+          "stage1_old_before": 0.8574166666666667,
+          "stage2_after_stage3": 0.46258333333333335,
+          "stage2_before_stage3": 0.6595833333333333,
+          "stage3_new_accuracy": 0.4860833333333333,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 1,
+              "steps": 2800,
+              "train_seconds": 13.31796979997307,
+              "wall_seconds_total_including_eval": 13.32393390010111
+            },
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 2,
+              "steps": 2800,
+              "train_seconds": 12.979091600049287,
+              "wall_seconds_total_including_eval": 12.985291299875826
+            },
+            {
+              "estimated_training_flops": 130546483200.0,
+              "examples_seen": 1433600,
+              "stage": 3,
+              "steps": 2800,
+              "train_seconds": 12.850325300125405,
+              "wall_seconds_total_including_eval": 12.857290799962357
+            }
+          ],
+          "total_parameters": 24950
+        },
+        "monolithic_replay": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "hidden_dim": 117,
+            "num_hidden_layers": 2,
+            "param_count": 24953,
+            "relative_deviation": -0.00188,
+            "resource_param_cap": 25000,
+            "target_params": 25000,
+            "target_params_requested": 44760
+          },
+          "cumulative_flops": 306622464000.0,
+          "cumulative_steps": 2400,
+          "cumulative_train_seconds": 16.474602199858055,
+          "mixed_stage3_error_boundary_rate": 0.02666666666666667,
+          "mixed_stage3_final_state_accuracy": 0.8466666666666667,
+          "mixed_stage3_step_accuracy": 0.9372222222222222,
+          "old_accuracy_degradation": 0.0,
+          "old_checkpoints_unchanged": false,
+          "replay_used": true,
+          "stage1_old_after_stage2": 0.9989166666666667,
+          "stage1_old_after_stage3": 0.9979166666666667,
+          "stage1_old_before": 0.9889166666666667,
+          "stage2_after_stage3": 0.9958333333333333,
+          "stage2_before_stage3": 0.9953333333333333,
+          "stage3_new_accuracy": 0.9948333333333333,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 61324492800.0,
+              "examples_seen": 409600,
+              "stage": 1,
+              "steps": 800,
+              "train_seconds": 5.255291099892929,
+              "wall_seconds_total_including_eval": 5.261373500106856
+            },
+            {
+              "estimated_training_flops": 122648985600.0,
+              "examples_seen": 819200,
+              "stage": 2,
+              "steps": 800,
+              "train_seconds": 5.6052345999050885,
+              "wall_seconds_total_including_eval": 5.610581600107253
+            },
+            {
+              "estimated_training_flops": 122648985600.0,
+              "examples_seen": 819200,
+              "stage": 3,
+              "steps": 800,
+              "train_seconds": 5.614076500060037,
+              "wall_seconds_total_including_eval": 5.619316699914634
+            }
+          ],
+          "total_parameters": 24953
+        },
+        "monolithic_sequential": {
+          "architecture": {
+            "activation": "relu",
+            "capped_by_resource_budget": true,
+            "hidden_dim": 117,
+            "num_hidden_layers": 2,
+            "param_count": 24953,
+            "relative_deviation": -0.00188,
+            "resource_param_cap": 25000,
+            "target_params": 25000,
+            "target_params_requested": 44760
+          },
+          "cumulative_flops": 168642355200.0,
+          "cumulative_steps": 2200,
+          "cumulative_train_seconds": 14.267963800346479,
+          "mixed_stage3_error_boundary_rate": 0.16111111111111112,
+          "mixed_stage3_final_state_accuracy": 0.08,
+          "mixed_stage3_step_accuracy": 0.2677777777777778,
+          "old_accuracy_degradation": 0.4810833333333333,
+          "old_checkpoints_unchanged": false,
+          "replay_used": false,
+          "stage1_old_after_stage2": 0.8324166666666667,
+          "stage1_old_after_stage3": 0.5078333333333334,
+          "stage1_old_before": 0.9889166666666667,
+          "stage2_after_stage3": 0.6698333333333333,
+          "stage2_before_stage3": 0.9929166666666667,
+          "stage3_new_accuracy": 0.99925,
+          "stage_costs": [
+            {
+              "estimated_training_flops": 61324492800.0,
+              "examples_seen": 409600,
+              "stage": 1,
+              "steps": 800,
+              "train_seconds": 5.17313290014863,
+              "wall_seconds_total_including_eval": 5.179706000024453
+            },
+            {
+              "estimated_training_flops": 45993369600.0,
+              "examples_seen": 307200,
+              "stage": 2,
+              "steps": 600,
+              "train_seconds": 3.912723300047219,
+              "wall_seconds_total_including_eval": 3.9189502999652177
+            },
+            {
+              "estimated_training_flops": 61324492800.0,
+              "examples_seen": 409600,
+              "stage": 3,
+              "steps": 800,
+              "train_seconds": 5.18210760015063,
+              "wall_seconds_total_including_eval": 5.188259100075811
+            }
+          ],
+          "total_parameters": 24953
+        }
+      },
+      "dataset_seed": 20280111,
+      "model_seed": 46
+    }
+  ],
+  "smoke": false,
+  "stage": "D_continual"
+}

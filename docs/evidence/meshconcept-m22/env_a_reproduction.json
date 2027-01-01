@@ -1,0 +1,915 @@
+{
+  "aggregate": {
+    "mesh": {
+      "estimated_training_flops": {
+        "mean": 24537907200.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "flops_ratio_vs_mesh": {
+        "mean": null,
+        "n": 0,
+        "runs_total": 10,
+        "std": null
+      },
+      "individual_mean_accuracy": {
+        "mean": 1.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "seq10_final_state_accuracy": {
+        "mean": 1.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "seq5_final_state_accuracy": {
+        "mean": 1.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "seq5_seq10_final_state_accuracy": {
+        "mean": 1.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "train_seconds": {
+        "mean": 25.26675595000852,
+        "n": 10,
+        "runs_total": 10,
+        "std": 12.456827933062199
+      }
+    },
+    "modular_matched_examples": {
+      "estimated_training_flops": {
+        "mean": 58601472000.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "flops_ratio_vs_mesh": {
+        "mean": 2.388201712654614,
+        "n": 10,
+        "runs_total": 10,
+        "std": 4.681111291435602e-16
+      },
+      "individual_mean_accuracy": {
+        "mean": 1.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "seq10_final_state_accuracy": {
+        "mean": 1.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "seq5_final_state_accuracy": {
+        "mean": 1.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "seq5_seq10_final_state_accuracy": {
+        "mean": 1.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "train_seconds": {
+        "mean": 175.77138312000315,
+        "n": 10,
+        "runs_total": 10,
+        "std": 23.159938042816496
+      }
+    },
+    "monolithic_matched_examples": {
+      "estimated_training_flops": {
+        "mean": 246853632000.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "flops_ratio_vs_mesh": {
+        "mean": 10.060093144373779,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "individual_mean_accuracy": {
+        "mean": 1.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "seq10_final_state_accuracy": {
+        "mean": 1.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "seq5_final_state_accuracy": {
+        "mean": 1.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "seq5_seq10_final_state_accuracy": {
+        "mean": 1.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "train_seconds": {
+        "mean": 46.02051646998152,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.9197386798823669
+      }
+    }
+  },
+  "description": "M2.1 discrete world reproduction on new confirmation datasets with corrected matched-example budgets: mesh 800 steps per concept; joint monolithic/modular 8000 steps each at batch 256 (equal per-concept expected examples).",
+  "pairs": [
+    [
+      20280101,
+      0
+    ],
+    [
+      20280111,
+      1
+    ]
+  ],
+  "reference": {
+    "m21_matched_modular_flops_ratio": 2.39,
+    "m21_matched_modular_seq5_seq10_final_state_accuracy": 1.0,
+    "m21_matched_monolithic_flops_ratio": 10.06,
+    "m21_matched_monolithic_seq5_seq10_final_state_accuracy": 1.0,
+    "m21_mesh_seq5_seq10_final_state_accuracy": 1.0
+  },
+  "runs": [
+    {
+      "dataset_seed": 20280101,
+      "mesh": {
+        "estimated_training_flops": 24537907200.0,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 19969,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 51.16079130000435
+      },
+      "mesh_checkpoint_hashes": {
+        "0": {
+          "param_count": 2020,
+          "tensor_sha256": "df9ba303f5a900d6ff27fe89a0f6f94b658749cd1155d5362d301cdcc19844d1"
+        },
+        "1": {
+          "param_count": 2020,
+          "tensor_sha256": "7f1386fdf9da5d19e8d0625dc2eb8ed9d04591e378bb4137fa4dbb4ad70c0152"
+        },
+        "2": {
+          "param_count": 1987,
+          "tensor_sha256": "b81cdd3148c5172d1f690f5726cac18a0cdde10f01082d5ee4eda7493c781ec0"
+        },
+        "3": {
+          "param_count": 1987,
+          "tensor_sha256": "2a66b1dbc47c5887743af33ea2a19137fcc6b772de113da71fea270cc21b1d83"
+        },
+        "4": {
+          "param_count": 2020,
+          "tensor_sha256": "1b713f0a7f92ab0b419988743c0509b1a426bd67ae2a1ac3a6fda08663242a42"
+        },
+        "5": {
+          "param_count": 1987,
+          "tensor_sha256": "320f35c12ea629894893898a4efde60e96654a4c9c1626decca7e23bfce7bc11"
+        },
+        "6": {
+          "param_count": 1987,
+          "tensor_sha256": "9b0cabc28c8b6af900f916136e92858d65ca3e3f6d12c78f5fd6e8338675e9a3"
+        },
+        "7": {
+          "param_count": 1987,
+          "tensor_sha256": "06c03e09acb47825ff723c8848b55ce86dce3cfd6f06748bf95ca684e12d57ba"
+        },
+        "8": {
+          "param_count": 1987,
+          "tensor_sha256": "5e9fee330a4c95a3527db43ed73ccbf0760791954e2e4154e458c7c06b94cca4"
+        },
+        "9": {
+          "param_count": 1987,
+          "tensor_sha256": "5a6f958c8496f0f3f6130e2cfddd6fe591c753108264771a2bdb1874e1041a86"
+        }
+      },
+      "model_seed": 42,
+      "modular_matched_examples": {
+        "estimated_training_flops": 58601472000.0,
+        "flops_ratio_vs_mesh": 2.3882017126546145,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 19579,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 167.92940400005318
+      },
+      "monolithic_matched_examples": {
+        "estimated_training_flops": 246853632000.0,
+        "flops_ratio_vs_mesh": 10.060093144373779,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 20089,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 48.34299000003375
+      }
+    },
+    {
+      "dataset_seed": 20280101,
+      "mesh": {
+        "estimated_training_flops": 24537907200.0,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 19969,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 19.305814400082454
+      },
+      "mesh_checkpoint_hashes": {
+        "0": {
+          "param_count": 2020,
+          "tensor_sha256": "0262402431a4c50342dca9047ae695da2a47221aae14bd8b2891b2aae1ed14c9"
+        },
+        "1": {
+          "param_count": 2020,
+          "tensor_sha256": "f0b9cc8753b9fb945e54d188553945a1469bfb83e672b423770aa2877fafc904"
+        },
+        "2": {
+          "param_count": 1987,
+          "tensor_sha256": "62660a2099f26777dcf8a5748cf89b7a9abe429bd71e5ff16e5046991b6ab2c6"
+        },
+        "3": {
+          "param_count": 1987,
+          "tensor_sha256": "c423ecd8d6d076e4f298612267cd5aafc2fc5d378e9f13d1d68151c0fe788721"
+        },
+        "4": {
+          "param_count": 2020,
+          "tensor_sha256": "1ef05591fc1fc1f1d16a8ed8550e54c1c06829150f7826e8b28f23126dc89e41"
+        },
+        "5": {
+          "param_count": 1987,
+          "tensor_sha256": "0b0533aeb2cb4801bfda29982fc3b4f5610f989d9a45cbe29423066e2638ef82"
+        },
+        "6": {
+          "param_count": 1987,
+          "tensor_sha256": "211c9fdaf04393755823cfa4e869831764268c7fd7fbccdcce42f5862b70fbce"
+        },
+        "7": {
+          "param_count": 1987,
+          "tensor_sha256": "9926a73510efa342715021fe0b38f321fde288a98378b00d44ce6c9ed7a72a55"
+        },
+        "8": {
+          "param_count": 1987,
+          "tensor_sha256": "9d9b018ed75f30ac597c95ebb8aa75f863357a0f575bf22907c9b178ff23cbe0"
+        },
+        "9": {
+          "param_count": 1987,
+          "tensor_sha256": "04d325830e9e6930a202ddd1200bf469ceac9354b375436072f9c9a63083bfca"
+        }
+      },
+      "model_seed": 43,
+      "modular_matched_examples": {
+        "estimated_training_flops": 58601472000.0,
+        "flops_ratio_vs_mesh": 2.3882017126546145,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 19579,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 167.60209739999846
+      },
+      "monolithic_matched_examples": {
+        "estimated_training_flops": 246853632000.0,
+        "flops_ratio_vs_mesh": 10.060093144373779,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 20089,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 45.489244599826634
+      }
+    },
+    {
+      "dataset_seed": 20280101,
+      "mesh": {
+        "estimated_training_flops": 24537907200.0,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 19969,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 19.136076299939305
+      },
+      "mesh_checkpoint_hashes": {
+        "0": {
+          "param_count": 2020,
+          "tensor_sha256": "2b2dc8370108fd5bc7f863a56e8116282faa83f9773a40c2104034f199d2cd7e"
+        },
+        "1": {
+          "param_count": 2020,
+          "tensor_sha256": "60688416ace3425c7bde32bbbf41677a7e7ccd0bd78f7ffe25c95743b43c2eab"
+        },
+        "2": {
+          "param_count": 1987,
+          "tensor_sha256": "296063dc2bc475448a9b0e0e9adb4fdaec9943d2a0b32463dfa99a19ca32056c"
+        },
+        "3": {
+          "param_count": 1987,
+          "tensor_sha256": "3dee728863271c0a75ef9b01c72c7d6cd6594326fec083b9f3d8280fce4a3c9f"
+        },
+        "4": {
+          "param_count": 2020,
+          "tensor_sha256": "98c2226b853612617bc66221ce8645f3efa1fa7cc62adec1a098817a45c776e7"
+        },
+        "5": {
+          "param_count": 1987,
+          "tensor_sha256": "ef4be8f08bf1a71c5818207fc2237bec5d27d717aead3126a7ef3a22d046d5a5"
+        },
+        "6": {
+          "param_count": 1987,
+          "tensor_sha256": "d0b39c835956198bf67ff7955d78d683ac75c6f2465d07cd7e94eabf377b5f74"
+        },
+        "7": {
+          "param_count": 1987,
+          "tensor_sha256": "68022c3d2aa50322b020db67fdbb3bc7e69c0b7c09ad3393e3d1d16047c1ab3e"
+        },
+        "8": {
+          "param_count": 1987,
+          "tensor_sha256": "06029e8d28e6fdfa3a99a888d9b61c7a8a39a5f2ab36bc9846cf9e8c6636c707"
+        },
+        "9": {
+          "param_count": 1987,
+          "tensor_sha256": "9b038e7e8c98c976d2cd1b98b6e671ae0e131e78acf6a9bc8c982958454e283e"
+        }
+      },
+      "model_seed": 44,
+      "modular_matched_examples": {
+        "estimated_training_flops": 58601472000.0,
+        "flops_ratio_vs_mesh": 2.3882017126546145,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 19579,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 167.21295320009813
+      },
+      "monolithic_matched_examples": {
+        "estimated_training_flops": 246853632000.0,
+        "flops_ratio_vs_mesh": 10.060093144373779,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 20089,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 45.7005244998727
+      }
+    },
+    {
+      "dataset_seed": 20280101,
+      "mesh": {
+        "estimated_training_flops": 24537907200.0,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 19969,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 19.0784475998953
+      },
+      "mesh_checkpoint_hashes": {
+        "0": {
+          "param_count": 2020,
+          "tensor_sha256": "ccff5ec19be6e26137c469580cbef32941fc33f529452ac93b1f343772a3ed57"
+        },
+        "1": {
+          "param_count": 2020,
+          "tensor_sha256": "04785534240d9338d635a74391c810490b780e67845b20c71d12a8cc0f60292c"
+        },
+        "2": {
+          "param_count": 1987,
+          "tensor_sha256": "8df8d054e3f56412f24437c3f6683f524a799986a9d72b627159555e5f9735e2"
+        },
+        "3": {
+          "param_count": 1987,
+          "tensor_sha256": "26d98f64886a9189f381450d12eb2877cbe4faa659b0af037b19495482dbdd59"
+        },
+        "4": {
+          "param_count": 2020,
+          "tensor_sha256": "23d4c18b4e3d6818d60105d3fbe5b18bdff6346026a414ac92e8e99e224891ba"
+        },
+        "5": {
+          "param_count": 1987,
+          "tensor_sha256": "66dfb66e137f7056ba553735d2fc94660c2e6095b60b7755943d9f0f6bae4e4a"
+        },
+        "6": {
+          "param_count": 1987,
+          "tensor_sha256": "5280b8399e722f65cc302eb807f25f31e2bb433be9d472330f5b6acee04ffa60"
+        },
+        "7": {
+          "param_count": 1987,
+          "tensor_sha256": "9c4b24129ce712d5aa9f9d40843ef0061067825c3f8676474ffc28ffd1c9ac33"
+        },
+        "8": {
+          "param_count": 1987,
+          "tensor_sha256": "9ccb0691985dce55386d45463d0f03a1825b64d785d64b35929d14d39481b3c9"
+        },
+        "9": {
+          "param_count": 1987,
+          "tensor_sha256": "8242dd2f0b0f81f24473d07501085087d432e738dab8ab39dc8ea52ff4bcc95e"
+        }
+      },
+      "model_seed": 45,
+      "modular_matched_examples": {
+        "estimated_training_flops": 58601472000.0,
+        "flops_ratio_vs_mesh": 2.3882017126546145,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 19579,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 169.68063319986686
+      },
+      "monolithic_matched_examples": {
+        "estimated_training_flops": 246853632000.0,
+        "flops_ratio_vs_mesh": 10.060093144373779,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 20089,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 45.462262799963355
+      }
+    },
+    {
+      "dataset_seed": 20280101,
+      "mesh": {
+        "estimated_training_flops": 24537907200.0,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 19969,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 19.904076100094244
+      },
+      "mesh_checkpoint_hashes": {
+        "0": {
+          "param_count": 2020,
+          "tensor_sha256": "b1021904b75e7a034422d711a311ffdf9885a0df0f93fca79df205733b85b350"
+        },
+        "1": {
+          "param_count": 2020,
+          "tensor_sha256": "1e2a88e63d4a791c5dc39d1d2b76bb46e80708c5a4b39ff9db8edfb48a083de0"
+        },
+        "2": {
+          "param_count": 1987,
+          "tensor_sha256": "448ae63cd9f134d4941164eb7c416cef63a06a6b7f9aecfa6edd9da7dccb17e5"
+        },
+        "3": {
+          "param_count": 1987,
+          "tensor_sha256": "46513a975353d61bfa048f86a4491760fc7c07358ff45ee0dc1ce20725d1d5c7"
+        },
+        "4": {
+          "param_count": 2020,
+          "tensor_sha256": "7dbfbb726bd8f42fcd05e724894ed6101bd422849c5bd193c9cc461047fea079"
+        },
+        "5": {
+          "param_count": 1987,
+          "tensor_sha256": "1ccb1ca4b5dce8d04a6487d9624b0233b0dca218f4587dc1bcc6b40fa424f4a5"
+        },
+        "6": {
+          "param_count": 1987,
+          "tensor_sha256": "2640098faabed3ed6376e777c85ea1c1a49406768dd3e5a390528fc462c68515"
+        },
+        "7": {
+          "param_count": 1987,
+          "tensor_sha256": "56c07b320d2d05756574a5b553dd553bada72288b772a9deb56e38bd16112d90"
+        },
+        "8": {
+          "param_count": 1987,
+          "tensor_sha256": "60238aae1d4108e1a3342f318e47a546a2bf224b0f462978db6e41d484b94000"
+        },
+        "9": {
+          "param_count": 1987,
+          "tensor_sha256": "54c7dda2eb3242c33a77bef5404f3028e41dbe3676c0fd790a701e2b28346c4e"
+        }
+      },
+      "model_seed": 46,
+      "modular_matched_examples": {
+        "estimated_training_flops": 58601472000.0,
+        "flops_ratio_vs_mesh": 2.3882017126546145,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 19579,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 171.15207670000382
+      },
+      "monolithic_matched_examples": {
+        "estimated_training_flops": 246853632000.0,
+        "flops_ratio_vs_mesh": 10.060093144373779,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 20089,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 45.61432659998536
+      }
+    },
+    {
+      "dataset_seed": 20280111,
+      "mesh": {
+        "estimated_training_flops": 24537907200.0,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 19969,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 19.624253100017086
+      },
+      "mesh_checkpoint_hashes": {
+        "0": {
+          "param_count": 2020,
+          "tensor_sha256": "e91f7fa438f996d1ae385050d8b81a1ad5911d43b458e7bae5b3e75607b1fe8c"
+        },
+        "1": {
+          "param_count": 2020,
+          "tensor_sha256": "92ecf692a0d51e3a1d7ce94984e6f5cbac58af1433fae4f9a5262370ccc4116d"
+        },
+        "2": {
+          "param_count": 1987,
+          "tensor_sha256": "ae3b2422b816d17ce8e610b8d51ee87c1088191104b78bc4826695cdb1da7b42"
+        },
+        "3": {
+          "param_count": 1987,
+          "tensor_sha256": "163c7c6df90d29900cbae4abdd421e2117099c3907f37fa2576464d6a51aed6c"
+        },
+        "4": {
+          "param_count": 2020,
+          "tensor_sha256": "b095eb37c24268250646133afb20dbc202dc9fddf1d1b41d9a5d8cab87c18a22"
+        },
+        "5": {
+          "param_count": 1987,
+          "tensor_sha256": "9681e4c64726055ea6ef834c88972cb706acbe2b28778ed9d6de7167910601af"
+        },
+        "6": {
+          "param_count": 1987,
+          "tensor_sha256": "f1df0b40e1056b1ca3c3e9c0a8e045de12c90d9868e112e06f5bf4ae50446212"
+        },
+        "7": {
+          "param_count": 1987,
+          "tensor_sha256": "b96eecfa09952103b22c843c531ab8ac124773e5f83474d3ce1b92510acedaab"
+        },
+        "8": {
+          "param_count": 1987,
+          "tensor_sha256": "0de80bc7a2ebb980b48d939bcfdbb67fc9edd28568d74a6c03b784e98ab4cfb0"
+        },
+        "9": {
+          "param_count": 1987,
+          "tensor_sha256": "06750daa023c2e73357895f511a54d28f69e6cff9db3c258f829a10b5db3bb37"
+        }
+      },
+      "model_seed": 42,
+      "modular_matched_examples": {
+        "estimated_training_flops": 58601472000.0,
+        "flops_ratio_vs_mesh": 2.3882017126546145,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 19579,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 167.62969839992002
+      },
+      "monolithic_matched_examples": {
+        "estimated_training_flops": 246853632000.0,
+        "flops_ratio_vs_mesh": 10.060093144373779,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 20089,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 45.54934159992263
+      }
+    },
+    {
+      "dataset_seed": 20280111,
+      "mesh": {
+        "estimated_training_flops": 24537907200.0,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 19969,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 19.381784999975935
+      },
+      "mesh_checkpoint_hashes": {
+        "0": {
+          "param_count": 2020,
+          "tensor_sha256": "0b9b4b9d1842cc2c0d2ffb89868ec7e9828a1ef31d51882c4698e67c2f83ae16"
+        },
+        "1": {
+          "param_count": 2020,
+          "tensor_sha256": "3d2fead4f25023ab3891b264461f1f9a208ef6c8dfbf491f5653f9db14d99b80"
+        },
+        "2": {
+          "param_count": 1987,
+          "tensor_sha256": "1759e5e128bdf5c44ffc1cea7b88125789903e4a170a585bf4bd4800f1778a0a"
+        },
+        "3": {
+          "param_count": 1987,
+          "tensor_sha256": "7ee92b192bedb423c2561d233e3639a16280644f0f7dc9ac8122015496c26a58"
+        },
+        "4": {
+          "param_count": 2020,
+          "tensor_sha256": "72138c8f37d5a1b4843882ed259f6b41210dc132f6cb1cdea4c30b6690748b98"
+        },
+        "5": {
+          "param_count": 1987,
+          "tensor_sha256": "e0468dce076e1d2cfedb1a4ad3330e13d3ee22544c2e529087b7235efd2e862e"
+        },
+        "6": {
+          "param_count": 1987,
+          "tensor_sha256": "990d2e891f2853b25b9a6a86d36847c5f625c55e7e098f075aa4ed8cbbc82204"
+        },
+        "7": {
+          "param_count": 1987,
+          "tensor_sha256": "e77831535c55c2fb033a78e68af893438c7318d2b2ffb96e28703f97271ba41f"
+        },
+        "8": {
+          "param_count": 1987,
+          "tensor_sha256": "3a1ab993861b676756afb34c8081c03505f4c884fb4384f8ce2dc66c19e8356d"
+        },
+        "9": {
+          "param_count": 1987,
+          "tensor_sha256": "1e8ac05ae480b4f9d4ca37418499cad41d6147ae5b5776e2fc5343207e994145"
+        }
+      },
+      "model_seed": 43,
+      "modular_matched_examples": {
+        "estimated_training_flops": 58601472000.0,
+        "flops_ratio_vs_mesh": 2.3882017126546145,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 19579,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 241.59603359992616
+      },
+      "monolithic_matched_examples": {
+        "estimated_training_flops": 246853632000.0,
+        "flops_ratio_vs_mesh": 10.060093144373779,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 20089,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 46.81798589997925
+      }
+    },
+    {
+      "dataset_seed": 20280111,
+      "mesh": {
+        "estimated_training_flops": 24537907200.0,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 19969,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 46.44602239993401
+      },
+      "mesh_checkpoint_hashes": {
+        "0": {
+          "param_count": 2020,
+          "tensor_sha256": "099e3a96c87400c9e8ec8337d2405351079a2a1bbde16879a62c50e3e0a86ac2"
+        },
+        "1": {
+          "param_count": 2020,
+          "tensor_sha256": "62bf8aabe8bf14435b8cc706e54c5e4e4f9152581122e1fc4c6e65903e321465"
+        },
+        "2": {
+          "param_count": 1987,
+          "tensor_sha256": "b8fbc60f1c540336151121278e9f6d8456b987902ebcef70ef91fcebc58f115e"
+        },
+        "3": {
+          "param_count": 1987,
+          "tensor_sha256": "bdd7c207f751f9099f7eea4448443ed7100150f594112223e638cc82ba29c28d"
+        },
+        "4": {
+          "param_count": 2020,
+          "tensor_sha256": "6e34bd7b498431d94e9652734c5eaecdc96595dc95a9f6ad44d24cc4de28be72"
+        },
+        "5": {
+          "param_count": 1987,
+          "tensor_sha256": "7827754e92a5cc31074a5832a503d4e0a1606bdaf79cdbb0eeeb1905995cf175"
+        },
+        "6": {
+          "param_count": 1987,
+          "tensor_sha256": "cbd11de9c0e58f49d0fd41568620d871ae380ac7187eb587aee04f133344e29a"
+        },
+        "7": {
+          "param_count": 1987,
+          "tensor_sha256": "5388a3a28e0dae9320c8f0d5c597d67b8be889c75ca3ae9322eaa45751e5fc7d"
+        },
+        "8": {
+          "param_count": 1987,
+          "tensor_sha256": "c88787f9a5aa83868ffc165b8b9fc301ef7fded236ce8401c8922a1bbcd0d942"
+        },
+        "9": {
+          "param_count": 1987,
+          "tensor_sha256": "45cffabfe47f0a9352122c1ba0cf55043d1b989c0ae89a2b5ff7ebd76338661e"
+        }
+      },
+      "model_seed": 44,
+      "modular_matched_examples": {
+        "estimated_training_flops": 58601472000.0,
+        "flops_ratio_vs_mesh": 2.3882017126546145,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 19579,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 167.5834722002037
+      },
+      "monolithic_matched_examples": {
+        "estimated_training_flops": 246853632000.0,
+        "flops_ratio_vs_mesh": 10.060093144373779,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 20089,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 46.13760930020362
+      }
+    },
+    {
+      "dataset_seed": 20280111,
+      "mesh": {
+        "estimated_training_flops": 24537907200.0,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 19969,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 19.365568700013682
+      },
+      "mesh_checkpoint_hashes": {
+        "0": {
+          "param_count": 2020,
+          "tensor_sha256": "56c060840e785c0aaaf56170569e1e9509998f021b9cf82f0843881b9c81b326"
+        },
+        "1": {
+          "param_count": 2020,
+          "tensor_sha256": "0fd7d605fe264b6325f7b877881f92ba8ebb02f3575bed93a0ed6d84017369ac"
+        },
+        "2": {
+          "param_count": 1987,
+          "tensor_sha256": "f0d4143782169d5624b39265e0a4cb73c25a599af0f5708e36b41f1938d19992"
+        },
+        "3": {
+          "param_count": 1987,
+          "tensor_sha256": "c65709415b95561d3413fc6646d0eab1f59ed3d48671fd6c9fb6feccf18822e6"
+        },
+        "4": {
+          "param_count": 2020,
+          "tensor_sha256": "eb24fbb4e9c707d5f687758a8bb0aed06e136174ab59c5b6b712424268d4774a"
+        },
+        "5": {
+          "param_count": 1987,
+          "tensor_sha256": "fb259504bef3ed16c1da74ed0f32b95d120afe896ef10d8fbdc55e7be3154b16"
+        },
+        "6": {
+          "param_count": 1987,
+          "tensor_sha256": "72f0f425f467eb55b180d42b8bb37f5c6d60bfaeba1561fd5b277e16a82bf1d4"
+        },
+        "7": {
+          "param_count": 1987,
+          "tensor_sha256": "0cbb28b2ba2cf4720b013935de93a23e1affb8ba42dd1bb9021f9bd2c9d5d4fa"
+        },
+        "8": {
+          "param_count": 1987,
+          "tensor_sha256": "c6355f1765eefca468b14602c37980dc88fe5dd965d17f845b42d990032d3638"
+        },
+        "9": {
+          "param_count": 1987,
+          "tensor_sha256": "ad8a6ac9d33faf7da11654e22268b7daf8655ec02a26618303a6047f717d1332"
+        }
+      },
+      "model_seed": 45,
+      "modular_matched_examples": {
+        "estimated_training_flops": 58601472000.0,
+        "flops_ratio_vs_mesh": 2.3882017126546145,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 19579,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 169.03642429993488
+      },
+      "monolithic_matched_examples": {
+        "estimated_training_flops": 246853632000.0,
+        "flops_ratio_vs_mesh": 10.060093144373779,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 20089,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 45.4130804000888
+      }
+    },
+    {
+      "dataset_seed": 20280111,
+      "mesh": {
+        "estimated_training_flops": 24537907200.0,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 19969,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 19.26472460012883
+      },
+      "mesh_checkpoint_hashes": {
+        "0": {
+          "param_count": 2020,
+          "tensor_sha256": "dc519250a8346789afc237e9c1791d09260eab063b38d51b38d15fb623b2be97"
+        },
+        "1": {
+          "param_count": 2020,
+          "tensor_sha256": "12fc4fd1e688c055c65c307af5ecd93cb43d07206cd80201effa1d6522503ba5"
+        },
+        "2": {
+          "param_count": 1987,
+          "tensor_sha256": "4fe892d45b48e3e96c2a002fe5383d82d0144be1d44087edba48455504b41862"
+        },
+        "3": {
+          "param_count": 1987,
+          "tensor_sha256": "0ae190ea1eaa7e82a1c78c5f1c4168733daa0d51f74be262486720027664027f"
+        },
+        "4": {
+          "param_count": 2020,
+          "tensor_sha256": "b542e068abfd2c0bec215c1180ab21b3212181c3b4ff6cca6edbd88b66df485b"
+        },
+        "5": {
+          "param_count": 1987,
+          "tensor_sha256": "6f41c232d44570fd9a227587b617dedbc06e095e6b2f52902c06461c6ca90a64"
+        },
+        "6": {
+          "param_count": 1987,
+          "tensor_sha256": "e533f7a142bb74cd161cfea85133b9cb75b9fb3e7aeb232a9a3c84aaf73444b4"
+        },
+        "7": {
+          "param_count": 1987,
+          "tensor_sha256": "35a909a90c69547ed24dcbdcbafc587b6c3b44dd215adb4cdad5e2db064803f4"
+        },
+        "8": {
+          "param_count": 1987,
+          "tensor_sha256": "4cb200a3c168580a5c413983bdaf3643901f75eaf989a96f494eb1303461eebe"
+        },
+        "9": {
+          "param_count": 1987,
+          "tensor_sha256": "f536a57771d64b8dc50cc72017888e72e8c7723cf0c33c6f7bcfba7b545abfdf"
+        }
+      },
+      "model_seed": 46,
+      "modular_matched_examples": {
+        "estimated_training_flops": 58601472000.0,
+        "flops_ratio_vs_mesh": 2.3882017126546145,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 19579,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 168.29103820002638
+      },
+      "monolithic_matched_examples": {
+        "estimated_training_flops": 246853632000.0,
+        "flops_ratio_vs_mesh": 10.060093144373779,
+        "individual_mean_accuracy": 1.0,
+        "param_count_total": 20089,
+        "seq10_final_state_accuracy": 1.0,
+        "seq5_final_state_accuracy": 1.0,
+        "seq5_seq10_final_state_accuracy": 1.0,
+        "train_seconds": 45.677798999939114
+      }
+    }
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "smoke": false,
+  "stage": "A_reproduction"
+}

@@ -1,0 +1,153 @@
+{
+  "budget": {
+    "max_gpu_memory_mb": null,
+    "max_hours": 8.0,
+    "max_parameters_per_model": 25000,
+    "max_stage_seconds": null
+  },
+  "cuda_peak_memory_available": true,
+  "elapsed_seconds_including_overhead": 3743.512361000059,
+  "schema_version": "meshconcept-m21-resource-usage-v1",
+  "stages": [
+    {
+      "estimated_training_flops": 23240048640.0,
+      "evaluation_calls": 0,
+      "models_trained": 30,
+      "name": "dev_concept_config_screening",
+      "peak_cpu_rss_mb": 1918.00390625,
+      "peak_gpu_memory_allocated_mb": 18.7119140625,
+      "peak_gpu_memory_reserved_mb": 24.0,
+      "training_examples": 1925120,
+      "training_runs": 30,
+      "training_steps": 1880,
+      "wall_seconds": 11.202225000131875
+    },
+    {
+      "estimated_training_flops": 59148288000.0,
+      "evaluation_calls": 0,
+      "models_trained": 2,
+      "name": "dev_dense_baseline_check",
+      "peak_cpu_rss_mb": 1920.2265625,
+      "peak_gpu_memory_allocated_mb": 21.728515625,
+      "peak_gpu_memory_reserved_mb": 44.0,
+      "training_examples": 819200,
+      "training_runs": 2,
+      "training_steps": 1600,
+      "wall_seconds": 10.472246499964967
+    },
+    {
+      "estimated_training_flops": 25850511360.0,
+      "evaluation_calls": 0,
+      "models_trained": 60,
+      "name": "dev_transfer_pilot",
+      "peak_cpu_rss_mb": 1920.171875,
+      "peak_gpu_memory_allocated_mb": 18.4677734375,
+      "peak_gpu_memory_reserved_mb": 44.0,
+      "training_examples": 2887680,
+      "training_runs": 60,
+      "training_steps": 2820,
+      "wall_seconds": 9.22326170001179
+    },
+    {
+      "estimated_training_flops": 3299930112000.0,
+      "evaluation_calls": 0,
+      "models_trained": 120,
+      "name": "m22_env_a",
+      "peak_cpu_rss_mb": 1921.70703125,
+      "peak_gpu_memory_allocated_mb": 25.3828125,
+      "peak_gpu_memory_reserved_mb": 46.0,
+      "training_examples": 61440000,
+      "training_runs": 120,
+      "training_steps": 240000,
+      "wall_seconds": 2473.6593518001027
+    },
+    {
+      "estimated_training_flops": 0.0,
+      "evaluation_calls": 0,
+      "models_trained": 0,
+      "name": "m22_env_b_c",
+      "peak_cpu_rss_mb": 1921.70703125,
+      "peak_gpu_memory_allocated_mb": 16.25,
+      "peak_gpu_memory_reserved_mb": 46.0,
+      "training_examples": 0,
+      "training_runs": 0,
+      "training_steps": 0,
+      "wall_seconds": 4.329998046159744e-05
+    },
+    {
+      "estimated_training_flops": 230662830080.0,
+      "evaluation_calls": 0,
+      "models_trained": 64,
+      "name": "m22_env_b_c",
+      "peak_cpu_rss_mb": 1925.5390625,
+      "peak_gpu_memory_allocated_mb": 21.9638671875,
+      "peak_gpu_memory_reserved_mb": 44.0,
+      "training_examples": 8548864,
+      "training_runs": 64,
+      "training_steps": 11937,
+      "wall_seconds": 52.57256220001727
+    },
+    {
+      "estimated_training_flops": 4354268794880.0,
+      "evaluation_calls": 0,
+      "models_trained": 660,
+      "name": "m22_env_b_c",
+      "peak_cpu_rss_mb": 1936.42578125,
+      "peak_gpu_memory_allocated_mb": 22.91796875,
+      "peak_gpu_memory_reserved_mb": 46.0,
+      "training_examples": 107591680,
+      "training_runs": 660,
+      "training_steps": 162955,
+      "wall_seconds": 746.5457406998612
+    },
+    {
+      "estimated_training_flops": 14988267233280.0,
+      "evaluation_calls": 0,
+      "models_trained": 420,
+      "name": "m22_env_d",
+      "peak_cpu_rss_mb": 1936.796875,
+      "peak_gpu_memory_allocated_mb": 21.28271484375,
+      "peak_gpu_memory_reserved_mb": 46.0,
+      "training_examples": 163440640,
+      "training_runs": 420,
+      "training_steps": 229710,
+      "wall_seconds": 1254.3680583001114
+    },
+    {
+      "estimated_training_flops": 11840152412160.0,
+      "evaluation_calls": 0,
+      "models_trained": 480,
+      "name": "m22_env_e",
+      "peak_cpu_rss_mb": 1938.328125,
+      "peak_gpu_memory_allocated_mb": 21.728515625,
+      "peak_gpu_memory_reserved_mb": 46.0,
+      "training_examples": 150901760,
+      "training_runs": 480,
+      "training_steps": 265365,
+      "wall_seconds": 1425.3647632999346
+    },
+    {
+      "estimated_training_flops": 959585648640.0,
+      "evaluation_calls": 0,
+      "models_trained": 1850,
+      "name": "m22_env_f",
+      "peak_cpu_rss_mb": 1943.23046875,
+      "peak_gpu_memory_allocated_mb": 20.4892578125,
+      "peak_gpu_memory_reserved_mb": 46.0,
+      "training_examples": 107192320,
+      "training_runs": 1850,
+      "training_steps": 104680,
+      "wall_seconds": 310.0649588999804
+    }
+  ],
+  "totals": {
+    "device": "cuda",
+    "estimated_training_flops": 35781105879040.0,
+    "evaluation_calls": 0,
+    "gpu_hours": 1.7481870032500268,
+    "peak_gpu_memory_allocated_mb": 25.3828125,
+    "training_examples": 604747264,
+    "training_steps": 1020947,
+    "wall_seconds": 6293.473211700097
+  }
+}

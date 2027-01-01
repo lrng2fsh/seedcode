@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430">
+<rect width="100%" height="100%" fill="white"/>
+<text x="380.0" y="22" text-anchor="middle" font-family="sans-serif" font-size="16">M2.2 estimated training FLOPs</text>
+<line x1="60" y1="350.0" x2="740" y2="350.0" stroke="#dddddd"/>
+<text x="54" y="354.0" text-anchor="end" font-family="sans-serif" font-size="11">-1.03e+10</text>
+<line x1="60" y1="270.0" x2="740" y2="270.0" stroke="#dddddd"/>
+<text x="54" y="274.0" text-anchor="end" font-family="sans-serif" font-size="11">2.7e+10</text>
+<line x1="60" y1="190.0" x2="740" y2="190.0" stroke="#dddddd"/>
+<text x="54" y="194.0" text-anchor="end" font-family="sans-serif" font-size="11">6.44e+10</text>
+<line x1="60" y1="110.0" x2="740" y2="110.0" stroke="#dddddd"/>
+<text x="54" y="114.0" text-anchor="end" font-family="sans-serif" font-size="11">1.02e+11</text>
+<line x1="60" y1="30.0" x2="740" y2="30.0" stroke="#dddddd"/>
+<text x="54" y="34.0" text-anchor="end" font-family="sans-serif" font-size="11">1.39e+11</text>
+<rect x="82.7" y="300.4" width="180.3" height="49.6" fill="#1f77b4"/>
+<text x="173.3" y="368" text-anchor="end" transform="rotate(-30 173.3 368)" font-family="sans-serif" font-size="11">mesh</text>
+<rect x="309.3" y="52.1" width="180.3" height="297.9" fill="#1f77b4"/>
+<text x="400.0" y="368" text-anchor="end" transform="rotate(-30 400.0 368)" font-family="sans-serif" font-size="11">monolithic</text>
+<rect x="536.0" y="268.6" width="180.3" height="81.4" fill="#1f77b4"/>
+<text x="626.7" y="368" text-anchor="end" transform="rotate(-30 626.7 368)" font-family="sans-serif" font-size="11">modular</text>
+<line x1="60" y1="350" x2="740" y2="350" stroke="#333333"/>
+<text x="16" y="190.0" text-anchor="middle" transform="rotate(-90 16 190.0)" font-family="sans-serif" font-size="12">FLOPs</text>
+<rect x="590" y="34" width="10" height="10" fill="#1f77b4"/>
+<text x="606" y="43" font-family="sans-serif" font-size="11">estimated FLOPs</text>
+</svg>

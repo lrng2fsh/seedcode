@@ -1,0 +1,3663 @@
+{
+  "environment_b_efficiency": {
+    "mesh": {
+      "active_params_per_call": {
+        "mean": 1492.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "estimated_training_flops": {
+        "mean": 12833587200.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "examples_total": {
+        "mean": 1433600.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "individual_mean_accuracy": {
+        "mean": 0.9996583333333333,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0010514907113471617
+      },
+      "mastered_all": {
+        "mean": 0.9,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.31622776601683794
+      },
+      "mastery_flops": {
+        "mean": 5917709653.333333,
+        "n": 9,
+        "runs_total": 10,
+        "std": 427786240.0
+      },
+      "mastery_wall_seconds": {
+        "mean": 1.6405717806192115,
+        "n": 9,
+        "runs_total": 10,
+        "std": 0.18119125144698706
+      },
+      "param_count_total": {
+        "mean": 14920.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "seq5_seq10_final_state_accuracy": {
+        "mean": 0.9233333333333332,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.02322727217818543
+      },
+      "total_steps": {
+        "mean": 1400.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "train_seconds": {
+        "mean": 3.56596294012852,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.2534419848990608
+      }
+    },
+    "mesh_vs_modular_flops_ratio": {
+      "mean": 2.157506702412868,
+      "n": 10,
+      "runs_total": 10,
+      "std": 4.681111291435602e-16
+    },
+    "mesh_vs_modular_wall_ratio": {
+      "mean": 3.3186984122407885,
+      "n": 10,
+      "runs_total": 10,
+      "std": 0.10566233827428873
+    },
+    "mesh_vs_monolithic_flops_ratio": {
+      "mean": 10.034852546916891,
+      "n": 10,
+      "runs_total": 10,
+      "std": 1.8724445165742407e-15
+    },
+    "mesh_vs_monolithic_wall_ratio": {
+      "mean": 5.2361108979361894,
+      "n": 10,
+      "runs_total": 10,
+      "std": 0.12147238471809332
+    },
+    "modular": {
+      "active_params_per_call": {
+        "mean": 3219.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "estimated_training_flops": {
+        "mean": 27688550400.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "examples_seen": {
+        "mean": 1433600.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "individual_mean_accuracy": {
+        "mean": 1.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "mastered": {
+        "mean": 1.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "mastery_flops": {
+        "mean": 3955507200.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "mastery_wall_seconds": {
+        "mean": 11.812543610041029,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.4753831742146561
+      },
+      "param_count_total": {
+        "mean": 14910.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "seq5_seq10_final_state_accuracy": {
+        "mean": 0.9939999999999998,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.006045098003882422
+      },
+      "total_steps": {
+        "mean": 2800.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "train_seconds": {
+        "mean": 11.806395209999755,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.474945993021347
+      }
+    },
+    "modular_matched_flops": {
+      "estimated_training_flops": {
+        "mean": 12835620864.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "individual_mean_accuracy": {
+        "mean": 1.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "steps": {
+        "mean": 1298.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "train_seconds": {
+        "mean": 5.5689204399939625,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.47686710535809734
+      }
+    },
+    "monolithic": {
+      "active_params_per_call": {
+        "mean": 14972.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "estimated_training_flops": {
+        "mean": 128783155200.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "examples_seen": {
+        "mean": 1433600.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "individual_mean_accuracy": {
+        "mean": 0.999725,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.000254739033735796
+      },
+      "mastered": {
+        "mean": 1.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "mastery_flops": {
+        "mean": 48753623040.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 6208714632.832449
+      },
+      "mastery_wall_seconds": {
+        "mean": 18.648850550013595,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.9485933502670842
+      },
+      "param_count_total": {
+        "mean": 14972.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "seq5_seq10_final_state_accuracy": {
+        "mean": 0.8724999999999999,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.015421045424202248
+      },
+      "total_steps": {
+        "mean": 2800.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "train_seconds": {
+        "mean": 18.643066129973157,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.9486030232412678
+      }
+    },
+    "monolithic_matched_flops": {
+      "estimated_training_flops": {
+        "mean": 12832321536.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "individual_mean_accuracy": {
+        "mean": 0.3948583333333333,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.03176743348536223
+      },
+      "steps": {
+        "mean": 279.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "train_seconds": {
+        "mean": 1.861849349993281,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.09307712215813509
+      }
+    },
+    "runs": 10
+  },
+  "environment_b_transfer": {
+    "distillation": {
+      "mastered_fraction": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci95_halfwidth": 0.0,
+        "mean": 0.0,
+        "n": 10,
+        "std": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mean_censored_examples": {
+        "ci95": [
+          81920.0,
+          81920.0
+        ],
+        "ci95_halfwidth": 0.0,
+        "mean": 81920.0,
+        "n": 10,
+        "std": 0.0,
+        "values": [
+          81920.0,
+          81920.0,
+          81920.0,
+          81920.0,
+          81920.0,
+          81920.0,
+          81920.0,
+          81920.0,
+          81920.0,
+          81920.0
+        ]
+      },
+      "mean_censored_flops": {
+        "ci95": [
+          977797120.0,
+          977797120.0
+        ],
+        "ci95_halfwidth": 0.0,
+        "mean": 977797120.0,
+        "n": 10,
+        "std": 0.0,
+        "values": [
+          977797120.0,
+          977797120.0,
+          977797120.0,
+          977797120.0,
+          977797120.0,
+          977797120.0,
+          977797120.0,
+          977797120.0,
+          977797120.0,
+          977797120.0
+        ]
+      },
+      "mean_censored_steps": {
+        "ci95": [
+          80.0,
+          80.0
+        ],
+        "ci95_halfwidth": 0.0,
+        "mean": 80.0,
+        "n": 10,
+        "std": 0.0,
+        "values": [
+          80.0,
+          80.0,
+          80.0,
+          80.0,
+          80.0,
+          80.0,
+          80.0,
+          80.0,
+          80.0,
+          80.0
+        ]
+      },
+      "mean_test_accuracy": {
+        "ci95": [
+          0.8670319294645205,
+          0.8818681121156796
+        ],
+        "ci95_halfwidth": 0.007418091325579554,
+        "mean": 0.8744500207901,
+        "n": 10,
+        "std": 0.011968400244882176,
+        "values": [
+          0.8593333542346955,
+          0.8797500193119049,
+          0.8759166836738587,
+          0.8772500216960907,
+          0.8615833520889282,
+          0.8700000226497651,
+          0.8712500274181366,
+          0.8920833528041839,
+          0.8941666901111602,
+          0.8631666839122772
+        ]
+      }
+    },
+    "distillation_unrelated": {
+      "mastered_fraction": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci95_halfwidth": 0.0,
+        "mean": 0.0,
+        "n": 10,
+        "std": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mean_censored_examples": {
+        "ci95": [
+          81920.0,
+          81920.0
+        ],
+        "ci95_halfwidth": 0.0,
+        "mean": 81920.0,
+        "n": 10,
+        "std": 0.0,
+        "values": [
+          81920.0,
+          81920.0,
+          81920.0,
+          81920.0,
+          81920.0,
+          81920.0,
+          81920.0,
+          81920.0,
+          81920.0,
+          81920.0
+        ]
+      },
+      "mean_censored_flops": {
+        "ci95": [
+          977797120.0,
+          977797120.0
+        ],
+        "ci95_halfwidth": 0.0,
+        "mean": 977797120.0,
+        "n": 10,
+        "std": 0.0,
+        "values": [
+          977797120.0,
+          977797120.0,
+          977797120.0,
+          977797120.0,
+          977797120.0,
+          977797120.0,
+          977797120.0,
+          977797120.0,
+          977797120.0,
+          977797120.0
+        ]
+      },
+      "mean_censored_steps": {
+        "ci95": [
+          80.0,
+          80.0
+        ],
+        "ci95_halfwidth": 0.0,
+        "mean": 80.0,
+        "n": 10,
+        "std": 0.0,
+        "values": [
+          80.0,
+          80.0,
+          80.0,
+          80.0,
+          80.0,
+          80.0,
+          80.0,
+          80.0,
+          80.0,
+          80.0
+        ]
+      },
+      "mean_test_accuracy": {
+        "ci95": [
+          0.6443299764202418,
+          0.6714867228461919
+        ],
+        "ci95_halfwidth": 0.01357837321297509,
+        "mean": 0.6579083496332169,
+        "n": 10,
+        "std": 0.021907441975928508,
+        "values": [
+          0.6422500252723694,
+          0.6582500100135803,
+          0.6398333489894867,
+          0.7003333508968353,
+          0.658000010251999,
+          0.6397500038146973,
+          0.645000022649765,
+          0.6620000123977661,
+          0.6920833647251129,
+          0.6415833473205567
+        ]
+      }
+    },
+    "from_scratch": {
+      "mastered_fraction": {
+        "ci95": [
+          0.4733728116890543,
+          0.6066271883109458
+        ],
+        "ci95_halfwidth": 0.0666271883109457,
+        "mean": 0.54,
+        "n": 10,
+        "std": 0.10749676997731397,
+        "values": [
+          0.5,
+          0.6,
+          0.5,
+          0.7,
+          0.7,
+          0.5,
+          0.5,
+          0.4,
+          0.4,
+          0.6
+        ]
+      },
+      "mean_censored_examples": {
+        "ci95": [
+          59370.34534614531,
+          63202.45465385469
+        ],
+        "ci95_halfwidth": 1916.0546538546917,
+        "mean": 61286.4,
+        "n": 10,
+        "std": 3091.375932421606,
+        "values": [
+          59904.0,
+          60928.0,
+          61440.0,
+          55296.0,
+          60928.0,
+          62976.0,
+          63488.0,
+          65536.0,
+          64512.0,
+          57856.0
+        ]
+      },
+      "mean_censored_flops": {
+        "ci95": [
+          531483331.5386928,
+          565788374.0613072
+        ],
+        "ci95_halfwidth": 17152521.2613072,
+        "mean": 548635852.8,
+        "n": 10,
+        "std": 27673997.34703822,
+        "values": [
+          536260608.0,
+          545427456.0,
+          550010880.0,
+          495009792.0,
+          545427456.0,
+          563761152.0,
+          568344576.0,
+          586678272.0,
+          577511424.0,
+          517926912.0
+        ]
+      },
+      "mean_censored_steps": {
+        "ci95": [
+          57.97885287709503,
+          61.72114712290497
+        ],
+        "ci95_halfwidth": 1.8711471229049723,
+        "mean": 59.85,
+        "n": 10,
+        "std": 3.018921809005475,
+        "values": [
+          58.5,
+          59.5,
+          60.0,
+          54.0,
+          59.5,
+          61.5,
+          62.0,
+          64.0,
+          63.0,
+          56.5
+        ]
+      },
+      "mean_test_accuracy": {
+        "ci95": [
+          0.9815421231345696,
+          0.9843412427349527
+        ],
+        "ci95_halfwidth": 0.0013995598001915702,
+        "mean": 0.9829416829347611,
+        "n": 10,
+        "std": 0.0022580595358242467,
+        "values": [
+          0.9810833513736725,
+          0.9835000157356262,
+          0.9809166848659515,
+          0.9874166786670685,
+          0.985750013589859,
+          0.9812500178813934,
+          0.9829166829586029,
+          0.9809166848659515,
+          0.9815833508968353,
+          0.9840833485126496
+        ]
+      }
+    },
+    "related_weight_init": {
+      "mastered_fraction": {
+        "ci95": [
+          0.8417899974751176,
+          0.9782100025248822
+        ],
+        "ci95_halfwidth": 0.06821000252488225,
+        "mean": 0.9099999999999999,
+        "n": 10,
+        "std": 0.11005049346146119,
+        "values": [
+          0.9,
+          0.8,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.9,
+          1.0,
+          0.7,
+          0.8
+        ]
+      },
+      "mean_censored_examples": {
+        "ci95": [
+          33616.805361085164,
+          39291.99463891484
+        ],
+        "ci95_halfwidth": 2837.594638914837,
+        "mean": 36454.4,
+        "n": 10,
+        "std": 4578.1949669663,
+        "values": [
+          41984.0,
+          40448.0,
+          30208.0,
+          30720.0,
+          33792.0,
+          34816.0,
+          36864.0,
+          34816.0,
+          44032.0,
+          36864.0
+        ]
+      },
+      "mean_censored_flops": {
+        "ci95": [
+          300937641.5924344,
+          351741936.0075656
+        ],
+        "ci95_halfwidth": 25402147.20756562,
+        "mean": 326339788.8,
+        "n": 10,
+        "std": 40984001.344282314,
+        "values": [
+          375840768.0,
+          362090496.0,
+          270422016.0,
+          275005440.0,
+          302505984.0,
+          311672832.0,
+          330006528.0,
+          311672832.0,
+          394174464.0,
+          330006528.0
+        ]
+      },
+      "mean_censored_steps": {
+        "ci95": [
+          32.82891148543473,
+          38.37108851456527
+        ],
+        "ci95_halfwidth": 2.7710885145652706,
+        "mean": 35.6,
+        "n": 10,
+        "std": 4.470893522428027,
+        "values": [
+          41.0,
+          39.5,
+          29.5,
+          30.0,
+          33.0,
+          34.0,
+          36.0,
+          34.0,
+          43.0,
+          36.0
+        ]
+      },
+      "mean_test_accuracy": {
+        "ci95": [
+          0.9919828098113997,
+          0.9948505360786454
+        ],
+        "ci95_halfwidth": 0.0014338631336228086,
+        "mean": 0.9934166729450226,
+        "n": 10,
+        "std": 0.0023134047730583858,
+        "values": [
+          0.990666675567627,
+          0.9895000100135803,
+          0.9937500059604645,
+          0.9975833356380462,
+          0.9947500050067901,
+          0.9929166734218597,
+          0.995083338022232,
+          0.9945833384990692,
+          0.9931666731834412,
+          0.9921666741371155
+        ]
+      }
+    },
+    "unrelated_weight_init": {
+      "mastered_fraction": {
+        "ci95": [
+          0.09040000000000002,
+          0.12960000000000002
+        ],
+        "ci95_halfwidth": 0.019599999999999996,
+        "mean": 0.11000000000000001,
+        "n": 10,
+        "std": 0.03162277660168379,
+        "values": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.2
+        ]
+      },
+      "mean_censored_examples": {
+        "ci95": [
+          77551.33759169592,
+          78915.86240830409
+        ],
+        "ci95_halfwidth": 682.262408304084,
+        "mean": 78233.6,
+        "n": 10,
+        "std": 1100.7669245676952,
+        "values": [
+          78336.0,
+          77824.0,
+          80896.0,
+          77824.0,
+          77312.0,
+          78336.0,
+          78336.0,
+          78848.0,
+          77824.0,
+          76800.0
+        ]
+      },
+      "mean_censored_flops": {
+        "ci95": [
+          694239574.1208619,
+          706454800.2791382
+        ],
+        "ci95_halfwidth": 6107613.079138162,
+        "mean": 700347187.2,
+        "n": 10,
+        "std": 9854065.50873001,
+        "values": [
+          701263872.0,
+          696680448.0,
+          724180992.0,
+          696680448.0,
+          692097024.0,
+          701263872.0,
+          701263872.0,
+          705847296.0,
+          696680448.0,
+          687513600.0
+        ]
+      },
+      "mean_censored_steps": {
+        "ci95": [
+          75.73372811689055,
+          77.06627188310947
+        ],
+        "ci95_halfwidth": 0.6662718831094571,
+        "mean": 76.4,
+        "n": 10,
+        "std": 1.0749676997731399,
+        "values": [
+          76.5,
+          76.0,
+          79.0,
+          76.0,
+          75.5,
+          76.5,
+          76.5,
+          77.0,
+          76.0,
+          75.0
+        ]
+      },
+      "mean_test_accuracy": {
+        "ci95": [
+          0.7841763235743825,
+          0.7990903811041531
+        ],
+        "ci95_halfwidth": 0.007457028764885292,
+        "mean": 0.7916333523392678,
+        "n": 10,
+        "std": 0.01203122218083151,
+        "values": [
+          0.7765833497047424,
+          0.8000833570957184,
+          0.7922500163316727,
+          0.7894166886806488,
+          0.7688333511352539,
+          0.7866666853427887,
+          0.8050833523273468,
+          0.8063333451747894,
+          0.7918333590030671,
+          0.7992500185966491
+        ]
+      }
+    }
+  },
+  "environment_c_composition": {
+    "mesh": {
+      "heldout_composition_mean": {
+        "mean": 0.9248000000000001,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.02477065169076475
+      },
+      "ood_initial_states": {
+        "activated_parameter_work_per_sequence": {
+          "mean": 7460.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "error_rate_at_step_boundaries": {
+          "mean": 0.16413333333333333,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.013812858564699604
+        },
+        "latency_ms_per_sequence": {
+          "mean": 0.13523400000606972,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.020714819709788584
+        },
+        "mean_active_parameters_per_step": {
+          "mean": 1492.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_steps_before_first_error": {
+          "mean": 2.149,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.20890691411590978
+        },
+        "sequence_final_state_accuracy": {
+          "mean": 0.37066666666666664,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.03291590482006316
+        },
+        "step_full_state_accuracy": {
+          "mean": 0.5014666666666666,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.030522689394960504
+        },
+        "step_target_variable_accuracy": {
+          "mean": 0.6122,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.02778231074125146
+        },
+        "zero_error_sequence_fraction": {
+          "mean": 0.254,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.04567193805747601
+        }
+      },
+      "seq10_heldout": {
+        "activated_parameter_work_per_sequence": {
+          "mean": 14920.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "error_rate_at_step_boundaries": {
+          "mean": 0.015066666666666664,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.004124003807879838
+        },
+        "latency_ms_per_sequence": {
+          "mean": 0.2714436667350431,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.02724900793859147
+        },
+        "mean_active_parameters_per_step": {
+          "mean": 1492.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_steps_before_first_error": {
+          "mean": 9.377666666666666,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.19008802379456582
+        },
+        "sequence_final_state_accuracy": {
+          "mean": 0.8906666666666666,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.028231844378946207
+        },
+        "step_full_state_accuracy": {
+          "mean": 0.9482666666666667,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.016402197985801552
+        },
+        "step_target_variable_accuracy": {
+          "mean": 0.9649666666666666,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.011664497152777785
+        },
+        "zero_error_sequence_fraction": {
+          "mean": 0.8576666666666666,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.03648270349523165
+        }
+      },
+      "seq15_heldout": {
+        "activated_parameter_work_per_sequence": {
+          "mean": 22380.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "error_rate_at_step_boundaries": {
+          "mean": 0.014500000000000002,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.004349684251347419
+        },
+        "latency_ms_per_sequence": {
+          "mean": 0.6043346500955522,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.08524314432243515
+        },
+        "mean_active_parameters_per_step": {
+          "mean": 1492.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_steps_before_first_error": {
+          "mean": 13.393,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.4407959971586754
+        },
+        "sequence_final_state_accuracy": {
+          "mean": 0.883,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.040083246708153115
+        },
+        "step_full_state_accuracy": {
+          "mean": 0.9231666666666667,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.021054456142507946
+        },
+        "step_target_variable_accuracy": {
+          "mean": 0.9484,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.017165713745576145
+        },
+        "zero_error_sequence_fraction": {
+          "mean": 0.8084999999999999,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.058502136713114994
+        }
+      },
+      "seq5_heldout": {
+        "activated_parameter_work_per_sequence": {
+          "mean": 7460.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "error_rate_at_step_boundaries": {
+          "mean": 0.009866666666666666,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.005331481159867743
+        },
+        "latency_ms_per_sequence": {
+          "mean": 0.13900256669148803,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.018487553449444902
+        },
+        "mean_active_parameters_per_step": {
+          "mean": 1492.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_steps_before_first_error": {
+          "mean": 4.8919999999999995,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.059715374284399624
+        },
+        "sequence_final_state_accuracy": {
+          "mean": 0.9560000000000001,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.025858112369402417
+        },
+        "step_full_state_accuracy": {
+          "mean": 0.9798666666666666,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.011421443985593464
+        },
+        "step_target_variable_accuracy": {
+          "mean": 0.9841333333333333,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.008804039476916879
+        },
+        "zero_error_sequence_fraction": {
+          "mean": 0.951,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.025726481528803184
+        }
+      },
+      "unseen_combinations": {
+        "activated_parameter_work_per_sequence": {
+          "mean": 7460.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "error_rate_at_step_boundaries": {
+          "mean": 0.011666666666666667,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.005137612454087507
+        },
+        "latency_ms_per_sequence": {
+          "mean": 0.13297513344635564,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.02025471825647672
+        },
+        "mean_active_parameters_per_step": {
+          "mean": 1492.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_steps_before_first_error": {
+          "mean": 4.8853333333333335,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.05359196549327239
+        },
+        "sequence_final_state_accuracy": {
+          "mean": 0.9490000000000002,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.02383326858318061
+        },
+        "step_full_state_accuracy": {
+          "mean": 0.9793333333333333,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.009883269314638706
+        },
+        "step_target_variable_accuracy": {
+          "mean": 0.9843333333333334,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.007229910437776627
+        },
+        "zero_error_sequence_fraction": {
+          "mean": 0.9420000000000002,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.025003703429395924
+        }
+      },
+      "unseen_initial_states": {
+        "activated_parameter_work_per_sequence": {
+          "mean": 7460.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "error_rate_at_step_boundaries": {
+          "mean": 0.012933333333333333,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0035444270288670014
+        },
+        "latency_ms_per_sequence": {
+          "mean": 0.14175829997596642,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0229166985487312
+        },
+        "mean_active_parameters_per_step": {
+          "mean": 1492.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_steps_before_first_error": {
+          "mean": 4.864999999999999,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.04522235872215278
+        },
+        "sequence_final_state_accuracy": {
+          "mean": 0.9453333333333334,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.02037912269886289
+        },
+        "step_full_state_accuracy": {
+          "mean": 0.9757333333333336,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.00909863644647841
+        },
+        "step_target_variable_accuracy": {
+          "mean": 0.9818,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.006285786435372364
+        },
+        "zero_error_sequence_fraction": {
+          "mean": 0.9360000000000002,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.018176093374825356
+        }
+      }
+    },
+    "modular": {
+      "heldout_composition_mean": {
+        "mean": 0.9934666666666667,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.006358041471870488
+      },
+      "ood_initial_states": {
+        "activated_parameter_work_per_sequence": {
+          "mean": 16095.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "error_rate_at_step_boundaries": {
+          "mean": 0.007933333333333334,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.005337498373666158
+        },
+        "latency_ms_per_sequence": {
+          "mean": 0.10181863342101376,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.008071955864812857
+        },
+        "mean_active_parameters_per_step": {
+          "mean": 3219.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_steps_before_first_error": {
+          "mean": 4.870333333333333,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.09690838234075122
+        },
+        "sequence_final_state_accuracy": {
+          "mean": 0.9673333333333332,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.02164814022748011
+        },
+        "step_full_state_accuracy": {
+          "mean": 0.9768666666666667,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.01760485342732312
+        },
+        "step_target_variable_accuracy": {
+          "mean": 0.9833333333333332,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.01169573099283624
+        },
+        "zero_error_sequence_fraction": {
+          "mean": 0.9603333333333334,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0266874918683308
+        }
+      },
+      "seq10_heldout": {
+        "activated_parameter_work_per_sequence": {
+          "mean": 32190.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "error_rate_at_step_boundaries": {
+          "mean": 0.0011333333333333334,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0009838197164968292
+        },
+        "latency_ms_per_sequence": {
+          "mean": 0.21274926660892862,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.020688384430210205
+        },
+        "mean_active_parameters_per_step": {
+          "mean": 3219.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_steps_before_first_error": {
+          "mean": 9.949,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.03934808260815609
+        },
+        "sequence_final_state_accuracy": {
+          "mean": 0.9916666666666666,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.006894263136661601
+        },
+        "step_full_state_accuracy": {
+          "mean": 0.9957333333333335,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0033065591380366088
+        },
+        "step_target_variable_accuracy": {
+          "mean": 0.9973000000000001,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0023750243663467297
+        },
+        "zero_error_sequence_fraction": {
+          "mean": 0.9896666666666667,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.008381343184731601
+        }
+      },
+      "seq15_heldout": {
+        "activated_parameter_work_per_sequence": {
+          "mean": 48285.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "error_rate_at_step_boundaries": {
+          "mean": 0.001466666666666667,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0016865480854231357
+        },
+        "latency_ms_per_sequence": {
+          "mean": 0.4505705002229661,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0373201987904814
+        },
+        "mean_active_parameters_per_step": {
+          "mean": 3219.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_steps_before_first_error": {
+          "mean": 14.852,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.16502861704699712
+        },
+        "sequence_final_state_accuracy": {
+          "mean": 0.9869999999999999,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.014567848922274784
+        },
+        "step_full_state_accuracy": {
+          "mean": 0.9933333333333334,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.007484964352488586
+        },
+        "step_target_variable_accuracy": {
+          "mean": 0.9959666666666667,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.004910180907381111
+        },
+        "zero_error_sequence_fraction": {
+          "mean": 0.9804999999999999,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.020876621693495672
+        }
+      },
+      "seq5_heldout": {
+        "activated_parameter_work_per_sequence": {
+          "mean": 16095.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "error_rate_at_step_boundaries": {
+          "mean": 0.0009333333333333334,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0011842588972865982
+        },
+        "latency_ms_per_sequence": {
+          "mean": 0.10458150001553199,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.013245111603277931
+        },
+        "mean_active_parameters_per_step": {
+          "mean": 3219.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_steps_before_first_error": {
+          "mean": 4.9879999999999995,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.015006171569896925
+        },
+        "sequence_final_state_accuracy": {
+          "mean": 0.9963333333333333,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.005762801102173323
+        },
+        "step_full_state_accuracy": {
+          "mean": 0.9978,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.002898275349237904
+        },
+        "step_target_variable_accuracy": {
+          "mean": 0.9982,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0022673201672328515
+        },
+        "zero_error_sequence_fraction": {
+          "mean": 0.9953333333333333,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.005921294486433006
+        }
+      },
+      "unseen_combinations": {
+        "activated_parameter_work_per_sequence": {
+          "mean": 16095.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "error_rate_at_step_boundaries": {
+          "mean": 0.0007333333333333333,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0009660917830792958
+        },
+        "latency_ms_per_sequence": {
+          "mean": 0.10924276662990451,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.015018033687296511
+        },
+        "mean_active_parameters_per_step": {
+          "mean": 3219.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_steps_before_first_error": {
+          "mean": 4.992666666666667,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.01108886662211092
+        },
+        "sequence_final_state_accuracy": {
+          "mean": 0.9970000000000001,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0036683497820487166
+        },
+        "step_full_state_accuracy": {
+          "mean": 0.9987999999999999,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.001799862820561471
+        },
+        "step_target_variable_accuracy": {
+          "mean": 0.9990666666666665,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.001264911064067349
+        },
+        "zero_error_sequence_fraction": {
+          "mean": 0.9963333333333333,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.004830458915396479
+        }
+      },
+      "unseen_initial_states": {
+        "activated_parameter_work_per_sequence": {
+          "mean": 16095.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "error_rate_at_step_boundaries": {
+          "mean": 0.0010666666666666667,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.001577621275493231
+        },
+        "latency_ms_per_sequence": {
+          "mean": 0.10111836662205556,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.006065882626750467
+        },
+        "mean_active_parameters_per_step": {
+          "mean": 3219.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_steps_before_first_error": {
+          "mean": 4.9896666666666665,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.01418136492412182
+        },
+        "sequence_final_state_accuracy": {
+          "mean": 0.9953333333333333,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.007235031376044316
+        },
+        "step_full_state_accuracy": {
+          "mean": 0.9982000000000001,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0025733678754158475
+        },
+        "step_target_variable_accuracy": {
+          "mean": 0.9986666666666666,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0019116278371205753
+        },
+        "zero_error_sequence_fraction": {
+          "mean": 0.9946666666666667,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.00788810637746615
+        }
+      }
+    },
+    "monolithic": {
+      "heldout_composition_mean": {
+        "mean": 0.8736,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.019071535249951047
+      },
+      "ood_initial_states": {
+        "activated_parameter_work_per_sequence": {
+          "mean": 74860.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "error_rate_at_step_boundaries": {
+          "mean": 0.1612,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.006598166599074004
+        },
+        "latency_ms_per_sequence": {
+          "mean": 0.029585966607555747,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.004717076548280713
+        },
+        "mean_active_parameters_per_step": {
+          "mean": 14972.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_steps_before_first_error": {
+          "mean": 1.5833333333333335,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.1806298992244284
+        },
+        "sequence_final_state_accuracy": {
+          "mean": 0.24633333333333335,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.04098930905480262
+        },
+        "step_full_state_accuracy": {
+          "mean": 0.3394666666666667,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.04128408057159534
+        },
+        "step_target_variable_accuracy": {
+          "mean": 0.7634666666666666,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.02979236790161509
+        },
+        "zero_error_sequence_fraction": {
+          "mean": 0.20866666666666664,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.03315507893610358
+        }
+      },
+      "seq10_heldout": {
+        "activated_parameter_work_per_sequence": {
+          "mean": 149720.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "error_rate_at_step_boundaries": {
+          "mean": 0.022300000000000004,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0034226911655618037
+        },
+        "latency_ms_per_sequence": {
+          "mean": 0.05981546655918161,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.009277015612987586
+        },
+        "mean_active_parameters_per_step": {
+          "mean": 14972.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_steps_before_first_error": {
+          "mean": 8.991999999999999,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.16061763505716933
+        },
+        "sequence_final_state_accuracy": {
+          "mean": 0.8246666666666667,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.021897629388577804
+        },
+        "step_full_state_accuracy": {
+          "mean": 0.9125333333333334,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.012907266591505652
+        },
+        "step_target_variable_accuracy": {
+          "mean": 0.9450666666666667,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.012448213714881263
+        },
+        "zero_error_sequence_fraction": {
+          "mean": 0.793,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.028347491016200693
+        }
+      },
+      "seq15_heldout": {
+        "activated_parameter_work_per_sequence": {
+          "mean": 224580.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "error_rate_at_step_boundaries": {
+          "mean": 0.0227,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.002991551890917051
+        },
+        "latency_ms_per_sequence": {
+          "mean": 0.12871369998902082,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.02157809253408265
+        },
+        "mean_active_parameters_per_step": {
+          "mean": 14972.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_steps_before_first_error": {
+          "mean": 12.631499999999999,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.28040694633970037
+        },
+        "sequence_final_state_accuracy": {
+          "mean": 0.798,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.03521363372331801
+        },
+        "step_full_state_accuracy": {
+          "mean": 0.8766333333333334,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.014310015486011074
+        },
+        "step_target_variable_accuracy": {
+          "mean": 0.9231999999999999,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.010251407611869295
+        },
+        "zero_error_sequence_fraction": {
+          "mean": 0.7215,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.04007285032703979
+        }
+      },
+      "seq5_heldout": {
+        "activated_parameter_work_per_sequence": {
+          "mean": 74860.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "error_rate_at_step_boundaries": {
+          "mean": 0.019333333333333334,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0037581187833972806
+        },
+        "latency_ms_per_sequence": {
+          "mean": 0.030743566807359457,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.005935262173667662
+        },
+        "mean_active_parameters_per_step": {
+          "mean": 14972.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_steps_before_first_error": {
+          "mean": 4.7909999999999995,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.042311309523344436
+        },
+        "sequence_final_state_accuracy": {
+          "mean": 0.9203333333333333,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.016439188349193126
+        },
+        "step_full_state_accuracy": {
+          "mean": 0.9627333333333332,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.006859795195445482
+        },
+        "step_target_variable_accuracy": {
+          "mean": 0.9732666666666667,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0057645146915962986
+        },
+        "zero_error_sequence_fraction": {
+          "mean": 0.9046666666666667,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.018671956922311106
+        }
+      },
+      "unseen_combinations": {
+        "activated_parameter_work_per_sequence": {
+          "mean": 74860.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "error_rate_at_step_boundaries": {
+          "mean": 0.018666666666666668,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0030469576001782416
+        },
+        "latency_ms_per_sequence": {
+          "mean": 0.030511566515391074,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.006011453155775418
+        },
+        "mean_active_parameters_per_step": {
+          "mean": 14972.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_steps_before_first_error": {
+          "mean": 4.7956666666666665,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.03768124922570735
+        },
+        "sequence_final_state_accuracy": {
+          "mean": 0.916,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.017833246797990115
+        },
+        "step_full_state_accuracy": {
+          "mean": 0.9614666666666667,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.007301614906780125
+        },
+        "step_target_variable_accuracy": {
+          "mean": 0.9735333333333334,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.006479216535475578
+        },
+        "zero_error_sequence_fraction": {
+          "mean": 0.907,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.015670212364724233
+        }
+      },
+      "unseen_initial_states": {
+        "activated_parameter_work_per_sequence": {
+          "mean": 74860.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "error_rate_at_step_boundaries": {
+          "mean": 0.019266666666666668,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0034347533920497894
+        },
+        "latency_ms_per_sequence": {
+          "mean": 0.029604999891792733,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.005057810677105582
+        },
+        "mean_active_parameters_per_step": {
+          "mean": 14972.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_steps_before_first_error": {
+          "mean": 4.802,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.041728102855285006
+        },
+        "sequence_final_state_accuracy": {
+          "mean": 0.9090000000000001,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.019183969645462443
+        },
+        "step_full_state_accuracy": {
+          "mean": 0.9620000000000001,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.008793937305515302
+        },
+        "step_target_variable_accuracy": {
+          "mean": 0.9712666666666667,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0075975954610734385
+        },
+        "zero_error_sequence_fraction": {
+          "mean": 0.9040000000000001,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.017412922688141978
+        }
+      }
+    },
+    "symbolic": {
+      "heldout_composition_mean": {
+        "mean": 1.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "ood_initial_states": {
+        "activated_parameter_work_per_sequence": {
+          "mean": 0.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "error_rate_at_step_boundaries": {
+          "mean": 0.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "latency_ms_per_sequence": {
+          "mean": 0.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_active_parameters_per_step": {
+          "mean": 0.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_steps_before_first_error": {
+          "mean": 5.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "sequence_final_state_accuracy": {
+          "mean": 1.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "step_full_state_accuracy": {
+          "mean": 1.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "step_target_variable_accuracy": {
+          "mean": 1.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "zero_error_sequence_fraction": {
+          "mean": 1.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        }
+      },
+      "seq10_heldout": {
+        "activated_parameter_work_per_sequence": {
+          "mean": 0.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "error_rate_at_step_boundaries": {
+          "mean": 0.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "latency_ms_per_sequence": {
+          "mean": 0.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_active_parameters_per_step": {
+          "mean": 0.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_steps_before_first_error": {
+          "mean": 10.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "sequence_final_state_accuracy": {
+          "mean": 1.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "step_full_state_accuracy": {
+          "mean": 1.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "step_target_variable_accuracy": {
+          "mean": 1.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "zero_error_sequence_fraction": {
+          "mean": 1.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        }
+      },
+      "seq15_heldout": {
+        "activated_parameter_work_per_sequence": {
+          "mean": 0.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "error_rate_at_step_boundaries": {
+          "mean": 0.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "latency_ms_per_sequence": {
+          "mean": 0.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_active_parameters_per_step": {
+          "mean": 0.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_steps_before_first_error": {
+          "mean": 15.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "sequence_final_state_accuracy": {
+          "mean": 1.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "step_full_state_accuracy": {
+          "mean": 1.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "step_target_variable_accuracy": {
+          "mean": 1.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "zero_error_sequence_fraction": {
+          "mean": 1.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        }
+      },
+      "seq5_heldout": {
+        "activated_parameter_work_per_sequence": {
+          "mean": 0.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "error_rate_at_step_boundaries": {
+          "mean": 0.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "latency_ms_per_sequence": {
+          "mean": 0.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_active_parameters_per_step": {
+          "mean": 0.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_steps_before_first_error": {
+          "mean": 5.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "sequence_final_state_accuracy": {
+          "mean": 1.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "step_full_state_accuracy": {
+          "mean": 1.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "step_target_variable_accuracy": {
+          "mean": 1.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "zero_error_sequence_fraction": {
+          "mean": 1.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        }
+      },
+      "unseen_combinations": {
+        "activated_parameter_work_per_sequence": {
+          "mean": 0.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "error_rate_at_step_boundaries": {
+          "mean": 0.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "latency_ms_per_sequence": {
+          "mean": 0.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_active_parameters_per_step": {
+          "mean": 0.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_steps_before_first_error": {
+          "mean": 5.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "sequence_final_state_accuracy": {
+          "mean": 1.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "step_full_state_accuracy": {
+          "mean": 1.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "step_target_variable_accuracy": {
+          "mean": 1.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "zero_error_sequence_fraction": {
+          "mean": 1.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        }
+      },
+      "unseen_initial_states": {
+        "activated_parameter_work_per_sequence": {
+          "mean": 0.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "error_rate_at_step_boundaries": {
+          "mean": 0.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "latency_ms_per_sequence": {
+          "mean": 0.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_active_parameters_per_step": {
+          "mean": 0.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "mean_steps_before_first_error": {
+          "mean": 5.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "sequence_final_state_accuracy": {
+          "mean": 1.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "step_full_state_accuracy": {
+          "mean": 1.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "step_target_variable_accuracy": {
+          "mean": 1.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "zero_error_sequence_fraction": {
+          "mean": 1.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        }
+      }
+    }
+  },
+  "environment_d_continual": {
+    "mesh_frozen": {
+      "cumulative_flops": {
+        "mean": 17517846528.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 549501374.675266
+      },
+      "cumulative_steps": {
+        "mean": 1911.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 59.94441870043727
+      },
+      "cumulative_train_seconds": {
+        "mean": 5.122882610070519,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.7766300688759333
+      },
+      "mixed_stage2_final_state_accuracy": {
+        "mean": 0.916,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0164654520469713
+      },
+      "mixed_stage3_error_boundary_rate": {
+        "mean": 0.01738888888888889,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0030882093577082885
+      },
+      "mixed_stage3_final_state_accuracy": {
+        "mean": 0.8986666666666666,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.01988857852023507
+      },
+      "mixed_stage3_step_accuracy": {
+        "mean": 0.9612222222222222,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.007732673449921931
+      },
+      "old_accuracy_degradation": {
+        "mean": 0.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "old_checkpoints_unchanged": true,
+      "stage1_old_after_stage2": {
+        "mean": 0.9994916666666669,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0010329823179201986
+      },
+      "stage1_old_after_stage3": {
+        "mean": 0.9994916666666669,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0010329823179201986
+      },
+      "stage1_old_before": {
+        "mean": 0.9994916666666669,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0010329823179201986
+      },
+      "stage2_after_stage3": {
+        "mean": 0.9995749999999999,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0009761428882451605
+      },
+      "stage2_before_stage3": {
+        "mean": 0.9995749999999999,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0009761428882451605
+      },
+      "stage3_new_accuracy": {
+        "mean": 0.9999666666666667,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.00010540925533893437
+      },
+      "total_parameters": {
+        "mean": 44760.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      }
+    },
+    "modular_replay": {
+      "cumulative_flops": {
+        "mean": 652732416000.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "cumulative_steps": {
+        "mean": 8400.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "cumulative_train_seconds": {
+        "mean": 43.81121451004874,
+        "n": 10,
+        "runs_total": 10,
+        "std": 7.416030015475021
+      },
+      "mixed_stage2_final_state_accuracy": {
+        "mean": null,
+        "n": 0,
+        "runs_total": 10,
+        "std": null
+      },
+      "mixed_stage3_error_boundary_rate": {
+        "mean": 0.15744444444444444,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.00783138492535697
+      },
+      "mixed_stage3_final_state_accuracy": {
+        "mean": 0.15533333333333332,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.028768981924768462
+      },
+      "mixed_stage3_step_accuracy": {
+        "mean": 0.3522222222222222,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.03786120055603864
+      },
+      "old_accuracy_degradation": {
+        "mean": 0.0004250000000000087,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0010411665466090582
+      },
+      "old_checkpoints_unchanged": false,
+      "stage1_old_after_stage2": {
+        "mean": 0.9012416666666667,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.029758634238291157
+      },
+      "stage1_old_after_stage3": {
+        "mean": 0.9005000000000001,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.029633356247126923
+      },
+      "stage1_old_before": {
+        "mean": 0.8966666666666667,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.03093372046373335
+      },
+      "stage2_after_stage3": {
+        "mean": 0.6633749999999999,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.08560929273791729
+      },
+      "stage2_before_stage3": {
+        "mean": 0.6619833333333334,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.08372395301609913
+      },
+      "stage3_new_accuracy": {
+        "mean": 0.49381666666666657,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.05264591421896495
+      },
+      "total_parameters": {
+        "mean": 24950.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      }
+    },
+    "modular_sequential": {
+      "cumulative_flops": {
+        "mean": 391639449600.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "cumulative_steps": {
+        "mean": 8400.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "cumulative_train_seconds": {
+        "mean": 42.27860879998188,
+        "n": 10,
+        "runs_total": 10,
+        "std": 7.083467854624889
+      },
+      "mixed_stage2_final_state_accuracy": {
+        "mean": null,
+        "n": 0,
+        "runs_total": 10,
+        "std": null
+      },
+      "mixed_stage3_error_boundary_rate": {
+        "mean": 0.18094444444444446,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0025799958528693527
+      },
+      "mixed_stage3_final_state_accuracy": {
+        "mean": 0.058666666666666666,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.007403702777314525
+      },
+      "mixed_stage3_step_accuracy": {
+        "mean": 0.18566666666666667,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.007790113674154023
+      },
+      "old_accuracy_degradation": {
+        "mean": 0.4360583333333333,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.04762444792460545
+      },
+      "old_checkpoints_unchanged": false,
+      "stage1_old_after_stage2": {
+        "mean": 0.5196500000000001,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.02529617157390215
+      },
+      "stage1_old_after_stage3": {
+        "mean": 0.46060833333333334,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.049993179318733684
+      },
+      "stage1_old_before": {
+        "mean": 0.8966666666666667,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.03093372046373335
+      },
+      "stage2_after_stage3": {
+        "mean": 0.4773833333333334,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.04762526044126966
+      },
+      "stage2_before_stage3": {
+        "mean": 0.6420166666666666,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.043869999451240614
+      },
+      "stage3_new_accuracy": {
+        "mean": 0.45438333333333336,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.07609576284824794
+      },
+      "total_parameters": {
+        "mean": 24950.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      }
+    },
+    "monolithic_replay": {
+      "cumulative_flops": {
+        "mean": 282092666880.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 19392507360.259663
+      },
+      "cumulative_steps": {
+        "mean": 2240.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 126.49110640673517
+      },
+      "cumulative_train_seconds": {
+        "mean": 16.73076837004628,
+        "n": 10,
+        "runs_total": 10,
+        "std": 3.0787819768294042
+      },
+      "mixed_stage2_final_state_accuracy": {
+        "mean": null,
+        "n": 0,
+        "runs_total": 10,
+        "std": null
+      },
+      "mixed_stage3_error_boundary_rate": {
+        "mean": 0.025166666666666664,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.004074494927757762
+      },
+      "mixed_stage3_final_state_accuracy": {
+        "mean": 0.8563333333333333,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.022795386147850847
+      },
+      "mixed_stage3_step_accuracy": {
+        "mean": 0.9405000000000001,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.012879226902136153
+      },
+      "old_accuracy_degradation": {
+        "mean": 0.00010000000000000009,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0003162277660168382
+      },
+      "old_checkpoints_unchanged": false,
+      "stage1_old_after_stage2": {
+        "mean": 0.998375,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0007246220811525369
+      },
+      "stage1_old_after_stage3": {
+        "mean": 0.998075,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0010514907113471556
+      },
+      "stage1_old_before": {
+        "mean": 0.9932916666666666,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.00335231861902427
+      },
+      "stage2_after_stage3": {
+        "mean": 0.9971500000000001,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0009795753678173787
+      },
+      "stage2_before_stage3": {
+        "mean": 0.9933,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.002599026408408526
+      },
+      "stage3_new_accuracy": {
+        "mean": 0.99535,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0015829921659726888
+      },
+      "total_parameters": {
+        "mean": 24953.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      }
+    },
+    "monolithic_sequential": {
+      "cumulative_flops": {
+        "mean": 154844344320.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 8702654013.213932
+      },
+      "cumulative_steps": {
+        "mean": 2020.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 113.52924243950935
+      },
+      "cumulative_train_seconds": {
+        "mean": 14.362676690076478,
+        "n": 10,
+        "runs_total": 10,
+        "std": 2.533875139818557
+      },
+      "mixed_stage2_final_state_accuracy": {
+        "mean": null,
+        "n": 0,
+        "runs_total": 10,
+        "std": null
+      },
+      "mixed_stage3_error_boundary_rate": {
+        "mean": 0.15744444444444447,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0038418674014488673
+      },
+      "mixed_stage3_final_state_accuracy": {
+        "mean": 0.12233333333333334,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.02043055083465464
+      },
+      "mixed_stage3_step_accuracy": {
+        "mean": 0.33566666666666667,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.030664564250709177
+      },
+      "old_accuracy_degradation": {
+        "mean": 0.44305000000000005,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.02872007836400464
+      },
+      "old_checkpoints_unchanged": false,
+      "stage1_old_after_stage2": {
+        "mean": 0.8296166666666667,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.022087096115488213
+      },
+      "stage1_old_after_stage3": {
+        "mean": 0.5502416666666666,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.02930510663163261
+      },
+      "stage1_old_before": {
+        "mean": 0.9932916666666666,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.00335231861902427
+      },
+      "stage2_after_stage3": {
+        "mean": 0.6816166666666665,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.01407975518866858
+      },
+      "stage2_before_stage3": {
+        "mean": 0.9937333333333334,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.002585811236940258
+      },
+      "stage3_new_accuracy": {
+        "mean": 0.994525,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.002349169146530824
+      },
+      "total_parameters": {
+        "mean": 24953.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      }
+    }
+  },
+  "environment_e_complexity": {
+    "context_dependent": {
+      "bayes_accuracy_ceiling": null,
+      "mesh": {
+        "active_params_per_call": {
+          "mean": 1492.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "estimated_training_flops": {
+          "mean": 6577213440.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 226867913.40172192
+        },
+        "individual_mean_accuracy_clean": {
+          "mean": 0.9984916666666667,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0013491252309881976
+        },
+        "individual_mean_accuracy_labels": {
+          "mean": 0.9984916666666667,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0013491252309881976
+        },
+        "param_count_total": {
+          "mean": 14920.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "train_seconds": {
+          "mean": 1.8810687699355184,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.07187499668120959
+        }
+      },
+      "modular": {
+        "active_params_per_call": {
+          "mean": 3219.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "estimated_training_flops": {
+          "mean": 3955507200.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "individual_mean_accuracy_clean": {
+          "mean": 0.9981500000000001,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0014608047841118102
+        },
+        "individual_mean_accuracy_labels": {
+          "mean": 0.9981500000000001,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0014608047841118102
+        },
+        "param_count_total": {
+          "mean": 14910.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "train_seconds": {
+          "mean": 1.6613705600146205,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.03842482992335006
+        }
+      },
+      "monolithic": {
+        "active_params_per_call": {
+          "mean": 14972.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "estimated_training_flops": {
+          "mean": 59792179200.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 4848191603.511395
+        },
+        "individual_mean_accuracy_clean": {
+          "mean": 0.9911083333333334,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.003503756802118988
+        },
+        "individual_mean_accuracy_labels": {
+          "mean": 0.9911083333333334,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.003503756802118988
+        },
+        "param_count_total": {
+          "mean": 14972.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "train_seconds": {
+          "mean": 8.432384290010669,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.6949044831339335
+        }
+      }
+    },
+    "distractor_concepts": {
+      "bayes_accuracy_ceiling": null,
+      "mesh": {
+        "active_params_per_call": {
+          "mean": 1492.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "estimated_training_flops": {
+          "mean": 6031785984.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 541111548.0317715
+        },
+        "individual_mean_accuracy_clean": {
+          "mean": 0.9994916666666669,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0010329823179201986
+        },
+        "individual_mean_accuracy_labels": {
+          "mean": 0.9994916666666669,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0010329823179201986
+        },
+        "param_count_total": {
+          "mean": 14920.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "train_seconds": {
+          "mean": 1.8626212199684233,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.28094522252634974
+        }
+      },
+      "modular": {
+        "active_params_per_call": {
+          "mean": 19725.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "estimated_training_flops": {
+          "mean": 678666240000.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "individual_mean_accuracy_clean": {
+          "mean": 0.6222333333333333,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.05628778292109966
+        },
+        "individual_mean_accuracy_labels": {
+          "mean": 0.6222333333333333,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.05628778292109966
+        },
+        "param_count_total": {
+          "mean": 24912.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "train_seconds": {
+          "mean": 52.46766295996495,
+          "n": 10,
+          "runs_total": 10,
+          "std": 6.684562781854367
+        }
+      },
+      "monolithic": {
+        "active_params_per_call": {
+          "mean": 24779.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "estimated_training_flops": {
+          "mean": 146152488960.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 7861752163.17838
+        },
+        "individual_mean_accuracy_clean": {
+          "mean": 0.9932916666666667,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.003563197083630105
+        },
+        "individual_mean_accuracy_labels": {
+          "mean": 0.9932916666666667,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.003563197083630105
+        },
+        "param_count_total": {
+          "mean": 24779.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "train_seconds": {
+          "mean": 15.691124739963561,
+          "n": 10,
+          "runs_total": 10,
+          "std": 3.1463512095990067
+        }
+      }
+    },
+    "partially_observable": {
+      "bayes_accuracy_ceiling": 0.9097500000000001,
+      "mesh": {
+        "active_params_per_call": {
+          "mean": 1300.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "estimated_training_flops": {
+          "mean": 6485606400.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 176804208.89107814
+        },
+        "individual_mean_accuracy_clean": {
+          "mean": 0.9100083333333334,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.001024732726370064
+        },
+        "individual_mean_accuracy_labels": {
+          "mean": 0.9100083333333334,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.001024732726370064
+        },
+        "param_count_total": {
+          "mean": 13000.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "train_seconds": {
+          "mean": 2.541795439994894,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.5795183353397251
+        }
+      },
+      "modular": {
+        "active_params_per_call": {
+          "mean": 3136.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "estimated_training_flops": {
+          "mean": 26974617600.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "individual_mean_accuracy_clean": {
+          "mean": 0.9079416666666666,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0024655183763658242
+        },
+        "individual_mean_accuracy_labels": {
+          "mean": 0.9079416666666666,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0024655183763658242
+        },
+        "param_count_total": {
+          "mean": 13000.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "train_seconds": {
+          "mean": 13.983490939997136,
+          "n": 10,
+          "runs_total": 10,
+          "std": 2.5640022194593257
+        }
+      },
+      "monolithic": {
+        "active_params_per_call": {
+          "mean": 13037.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "estimated_training_flops": {
+          "mean": 112139059200.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "individual_mean_accuracy_clean": {
+          "mean": 0.88235,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.00824254245805501
+        },
+        "individual_mean_accuracy_labels": {
+          "mean": 0.88235,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.00824254245805501
+        },
+        "param_count_total": {
+          "mean": 13037.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "train_seconds": {
+          "mean": 21.427076920005494,
+          "n": 10,
+          "runs_total": 10,
+          "std": 4.161816679603021
+        }
+      }
+    },
+    "stochastic": {
+      "bayes_accuracy_ceiling": 0.8,
+      "mesh": {
+        "active_params_per_call": {
+          "mean": 1492.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "estimated_training_flops": {
+          "mean": 6865969152.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 831161252.9637973
+        },
+        "individual_mean_accuracy_clean": {
+          "mean": 0.9963166666666666,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.002380411314183201
+        },
+        "individual_mean_accuracy_labels": {
+          "mean": 0.7916666666666667,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.002283191398670506
+        },
+        "param_count_total": {
+          "mean": 14920.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "train_seconds": {
+          "mean": 1.9614281899761408,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.23342059450531513
+        }
+      },
+      "modular": {
+        "active_params_per_call": {
+          "mean": 3219.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "estimated_training_flops": {
+          "mean": 4351057920.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 833894136.8796785
+        },
+        "individual_mean_accuracy_clean": {
+          "mean": 0.9902000000000001,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.002233374792318323
+        },
+        "individual_mean_accuracy_labels": {
+          "mean": 0.7873166666666667,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0018504253765213117
+        },
+        "param_count_total": {
+          "mean": 14910.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "train_seconds": {
+          "mean": 1.8042813999578358,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.3471203690042507
+        }
+      },
+      "monolithic": {
+        "active_params_per_call": {
+          "mean": 14972.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "estimated_training_flops": {
+          "mean": 126023516160.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 8726744886.320513
+        },
+        "individual_mean_accuracy_clean": {
+          "mean": 0.9790166666666666,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.006119917896649287
+        },
+        "individual_mean_accuracy_labels": {
+          "mean": 0.7787083333333333,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.004692101650778095
+        },
+        "param_count_total": {
+          "mean": 14972.0,
+          "n": 10,
+          "runs_total": 10,
+          "std": 0.0
+        },
+        "train_seconds": {
+          "mean": 17.8057173400186,
+          "n": 10,
+          "runs_total": 10,
+          "std": 1.260016180354833
+        }
+      }
+    }
+  },
+  "environment_f_scaling": {
+    "10": {
+      "active_params_per_call": {
+        "mean": 1492.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "bytes_per_model": {
+        "mean": 9331.4,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "composition_mean_accuracy": {
+        "mean": 0.9039999999999999,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.009944289260117542
+      },
+      "estimated_training_flops": {
+        "mean": 5115101184.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 182315576.23105976
+      },
+      "examples_total": {
+        "mean": 571392.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 20365.904404720706
+      },
+      "fixed_seq5_activated_param_work": {
+        "mean": 7460.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "fixed_seq5_active_params_per_step": {
+        "mean": 1492.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "fixed_seq5_final_state_accuracy": {
+        "mean": 0.9365,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.01313392553656366
+      },
+      "fixed_seq5_latency_ms_per_sequence": {
+        "mean": 0.10566549992654473,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.010261483673151392
+      },
+      "individual_mean_accuracy": {
+        "mean": 0.9992666666666666,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0007241427456305674
+      },
+      "linear_scan_ms_per_step": {
+        "mean": 0.00019619939848780632,
+        "n": 10,
+        "runs_total": 10,
+        "std": 5.061850702796306e-05
+      },
+      "load_all_models_ms": {
+        "mean": 30.46189993619919,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "load_one_model_ms": {
+        "mean": 2.9297000728547573,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "mastered_fraction": {
+        "mean": 1.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "oracle_dict_lookup_ms_per_step": {
+        "mean": 0.00011840024963021279,
+        "n": 10,
+        "runs_total": 10,
+        "std": 3.54464323713179e-05
+      },
+      "param_count_per_model": {
+        "mean": 1492.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "param_count_total": {
+        "mean": 14920.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "storage_bytes_total": {
+        "mean": 93314.0,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "total_steps": {
+        "mean": 558.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 19.888578520235065
+      },
+      "train_seconds": {
+        "mean": 1.5620609799632803,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.09007164710073397
+      }
+    },
+    "100": {
+      "active_params_per_call": {
+        "mean": 1492.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "bytes_per_model": {
+        "mean": 9332.24,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "composition_mean_accuracy": {
+        "mean": 0.921,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.005993823981893864
+      },
+      "estimated_training_flops": {
+        "mean": 51847692288.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 1007148833.147564
+      },
+      "examples_total": {
+        "mean": 5791744.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 112505.45499861082
+      },
+      "fixed_seq5_activated_param_work": {
+        "mean": 7460.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "fixed_seq5_active_params_per_step": {
+        "mean": 1492.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "fixed_seq5_final_state_accuracy": {
+        "mean": 0.9365,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.01313392553656366
+      },
+      "fixed_seq5_latency_ms_per_sequence": {
+        "mean": 0.10958079982083291,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0058046244316526255
+      },
+      "individual_mean_accuracy": {
+        "mean": 0.9993083333333335,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0003022293708305142
+      },
+      "linear_scan_ms_per_step": {
+        "mean": 0.00013940036296844482,
+        "n": 10,
+        "runs_total": 10,
+        "std": 5.661199524276323e-06
+      },
+      "load_all_models_ms": {
+        "mean": 266.0856998991221,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "load_one_model_ms": {
+        "mean": 2.7716001495718956,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "mastered_fraction": {
+        "mean": 0.9949999999999999,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.007071067811865481
+      },
+      "oracle_dict_lookup_ms_per_step": {
+        "mean": 8.324012160301208e-05,
+        "n": 10,
+        "runs_total": 10,
+        "std": 1.911131485523347e-05
+      },
+      "param_count_per_model": {
+        "mean": 1492.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "param_count_total": {
+        "mean": 149200.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "storage_bytes_total": {
+        "mean": 933224.0,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "total_steps": {
+        "mean": 5656.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 109.86860839708088
+      },
+      "train_seconds": {
+        "mean": 15.904053190047852,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.9716239716198765
+      }
+    },
+    "25": {
+      "active_params_per_call": {
+        "mean": 1492.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "bytes_per_model": {
+        "mean": 9331.96,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "composition_mean_accuracy": {
+        "mean": 0.9205,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.011838679022072252
+      },
+      "estimated_training_flops": {
+        "mean": 12870254592.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 332486967.28016126
+      },
+      "examples_total": {
+        "mean": 1437696.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 37141.08213585358
+      },
+      "fixed_seq5_activated_param_work": {
+        "mean": 7460.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "fixed_seq5_active_params_per_step": {
+        "mean": 1492.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "fixed_seq5_final_state_accuracy": {
+        "mean": 0.9365,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.01313392553656366
+      },
+      "fixed_seq5_latency_ms_per_sequence": {
+        "mean": 0.10611185024026781,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.005924275462080005
+      },
+      "individual_mean_accuracy": {
+        "mean": 0.9990966666666667,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0006481597882552522
+      },
+      "linear_scan_ms_per_step": {
+        "mean": 0.00014380039647221565,
+        "n": 10,
+        "runs_total": 10,
+        "std": 4.663791691193721e-06
+      },
+      "load_all_models_ms": {
+        "mean": 66.78650015965104,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "load_one_model_ms": {
+        "mean": 2.9878998175263405,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "mastered_fraction": {
+        "mean": 1.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "oracle_dict_lookup_ms_per_step": {
+        "mean": 8.476004004478454e-05,
+        "n": 10,
+        "runs_total": 10,
+        "std": 1.8837924758937794e-05
+      },
+      "param_count_per_model": {
+        "mean": 1492.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "param_count_total": {
+        "mean": 37300.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "storage_bytes_total": {
+        "mean": 233299.0,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "total_steps": {
+        "mean": 1404.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 36.270588023294515
+      },
+      "train_seconds": {
+        "mean": 3.9007364200195296,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.21085635285746812
+      }
+    },
+    "50": {
+      "active_params_per_call": {
+        "mean": 1492.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "bytes_per_model": {
+        "mean": 9332.2,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "composition_mean_accuracy": {
+        "mean": 0.9194999999999999,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.008890624830491025
+      },
+      "estimated_training_flops": {
+        "mean": 26125516800.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 600333291.4165277
+      },
+      "examples_total": {
+        "mean": 2918400.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 67061.35963097941
+      },
+      "fixed_seq5_activated_param_work": {
+        "mean": 7460.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "fixed_seq5_active_params_per_step": {
+        "mean": 1492.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "fixed_seq5_final_state_accuracy": {
+        "mean": 0.9365,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.01313392553656366
+      },
+      "fixed_seq5_latency_ms_per_sequence": {
+        "mean": 0.1123137001413852,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.010761409861375477
+      },
+      "individual_mean_accuracy": {
+        "mean": 0.999095,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0005619108711891221
+      },
+      "linear_scan_ms_per_step": {
+        "mean": 0.0001876000314950943,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.00014495299073866128
+      },
+      "load_all_models_ms": {
+        "mean": 168.35679998621345,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "load_one_model_ms": {
+        "mean": 2.7183000929653645,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "mastered_fraction": {
+        "mean": 0.992,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.013984117975602034
+      },
+      "oracle_dict_lookup_ms_per_step": {
+        "mean": 0.00010255994275212287,
+        "n": 10,
+        "runs_total": 10,
+        "std": 5.160880761973833e-05
+      },
+      "param_count_per_model": {
+        "mean": 1492.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "param_count_total": {
+        "mean": 74600.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "storage_bytes_total": {
+        "mean": 466610.0,
+        "n": 1,
+        "runs_total": 10,
+        "std": 0.0
+      },
+      "total_steps": {
+        "mean": 2850.0,
+        "n": 10,
+        "runs_total": 10,
+        "std": 65.48960901462833
+      },
+      "train_seconds": {
+        "mean": 7.926737600006163,
+        "n": 10,
+        "runs_total": 10,
+        "std": 0.39960274670444434
+      }
+    }
+  },
+  "gate_status": {
+    "gate_a_reproduction": true,
+    "gate_b_efficiency": false,
+    "gate_c_continual": false,
+    "gate_d_transfer": true,
+    "gate_e_composition": false,
+    "gate_f_scalability": true
+  },
+  "note": "Symbolic execution is a correctness reference only and is never counted as a learned baseline. Arms: A monolithic; B monolithic with replay; C conventional modular; D independent mesh from scratch; E mesh with frozen existing concepts; F mesh with transfer from related existing concepts (plus random/unrelated controls and exploratory shared-encoder/distillation variants).",
+  "protocol_sha256": "f9d1357e646db40e76c7b41cb360dcd89d7663f2d5ab5d8365de6f1241f48b03",
+  "schema_version": "meshconcept-m22-baseline-comparison-v1"
+}
