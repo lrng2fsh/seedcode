@@ -26,7 +26,7 @@
     "resolution_status": "IMPLEMENTED_CPU_TESTED", "remaining_uncertainty": "No formal independent multi-step confirmation yet."
   },
   {
-    "finding_id": "M51-C", "severity": "HIGH",
+    "finding_id": "M51-C", "severity": "CRITICAL",
     "source_file_line_range": "seedcode/meshconcept/m5/experiments.py:1095-1100 (original fd2192e)",
     "original_research_claim": "Planning succeeds under external verification.",
     "actual_implementation_behavior": "The alleged external check compared the internally predicted goal state with the goal; no plan actions were executed.",
@@ -39,7 +39,7 @@
     "resolution_status": "CLAIM_DISABLED_NOT_IMPLEMENTED", "remaining_uncertainty": "No environmental plan execution interface exists."
   },
   {
-    "finding_id": "M51-D", "severity": "HIGH",
+    "finding_id": "M51-D", "severity": "CRITICAL",
     "source_file_line_range": "seedcode/meshconcept/m5/experiments.py:1293-1302 (original fd2192e)",
     "original_research_claim": "MeshConcept has cumulative downstream cost advantage over M4 rediscovery.",
     "actual_implementation_behavior": "A fabricated floating-point proxy was compared with an experiment count.",
@@ -89,5 +89,18 @@
     "proposed_correction": "Move evaluator secrets behind separate permissions and test unauthorized reads and misleading metadata.",
     "regression_test": "Not yet implemented; static audit is insufficient.",
     "resolution_status": "UNRESOLVED", "remaining_uncertainty": "No confirmed runtime exploit in the present acquisition path, but isolation claim is unproven."
+  },
+  {
+    "finding_id": "M51-H", "severity": "HIGH",
+    "source_file_line_range": "seedcode/meshconcept/m5/report.py:19-35 (original fd2192e)",
+    "original_research_claim": "Reported confidence intervals quantify binary success-rate uncertainty.",
+    "actual_implementation_behavior": "The original normal approximation used observed standard deviation, producing a 100%-100% interval when every observed trial succeeded.",
+    "reproduction_procedure": "At fd2192e, call _ci([True] * 4) and inspect docs/evidence/meshconcept-m5/statistical_analysis.json; compare the corrected Wilson calculation.",
+    "expected_behavior": "Finite all-success samples retain a lower confidence bound below 100%, with scenario dependence reported.",
+    "observed_behavior": "The corrected Wilson interval for 4/4 is approximately 51.0%-100%; the original interval collapsed to 100%-100%.",
+    "affected_research_gates": ["B", "D", "H"],
+    "proposed_correction": "Use Wilson intervals for binary outcomes and cluster-aware methods for dependent scenarios.",
+    "regression_test": "tests/meshconcept/test_m51_audit.py::test_binary_success_interval_is_not_certain_for_finite_all_successes",
+    "resolution_status": "PARTIAL", "remaining_uncertainty": "Wilson is implemented for binary lists, but scenario-family dependence and inferential effect comparisons remain unaddressed."
   }
 ]

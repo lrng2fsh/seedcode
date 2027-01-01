@@ -1,6 +1,7 @@
 {
   "source": "docs/evidence/meshconcept-m5/final_decision.md at historical M5 execution commit",
   "historical_decision": "PROCEED",
+  "statistical_claim": "Original all-success binary confidence intervals overstated certainty by reporting 100%-100%; independent scenario-family inference remains pending.",
   "claims": [
     {"gate": "A", "claim": "M3/M4 reference integrity, checkpoint preservation and isolation", "audit_status": "INCONCLUSIVE"},
     {"gate": "B", "claim": "Autonomous acquisition and downstream reuse across categorical, numerical and physics tasks", "audit_status": "INCONCLUSIVE; provenance gate ineffective"},

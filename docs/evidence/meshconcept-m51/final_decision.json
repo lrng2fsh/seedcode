@@ -7,6 +7,7 @@
     "Original M5 CPU smoke behavior reproduced from fd2192e; smoke is not formal confirmation.",
     "Confirmed post-event prediction leakage and false external planning verification.",
     "Original architecture cost pass compared an arbitrary proxy with experiment counts.",
+    "Original binary all-success confidence intervals collapsed to 100%-100%; Wilson correction is present but cluster-aware inference is pending.",
     "Corrected CPU smoke makes Gates B, F, I and J fail closed due to absent independent evidence.",
     "Neural related-weight overwrite is a confirmed defect but its path was not called by M5 acquisition."
   ],

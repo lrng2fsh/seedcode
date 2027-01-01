@@ -10,11 +10,12 @@ The original M5 **PROCEED** report remains historical evidence, but its world-mo
 |---|---|---|---|
 | M51-A | High | Target-trained neural weights were overwritten by source weights after optimization. M5 acquisition did not invoke this path. | Lifecycle fixed; benefit unmeasured. |
 | M51-B | Critical | Prediction used post-event external observation variables. | Prediction commitment implemented; formal confirmation pending. |
-| M51-C | High | Internal goal-state comparison was mislabeled external planning verification. | False claim disabled; actual execution absent. |
-| M51-D | High | Arbitrary cost proxy was compared with experiment count. | Invalid pass path removed; matched costs absent. |
+| M51-C | Critical | Internal goal-state comparison was mislabeled external planning verification. | False claim disabled; actual execution absent. |
+| M51-D | Critical | Arbitrary cost proxy was compared with experiment count. | Invalid pass path removed; matched costs absent. |
 | M51-E | Critical | Several research gates checked presence or self-reported flags rather than the claimed property. | Partial fail-closed corrections; independent confirmation absent. |
 | M51-F | High | Promotion correctness was defined by the same validation system; fresh process reused the scenario seed. | Unresolved. |
 | M51-G | High | Worker source and ground truth share readable repository; process separation does not prove secrecy. | Unresolved. |
+| M51-H | High | Original normal confidence intervals collapsed to 100%–100% on all-success binary samples. | Wilson correction implemented; dependent-scenario inference unresolved. |
 
 The executable pre-correction reproduction is `python -m seedcode.meshconcept.m51.defect_reproduction`; its original output is preserved in `defects_before.json`. The independent gate calculator is `python -m seedcode.meshconcept.m51.independent_evaluator RAW_JSON configs/meshconcept/m51_protocol_v1.json`. It deliberately does not import M5 reporting logic. Its synthetic mutation report is `gate_mutation.json`.
 
@@ -28,7 +29,7 @@ The targeted [historical foundation audit](../evidence/meshconcept-m51/historica
 
 1. **Survived:** the original smoke execution behavior and existence of persistent registry, bounded discovery and routing code. Formal performance claims are not independently confirmed.
 2. **Invalidated:** external planning verification, valid cost advantage calculation, and post-training related initialization as a transfer-learning experiment.
-3. **Material defects:** M51-B through M51-E change the interpretation or gate status of reported results. M51-A is a confirmed dormant implementation defect in the audited acquisition path.
+3. **Material defects:** M51-B through M51-E change the interpretation or gate status of reported results; M51-H overstated statistical certainty. M51-A is a confirmed dormant implementation defect in the audited acquisition path.
 4. **Reusable knowledge:** registration and reuse occur in code; independent generality beyond the supplied benchmark is unproven.
 5. **Knowledge gaps:** bounded gap-handling logic exists; ground-truth-independent recognition is unproven.
 6. **Neural value:** unmeasured under corrected matched budgets.

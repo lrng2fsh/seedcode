@@ -9,6 +9,7 @@
 - Traced neural transfer call sites: neither M5 acquisition call passes `related_concept`; preserved evidence has no `related_init_from` marker. The confirmed post-training overwrite is not shown to have run in historical M5 research.
 - Corrected transfer order and strict compatibility; introduced pre-event prediction commitments; disabled unsupported external planning and cost pass claims.
 - Added CPU regressions and a synthetic independent gate mutation harness. Twenty of twenty tested violations or missing-evidence mutations were rejected. This is test coverage of the harness, not benchmark validity.
+- Replaced binary all-success normal intervals with Wilson intervals; dependent-scenario inference remains outstanding.
 - Located the repository CUDA environment: `.venv/Scripts/python.exe`, PyTorch 2.7.1+cu118, GTX 1060 6 GB. The system Python uses CPU-only PyTorch.
 
 ## Outstanding
