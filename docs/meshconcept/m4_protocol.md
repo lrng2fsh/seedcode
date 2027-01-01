@@ -6,7 +6,8 @@
 - Frozen file: `configs/meshconcept/m4_protocol_v1.json`
 - Schema: `meshconcept-m4-protocol-v1`
 - Hash: SHA-256 of canonical protocol content, stored in `protocol_sha256` and verified
-  on every load (`load_m4_protocol` / `verify_m4_fingerprints`).
+  on every load (`load_m4_protocol` / `verify_m4_fingerprints`); frozen value
+  `cc27f1e2df9b7b297fe7501569bf27f19746c7cc717df5222267d8131692bf98`.
 - The protocol fixes stage counts, environment budgets, hypothesis language contract,
   thresholds, decision rule, paired seeds, independent split bases and scenario-suite /
   transfer-pair fingerprints **before** the audit and confirmation runs.

@@ -928,35 +928,41 @@ class Investigator:
                     best_pair = (target, other, chi, score)
         if best_pair is None:
             return None
-        target, other, chi, score = best_pair
+        first_target, first_other, chi, score = best_pair
         if chi < 18.0 and score < 30.0:
             return None
-        # Interventional confirmation: vary the candidate input while fixing all else and
-        # testing whether the response distribution depends on the input value.
-        base = {name: 0 for name in names if name not in (target,)}
-        samples: dict[int, list[int]] = {v: [] for v in range(4)}
-        trials_per_value = 5
-        for value in range(4):
-            action = dict(base)
-            action[other] = value
-            for _ in range(trials_per_value):
-                obs = self._experiment_main(client, action,
-                                            reason="stochastic_dependence_test")
-                samples[value].append(int(obs.variables[target]))
-        xs: list[int] = []; ys: list[int] = []
-        for value, vals in samples.items():
-            xs.extend([value] * len(vals)); ys.extend(vals)
-        confirm_chi = _chi_square_independence(np.asarray(xs), np.asarray(ys))
-        result = {
-            "suspect_target": target, "suspect_input": other,
-            "initial_chi_square": float(chi), "interventional_chi_square": float(confirm_chi),
-            "samples_per_input_value": trials_per_value,
-            "dependent_distribution": bool(confirm_chi >= 18.0),
-            "deterministic": False,
-        }
-        if result["dependent_distribution"]:
-            self.trace["evidence_update"].setdefault("stochastic_screen", result)
-            return result
+        # Direction is not identifiable from passive dependence alone: test both
+        # directions of the top suspect pair with repeated controlled interventions.
+        trials_per_value = 8
+        for target, other in ((first_target, first_other),
+                              (first_other, first_target)):
+            base = {name: 0 for name in names if name not in (target,)}
+            samples: dict[int, list[int]] = {v: [] for v in range(4)}
+            for value in range(4):
+                action = dict(base)
+                action[other] = value
+                for _ in range(trials_per_value):
+                    if self._remaining_budget() <= 0:
+                        break
+                    obs = self._experiment_main(
+                        client, action, reason="stochastic_dependence_test")
+                    samples[value].append(int(obs.variables[target]))
+            xs: list[int] = []; ys: list[int] = []
+            for value, vals in samples.items():
+                xs.extend([value] * len(vals)); ys.extend(vals)
+            confirm_chi = _chi_square_independence(np.asarray(xs), np.asarray(ys)) \
+                if xs else 0.0
+            if confirm_chi >= 27.9:
+                result = {
+                    "suspect_target": target, "suspect_input": other,
+                    "initial_chi_square": float(chi),
+                    "interventional_chi_square": float(confirm_chi),
+                    "samples_per_input_value": trials_per_value,
+                    "dependent_distribution": True,
+                    "deterministic": False,
+                }
+                self.trace["evidence_update"].setdefault("stochastic_screen", result)
+                return result
         return None
 
     def _validate_no_relation(self, client, desc: EnvironmentDescription,
@@ -1073,6 +1079,7 @@ class Investigator:
             })
         validation_failures = 0
         candidate_snapshot_taken = False
+        stochastic_target_checked = False
         rejected_priors: list[dict[str, Any]] = []
         fallback_attempts = 0
         last_selected: dict[str, Any] = {}
@@ -1204,8 +1211,19 @@ class Investigator:
                     for h in candidates[:4]
                 ]
             if not candidates:
-                # Could be a representation-language boundary, a regime change, or
-                # insufficient support for an unobserved condition branch.
+                # Could be an unidentifiable latent-stochastic target, a representation
+                # boundary, a regime change, or insufficient support for a branch.
+                if not stochastic_target_checked:
+                    stochastic_target_checked = True
+                    unident = self._categorical_unidentifiable_check(
+                        client, target, names, rng)
+                    if unident is not None:
+                        return {"target": target,
+                                "status": "UNIDENTIFIABLE_STOCHASTIC",
+                                "relation": None, "validation": unident,
+                                "rejected_priors": rejected_priors,
+                                "validation_failures": validation_failures,
+                                "competing": [], "candidate_count": 0}
                 conflict = self._categorical_initial_vs_recent_conflict(
                     target, names, pool_map)
                 if conflict is not None:
@@ -1234,15 +1252,6 @@ class Investigator:
                                 copy.deepcopy(conflict))
                         return {"target": target, "status": "CHANGING_CONDITIONS",
                                 "relation": None, "validation": change,
-                                "rejected_priors": rejected_priors,
-                                "validation_failures": validation_failures,
-                                "competing": [], "candidate_count": 0}
-                    unident = self._categorical_unidentifiable_check(
-                        client, target, names, rng)
-                    if unident is not None:
-                        return {"target": target,
-                                "status": "UNIDENTIFIABLE_STOCHASTIC",
-                                "relation": None, "validation": unident,
                                 "rejected_priors": rejected_priors,
                                 "validation_failures": validation_failures,
                                 "competing": [], "candidate_count": 0}
@@ -1481,7 +1490,7 @@ class Investigator:
         any_variation = False
         for value in range(4):
             action = dict(base); action[partner] = value
-            for _ in range(5):
+            for _ in range(8):
                 if self._remaining_budget() <= 0:
                     break
                 obs = self._experiment_main(
@@ -1494,7 +1503,7 @@ class Investigator:
             xs.extend([value] * len(vals)); ys.extend(vals)
         chi_confirm = _chi_square_independence(np.asarray(xs), np.asarray(ys)) \
             if xs else 0.0
-        dependent = bool(chi_confirm >= 18.0)
+        dependent = bool(chi_confirm >= 24.0)
         if require_nondeterminism and not any_variation:
             return None
         if dependent and (any_variation or not require_nondeterminism):
@@ -1516,46 +1525,8 @@ class Investigator:
         self, client, target: str, names: Sequence[str], rng: np.random.Generator
     ) -> dict[str, Any] | None:
         """Differentiate latent-stochastic targets from deterministic outside-language."""
-        initial = [o for o in self.evidence.observations
-                   if target not in o.intervention and target in o.variables]
-        if len(initial) < 6:
-            return None
-        y = np.asarray([int(o.variables[target]) for o in initial], dtype=np.int64)
-        best = None
-        for other in names:
-            if other == target:
-                continue
-            x = np.asarray([int(o.variables[other]) for o in initial], dtype=np.int64)
-            chi = _chi_square_independence(x, y)
-            if best is None or chi > best[0]:
-                best = (chi, other)
-        if best is None:
-            return None
-        partner = best[1]
-        base = {name: int((i * 2 + 1) % 4) for i, name in enumerate(names)
-                if name not in (target,)}
-        varying_values = []
-        for value in range(4):
-            action = dict(base); action[partner] = value
-            vals = []
-            for _ in range(3):
-                if self._remaining_budget() <= 0:
-                    break
-                obs = self._experiment_main(
-                    client, action, reason="unidentifiable_target_check")
-                vals.append(int(obs.variables[target]))
-            if len(set(vals)) > 1:
-                varying_values.append({"value": value, "outputs": vals})
-                report = {
-                    "unidentifiable_nondeterminism_detected": True,
-                    "target": target, "partner_input": partner,
-                    "repeated_identical_action_outputs": varying_values,
-                    "initial_chi_square_dependence": float(best[0]),
-                    "passed": True,
-                }
-                self.trace["independent_validation"].append(copy.deepcopy(report))
-                return report
-        return None
+        return self._categorical_stochastic_target_test(
+            client, target, names, require_nondeterminism=True)
 
     def _categorical_initial_vs_recent_conflict(
         self, target: str, names: Sequence[str],
