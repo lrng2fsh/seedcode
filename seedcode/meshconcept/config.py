@@ -37,8 +37,8 @@ class MicroArchitectureConfig:
                 or not isinstance(self.num_hidden_layers, int)
                 or self.num_hidden_layers < 1):
             raise ValueError("num_hidden_layers must be a positive integer")
-        if self.activation not in ("relu", "tanh", "gelu"):
-            raise ValueError("activation must be one of relu, tanh, gelu")
+        if self.activation not in ("relu", "tanh", "gelu", "silu"):
+            raise ValueError("activation must be one of relu, tanh, gelu, silu")
 
     @property
     def hidden_dims(self) -> tuple[int, ...]:

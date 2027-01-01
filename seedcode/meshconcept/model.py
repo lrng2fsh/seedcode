@@ -32,6 +32,8 @@ def _activation(name: str):
         return torch.tanh
     if name == "gelu":
         return F.gelu
+    if name == "silu":
+        return F.silu
     raise ValueError(f"unknown activation: {name}")
 
 

@@ -384,6 +384,262 @@ def add_mesh_commands(subparsers) -> None:
     p_report.add_argument("--workspace", required=True)
     p_report.add_argument("--output", default=None)
 
+    # M2.1 research commands
+    p_diag = mesh_sub.add_parser("diagnose", help="M2.1 Stage B primitive failure diagnostics")
+    p_diag.add_argument("--workspace", default="outputs/meshconcept/m21")
+    p_diag.add_argument("--device", choices=["auto", "cpu", "cuda"], default="cpu")
+    p_diag.add_argument("--smoke", action="store_true")
+
+    p_rep = mesh_sub.add_parser("representation-sweep", help="M2.1 representation screening/confirmation")
+    p_rep.add_argument("--workspace", default="outputs/meshconcept/m21")
+    p_rep.add_argument("--device", choices=["auto", "cpu", "cuda"], default="cpu")
+    p_rep.add_argument("--protocol", default=None)
+    p_rep.add_argument("--confirm", action="store_true")
+    p_rep.add_argument("--smoke", action="store_true")
+
+    p_cap = mesh_sub.add_parser("capacity-sweep", help="M2.1 capacity/layer/activation/loss sweep")
+    p_cap.add_argument("--workspace", default="outputs/meshconcept/m21")
+    p_cap.add_argument("--device", choices=["auto", "cpu", "cuda"], default="cpu")
+    p_cap.add_argument("--representation", default="C2")
+    p_cap.add_argument("--protocol", default=None)
+    p_cap.add_argument("--confirm", action="store_true")
+    p_cap.add_argument("--smoke", action="store_true")
+
+    p_prop = mesh_sub.add_parser("propagation-test", help="M2.1 Stage F error propagation diagnostics")
+    p_prop.add_argument("--workspace", default="outputs/meshconcept/m21")
+    p_prop.add_argument("--device", choices=["auto", "cpu", "cuda"], default="cpu")
+    p_prop.add_argument("--protocol", default=None)
+    p_prop.add_argument("--smoke", action="store_true")
+
+    p_concept = mesh_sub.add_parser("concept-test", help="M2.1 Stage G concept prediction experiment")
+    p_concept.add_argument("--workspace", default="outputs/meshconcept/m21")
+    p_concept.add_argument("--device", choices=["auto", "cpu", "cuda"], default="cpu")
+    p_concept.add_argument("--protocol", default=None)
+    p_concept.add_argument("--smoke", action="store_true")
+
+    def add_research_parser(name: str, help_text: str, require_stage: bool) -> None:
+        parser = mesh_sub.add_parser(name, help=help_text)
+        parser.add_argument("--output", "--workspace", dest="workspace",
+                            default="outputs/meshconcept/m21",
+                            help="Output workspace (alias: --workspace)")
+        parser.add_argument("--device", choices=["auto", "cpu", "cuda"], default="cpu")
+        parser.add_argument("--max-hours", type=float, default=8.0)
+        parser.add_argument("--protocol", default=None,
+                            help="Frozen M2.1 protocol (default configs/meshconcept/m21_protocol_v1.json)")
+        parser.add_argument("--smoke", action="store_true",
+                            help="Minimal-compute smoke run exercising all paths")
+        parser.add_argument("--force", action="store_true", help="Ignore stage cache and rerun")
+        parser.add_argument("--quiet", action="store_true")
+        if require_stage:
+            parser.add_argument("--stage", choices=["development", "confirmation", "all"],
+                                default="all")
+
+    add_research_parser("confirm", "Run M2.1 confirmation using the frozen protocol", False)
+    add_research_parser("research-m21", "Orchestrate M2.1 development/confirmation research", True)
+
+
+# ---------------------------------------------------------------------------
+# M2.1 commands
+# ---------------------------------------------------------------------------
+
+def _m21_tracker(workspace: Path, device: str, max_hours: float = 8.0, force: bool = False):
+    from seedcode.core.runtime import get_device
+    from seedcode.meshconcept.m21.common import ResourceBudget, ResourceTracker
+    target = get_device(device)
+    state_path = workspace / "stages" / "resource_state.json"
+    workspace.mkdir(parents=True, exist_ok=True)
+    if force and state_path.exists():
+        state_path.unlink()
+    tracker = ResourceTracker(ResourceBudget(max_hours=float(max_hours),
+                                             max_parameters_per_model=25000),
+                              target, state_path=state_path)
+    return target, tracker
+
+
+def cmd_mesh_diagnose(args: argparse.Namespace) -> int:
+    from seedcode.meshconcept.m21.diagnostics import run_primitive_diagnostics
+    from seedcode.meshconcept.m21.reproduction import run_phase1_reproduction
+    from seedcode.meshconcept.m21.common import write_json, DEV_DATASET_SEED
+    workspace = Path(args.workspace)
+    workspace.mkdir(parents=True, exist_ok=True)
+    target, tracker = _m21_tracker(workspace, args.device or "cpu", max_hours=8.0)
+    checkpoint_root = workspace / "phase1_reproduction" / "models" / "seed42" / "mesh"
+    if not (checkpoint_root / "add" / "v1" / "manifest.json").exists():
+        with tracker.stage("A_phase1_reproduction"):
+            run_phase1_reproduction(
+                workspace, device=str(target), tracker=tracker, smoke=bool(args.smoke),
+                steps=2 if args.smoke else 1000, composition_steps=1 if args.smoke else 250,
+                batch_size=16 if args.smoke else 256, eval_every=2 if args.smoke else 100,
+                matched_examples_multiplier=1 if args.smoke else 10)
+    with tracker.stage("B_primitive_diagnostics"):
+        diagnostics = run_primitive_diagnostics(
+            workspace, device=target, tracker=tracker, checkpoint_root=checkpoint_root,
+            dataset_seed=DEV_DATASET_SEED, ablation_steps=2 if args.smoke else 1000)
+    write_json(workspace / "primitive_diagnostics.json", diagnostics)
+    write_json(workspace / "stages" / "primitive_diagnostics.json", diagnostics)
+    _print_json({"artifact": str(workspace / "primitive_diagnostics.json"),
+                 "summary": diagnostics.get("summary", {}),
+                 "plots": diagnostics.get("plots", [])})
+    return 0
+
+
+def cmd_mesh_representation_sweep(args: argparse.Namespace) -> int:
+    from seedcode.meshconcept.m21 import representation_experiments as rep_module
+    from seedcode.meshconcept.m21.common import DEV_DATASET_SEED, DEV_SUITE_SEED, write_json
+    workspace = Path(args.workspace)
+    target, tracker = _m21_tracker(workspace, args.device or "cpu", max_hours=8.0)
+    with tracker.stage("C_representation_screening"):
+        screening = rep_module.run_representation_screening(
+            workspace, device=target, tracker=tracker, dataset_seed=DEV_DATASET_SEED,
+            suite_seed=DEV_SUITE_SEED, seed=42, steps=2 if args.smoke else 1000)
+    result: dict[str, Any] = {
+        "selected_representation": screening["selected_by_validation"],
+        "screening": screening,
+    }
+    write_json(workspace / "stages" / "representation_screening.json", screening)
+    if args.confirm and args.protocol:
+        from seedcode.meshconcept.m21.protocol import load_m21_protocol
+        protocol = load_m21_protocol(args.protocol)
+        with tracker.stage("C_representation_confirmation"):
+            confirmation = rep_module.run_representation_confirmation(
+                workspace, device=target, tracker=tracker, protocol=protocol.to_dict(),
+                dataset_pairs=protocol.confirmation_pairs(), seeds=protocol.seeds,
+                steps=3 if args.smoke else 1000)
+        result["confirmation"] = confirmation
+        write_json(workspace / "stages" / "representation_confirmation.json", confirmation)
+    write_json(workspace / "representation_results.json", result)
+    _print_json({"artifact": str(workspace / "representation_results.json"),
+                 "validation_ranking": screening["validation_ranking"]})
+    return 0
+
+
+def cmd_mesh_capacity_sweep(args: argparse.Namespace) -> int:
+    from seedcode.meshconcept.m21 import capacity as capacity_module
+    from seedcode.meshconcept.m21.common import DEV_DATASET_SEED, DEV_SUITE_SEED, write_json
+    from seedcode.meshconcept.m21.protocol import DEFAULT_M21_THRESHOLDS
+    workspace = Path(args.workspace)
+    target, tracker = _m21_tracker(workspace, args.device or "cpu", max_hours=8.0)
+    if args.smoke:
+        budgets, layers, activations, losses = (100,), (1,), ("relu",), ("mse",)
+    else:
+        budgets = capacity_module.PARAMETER_BUDGETS
+        layers = capacity_module.LAYER_OPTIONS
+        activations = capacity_module.ACTIVATION_OPTIONS
+        losses = capacity_module.LOSS_OPTIONS
+    with tracker.stage("D_capacity_screening"):
+        screening = capacity_module.run_capacity_screening(
+            workspace, device=target, tracker=tracker,
+            representation_name=args.representation, dataset_seed=DEV_DATASET_SEED,
+            suite_seed=DEV_SUITE_SEED, seed=42,
+            steps=2 if args.smoke else capacity_module.CAPACITY_SCREEN_STEPS,
+            thresholds=DEFAULT_M21_THRESHOLDS["gate_a"]["per_op_reliability"],
+            budgets=budgets, layers_options=layers, activation_options=activations,
+            loss_options=losses)
+    result: dict[str, Any] = {"selected_configs": screening["selected_configs"],
+                              "screening": screening}
+    write_json(workspace / "stages" / "capacity_screening.json", screening)
+    if args.confirm and args.protocol:
+        from seedcode.meshconcept.m21.protocol import load_m21_protocol
+        protocol = load_m21_protocol(args.protocol)
+        with tracker.stage("D_capacity_confirmation"):
+            confirmation = capacity_module.run_capacity_confirmation(
+                workspace, device=target, tracker=tracker, protocol=protocol.to_dict(),
+                dataset_pairs=protocol.confirmation_pairs(), seeds=protocol.seeds,
+                steps=3 if args.smoke else capacity_module.CAPACITY_CONFIRM_STEPS)
+        result["confirmation"] = confirmation
+        write_json(workspace / "stages" / "capacity_confirmation.json", confirmation)
+    write_json(workspace / "capacity_results.json", result)
+    _print_json({"artifact": str(workspace / "capacity_results.json"),
+                 "selected_configs": screening["selected_configs"]})
+    return 0
+
+
+def cmd_mesh_propagation_test(args: argparse.Namespace) -> int:
+    from seedcode.meshconcept.m21.common import write_json
+    from seedcode.meshconcept.m21.protocol import load_m21_protocol, verify_m21_fingerprints
+    from seedcode.meshconcept.m21.propagation import run_propagation_test
+    from seedcode.meshconcept.m21.research import _load_pretrained_runs
+    workspace = Path(args.workspace)
+    protocol_path = Path(args.protocol) if args.protocol else DEFAULT_PROTOCOL_PATH.parent / "m21_protocol_v1.json"
+    if not protocol_path.exists():
+        print(f"error: frozen M2.1 protocol not found: {protocol_path}", file=sys.stderr)
+        return 1
+    protocol = load_m21_protocol(protocol_path)
+    verify_m21_fingerprints(protocol)
+    target, tracker = _m21_tracker(workspace, args.device or "cpu",
+                                   max_hours=protocol.resource_budget["max_hours"])
+    pairs = protocol.confirmation_pairs() if not args.smoke else protocol.confirmation_pairs()[:1]
+    seeds = protocol.seeds if not args.smoke else protocol.seeds[:1]
+    stages_dir = workspace / "stages"
+    try:
+        pretrained = _load_pretrained_runs(workspace, protocol.to_dict(), pairs, seeds, target)
+    except Exception as exc:
+        print(f"error: confirmed mesh checkpoints are unavailable ({exc}); run "
+              "`seedcode mesh confirm` or `seedcode mesh research-m21` first", file=sys.stderr)
+        return 1
+    with tracker.stage("F_propagation"):
+        result, _ = run_propagation_test(
+            workspace, protocol=protocol.to_dict(), dataset_pairs=pairs, seeds=seeds,
+            device=target, tracker=tracker, steps=3 if args.smoke else 1000,
+            pretrained=pretrained)
+    write_json(workspace / "propagation_results.json", result)
+    stages_dir.mkdir(parents=True, exist_ok=True)
+    write_json(stages_dir / "propagation_results.json", result)
+    _print_json({"artifact": str(workspace / "propagation_results.json"),
+                 "failure_attribution": result.get("failure_attribution")})
+    return 0
+
+
+def cmd_mesh_concept_test(args: argparse.Namespace) -> int:
+    from seedcode.meshconcept.m21 import concepts as concept_module
+    from seedcode.meshconcept.m21.common import DEV_DATASET_SEED, write_json
+    from seedcode.meshconcept.m21.protocol import load_m21_protocol
+    workspace = Path(args.workspace)
+    protocol_path = Path(args.protocol) if args.protocol else DEFAULT_PROTOCOL_PATH.parent / "m21_protocol_v1.json"
+    target, tracker = _m21_tracker(workspace, args.device or "cpu", max_hours=8.0)
+    if protocol_path.exists():
+        protocol = load_m21_protocol(protocol_path)
+        pairs = protocol.confirmation_pairs() if not args.smoke else protocol.confirmation_pairs()[:1]
+        seeds = protocol.seeds if not args.smoke else protocol.seeds[:1]
+        with tracker.stage("G_concept"):
+            joint, retention = concept_module.run_concept_experiment(
+                workspace, protocol=protocol.to_dict(), dataset_pairs=pairs, seeds=seeds,
+                device=target, tracker=tracker)
+        write_json(workspace / "concept_results.json", joint)
+        write_json(workspace / "retention_results.json", retention)
+        stages_dir = workspace / "stages"
+        stages_dir.mkdir(parents=True, exist_ok=True)
+        write_json(stages_dir / "concept_joint.json", joint)
+        write_json(stages_dir / "concept_retention.json", retention)
+        _print_json({"concept_results": str(workspace / "concept_results.json"),
+                     "retention_results": str(workspace / "retention_results.json"),
+                     "aggregate": joint.get("aggregate", {}).get("sequences", {}).get(
+                         "mesh", {}).get("seq5_heldout", {})})
+        return 0
+    with tracker.stage("G_concept_screening"):
+        screening = concept_module.run_concept_screening(
+            workspace, device=target, tracker=tracker, dataset_seed=DEV_DATASET_SEED,
+            seed=42, steps=2 if args.smoke else 400)
+    write_json(workspace / "concept_results.json", {"screening": screening})
+    _print_json({"artifact": str(workspace / "concept_results.json"),
+                 "selected_hidden_dim": screening["selected_hidden_dim"]})
+    return 0
+
+
+def cmd_mesh_confirm(args: argparse.Namespace) -> int:
+    from seedcode.meshconcept.m21.research import run_research_m21
+    try:
+        summary = run_research_m21(
+            args.workspace, device=args.device or "cpu", max_hours=float(args.max_hours),
+            protocol_path=args.protocol or (DEFAULT_PROTOCOL_PATH.parent / "m21_protocol_v1.json"),
+            stage=getattr(args, "stage", "all"), smoke=bool(args.smoke),
+            force=bool(args.force), verbose=not bool(args.quiet))
+    except (RuntimeError, FileNotFoundError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2 if "CUDA" in str(exc) else 1
+    _print_json(summary)
+    return 0
+
 
 def run_mesh_cli(args: argparse.Namespace) -> int:
     handlers = {
@@ -393,6 +649,13 @@ def run_mesh_cli(args: argparse.Namespace) -> int:
         "benchmark": cmd_mesh_benchmark,
         "inspect": cmd_mesh_inspect,
         "report": cmd_mesh_report,
+        "diagnose": cmd_mesh_diagnose,
+        "representation-sweep": cmd_mesh_representation_sweep,
+        "capacity-sweep": cmd_mesh_capacity_sweep,
+        "propagation-test": cmd_mesh_propagation_test,
+        "concept-test": cmd_mesh_concept_test,
+        "confirm": cmd_mesh_confirm,
+        "research-m21": cmd_mesh_confirm,
     }
     command = getattr(args, "mesh_command", None)
     if command not in handlers:
