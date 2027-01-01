@@ -533,6 +533,9 @@ def evaluate_m3_gates(protocol: Mapping[str, Any], stage: Mapping[str, Any]) -> 
     # ---------------------------------------------------------------- Gate G
     cfg_g = thr["gate_g_role_identification"]
     def role_metric(condition, variant, key="task_success_rate"):
+        if condition == "D1_declared_roles" and variant == "standard":
+            return _collect(runs, lambda run: _get(
+                run, "roles", "D1_declared_roles", key))
         return _collect(runs, lambda run: _get(
             run, "roles", condition, variant, key))
     d1 = role_metric("D1_declared_roles", "standard")
