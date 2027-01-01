@@ -6,6 +6,7 @@ The original M5 PROCEED decision remains at `docs/evidence/meshconcept-m5/final_
 
 - Formal historical source: `fd2192e7435cf63e41204739d1d65b51c78becd7`.
 - Audit starting HEAD: `0387616cccab87b37306527ca689c65cbca1f3fe` on `research/meshconcept`; starting tree was clean.
+- Audited correction and evidence commit: `8a1e0bde78f81f4c8e34c964c25d68655b411887`.
 - Audit branch: `research/meshconcept-m51-audit`.
 - `historical_inventory.json` lists file hashes for M2.3, M3, M4 and M5 evidence, protocol hashes and available M5 checkpoint hashes. `audit_environment.json` lists the actual CUDA Python environment and dependency versions.
 
