@@ -472,6 +472,24 @@ def add_mesh_commands(subparsers) -> None:
     p_m23.add_argument("--force", action="store_true", help="Ignore stage cache and rerun")
     p_m23.add_argument("--quiet", action="store_true")
 
+    p_m3 = mesh_sub.add_parser(
+        "research-m3",
+        help="Orchestrate M3 learned routing, role binding and knowledge-gap detection")
+    p_m3.add_argument("--output", "--workspace", dest="workspace",
+                      default="outputs/meshconcept/m3",
+                      help="Output workspace (alias: --workspace)")
+    p_m3.add_argument("--device", choices=["auto", "cpu", "cuda"], default="cpu")
+    p_m3.add_argument("--max-hours", type=float, default=8.0)
+    p_m3.add_argument("--stage",
+                      choices=["development", "audit", "confirmation", "all"],
+                      default="all")
+    p_m3.add_argument("--protocol", default=None,
+                      help="Frozen M3 protocol (default configs/meshconcept/m3_protocol_v1.json)")
+    p_m3.add_argument("--smoke", action="store_true",
+                      help="Minimal-compute CPU smoke run exercising all experimental paths")
+    p_m3.add_argument("--force", action="store_true", help="Ignore stage cache and rerun")
+    p_m3.add_argument("--quiet", action="store_true")
+
 
 # ---------------------------------------------------------------------------
 # M2.1 commands
@@ -706,6 +724,21 @@ def cmd_mesh_research_m23(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_mesh_research_m3(args: argparse.Namespace) -> int:
+    from seedcode.meshconcept.m3.research import DEFAULT_M3_PROTOCOL, run_research_m3
+    protocol_path = Path(args.protocol) if args.protocol else DEFAULT_M3_PROTOCOL
+    try:
+        summary = run_research_m3(
+            args.workspace, device=args.device or "cpu", max_hours=float(args.max_hours),
+            protocol_path=protocol_path, stage=getattr(args, "stage", "all"),
+            smoke=bool(args.smoke), force=bool(args.force), verbose=not bool(args.quiet))
+    except (RuntimeError, FileNotFoundError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2 if "CUDA" in str(exc) else 1
+    _print_json(summary)
+    return 0
+
+
 def run_mesh_cli(args: argparse.Namespace) -> int:
     handlers = {
         "init": cmd_mesh_init,
@@ -723,6 +756,7 @@ def run_mesh_cli(args: argparse.Namespace) -> int:
         "research-m21": cmd_mesh_confirm,
         "research-m22": cmd_mesh_research_m22,
         "research-m23": cmd_mesh_research_m23,
+        "research-m3": cmd_mesh_research_m3,
     }
     command = getattr(args, "mesh_command", None)
     if command not in handlers:

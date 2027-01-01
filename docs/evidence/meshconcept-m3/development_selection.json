@@ -1,0 +1,2316 @@
+{
+  "composition_summary": {
+    "1": {
+      "meta": {
+        "count": 100,
+        "depth": 1,
+        "fingerprint": "98cc95853fd17f50178f455645d7e4f33c962848749ecec9ed1fd629e859d35d"
+      },
+      "primary_mode": {
+        "alternative_valid_solution_count": 39,
+        "alternative_valid_solution_fraction_among_successes": 0.39,
+        "depth": 1,
+        "descriptor_scoring_seconds": 0.0005798002239316702,
+        "forward_calls": 30,
+        "horizon_exhausted_fraction": 0.0,
+        "latency_ms_per_task": 0.2880229987204075,
+        "mean_concept_model_invocations": 5.76,
+        "mean_expansions": 5.76,
+        "mean_plan_length": 0.72,
+        "mode": "bounded_graph",
+        "model_execution_seconds": 0.026017699856311083,
+        "no_action_count": 28,
+        "p95_expansions": 8.0,
+        "plan_length_difference_count": 28,
+        "search_budget_exhausted_fraction": 0.0,
+        "task_count": 100,
+        "task_success_rate": 1.0,
+        "task_success_rate_excluding_no_action": 1.0,
+        "verification_source": "external goal equality; no oracle concept identities use"
+      }
+    },
+    "10": {
+      "meta": {
+        "count": 100,
+        "depth": 10,
+        "fingerprint": "6ae910fc544622343360653fe04f016b2313f38a2df0a48688bfac8f39a2ac0f"
+      },
+      "primary_mode": {
+        "alternative_valid_solution_count": 100,
+        "alternative_valid_solution_fraction_among_successes": 1.0,
+        "depth": 10,
+        "descriptor_scoring_seconds": 0.0056196998339146376,
+        "forward_calls": 170,
+        "horizon_exhausted_fraction": 0.0,
+        "latency_ms_per_task": 2.386157000437379,
+        "mean_concept_model_invocations": 203.52,
+        "mean_expansions": 203.52,
+        "mean_plan_length": 2.92,
+        "mode": "bounded_graph",
+        "model_execution_seconds": 0.15933019970543683,
+        "no_action_count": 3,
+        "p95_expansions": 569.5999999999999,
+        "plan_length_difference_count": 100,
+        "search_budget_exhausted_fraction": 0.0,
+        "task_count": 100,
+        "task_success_rate": 1.0,
+        "task_success_rate_excluding_no_action": 1.0,
+        "verification_source": "external goal equality; no oracle concept identities use"
+      }
+    },
+    "15": {
+      "meta": {
+        "count": 50,
+        "depth": 15,
+        "fingerprint": "c41bfd70f8426ef7efc11bd77d1f22891dbc69f4595f7b479f06859757696786"
+      },
+      "primary_mode": {
+        "alternative_valid_solution_count": 50,
+        "alternative_valid_solution_fraction_among_successes": 1.0,
+        "depth": 15,
+        "descriptor_scoring_seconds": 0.0034125999081879854,
+        "forward_calls": 100,
+        "horizon_exhausted_fraction": 0.0,
+        "latency_ms_per_task": 2.682975996285677,
+        "mean_concept_model_invocations": 236.96,
+        "mean_expansions": 236.96,
+        "mean_plan_length": 3.26,
+        "mode": "bounded_graph",
+        "model_execution_seconds": 0.08888759999535978,
+        "no_action_count": 1,
+        "p95_expansions": 596.4,
+        "plan_length_difference_count": 50,
+        "search_budget_exhausted_fraction": 0.0,
+        "task_count": 50,
+        "task_success_rate": 1.0,
+        "task_success_rate_excluding_no_action": 1.0,
+        "verification_source": "external goal equality; no oracle concept identities use"
+      }
+    },
+    "20": {
+      "meta": {
+        "count": 50,
+        "depth": 20,
+        "fingerprint": "5a3e0a73ae001909288b56ee76e268a1f8cf60f6f5590d0bd2ed43a5bd0204c1"
+      },
+      "primary_mode": {
+        "alternative_valid_solution_count": 50,
+        "alternative_valid_solution_fraction_among_successes": 1.0,
+        "depth": 20,
+        "descriptor_scoring_seconds": 0.0036781998351216316,
+        "forward_calls": 108,
+        "horizon_exhausted_fraction": 0.0,
+        "latency_ms_per_task": 2.8374260012060404,
+        "mean_concept_model_invocations": 235.04,
+        "mean_expansions": 235.04,
+        "mean_plan_length": 3.12,
+        "mode": "bounded_graph",
+        "model_execution_seconds": 0.09362960024736822,
+        "no_action_count": 2,
+        "p95_expansions": 637.1999999999999,
+        "plan_length_difference_count": 50,
+        "search_budget_exhausted_fraction": 0.0,
+        "task_count": 50,
+        "task_success_rate": 1.0,
+        "task_success_rate_excluding_no_action": 1.0,
+        "verification_source": "external goal equality; no oracle concept identities use"
+      }
+    },
+    "3": {
+      "meta": {
+        "count": 100,
+        "depth": 3,
+        "fingerprint": "797eaeb14322db1c925385778d9bea55fd94e80aa4021b78044444ae5297010a"
+      },
+      "primary_mode": {
+        "alternative_valid_solution_count": 99,
+        "alternative_valid_solution_fraction_among_successes": 0.99,
+        "depth": 3,
+        "descriptor_scoring_seconds": 0.0018167998641729355,
+        "forward_calls": 70,
+        "horizon_exhausted_fraction": 0.0,
+        "latency_ms_per_task": 0.7993000000715256,
+        "mean_concept_model_invocations": 47.52,
+        "mean_expansions": 47.52,
+        "mean_plan_length": 1.43,
+        "mode": "bounded_graph",
+        "model_execution_seconds": 0.0625378000549972,
+        "no_action_count": 18,
+        "p95_expansions": 216.0,
+        "plan_length_difference_count": 80,
+        "search_budget_exhausted_fraction": 0.0,
+        "task_count": 100,
+        "task_success_rate": 1.0,
+        "task_success_rate_excluding_no_action": 1.0,
+        "verification_source": "external goal equality; no oracle concept identities use"
+      }
+    },
+    "5": {
+      "meta": {
+        "count": 100,
+        "depth": 5,
+        "fingerprint": "8d3b565a8ccac44702ee5ab7e6c307d3f27203451425ec6ab84f15e8a8fc0570"
+      },
+      "primary_mode": {
+        "alternative_valid_solution_count": 100,
+        "alternative_valid_solution_fraction_among_successes": 1.0,
+        "depth": 5,
+        "descriptor_scoring_seconds": 0.004164499696344137,
+        "forward_calls": 129,
+        "horizon_exhausted_fraction": 0.0,
+        "latency_ms_per_task": 1.6173229995183647,
+        "mean_concept_model_invocations": 131.04,
+        "mean_expansions": 131.04,
+        "mean_plan_length": 2.34,
+        "mode": "bounded_graph",
+        "model_execution_seconds": 0.11256260005757213,
+        "no_action_count": 9,
+        "p95_expansions": 400.0,
+        "plan_length_difference_count": 99,
+        "search_budget_exhausted_fraction": 0.0,
+        "task_count": 100,
+        "task_success_rate": 1.0,
+        "task_success_rate_excluding_no_action": 1.0,
+        "verification_source": "external goal equality; no oracle concept identities use"
+      }
+    }
+  },
+  "dev_dataset_seed": 20290101,
+  "dev_model_seed": 42,
+  "distractor_condition": {
+    "latency_ms_per_task": 7.469560002209619,
+    "mean_expansions": 171.4,
+    "registered_concepts": 40,
+    "task_count": 80,
+    "task_success_rate": 0.85
+  },
+  "gap_dev_metrics": {
+    "ambiguous_cases": 40,
+    "auroc_score": 0.9999264705882352,
+    "auroc_status_prediction": 0.99375,
+    "confusion_by_category": {
+      "ambiguous_goal": {
+        "count": 40,
+        "predicted_gap_count": 0,
+        "status_counts": {
+          "AMBIGUOUS": 40,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "OUTSIDE_COMPETENCE": 0,
+          "POTENTIAL_KNOWLEDGE_GAP": 0,
+          "SEARCH_EXHAUSTED": 0,
+          "SOLVED": 0
+        },
+        "verified_success_rate": 1.0
+      },
+      "impossible_goal": {
+        "count": 40,
+        "predicted_gap_count": 0,
+        "status_counts": {
+          "AMBIGUOUS": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "OUTSIDE_COMPETENCE": 40,
+          "POTENTIAL_KNOWLEDGE_GAP": 0,
+          "SEARCH_EXHAUSTED": 0,
+          "SOLVED": 0
+        },
+        "verified_success_rate": 0.0
+      },
+      "information_missing": {
+        "count": 40,
+        "predicted_gap_count": 0,
+        "status_counts": {
+          "AMBIGUOUS": 0,
+          "INSUFFICIENT_EVIDENCE": 40,
+          "OUTSIDE_COMPETENCE": 0,
+          "POTENTIAL_KNOWLEDGE_GAP": 0,
+          "SEARCH_EXHAUSTED": 0,
+          "SOLVED": 0
+        },
+        "verified_success_rate": 1.0
+      },
+      "known_composition": {
+        "count": 40,
+        "predicted_gap_count": 0,
+        "status_counts": {
+          "AMBIGUOUS": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "OUTSIDE_COMPETENCE": 0,
+          "POTENTIAL_KNOWLEDGE_GAP": 0,
+          "SEARCH_EXHAUSTED": 0,
+          "SOLVED": 40
+        },
+        "verified_success_rate": 1.0
+      },
+      "known_single": {
+        "count": 80,
+        "predicted_gap_count": 0,
+        "status_counts": {
+          "AMBIGUOUS": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "OUTSIDE_COMPETENCE": 0,
+          "POTENTIAL_KNOWLEDGE_GAP": 0,
+          "SEARCH_EXHAUSTED": 0,
+          "SOLVED": 80
+        },
+        "verified_success_rate": 1.0
+      },
+      "known_unfamiliar_inputs": {
+        "count": 40,
+        "predicted_gap_count": 0,
+        "status_counts": {
+          "AMBIGUOUS": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "OUTSIDE_COMPETENCE": 0,
+          "POTENTIAL_KNOWLEDGE_GAP": 0,
+          "SEARCH_EXHAUSTED": 0,
+          "SOLVED": 40
+        },
+        "verified_success_rate": 1.0
+      },
+      "no_action": {
+        "count": 20,
+        "predicted_gap_count": 0,
+        "status_counts": {
+          "AMBIGUOUS": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "OUTSIDE_COMPETENCE": 0,
+          "POTENTIAL_KNOWLEDGE_GAP": 0,
+          "SEARCH_EXHAUSTED": 0,
+          "SOLVED": 20
+        },
+        "verified_success_rate": 0.95
+      },
+      "stochastic_outcome": {
+        "count": 40,
+        "predicted_gap_count": 0,
+        "status_counts": {
+          "AMBIGUOUS": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "OUTSIDE_COMPETENCE": 40,
+          "POTENTIAL_KNOWLEDGE_GAP": 0,
+          "SEARCH_EXHAUSTED": 0,
+          "SOLVED": 0
+        },
+        "verified_success_rate": 1.0
+      },
+      "withheld_concept": {
+        "count": 80,
+        "predicted_gap_count": 79,
+        "status_counts": {
+          "AMBIGUOUS": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "OUTSIDE_COMPETENCE": 1,
+          "POTENTIAL_KNOWLEDGE_GAP": 79,
+          "SEARCH_EXHAUSTED": 0,
+          "SOLVED": 0
+        },
+        "verified_success_rate": 0.0
+      }
+    },
+    "detection_latency_expansions": {
+      "mean": 10.219047619047618,
+      "median": 10.0,
+      "p95": 10.0
+    },
+    "detection_latency_model_executions": {
+      "mean": 11.17142857142857,
+      "p95": 14.0
+    },
+    "false_negative_rate": 0.0125,
+    "false_negatives": 1,
+    "false_positive_rate": 0.0,
+    "false_positive_rate_on_solvable_known_tasks": 0.0,
+    "false_positive_rate_on_unfamiliar_known_inputs": 0.0,
+    "false_positives": 0,
+    "inconclusive_cases": 40,
+    "outside_competence_cases": 81,
+    "pr_curve": [
+      {
+        "precision": 1.0,
+        "rank": 1,
+        "recall": 0.0125,
+        "threshold": 0.9952831525639569
+      },
+      {
+        "precision": 1.0,
+        "rank": 9,
+        "recall": 0.1125,
+        "threshold": 0.9904751012441293
+      },
+      {
+        "precision": 1.0,
+        "rank": 17,
+        "recall": 0.2125,
+        "threshold": 0.9860173148369334
+      },
+      {
+        "precision": 1.0,
+        "rank": 25,
+        "recall": 0.3125,
+        "threshold": 0.9837441147760596
+      },
+      {
+        "precision": 1.0,
+        "rank": 33,
+        "recall": 0.4125,
+        "threshold": 0.9815610912577717
+      },
+      {
+        "precision": 1.0,
+        "rank": 41,
+        "recall": 0.5125,
+        "threshold": 0.9707636908438615
+      },
+      {
+        "precision": 1.0,
+        "rank": 49,
+        "recall": 0.6125,
+        "threshold": 0.9640876022422041
+      },
+      {
+        "precision": 1.0,
+        "rank": 57,
+        "recall": 0.7125,
+        "threshold": 0.9624452816766771
+      },
+      {
+        "precision": 1.0,
+        "rank": 65,
+        "recall": 0.8125,
+        "threshold": 0.9569261921962917
+      },
+      {
+        "precision": 1.0,
+        "rank": 73,
+        "recall": 0.9125,
+        "threshold": 0.9544036456900158
+      },
+      {
+        "precision": 0.9876543209876543,
+        "rank": 81,
+        "recall": 1.0,
+        "threshold": 0.9374514742094251
+      },
+      {
+        "precision": 0.898876404494382,
+        "rank": 89,
+        "recall": 1.0,
+        "threshold": 0.24093758130503878
+      },
+      {
+        "precision": 0.8247422680412371,
+        "rank": 97,
+        "recall": 1.0,
+        "threshold": 0.2189470244524819
+      },
+      {
+        "precision": 0.7619047619047619,
+        "rank": 105,
+        "recall": 1.0,
+        "threshold": 0.18060474368931173
+      },
+      {
+        "precision": 0.7079646017699115,
+        "rank": 113,
+        "recall": 1.0,
+        "threshold": 0.17160519188323464
+      },
+      {
+        "precision": 0.6611570247933884,
+        "rank": 121,
+        "recall": 1.0,
+        "threshold": 0.15607508633625455
+      },
+      {
+        "precision": 0.6201550387596899,
+        "rank": 129,
+        "recall": 1.0,
+        "threshold": 0.13813151890814182
+      },
+      {
+        "precision": 0.583941605839416,
+        "rank": 137,
+        "recall": 1.0,
+        "threshold": 0.12032257878727316
+      },
+      {
+        "precision": 0.5517241379310345,
+        "rank": 145,
+        "recall": 1.0,
+        "threshold": 0.11366541013792976
+      },
+      {
+        "precision": 0.5228758169934641,
+        "rank": 153,
+        "recall": 1.0,
+        "threshold": 0.10736035431996316
+      },
+      {
+        "precision": 0.4968944099378882,
+        "rank": 161,
+        "recall": 1.0,
+        "threshold": 0.10183624216224503
+      },
+      {
+        "precision": 0.47337278106508873,
+        "rank": 169,
+        "recall": 1.0,
+        "threshold": 0.09609366442632275
+      },
+      {
+        "precision": 0.4519774011299435,
+        "rank": 177,
+        "recall": 1.0,
+        "threshold": 0.08375789290173787
+      },
+      {
+        "precision": 0.43243243243243246,
+        "rank": 185,
+        "recall": 1.0,
+        "threshold": 0.0793018682909332
+      },
+      {
+        "precision": 0.41450777202072536,
+        "rank": 193,
+        "recall": 1.0,
+        "threshold": 0.07244807980190966
+      },
+      {
+        "precision": 0.39800995024875624,
+        "rank": 201,
+        "recall": 1.0,
+        "threshold": 0.06854414922082762
+      },
+      {
+        "precision": 0.3827751196172249,
+        "rank": 209,
+        "recall": 1.0,
+        "threshold": 0.06707713345986384
+      },
+      {
+        "precision": 0.3686635944700461,
+        "rank": 217,
+        "recall": 1.0,
+        "threshold": 0.06401539495885256
+      },
+      {
+        "precision": 0.35555555555555557,
+        "rank": 225,
+        "recall": 1.0,
+        "threshold": 0.061230909510968524
+      },
+      {
+        "precision": 0.34334763948497854,
+        "rank": 233,
+        "recall": 1.0,
+        "threshold": 0.05885040185212896
+      },
+      {
+        "precision": 0.33195020746887965,
+        "rank": 241,
+        "recall": 1.0,
+        "threshold": 0.05778312678085986
+      },
+      {
+        "precision": 0.321285140562249,
+        "rank": 249,
+        "recall": 1.0,
+        "threshold": 0.05675674075356274
+      },
+      {
+        "precision": 0.311284046692607,
+        "rank": 257,
+        "recall": 1.0,
+        "threshold": 0.05530111369826976
+      },
+      {
+        "precision": 0.3018867924528302,
+        "rank": 265,
+        "recall": 1.0,
+        "threshold": 0.054992051633196135
+      },
+      {
+        "precision": 0.29304029304029305,
+        "rank": 273,
+        "recall": 1.0,
+        "threshold": 0.05273837848452297
+      },
+      {
+        "precision": 0.2846975088967972,
+        "rank": 281,
+        "recall": 1.0,
+        "threshold": 0.04979301404572313
+      },
+      {
+        "precision": 0.2768166089965398,
+        "rank": 289,
+        "recall": 1.0,
+        "threshold": 0.04831737198946488
+      },
+      {
+        "precision": 0.26936026936026936,
+        "rank": 297,
+        "recall": 1.0,
+        "threshold": 0.0463350818271449
+      },
+      {
+        "precision": 0.26229508196721313,
+        "rank": 305,
+        "recall": 1.0,
+        "threshold": 0.04501636774840494
+      },
+      {
+        "precision": 0.25559105431309903,
+        "rank": 313,
+        "recall": 1.0,
+        "threshold": 0.043777134860637765
+      },
+      {
+        "precision": 0.24922118380062305,
+        "rank": 321,
+        "recall": 1.0,
+        "threshold": 0.04281342086472577
+      },
+      {
+        "precision": 0.24316109422492402,
+        "rank": 329,
+        "recall": 1.0,
+        "threshold": 0.041005790354001474
+      },
+      {
+        "precision": 0.23738872403560832,
+        "rank": 337,
+        "recall": 1.0,
+        "threshold": 0.038442824175974805
+      },
+      {
+        "precision": 0.2318840579710145,
+        "rank": 345,
+        "recall": 1.0,
+        "threshold": 0.036804049254381105
+      },
+      {
+        "precision": 0.22662889518413598,
+        "rank": 353,
+        "recall": 1.0,
+        "threshold": 0.03580847715020732
+      },
+      {
+        "precision": 0.22160664819944598,
+        "rank": 361,
+        "recall": 1.0,
+        "threshold": 0.0346679149851237
+      },
+      {
+        "precision": 0.21680216802168023,
+        "rank": 369,
+        "recall": 1.0,
+        "threshold": 0.03321063508485605
+      },
+      {
+        "precision": 0.21220159151193635,
+        "rank": 377,
+        "recall": 1.0,
+        "threshold": 0.0298358142369339
+      },
+      {
+        "precision": 0.2077922077922078,
+        "rank": 385,
+        "recall": 1.0,
+        "threshold": 0.026534284089990177
+      },
+      {
+        "precision": 0.2035623409669211,
+        "rank": 393,
+        "recall": 1.0,
+        "threshold": 0.022928957015156123
+      },
+      {
+        "precision": 0.19950124688279303,
+        "rank": 401,
+        "recall": 1.0,
+        "threshold": 0.010447231566584596
+      },
+      {
+        "precision": 0.19559902200489,
+        "rank": 409,
+        "recall": 1.0,
+        "threshold": 0.0076097521904534594
+      },
+      {
+        "precision": 0.19184652278177458,
+        "rank": 417,
+        "recall": 1.0,
+        "threshold": 0.005337725530740366
+      },
+      {
+        "precision": 0.19047619047619047,
+        "rank": 420,
+        "recall": 1.0,
+        "threshold": 0.0031125318118905877
+      }
+    ],
+    "precision": 1.0,
+    "recall": 0.9875,
+    "risk_vs_coverage": [
+      {
+        "coverage": 0.2,
+        "risk": 0.019230769230769273,
+        "target_coverage": 0.2
+      },
+      {
+        "coverage": 0.4,
+        "risk": 0.009615384615384581,
+        "target_coverage": 0.4
+      },
+      {
+        "coverage": 0.6,
+        "risk": 0.0064102564102563875,
+        "target_coverage": 0.6
+      },
+      {
+        "coverage": 0.8,
+        "risk": 0.004807692307692291,
+        "target_coverage": 0.8
+      },
+      {
+        "coverage": 1.0,
+        "risk": 0.0038461538461538325,
+        "target_coverage": 1.0
+      }
+    ],
+    "search_exhausted_cases": 0,
+    "support_distance_threshold": 0.3,
+    "threshold": 0.5,
+    "total_creation_recommendations": 79,
+    "true_negatives": 340,
+    "true_positives": 79,
+    "unnecessary_creation_recommendations": 0
+  },
+  "gap_threshold_sweep": [
+    {
+      "false_negatives": 1,
+      "false_positives": 0,
+      "fpr_solvable_known": 0.0,
+      "precision": 1.0,
+      "recall": 0.9875,
+      "threshold": 0.1,
+      "true_positives": 79
+    },
+    {
+      "false_negatives": 1,
+      "false_positives": 0,
+      "fpr_solvable_known": 0.0,
+      "precision": 1.0,
+      "recall": 0.9875,
+      "threshold": 0.2,
+      "true_positives": 79
+    },
+    {
+      "false_negatives": 1,
+      "false_positives": 0,
+      "fpr_solvable_known": 0.0,
+      "precision": 1.0,
+      "recall": 0.9875,
+      "threshold": 0.3,
+      "true_positives": 79
+    },
+    {
+      "false_negatives": 1,
+      "false_positives": 0,
+      "fpr_solvable_known": 0.0,
+      "precision": 1.0,
+      "recall": 0.9875,
+      "threshold": 0.4,
+      "true_positives": 79
+    },
+    {
+      "false_negatives": 1,
+      "false_positives": 0,
+      "fpr_solvable_known": 0.0,
+      "precision": 1.0,
+      "recall": 0.9875,
+      "threshold": 0.5,
+      "true_positives": 79
+    },
+    {
+      "false_negatives": 1,
+      "false_positives": 0,
+      "fpr_solvable_known": 0.0,
+      "precision": 1.0,
+      "recall": 0.9875,
+      "threshold": 0.6,
+      "true_positives": 79
+    },
+    {
+      "false_negatives": 1,
+      "false_positives": 0,
+      "fpr_solvable_known": 0.0,
+      "precision": 1.0,
+      "recall": 0.9875,
+      "threshold": 0.7,
+      "true_positives": 79
+    },
+    {
+      "false_negatives": 1,
+      "false_positives": 0,
+      "fpr_solvable_known": 0.0,
+      "precision": 1.0,
+      "recall": 0.9875,
+      "threshold": 0.8,
+      "true_positives": 79
+    },
+    {
+      "false_negatives": 1,
+      "false_positives": 0,
+      "fpr_solvable_known": 0.0,
+      "precision": 1.0,
+      "recall": 0.9875,
+      "threshold": 0.9,
+      "true_positives": 79
+    }
+  ],
+  "incremental_summary": {
+    "counts": [
+      10,
+      25,
+      50,
+      100,
+      250
+    ],
+    "final_count": 250,
+    "registration_cost_comparison": {
+      "cost_ratio_hierarchical_vs_full_retrain": 0.518721552393284,
+      "cumulative_full_retraining_all_stages_seconds": 14.1443803999573,
+      "full_router_retrain_final_count_seconds": 7.3254289999604225,
+      "hierarchical_cumulative_registration_seconds": 3.7998579028062522,
+      "note": "Incremental registration cost includes measured concept descriptor registration time; full retraining cost includes MLP retraining over tasks covering all registered concepts."
+    },
+    "stages": {
+      "10": {
+        "checkpoints_unchanged": true,
+        "full_router_retraining": {},
+        "hierarchical_registration": null,
+        "new_only_task_count": null
+      },
+      "100": {
+        "checkpoints_unchanged": true,
+        "full_router_retraining": {
+          "existing_degradation": 0.0,
+          "existing_task_success_after": 1.0,
+          "model_executions": 140,
+          "new_concept_task_success": 1.0,
+          "new_concept_valid_selection": 1.0,
+          "registration_cost_proxy": 1118607360.0,
+          "registration_cost_seconds": 4.056512400973588,
+          "router_retrained": true,
+          "router_steps_to_mastery_95": 60,
+          "router_training_steps": 260,
+          "router_update_seconds": 3.2891388998832554,
+          "task_latency_ms_per_task": 0.07382500085181423
+        },
+        "hierarchical_registration": {
+          "existing_degradation": 0.0,
+          "existing_task_success_after": 1.0,
+          "model_executions": 140,
+          "new_concept_only_task_success": 1.0,
+          "new_concept_task_success": 1.0,
+          "new_concept_valid_selection": 1.0,
+          "new_only_task_count": 140,
+          "registration_cost_proxy": 767373.5010903329,
+          "registration_cost_seconds": 0.7673735010903329,
+          "router_retrained": false,
+          "router_update_seconds": 0.0,
+          "task_latency_ms_per_task": 0.11022428682606135
+        },
+        "new_only_task_count": 140
+      },
+      "25": {
+        "checkpoints_unchanged": true,
+        "full_router_retraining": {
+          "existing_degradation": 0.0,
+          "existing_task_success_after": 1.0,
+          "model_executions": 140,
+          "new_concept_task_success": 1.0,
+          "new_concept_valid_selection": 1.0,
+          "registration_cost_proxy": 1118607360.0,
+          "registration_cost_seconds": 1.4934428001288325,
+          "router_retrained": true,
+          "router_steps_to_mastery_95": 40,
+          "router_training_steps": 260,
+          "router_update_seconds": 1.3787605999968946,
+          "task_latency_ms_per_task": 0.021333571722997085
+        },
+        "hierarchical_registration": {
+          "existing_degradation": 0.0,
+          "existing_task_success_after": 1.0,
+          "model_executions": 140,
+          "new_concept_only_task_success": 1.0,
+          "new_concept_task_success": 1.0,
+          "new_concept_valid_selection": 1.0,
+          "new_only_task_count": 140,
+          "registration_cost_proxy": 114682.20013193786,
+          "registration_cost_seconds": 0.11468220013193786,
+          "router_retrained": false,
+          "router_update_seconds": 0.0,
+          "task_latency_ms_per_task": 0.0337121426127851
+        },
+        "new_only_task_count": 140
+      },
+      "250": {
+        "checkpoints_unchanged": true,
+        "full_router_retraining": {
+          "existing_degradation": 0.0,
+          "existing_task_success_after": 1.0,
+          "model_executions": 140,
+          "new_concept_task_success": 1.0,
+          "new_concept_valid_selection": 1.0,
+          "registration_cost_proxy": 1118607360.0,
+          "registration_cost_seconds": 9.928065700922161,
+          "router_retrained": true,
+          "router_steps_to_mastery_95": 80,
+          "router_training_steps": 260,
+          "router_update_seconds": 7.3254289999604225,
+          "task_latency_ms_per_task": 0.14803428701790317
+        },
+        "hierarchical_registration": {
+          "existing_degradation": 0.0,
+          "existing_task_success_after": 1.0,
+          "model_executions": 140,
+          "new_concept_only_task_success": 1.0,
+          "new_concept_task_success": 1.0,
+          "new_concept_valid_selection": 1.0,
+          "new_only_task_count": 140,
+          "registration_cost_proxy": 2602636.700961739,
+          "registration_cost_seconds": 2.602636700961739,
+          "router_retrained": false,
+          "router_update_seconds": 0.0,
+          "task_latency_ms_per_task": 0.17752785601520113
+        },
+        "new_only_task_count": 140
+      },
+      "50": {
+        "checkpoints_unchanged": true,
+        "full_router_retraining": {
+          "existing_degradation": 0.0,
+          "existing_task_success_after": 1.0,
+          "model_executions": 140,
+          "new_concept_task_success": 1.0,
+          "new_concept_valid_selection": 1.0,
+          "registration_cost_proxy": 1118607360.0,
+          "registration_cost_seconds": 2.4662174007389694,
+          "router_retrained": true,
+          "router_steps_to_mastery_95": 60,
+          "router_training_steps": 260,
+          "router_update_seconds": 2.1510519001167268,
+          "task_latency_ms_per_task": 0.033763571575816186
+        },
+        "hierarchical_registration": {
+          "existing_degradation": 0.0,
+          "existing_task_success_after": 1.0,
+          "model_executions": 140,
+          "new_concept_only_task_success": 1.0,
+          "new_concept_task_success": 1.0,
+          "new_concept_valid_selection": 1.0,
+          "new_only_task_count": 140,
+          "registration_cost_proxy": 315165.5006222427,
+          "registration_cost_seconds": 0.3151655006222427,
+          "router_retrained": false,
+          "router_update_seconds": 0.0,
+          "task_latency_ms_per_task": 0.05104357177125556
+        },
+        "new_only_task_count": 140
+      }
+    }
+  },
+  "leakage_audit": {
+    "all_checks_passed": true,
+    "checks": {
+      "evaluation_task_seed_independent_of_model_seed": true,
+      "hidden_role_labels_not_in_task_features": true,
+      "no_concept_name_rule_threshold_id_in_router_metadata_view": true,
+      "router_input_has_no_concept_identity_channel": true,
+      "task_features_depend_only_on_observations_goal": true,
+      "training_evaluation_state_pools_disjoint": true
+    },
+    "dataset_seed": 20290101,
+    "exposed_forbidden_metadata_keys": [],
+    "feature_hash": "949bb1d2f61565875a30ae0d10456835c17d8994ef86f3d0857e7ab045980dd3",
+    "feature_hash_after_concept_order_reversal": "949bb1d2f61565875a30ae0d10456835c17d8994ef86f3d0857e7ab045980dd3",
+    "model_seed": 42,
+    "note": "Audit checks observations/goal-only query features, metadata visibility and split isolation; task generation never passes concept ids/names/roles as router inputs.",
+    "state_overlap_train_vs_evaluation": 0
+  },
+  "noisy_prediction_diagnostic": {
+    "condition": "controlled_incorrect_intermediate_predictions",
+    "noise_prob": 0.05,
+    "note": "Diagnostic prediction-error injection; recovery measured by search retry/beam continuation, not additional training.",
+    "task_count": 80,
+    "task_success_rate": 0.9875
+  },
+  "planner_comparison": {
+    "beam": {
+      "mean_expansions_seq10": 298.72,
+      "mean_expansions_seq5": 192.88,
+      "score_min_gate_margin": 1.0999999999999999,
+      "seq10_success": 0.94,
+      "seq5_success": 0.99
+    },
+    "bounded_graph": {
+      "mean_expansions_seq10": 203.52,
+      "mean_expansions_seq5": 131.04,
+      "score_min_gate_margin": 1.1111111111111112,
+      "seq10_success": 1.0,
+      "seq5_success": 1.0
+    },
+    "goal_conditioned_beam": {
+      "mean_expansions_seq10": 298.72,
+      "mean_expansions_seq5": 192.88,
+      "score_min_gate_margin": 1.0999999999999999,
+      "seq10_success": 0.94,
+      "seq5_success": 0.99
+    },
+    "goal_conditioned_greedy": {
+      "mean_expansions_seq10": 5.37,
+      "mean_expansions_seq5": 2.67,
+      "score_min_gate_margin": 0.7176470588235294,
+      "seq10_success": 0.61,
+      "seq5_success": 0.78
+    },
+    "greedy": {
+      "mean_expansions_seq10": 5.37,
+      "mean_expansions_seq5": 2.67,
+      "score_min_gate_margin": 0.7176470588235294,
+      "seq10_success": 0.61,
+      "seq5_success": 0.78
+    },
+    "hybrid_retrieval_planning": {
+      "mean_expansions_seq10": 298.72,
+      "mean_expansions_seq5": 192.88,
+      "score_min_gate_margin": 1.0999999999999999,
+      "seq10_success": 0.94,
+      "seq5_success": 0.99
+    },
+    "learned_sequential": {
+      "mean_expansions_seq10": 5.28,
+      "mean_expansions_seq5": 2.6,
+      "score_min_gate_margin": 0.7294117647058823,
+      "seq10_success": 0.62,
+      "seq5_success": 0.82
+    },
+    "retrieval_planning": {
+      "mean_expansions_seq10": 298.72,
+      "mean_expansions_seq5": 192.88,
+      "score_min_gate_margin": 1.0999999999999999,
+      "seq10_success": 0.94,
+      "seq5_success": 0.99
+    }
+  },
+  "role_summary": {
+    "ambiguous_bindings": {
+      "D1_success": null,
+      "D2_attempts_mean": 70.0,
+      "D2_latency_ms_per_task": 0.5231149999114374,
+      "D2_multiple_valid_binding_fraction": 0.9666666666666667,
+      "D2_success": 1.0,
+      "D3_attempts_mean": 560.0,
+      "D3_latency_ms_per_task": 4.302459999841328,
+      "D3_multiple_valid_binding_fraction": 1.0,
+      "D3_success": 1.0,
+      "task_count": 120,
+      "task_fingerprint": "3628033eb7310b4e1bd80e18dddecd6d75acbaf76b7437ddc7af9a88f0202466"
+    },
+    "irrelevant_variables": {
+      "D1_success": null,
+      "D2_attempts_mean": 70.0,
+      "D2_latency_ms_per_task": 0.4965491670494278,
+      "D2_multiple_valid_binding_fraction": 0.9916666666666667,
+      "D2_success": 1.0,
+      "D3_attempts_mean": 560.0,
+      "D3_latency_ms_per_task": 4.261854999155427,
+      "D3_multiple_valid_binding_fraction": 1.0,
+      "D3_success": 1.0,
+      "task_count": 120,
+      "task_fingerprint": "3e56ee3cb6611ec5540269effd081c3fbeb3d14e867ecb441d0000d0e1cbfa12"
+    },
+    "role_substitution": {
+      "D1_success": null,
+      "D2_attempts_mean": 70.0,
+      "D2_latency_ms_per_task": 0.5209783324971795,
+      "D2_multiple_valid_binding_fraction": 0.5,
+      "D2_success": 0.525,
+      "D3_attempts_mean": 560.0,
+      "D3_latency_ms_per_task": 3.8741975013787546,
+      "D3_multiple_valid_binding_fraction": 1.0,
+      "D3_success": 1.0,
+      "task_count": 120,
+      "task_fingerprint": "c7a3d5067103b71dedda05be318bcef2708167fd36908c04ef407254c06ea12c"
+    },
+    "standard": {
+      "D1_success": 1.0,
+      "D2_attempts_mean": 70.0,
+      "D2_latency_ms_per_task": 0.526939167563493,
+      "D2_multiple_valid_binding_fraction": 0.9666666666666667,
+      "D2_success": 1.0,
+      "D3_attempts_mean": 560.0,
+      "D3_latency_ms_per_task": 4.1532133317862945,
+      "D3_multiple_valid_binding_fraction": 1.0,
+      "D3_success": 1.0,
+      "task_count": 120,
+      "task_fingerprint": "ed28c660da3b2d9e3214b991c7506ba86304d2b42f9631787e4633f7314ba571"
+    },
+    "unseen_variable_identifiers": {
+      "D1_success": null,
+      "D2_attempts_mean": 70.0,
+      "D2_latency_ms_per_task": 0.5452499996560315,
+      "D2_multiple_valid_binding_fraction": 0.5,
+      "D2_success": 0.525,
+      "D3_attempts_mean": 560.0,
+      "D3_latency_ms_per_task": 3.924096666742116,
+      "D3_multiple_valid_binding_fraction": 1.0,
+      "D3_success": 1.0,
+      "task_count": 120,
+      "task_fingerprint": "502278fd1ee99d1d0794da7027da355e5cc882aac544627a51d249baf8f79057"
+    },
+    "variable_permutation": {
+      "D1_success": null,
+      "D2_attempts_mean": 70.0,
+      "D2_latency_ms_per_task": 0.49541500047780573,
+      "D2_multiple_valid_binding_fraction": 0.5,
+      "D2_success": 0.525,
+      "D3_attempts_mean": 560.0,
+      "D3_latency_ms_per_task": 3.9718016671637693,
+      "D3_multiple_valid_binding_fraction": 1.0,
+      "D3_success": 1.0,
+      "task_count": 120,
+      "task_fingerprint": "cd11e98bc41df492e34d70b5061b05467afe90fa1b3b829722247126eb8fd3d8"
+    }
+  },
+  "root_cause_m23_reference": "M2.3 H architecture used as frozen reference library; Stage A reproduction checks individual/OOD/composition, checkpoint integrity, continual learning, sparse active parameters and 100-concept behavior.",
+  "routing_architectures": {
+    "exhaustive_concept_evaluation": {
+      "architecture": "exhaustive_concept_evaluation",
+      "candidate_retrieval_count": {
+        "mean": 10.0,
+        "mean_fraction_of_library": 1.0,
+        "p95": 10.0
+      },
+      "concept_model_executions": {
+        "mean": 10.0,
+        "p95": 10.0,
+        "total": 4000
+      },
+      "counted_as_learned": false,
+      "forward_calls": 10,
+      "identifiable_selection_accuracy": 1.0,
+      "latency_ms_per_query": 0.02296724996995181,
+      "oracle_reference": false,
+      "selection_counts": 270,
+      "task_success_rate": 1.0,
+      "training_history": [],
+      "training_summary": {
+        "architecture": "exhaustive_control",
+        "estimated_training_flops": 0.0,
+        "param_count": 0,
+        "steps": 0,
+        "train_seconds": 0.0
+      },
+      "valid_selection_accuracy": 1.0,
+      "verified_task_success_rate": 1.0
+    },
+    "hierarchical_compatibility_retrieval": {
+      "architecture": "hierarchical_compatibility_retrieval",
+      "candidate_retrieval_count": {
+        "mean": 2.72,
+        "mean_fraction_of_library": 0.272,
+        "p95": 3.0
+      },
+      "concept_model_executions": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "total": 400
+      },
+      "counted_as_learned": true,
+      "forward_calls": 1,
+      "identifiable_selection_accuracy": 1.0,
+      "latency_ms_per_query": 0.039460750413127244,
+      "oracle_reference": false,
+      "selection_counts": 270,
+      "task_success_rate": 1.0,
+      "training_history": [
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 20,
+          "task_success": 0.015625,
+          "train_examples": 10240,
+          "train_loss": 0.42373138666152954,
+          "unique_solution_selection_accuracy": 0.022123893805309734,
+          "val_loss": 0.407886266708374
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 40,
+          "task_success": 1.0,
+          "train_examples": 20480,
+          "train_loss": 0.2569219768047333,
+          "unique_solution_selection_accuracy": 1.0,
+          "val_loss": 0.2501891553401947
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 60,
+          "task_success": 1.0,
+          "train_examples": 30720,
+          "train_loss": 0.12272746860980988,
+          "unique_solution_selection_accuracy": 1.0,
+          "val_loss": 0.11918433755636215
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 80,
+          "task_success": 1.0,
+          "train_examples": 40960,
+          "train_loss": 0.06530832499265671,
+          "unique_solution_selection_accuracy": 1.0,
+          "val_loss": 0.06120169535279274
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 100,
+          "task_success": 1.0,
+          "train_examples": 51200,
+          "train_loss": 0.029060883447527885,
+          "unique_solution_selection_accuracy": 1.0,
+          "val_loss": 0.026701435446739197
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 120,
+          "task_success": 1.0,
+          "train_examples": 61440,
+          "train_loss": 0.009304841980338097,
+          "unique_solution_selection_accuracy": 1.0,
+          "val_loss": 0.00867490191012621
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 140,
+          "task_success": 1.0,
+          "train_examples": 71680,
+          "train_loss": 0.0038551397155970335,
+          "unique_solution_selection_accuracy": 1.0,
+          "val_loss": 0.003777165664359927
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 160,
+          "task_success": 1.0,
+          "train_examples": 81920,
+          "train_loss": 0.0022552013397216797,
+          "unique_solution_selection_accuracy": 1.0,
+          "val_loss": 0.0021672165021300316
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 180,
+          "task_success": 1.0,
+          "train_examples": 92160,
+          "train_loss": 0.001473368494771421,
+          "unique_solution_selection_accuracy": 1.0,
+          "val_loss": 0.0014569490449503064
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 200,
+          "task_success": 1.0,
+          "train_examples": 102400,
+          "train_loss": 0.0010712802177295089,
+          "unique_solution_selection_accuracy": 1.0,
+          "val_loss": 0.0010650628246366978
+        }
+      ],
+      "training_summary": {
+        "accuracy_at_mastery_95": 1.0,
+        "architecture": "compatibility_scorer_mlp",
+        "batch_size": 512,
+        "best_step": 260,
+        "best_val_loss": 0.0005334921879693866,
+        "estimated_training_flops": 2237214720.0,
+        "learning_rate": 0.002,
+        "optimizer": "AdamW",
+        "param_count": 2801,
+        "role_visibility": {
+          "source_visible": true,
+          "target_visible": true
+        },
+        "seed": 42,
+        "steps": 260,
+        "steps_to_mastery_95": 40,
+        "train_seconds": 1.3287780000828207,
+        "training_examples": 133120
+      },
+      "valid_selection_accuracy": 1.0,
+      "verified_task_success_rate": 1.0
+    },
+    "hybrid_retrieval_reranking": {
+      "architecture": "hybrid_retrieval_reranking",
+      "candidate_retrieval_count": {
+        "mean": 5.0,
+        "mean_fraction_of_library": 0.5,
+        "p95": 5.0
+      },
+      "concept_model_executions": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "total": 400
+      },
+      "counted_as_learned": true,
+      "forward_calls": 1,
+      "identifiable_selection_accuracy": 0.9962962962962963,
+      "latency_ms_per_query": 0.036275750608183444,
+      "oracle_reference": false,
+      "selection_counts": 270,
+      "task_success_rate": 0.9975,
+      "training_history": [
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 20,
+          "task_success": 0.015625,
+          "train_examples": 10240,
+          "train_loss": 0.42373138666152954,
+          "unique_solution_selection_accuracy": 0.022123893805309734,
+          "val_loss": 0.407886266708374
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 40,
+          "task_success": 1.0,
+          "train_examples": 20480,
+          "train_loss": 0.2569219768047333,
+          "unique_solution_selection_accuracy": 1.0,
+          "val_loss": 0.2501891553401947
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 60,
+          "task_success": 1.0,
+          "train_examples": 30720,
+          "train_loss": 0.12272746860980988,
+          "unique_solution_selection_accuracy": 1.0,
+          "val_loss": 0.11918433755636215
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 80,
+          "task_success": 1.0,
+          "train_examples": 40960,
+          "train_loss": 0.06530832499265671,
+          "unique_solution_selection_accuracy": 1.0,
+          "val_loss": 0.06120169535279274
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 100,
+          "task_success": 1.0,
+          "train_examples": 51200,
+          "train_loss": 0.029060883447527885,
+          "unique_solution_selection_accuracy": 1.0,
+          "val_loss": 0.026701435446739197
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 120,
+          "task_success": 1.0,
+          "train_examples": 61440,
+          "train_loss": 0.009304841980338097,
+          "unique_solution_selection_accuracy": 1.0,
+          "val_loss": 0.00867490191012621
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 140,
+          "task_success": 1.0,
+          "train_examples": 71680,
+          "train_loss": 0.0038551397155970335,
+          "unique_solution_selection_accuracy": 1.0,
+          "val_loss": 0.003777165664359927
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 160,
+          "task_success": 1.0,
+          "train_examples": 81920,
+          "train_loss": 0.0022552013397216797,
+          "unique_solution_selection_accuracy": 1.0,
+          "val_loss": 0.0021672165021300316
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 180,
+          "task_success": 1.0,
+          "train_examples": 92160,
+          "train_loss": 0.001473368494771421,
+          "unique_solution_selection_accuracy": 1.0,
+          "val_loss": 0.0014569490449503064
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 200,
+          "task_success": 1.0,
+          "train_examples": 102400,
+          "train_loss": 0.0010712802177295089,
+          "unique_solution_selection_accuracy": 1.0,
+          "val_loss": 0.0010650628246366978
+        }
+      ],
+      "training_summary": {
+        "accuracy_at_mastery_95": 1.0,
+        "architecture": "compatibility_scorer_mlp",
+        "batch_size": 512,
+        "best_step": 260,
+        "best_val_loss": 0.0005334921879693866,
+        "estimated_training_flops": 2237214720.0,
+        "learning_rate": 0.002,
+        "optimizer": "AdamW",
+        "param_count": 2801,
+        "role_visibility": {
+          "source_visible": true,
+          "target_visible": true
+        },
+        "seed": 42,
+        "steps": 260,
+        "steps_to_mastery_95": 40,
+        "train_seconds": 1.3287780000828207,
+        "training_examples": 133120
+      },
+      "valid_selection_accuracy": 0.9975,
+      "verified_task_success_rate": 0.9975
+    },
+    "learned_compatibility_scoring": {
+      "architecture": "learned_compatibility_scoring",
+      "candidate_retrieval_count": {
+        "mean": 10.0,
+        "mean_fraction_of_library": 1.0,
+        "p95": 10.0
+      },
+      "concept_model_executions": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "total": 400
+      },
+      "counted_as_learned": true,
+      "forward_calls": 10,
+      "identifiable_selection_accuracy": 1.0,
+      "latency_ms_per_query": 0.027193748974241316,
+      "oracle_reference": false,
+      "selection_counts": 270,
+      "task_success_rate": 1.0,
+      "training_history": [
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 20,
+          "task_success": 0.015625,
+          "train_examples": 10240,
+          "train_loss": 0.42373138666152954,
+          "unique_solution_selection_accuracy": 0.022123893805309734,
+          "val_loss": 0.407886266708374
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 40,
+          "task_success": 1.0,
+          "train_examples": 20480,
+          "train_loss": 0.2569219768047333,
+          "unique_solution_selection_accuracy": 1.0,
+          "val_loss": 0.2501891553401947
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 60,
+          "task_success": 1.0,
+          "train_examples": 30720,
+          "train_loss": 0.12272746860980988,
+          "unique_solution_selection_accuracy": 1.0,
+          "val_loss": 0.11918433755636215
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 80,
+          "task_success": 1.0,
+          "train_examples": 40960,
+          "train_loss": 0.06530832499265671,
+          "unique_solution_selection_accuracy": 1.0,
+          "val_loss": 0.06120169535279274
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 100,
+          "task_success": 1.0,
+          "train_examples": 51200,
+          "train_loss": 0.029060883447527885,
+          "unique_solution_selection_accuracy": 1.0,
+          "val_loss": 0.026701435446739197
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 120,
+          "task_success": 1.0,
+          "train_examples": 61440,
+          "train_loss": 0.009304841980338097,
+          "unique_solution_selection_accuracy": 1.0,
+          "val_loss": 0.00867490191012621
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 140,
+          "task_success": 1.0,
+          "train_examples": 71680,
+          "train_loss": 0.0038551397155970335,
+          "unique_solution_selection_accuracy": 1.0,
+          "val_loss": 0.003777165664359927
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 160,
+          "task_success": 1.0,
+          "train_examples": 81920,
+          "train_loss": 0.0022552013397216797,
+          "unique_solution_selection_accuracy": 1.0,
+          "val_loss": 0.0021672165021300316
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 180,
+          "task_success": 1.0,
+          "train_examples": 92160,
+          "train_loss": 0.001473368494771421,
+          "unique_solution_selection_accuracy": 1.0,
+          "val_loss": 0.0014569490449503064
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 200,
+          "task_success": 1.0,
+          "train_examples": 102400,
+          "train_loss": 0.0010712802177295089,
+          "unique_solution_selection_accuracy": 1.0,
+          "val_loss": 0.0010650628246366978
+        }
+      ],
+      "training_summary": {
+        "accuracy_at_mastery_95": 1.0,
+        "architecture": "compatibility_scorer_mlp",
+        "batch_size": 512,
+        "best_step": 260,
+        "best_val_loss": 0.0005334921879693866,
+        "estimated_training_flops": 2237214720.0,
+        "learning_rate": 0.002,
+        "optimizer": "AdamW",
+        "param_count": 2801,
+        "role_visibility": {
+          "source_visible": true,
+          "target_visible": true
+        },
+        "seed": 42,
+        "steps": 260,
+        "steps_to_mastery_95": 40,
+        "train_seconds": 1.3287780000828207,
+        "training_examples": 133120
+      },
+      "valid_selection_accuracy": 1.0,
+      "verified_task_success_rate": 1.0
+    },
+    "learned_embedding_similarity": {
+      "architecture": "learned_embedding_similarity",
+      "candidate_retrieval_count": {
+        "mean": 10.0,
+        "mean_fraction_of_library": 1.0,
+        "p95": 10.0
+      },
+      "concept_model_executions": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "total": 400
+      },
+      "counted_as_learned": true,
+      "forward_calls": 10,
+      "identifiable_selection_accuracy": 0.9444444444444444,
+      "latency_ms_per_query": 0.024938250426203012,
+      "oracle_reference": false,
+      "selection_counts": 270,
+      "task_success_rate": 0.955,
+      "training_history": [
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 20,
+          "task_success": 0.540625,
+          "train_examples": 10240,
+          "train_loss": 1.9617137908935547,
+          "unique_solution_selection_accuracy": 0.4778761061946903,
+          "val_loss": 1.9274237155914307
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 40,
+          "task_success": 0.59375,
+          "train_examples": 20480,
+          "train_loss": 1.5288318395614624,
+          "unique_solution_selection_accuracy": 0.5973451327433629,
+          "val_loss": 1.5098927021026611
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 60,
+          "task_success": 0.6125,
+          "train_examples": 30720,
+          "train_loss": 1.2883750200271606,
+          "unique_solution_selection_accuracy": 0.6106194690265486,
+          "val_loss": 1.2780729532241821
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 80,
+          "task_success": 0.66875,
+          "train_examples": 40960,
+          "train_loss": 1.1069931983947754,
+          "unique_solution_selection_accuracy": 0.6504424778761062,
+          "val_loss": 1.1461644172668457
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 100,
+          "task_success": 0.734375,
+          "train_examples": 51200,
+          "train_loss": 0.9741305112838745,
+          "unique_solution_selection_accuracy": 0.7345132743362832,
+          "val_loss": 1.0581390857696533
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 120,
+          "task_success": 0.79375,
+          "train_examples": 61440,
+          "train_loss": 0.8501657247543335,
+          "unique_solution_selection_accuracy": 0.7699115044247787,
+          "val_loss": 0.9971953630447388
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 140,
+          "task_success": 0.84375,
+          "train_examples": 71680,
+          "train_loss": 0.7267320156097412,
+          "unique_solution_selection_accuracy": 0.8141592920353983,
+          "val_loss": 0.9071910977363586
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 160,
+          "task_success": 0.865625,
+          "train_examples": 81920,
+          "train_loss": 0.6245369911193848,
+          "unique_solution_selection_accuracy": 0.8539823008849557,
+          "val_loss": 0.8327703475952148
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 180,
+          "task_success": 0.884375,
+          "train_examples": 92160,
+          "train_loss": 0.5036115050315857,
+          "unique_solution_selection_accuracy": 0.8672566371681416,
+          "val_loss": 0.8043586015701294
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 200,
+          "task_success": 0.8875,
+          "train_examples": 102400,
+          "train_loss": 0.43572351336479187,
+          "unique_solution_selection_accuracy": 0.8849557522123894,
+          "val_loss": 0.7607138752937317
+        }
+      ],
+      "training_summary": {
+        "accuracy_at_mastery_95": null,
+        "architecture": "embedding_similarity_router",
+        "batch_size": 512,
+        "best_step": 300,
+        "best_val_loss": 0.6114344000816345,
+        "estimated_training_flops": 6517555200.0,
+        "learning_rate": 0.003,
+        "param_count": 7072,
+        "seed": 42,
+        "steps": 300,
+        "steps_to_mastery_95": null,
+        "train_seconds": 1.0172294999938458,
+        "training_examples": 153600
+      },
+      "valid_selection_accuracy": 0.955,
+      "verified_task_success_rate": 0.955
+    },
+    "lightweight_neural_classifier": {
+      "architecture": "lightweight_neural_classifier",
+      "candidate_retrieval_count": {
+        "mean": 10.0,
+        "mean_fraction_of_library": 1.0,
+        "p95": 10.0
+      },
+      "concept_model_executions": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "total": 400
+      },
+      "counted_as_learned": true,
+      "forward_calls": 10,
+      "identifiable_selection_accuracy": 0.8851851851851852,
+      "latency_ms_per_query": 0.024908249615691602,
+      "oracle_reference": false,
+      "selection_counts": 270,
+      "task_success_rate": 0.92,
+      "training_history": [
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 20,
+          "task_success": 0.478125,
+          "train_examples": 10240,
+          "train_loss": 1.8345754146575928,
+          "unique_solution_selection_accuracy": 0.43805309734513276,
+          "val_loss": 1.7277930974960327
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 40,
+          "task_success": 0.584375,
+          "train_examples": 20480,
+          "train_loss": 0.9934953451156616,
+          "unique_solution_selection_accuracy": 0.5398230088495575,
+          "val_loss": 0.9879380464553833
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 60,
+          "task_success": 0.61875,
+          "train_examples": 30720,
+          "train_loss": 0.8471247553825378,
+          "unique_solution_selection_accuracy": 0.588495575221239,
+          "val_loss": 0.8952912092208862
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 80,
+          "task_success": 0.63125,
+          "train_examples": 40960,
+          "train_loss": 0.8416298031806946,
+          "unique_solution_selection_accuracy": 0.6150442477876106,
+          "val_loss": 0.869097888469696
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 100,
+          "task_success": 0.63125,
+          "train_examples": 51200,
+          "train_loss": 0.80119389295578,
+          "unique_solution_selection_accuracy": 0.5973451327433629,
+          "val_loss": 0.8775236010551453
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 120,
+          "task_success": 0.665625,
+          "train_examples": 61440,
+          "train_loss": 0.7146510481834412,
+          "unique_solution_selection_accuracy": 0.6283185840707964,
+          "val_loss": 0.8883380889892578
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 140,
+          "task_success": 0.696875,
+          "train_examples": 71680,
+          "train_loss": 0.630389392375946,
+          "unique_solution_selection_accuracy": 0.6504424778761062,
+          "val_loss": 0.8413823843002319
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 160,
+          "task_success": 0.7375,
+          "train_examples": 81920,
+          "train_loss": 0.5964946746826172,
+          "unique_solution_selection_accuracy": 0.6814159292035398,
+          "val_loss": 0.8216301798820496
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 180,
+          "task_success": 0.78125,
+          "train_examples": 92160,
+          "train_loss": 0.4352826476097107,
+          "unique_solution_selection_accuracy": 0.7522123893805309,
+          "val_loss": 0.6959115266799927
+        },
+        {
+          "all_task_valid_fraction": 1.0,
+          "step": 200,
+          "task_success": 0.8375,
+          "train_examples": 102400,
+          "train_loss": 0.44459840655326843,
+          "unique_solution_selection_accuracy": 0.7964601769911505,
+          "val_loss": 0.6120713949203491
+        }
+      ],
+      "training_summary": {
+        "accuracy_at_mastery_95": null,
+        "architecture": "lightweight_neural_classifier",
+        "batch_size": 512,
+        "best_step": 260,
+        "best_val_loss": 0.45157361030578613,
+        "estimated_training_flops": 7573463040.0,
+        "learning_rate": 0.003,
+        "param_count": 9482,
+        "seed": 42,
+        "steps": 260,
+        "steps_to_mastery_95": null,
+        "train_seconds": 0.6008874999824911,
+        "training_examples": 133120
+      },
+      "valid_selection_accuracy": 0.92,
+      "verified_task_success_rate": 0.92
+    },
+    "nearest_neighbor_retrieval": {
+      "architecture": "nearest_neighbor_retrieval",
+      "candidate_retrieval_count": {
+        "mean": 10.0,
+        "mean_fraction_of_library": 1.0,
+        "p95": 10.0
+      },
+      "concept_model_executions": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "total": 400
+      },
+      "counted_as_learned": true,
+      "forward_calls": 10,
+      "identifiable_selection_accuracy": 0.5,
+      "latency_ms_per_query": 0.024762499961070716,
+      "oracle_reference": false,
+      "selection_counts": 270,
+      "task_success_rate": 0.5725,
+      "training_history": [],
+      "training_summary": {
+        "architecture": "knn",
+        "estimated_training_flops": 0.0,
+        "param_count": 0,
+        "reference_examples": 1200,
+        "steps": 0,
+        "train_seconds": 0.0
+      },
+      "valid_selection_accuracy": 0.5725,
+      "verified_task_success_rate": 0.5725
+    },
+    "oracle_reference": {
+      "architecture": "oracle_reference",
+      "candidate_retrieval_count": {
+        "mean": 1.0,
+        "mean_fraction_of_library": 0.1,
+        "p95": 1.0
+      },
+      "concept_model_executions": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "total": 400
+      },
+      "counted_as_learned": false,
+      "forward_calls": 10,
+      "identifiable_selection_accuracy": 1.0,
+      "latency_ms_per_query": 0.018762749969027936,
+      "oracle_reference": true,
+      "selection_counts": 270,
+      "task_success_rate": 1.0,
+      "training_history": [],
+      "training_summary": {
+        "architecture": "oracle_reference",
+        "estimated_training_flops": 0.0,
+        "param_count": 0,
+        "steps": 0,
+        "train_seconds": 0.0
+      },
+      "valid_selection_accuracy": 1.0,
+      "verified_task_success_rate": 1.0
+    },
+    "random": {
+      "architecture": "random",
+      "candidate_retrieval_count": {
+        "mean": 10.0,
+        "mean_fraction_of_library": 1.0,
+        "p95": 10.0
+      },
+      "concept_model_executions": {
+        "mean": 1.0,
+        "p95": 1.0,
+        "total": 400
+      },
+      "counted_as_learned": true,
+      "forward_calls": 10,
+      "identifiable_selection_accuracy": 0.08148148148148149,
+      "latency_ms_per_query": 0.16933324979618192,
+      "oracle_reference": false,
+      "selection_counts": 270,
+      "task_success_rate": 0.1125,
+      "training_history": [],
+      "training_summary": {
+        "architecture": "random",
+        "estimated_training_flops": 0.0,
+        "param_count": 0,
+        "steps": 0,
+        "train_seconds": 0.0
+      },
+      "valid_selection_accuracy": 0.1125,
+      "verified_task_success_rate": 0.1125
+    }
+  },
+  "schema_version": "meshconcept-m3-development-selection-v1",
+  "selected_gap_threshold": 0.5,
+  "selected_library_config": {
+    "activation": "relu",
+    "batch_size": 1024,
+    "composition_training": "rollout",
+    "coverage": "boundary_mixture",
+    "eval_every": 20,
+    "hidden_dim": 32,
+    "incremental_concept_counts": [
+      10,
+      25,
+      50,
+      100,
+      250
+    ],
+    "learning_rate": 0.01,
+    "library_training_seed": 2029,
+    "mastery_threshold": 0.99,
+    "max_library_concepts": 250,
+    "min_steps_before_mastery": 20,
+    "num_hidden_layers": 2,
+    "representation": "local_role",
+    "rollout_length": 5,
+    "rollout_max_states": 3000,
+    "steps": 140,
+    "stop_on_mastery": false
+  },
+  "selected_planner_config": {
+    "compare_modes": [
+      "greedy",
+      "beam",
+      "bounded_graph",
+      "learned_sequential",
+      "retrieval_planning",
+      "goal_conditioned_greedy",
+      "goal_conditioned_beam",
+      "hybrid_retrieval_planning"
+    ],
+    "depths": [
+      1,
+      3,
+      5,
+      10,
+      15,
+      20
+    ],
+    "distractor_pool_size": 30,
+    "primary": {
+      "action_k": 8,
+      "beam_width": 24,
+      "expansion_budget": 900
+    },
+    "primary_mode": "bounded_graph",
+    "primary_noise_diagnostic_prob": 0.05,
+    "tasks_per_depth": {
+      "1": 100,
+      "10": 100,
+      "15": 50,
+      "20": 50,
+      "3": 100,
+      "5": 100
+    }
+  },
+  "selected_planner_mode": "bounded_graph",
+  "selected_router": "hierarchical_compatibility_retrieval",
+  "selected_router_config": {
+    "classifier": {
+      "batch_size": 512,
+      "hidden": 64,
+      "learning_rate": 0.003,
+      "steps": 260
+    },
+    "compatibility": {
+      "batch_size": 512,
+      "hidden": 40,
+      "learning_rate": 0.002,
+      "steps": 260
+    },
+    "embedding": {
+      "batch_size": 512,
+      "embedding_dim": 32,
+      "hidden": 64,
+      "learning_rate": 0.003,
+      "steps": 300
+    },
+    "evaluation_tasks": {
+      "identifiable_min": 120,
+      "single_count": 400
+    },
+    "gap": {
+      "detector_threshold": 0.5,
+      "library_size": 10,
+      "planner": {
+        "action_k": 4,
+        "beam_width": 8,
+        "expansion_budget": 300,
+        "mode": "bounded_graph",
+        "retrieval_k": 10
+      },
+      "support_distance_threshold": 0.3
+    },
+    "hierarchical": {
+      "top_k": 1,
+      "use_role_retrieval": true
+    },
+    "hybrid": {
+      "retrieval_k": 5
+    },
+    "knn": {
+      "k": 7,
+      "metric": "cosine"
+    },
+    "primary_router": "hierarchical_compatibility_retrieval",
+    "role": {
+      "conditions": [
+        "D1_declared_roles",
+        "D2_source_hidden",
+        "D3_fully_hidden"
+      ],
+      "library_size": 10,
+      "task_count": 120
+    },
+    "training_tasks": {
+      "train_count": 1200,
+      "validation_count": 320
+    }
+  },
+  "selection_rules": {
+    "gap_threshold": "choose threshold maximizing recall subject to precision>=0.90 and FPR on solvable known tasks<=0.05 on dev evaluation; ties favor precision and proximity to 0.5",
+    "library": "M2.3 H architecture frozen reference; development selection only",
+    "planner": "maximize minimum normalized margin across seq5 (0.90) and seq10 (0.85) thresholds; ties minimize mean expansions",
+    "router": "maximize task_success_rate then identifiable_selection_accuracy, then minimize candidate_retrieval_fraction and latency; only learned architectures eligible (random/exhaustive/oracle excluded)"
+  },
+  "smoke": false,
+  "sparse_summary": {
+    "100": {
+      "all_routing_and_verification_overhead_included": true,
+      "candidate_retrieval_count": {
+        "mean": 12.554166666666667,
+        "mean_fraction_of_library": 0.12554166666666666,
+        "p95": 15.0
+      },
+      "concept_model_executions": {
+        "forward_calls": 84,
+        "mean": 1.0,
+        "p95": 1.0,
+        "total": 240
+      },
+      "exhaustive_control": {
+        "candidate_count_mean": 100.0,
+        "forward_calls": 100,
+        "inference_cost_proxy": 70848000.0,
+        "loaded_models": 100,
+        "model_executions_mean": 100.0,
+        "model_executions_total": 24000,
+        "model_load_ms_total": 593.02700124681,
+        "task_success_rate": 1.0,
+        "wall_clock_ms_total_cold": 696.7015999834985
+      },
+      "identifiable_selection_accuracy": 1.0,
+      "inference_cost_reduction_proxy": 3.8502640317690258,
+      "no_exhaustive_model_execution": true,
+      "registered_concepts": 100,
+      "sparse_router": {
+        "candidate_scoring_ms_total": 12.662000022828579,
+        "inference_cost_proxy": 18400816.0,
+        "loaded_models": 84,
+        "model_load_ms_total": 488.2025995757431,
+        "oracle_routing": false,
+        "routing_algorithm": "hierarchical_compatibility_retrieval",
+        "wall_clock_ms_per_query_cold": 2.429523749742657,
+        "wall_clock_ms_total_cold": 583.0856999382377
+      },
+      "task_count": 240,
+      "task_success_rate": 1.0,
+      "valid_selection_accuracy": 1.0,
+      "verified_task_success_rate": 1.0,
+      "wall_clock_reduction_cold": 1.1948528321948135
+    },
+    "250": {
+      "all_routing_and_verification_overhead_included": true,
+      "candidate_retrieval_count": {
+        "mean": 31.2375,
+        "mean_fraction_of_library": 0.12495,
+        "p95": 33.0
+      },
+      "concept_model_executions": {
+        "forward_calls": 99,
+        "mean": 1.0,
+        "p95": 1.0,
+        "total": 160
+      },
+      "exhaustive_control": {
+        "candidate_count_mean": 250.0,
+        "forward_calls": 250,
+        "inference_cost_proxy": 118080000.0,
+        "loaded_models": 250,
+        "model_executions_mean": 250.0,
+        "model_executions_total": 40000,
+        "model_load_ms_total": 1582.9533988144249,
+        "task_success_rate": 1.0,
+        "wall_clock_ms_total_cold": 1840.497300028801
+      },
+      "identifiable_selection_accuracy": 1.0,
+      "inference_cost_reduction_proxy": 3.959682066503343,
+      "no_exhaustive_model_execution": true,
+      "registered_concepts": 250,
+      "sparse_router": {
+        "candidate_scoring_ms_total": 24.143199902027845,
+        "inference_cost_proxy": 29820576.0,
+        "loaded_models": 99,
+        "model_load_ms_total": 606.3670981675386,
+        "oracle_routing": false,
+        "routing_algorithm": "hierarchical_compatibility_retrieval",
+        "wall_clock_ms_per_query_cold": 4.565034374536481,
+        "wall_clock_ms_total_cold": 730.4054999258369
+      },
+      "task_count": 160,
+      "task_success_rate": 1.0,
+      "valid_selection_accuracy": 1.0,
+      "verified_task_success_rate": 1.0,
+      "wall_clock_reduction_cold": 2.519829464887216
+    }
+  },
+  "stage_a_reference": {
+    "checkpoint_integrity": {
+      "checked": 250,
+      "mismatches": [],
+      "missing": [],
+      "unchanged": true
+    },
+    "composition_100_oracle": {
+      "depth": 5,
+      "final_state_accuracy": 1.0,
+      "latency_ms_per_task": 0.4915612516924739,
+      "task_count": 80,
+      "zero_error_fraction": 1.0
+    },
+    "continual_learning_reproduction": {
+      "cumulative_flops": 342791323200.0,
+      "mixed_stage3_final_state_accuracy": 1.0,
+      "old_accuracy": 1.0,
+      "old_checkpoint_hashes_unchanged": true,
+      "old_degradation": 0.0,
+      "stage2_new_accuracy": 1.0,
+      "stage3_new_accuracy": 1.0
+    },
+    "individual": {
+      "boundary": 1.0,
+      "extrapolation": 1.0,
+      "ood_test": 1.0,
+      "structural": 1.0,
+      "test_id": 1.0
+    },
+    "individual_100": {
+      "count": 120000,
+      "mean_accuracy": 1.0
+    },
+    "sequence_oracle_routing": {
+      "ood_initial_states_seq5": 1.0,
+      "seq10": 1.0,
+      "seq15": 1.0,
+      "seq20": 1.0,
+      "seq5": 1.0
+    }
+  },
+  "support_distance_threshold": 0.3,
+  "world_interface_validation": {
+    "all_separation_checks_passed": true,
+    "candidate_concepts": {
+      "candidate_count": 3,
+      "indices": [
+        4,
+        3,
+        5
+      ],
+      "retrieval_overhead_ms": 2.0546000450849533,
+      "scores": [
+        6.077286243438721,
+        -7.23822546005249,
+        -7.2398481369018555
+      ]
+    },
+    "dataset_seed": 20290101,
+    "gap_assessment": {
+      "evidence": {
+        "verified_success": true
+      },
+      "status": "PRELIMINARY"
+    },
+    "interfaces_implemented": [
+      "observe",
+      "predict",
+      "retrieve_concepts",
+      "plan",
+      "execute_prediction",
+      "verify",
+      "detect_knowledge_gap"
+    ],
+    "model_seed": 42,
+    "note": "Internal world model never validates its own predictions as ground truth.",
+    "observed_state": {
+      "observable_mask": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "source": "external_synthetic_environment",
+      "state": [
+        0,
+        2,
+        3,
+        0,
+        0,
+        1,
+        1,
+        2
+      ]
+    },
+    "plan": {
+      "concept_indices": [
+        4
+      ],
+      "max_depth": 5,
+      "mode": "goal_conditioned_beam",
+      "search_budget": 900
+    },
+    "separation_checks": {
+      "external_observations_have_source_external": true,
+      "internal_predictions_marked_internal": true,
+      "prediction_and_observation_stored_separately": true,
+      "verification_does_not_use_prediction_as_ground_truth": true,
+      "verification_evidence_count": 2,
+      "verified_matching_external_observation": true
+    },
+    "trajectory_length": 2,
+    "verification_correct_external": {
+      "compared_variables": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "mismatch_count": 0,
+      "mismatched_variables": [],
+      "observed": {
+        "goal_state": [
+          0,
+          1,
+          3,
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        "observable_mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "predicted_state": [
+          0,
+          1,
+          3,
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        "source": "external_observation"
+      },
+      "verified": true
+    },
+    "verification_mismatched_external": {
+      "compared_variables": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "mismatch_count": 3,
+      "mismatched_variables": [
+        0,
+        6,
+        7
+      ],
+      "observed": {
+        "goal_state": [
+          2,
+          1,
+          3,
+          0,
+          0,
+          1,
+          2,
+          1
+        ],
+        "observable_mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "predicted_state": [
+          0,
+          1,
+          3,
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        "source": "external_observation"
+      },
+      "verified": false
+    }
+  }
+}
