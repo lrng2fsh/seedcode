@@ -1056,6 +1056,12 @@ def render_m22_report(protocol: Mapping[str, Any], stages: Mapping[str, Any],
                  "for distillation); they are not measured hardware FLOPs. Peak GPU/CPU memory is "
                  "stage-level. Energy was not measurable with available instrumentation and is "
                  "reported as unavailable.")
+    lines.append("- The frozen per-model parameter cap (25,000) makes exact total-parameter "
+                 "matching infeasible for dense baselines serving 30 concepts (Environment D) or "
+                 "40 concepts (Environment E distractor axis): their architecture search requests "
+                 "the matched mesh total (44,760 / 59,680) but is capped at <=25,000, and both "
+                 "requested and actual counts are recorded in the per-arm architecture fields. "
+                 "Environment B (10 concepts) is matched exactly (~14.9k total parameters).")
     lines.append("- Oracle routing is a deterministic control throughout; no claim of autonomous "
                  "routing, emergent specialization, RSI, agents or external LLM use is made. "
                  "M3 was not started and nothing was merged into main.")

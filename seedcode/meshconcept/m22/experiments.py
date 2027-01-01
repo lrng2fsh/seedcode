@@ -237,6 +237,33 @@ def run_env_a_reproduction(output_dir: str | Path, *, protocol: Mapping[str, Any
 # Environment C — composition (same stage, in-memory models)
 # ---------------------------------------------------------------------------
 
+def _resource_param_cap(protocol: Mapping[str, Any]) -> int:
+    return int(protocol.get("resource_budget", {}).get(
+        "max_parameters_per_model", 10**9))
+
+
+def _find_dense_architecture(
+    kind: str, input_dim: int, n_concepts: int, requested_params: int,
+    protocol: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Architecture search capped by the frozen per-model parameter budget."""
+    cap = _resource_param_cap(protocol)
+    effective_target = int(min(int(requested_params), cap))
+    for _ in range(20):
+        if kind == "monolithic":
+            arch = M.find_monolithic_architecture(input_dim, n_concepts, effective_target)
+        else:
+            arch = M.find_modular_architecture(input_dim, n_concepts, effective_target)
+        if int(arch["param_count"]) <= cap:
+            break
+        effective_target = max(1, effective_target - max(
+            1, int(arch["param_count"]) - cap + 1))
+    arch["target_params_requested"] = int(requested_params)
+    arch["capped_by_resource_budget"] = bool(effective_target < int(requested_params))
+    arch["resource_param_cap"] = cap
+    return arch
+
+
 def _train_dense_arm(
     kind: str, concepts: Sequence[W.ConceptSpec], splits: Mapping[str, np.ndarray],
     label_tables: Mapping[int, Any], *, n_concepts: int, target_params: int,
@@ -245,14 +272,13 @@ def _train_dense_arm(
     eval_every: int, stop_on_mastery: bool,
     observable_mask: Sequence[bool] | None = None, input_dim: int = W.STATE_DIM,
 ) -> tuple[Any, dict[str, Any], dict[str, Any]]:
+    arch = _find_dense_architecture(kind, input_dim, n_concepts, target_params, protocol)
     if kind == "monolithic":
-        arch = M.find_monolithic_architecture(input_dim, n_concepts, target_params)
         model = M.build_monolithic_model(input_dim, n_concepts, int(seed) * 1000 + 200,
                                          hidden_dim=arch["hidden_dim"],
                                          num_hidden_layers=arch["num_hidden_layers"],
                                          activation=arch["activation"], device=device)
     else:
-        arch = M.find_modular_architecture(input_dim, n_concepts, target_params)
         model = M.build_modular_model(input_dim, n_concepts, int(seed) * 1000 + 300,
                                       trunk_hidden=arch["trunk_hidden"],
                                       trunk_layers=arch["trunk_layers"],
@@ -498,9 +524,10 @@ def run_env_b_and_c(
                     variant_results[variant][rel.index] = result
                     transfer_models[variant][rel.index] = model
             # Shared-encoder variant: joint trunk on old concepts, freeze, new heads only.
-            shared_target = int(30 * mesh_results[0]["param_count"])
-            shared_arch = M.find_modular_architecture(W.STATE_DIM, len(all_concepts),
-                                                      shared_target)
+            shared_target_requested = int(30 * mesh_results[0]["param_count"])
+            shared_arch = _find_dense_architecture(
+                "modular", W.STATE_DIM, len(all_concepts), shared_target_requested,
+                protocol)
             shared_model = M.build_modular_model(
                 W.STATE_DIM, len(all_concepts), int(seed) * 1000 + 700,
                 trunk_hidden=shared_arch["trunk_hidden"],
@@ -872,12 +899,8 @@ def run_env_d_continual(output_dir: str | Path, *, protocol: Mapping[str, Any],
             # Dense arms: monolithic/modular sequential and replay.
             mesh_total_params = int(sum(m.param_count() for m in models.values()))
             for kind in ("monolithic", "modular"):
-                if kind == "monolithic":
-                    arch = M.find_monolithic_architecture(
-                        W.STATE_DIM, len(all_concepts), mesh_total_params)
-                else:
-                    arch = M.find_modular_architecture(
-                        W.STATE_DIM, len(all_concepts), mesh_total_params)
+                arch = _find_dense_architecture(
+                    kind, W.STATE_DIM, len(all_concepts), mesh_total_params, protocol)
                 for replay in (False, True):
                     arm_name = f"{kind}_{'replay' if replay else 'sequential'}"
                     if kind == "monolithic":

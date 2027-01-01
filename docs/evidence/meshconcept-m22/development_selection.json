@@ -1,0 +1,222 @@
+{
+  "concept_config": {
+    "activation": "relu",
+    "batch_size": 1024,
+    "eval_every": 20,
+    "hidden_dim": 24,
+    "learning_rate": 0.01,
+    "mastery_threshold": 0.99,
+    "min_steps_before_mastery": 20,
+    "num_hidden_layers": 2,
+    "steps": 140,
+    "stop_on_mastery": true
+  },
+  "concept_screening": {
+    "candidates": [
+      {
+        "candidate_index": 0,
+        "config": {
+          "activation": "relu",
+          "batch_size": 1024,
+          "eval_every": 20,
+          "hidden_dim": 32,
+          "learning_rate": 0.01,
+          "mastery_threshold": 0.99,
+          "min_steps_before_mastery": 20,
+          "num_hidden_layers": 2,
+          "steps": 100,
+          "stop_on_mastery": true
+        },
+        "mastered_fraction": 1.0,
+        "mean_estimated_flops": 744505344.0,
+        "mean_steps": 54.0,
+        "mean_test_accuracy_clean": 1.0,
+        "mean_validation_accuracy_clean": 1.0,
+        "total_estimated_flops": 7445053440.0,
+        "wall_seconds": 7.126647199969739
+      },
+      {
+        "candidate_index": 1,
+        "config": {
+          "activation": "relu",
+          "batch_size": 1024,
+          "eval_every": 20,
+          "hidden_dim": 24,
+          "learning_rate": 0.01,
+          "mastery_threshold": 0.99,
+          "min_steps_before_mastery": 20,
+          "num_hidden_layers": 2,
+          "steps": 140,
+          "stop_on_mastery": true
+        },
+        "mastered_fraction": 1.0,
+        "mean_estimated_flops": 531677184.0,
+        "mean_steps": 58.0,
+        "mean_test_accuracy_clean": 1.0,
+        "mean_validation_accuracy_clean": 0.9998333334922791,
+        "total_estimated_flops": 5316771840.0,
+        "wall_seconds": 1.7976633999496698
+      },
+      {
+        "candidate_index": 2,
+        "config": {
+          "activation": "relu",
+          "batch_size": 1024,
+          "eval_every": 20,
+          "hidden_dim": 32,
+          "learning_rate": 0.005,
+          "mastery_threshold": 0.99,
+          "min_steps_before_mastery": 20,
+          "num_hidden_layers": 2,
+          "steps": 160,
+          "stop_on_mastery": true
+        },
+        "mastered_fraction": 1.0,
+        "mean_estimated_flops": 1047822336.0,
+        "mean_steps": 76.0,
+        "mean_test_accuracy_clean": 0.9992500007152557,
+        "mean_validation_accuracy_clean": 0.9993333339691162,
+        "total_estimated_flops": 10478223360.0,
+        "wall_seconds": 2.277012800099328
+      }
+    ],
+    "selected": {
+      "candidate_index": 1,
+      "config": {
+        "activation": "relu",
+        "batch_size": 1024,
+        "eval_every": 20,
+        "hidden_dim": 24,
+        "learning_rate": 0.01,
+        "mastery_threshold": 0.99,
+        "min_steps_before_mastery": 20,
+        "num_hidden_layers": 2,
+        "steps": 140,
+        "stop_on_mastery": true
+      },
+      "mastered_fraction": 1.0,
+      "mean_estimated_flops": 531677184.0,
+      "mean_steps": 58.0,
+      "mean_test_accuracy_clean": 1.0,
+      "mean_validation_accuracy_clean": 0.9998333334922791,
+      "total_estimated_flops": 5316771840.0,
+      "wall_seconds": 1.7976633999496698
+    },
+    "selection_rule": "prefer candidates with all 10 dev concepts mastered (validation >=0.99) and mean test accuracy >=0.99; among them choose lowest total estimated FLOPs; otherwise highest test accuracy"
+  },
+  "dense_baseline_dev_check": {
+    "arms": {
+      "modular": {
+        "architecture": {
+          "activation": "relu",
+          "head_hidden": 37,
+          "param_count": 14910,
+          "relative_deviation": -0.0006702412868632708,
+          "target_params": 14920,
+          "trunk_hidden": 30,
+          "trunk_layers": 2
+        },
+        "mastered": true,
+        "param_count_total": 14910,
+        "steps": 400,
+        "test_accuracy_clean": 1.0,
+        "wall_seconds": 1.8276533999014646
+      },
+      "monolithic": {
+        "architecture": {
+          "activation": "relu",
+          "hidden_dim": 90,
+          "num_hidden_layers": 2,
+          "param_count": 14972,
+          "relative_deviation": 0.003485254691689008,
+          "target_params": 14920
+        },
+        "mastered": true,
+        "param_count_total": 14972,
+        "steps": 1200,
+        "test_accuracy_clean": 0.99525,
+        "wall_seconds": 8.614085200009868
+      }
+    },
+    "dense_batch_size": 512,
+    "dense_eval_every": 200,
+    "dense_learning_rate": 0.005,
+    "dense_matched_steps": 2800
+  },
+  "dev_dataset_seed": 20271231,
+  "mesh_total_params_dev": 14920,
+  "schema_version": "meshconcept-m22-development-selection-v1",
+  "smoke": false,
+  "transfer_config": {
+    "batch_size": 1024,
+    "dense_batch_size": 512,
+    "dense_eval_every": 200,
+    "dense_learning_rate": 0.005,
+    "dense_matched_steps": 2800,
+    "distill_temperature": 1.0,
+    "distill_weight": 0.5,
+    "learning_rate": 0.01,
+    "new_steps": 80,
+    "shared_encoder_old_steps": 100
+  },
+  "transfer_pilot": {
+    "budgets_tested": [
+      40,
+      80
+    ],
+    "results": [
+      {
+        "new_steps": 40,
+        "variants": {
+          "from_scratch": {
+            "mastered_fraction": 0.0,
+            "mean_censored_examples": 40960.0,
+            "mean_censored_steps": 40.0,
+            "mean_test_accuracy_clean": 0.8825000166893006
+          },
+          "reduction_vs_random": 0.19999999999999996,
+          "reduction_vs_unrelated": 0.19999999999999996,
+          "related_weight_init": {
+            "mastered_fraction": 0.3,
+            "mean_censored_examples": 32768.0,
+            "mean_censored_steps": 32.0,
+            "mean_test_accuracy_clean": 0.9759166836738586
+          },
+          "unrelated_weight_init": {
+            "mastered_fraction": 0.0,
+            "mean_censored_examples": 40960.0,
+            "mean_censored_steps": 40.0,
+            "mean_test_accuracy_clean": 0.6203333377838135
+          }
+        }
+      },
+      {
+        "new_steps": 80,
+        "variants": {
+          "from_scratch": {
+            "mastered_fraction": 0.8,
+            "mean_censored_examples": 59392.0,
+            "mean_censored_steps": 58.0,
+            "mean_test_accuracy_clean": 0.9883333444595337
+          },
+          "reduction_vs_random": 0.3620689655172413,
+          "reduction_vs_unrelated": 0.5066666666666666,
+          "related_weight_init": {
+            "mastered_fraction": 1.0,
+            "mean_censored_examples": 37888.0,
+            "mean_censored_steps": 37.0,
+            "mean_test_accuracy_clean": 0.9934166729450226
+          },
+          "unrelated_weight_init": {
+            "mastered_fraction": 0.2,
+            "mean_censored_examples": 76800.0,
+            "mean_censored_steps": 75.0,
+            "mean_test_accuracy_clean": 0.80291668176651
+          }
+        }
+      }
+    ],
+    "selected_new_steps": 80,
+    "selection_rule": "smallest budget where related weight initialization reduces censored examples to mastery by >=25% vs both random init and unrelated-weight transfer; if none qualifies, largest reduction"
+  }
+}
