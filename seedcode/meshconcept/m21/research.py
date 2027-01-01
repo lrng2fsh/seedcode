@@ -24,7 +24,7 @@ from seedcode.meshconcept.m21 import representation_experiments as rep_module
 from seedcode.meshconcept.m21.common import (
     CONFIRMATION_DATASET_SEEDS, DEV_DATASET_SEED, DEV_SUITE_SEED, M21_SEEDS,
     ResourceBudget, ResourceTracker, StageCache, build_evaluation_bundle,
-    fingerprint_mapping, load_m21_checkpoint, read_json, write_json,
+    fingerprint_mapping, load_m21_checkpoint, mean_std, read_json, write_json,
 )
 from seedcode.meshconcept.m21.concepts import (
     generate_sequence_suites, state_splits,
@@ -449,6 +449,18 @@ def run_m21_confirmation(
         write_json(output_dir / retention_relative, retention_result)
         cache.mark("G_concept_joint", joint_relative, concept_key)
         cache.mark("G_concept_retention", retention_relative, concept_key)
+    # Post-hoc fairness diagnostic: matched-training-example dense concept baselines.
+    matched_key = fingerprint_mapping({
+        "stage": "G_matched_examples", "protocol_sha": protocol.protocol_sha256,
+        "smoke": smoke, "pairs": pairs, "seeds": seeds,
+        "concept_config": protocol.selected_concept_config})
+    stages["concept_matched_examples"], _ = _cached(
+        cache, output_dir, tracker, stage_name="G_matched_examples_diagnostic",
+        file_name="concept_matched_examples", key=matched_key,
+        fn=lambda: concept_module.run_matched_examples_concept_diagnostic(
+            output_dir, protocol=protocol_dict, dataset_pairs=pairs, seeds=seeds,
+            device=target_device, tracker=tracker, smoke=smoke),
+        progress=progress)
     return stages
 
 
@@ -457,7 +469,7 @@ def _load_all_stage_files(output_dir: Path) -> dict[str, Any]:
              "representation_confirmation", "capacity_screening", "capacity_confirmation",
              "domain_screening", "domain_confirmation", "gate_b_confirmation",
              "propagation_results", "concept_screening", "concept_joint",
-             "concept_retention")
+             "concept_retention", "concept_matched_examples")
     stages: dict[str, Any] = {}
     for name in names:
         path = _stage_path(output_dir, name)
@@ -516,6 +528,15 @@ def _build_dataset_manifest(protocol: M21Protocol, stages: Mapping[str, Any]) ->
     }
 
 
+def _fmt_metric(value: Any, digits: int = 4) -> str:
+    if value is None:
+        return "n/a"
+    try:
+        return f"{float(value):.{digits}f}"
+    except (TypeError, ValueError):
+        return str(value)
+
+
 def _build_baseline_comparison(protocol: M21Protocol, stages: Mapping[str, Any],
                                confirmation: Mapping[str, Any]) -> dict[str, Any]:
     concept = stages.get("concept_joint") or {}
@@ -546,6 +567,11 @@ def _build_baseline_comparison(protocol: M21Protocol, stages: Mapping[str, Any],
             },
             "individual_transition_accuracy": concept.get("aggregate", {}).get("individual"),
             "gate_d_comparison": gate_d["concept_sequence_advantage"],
+            "post_hoc_matched_examples_diagnostic": {
+                "note": (stages.get("concept_matched_examples") or {}).get("note"),
+                "aggregate": (stages.get("concept_matched_examples") or {}).get("aggregate"),
+                "qualification": confirmation.get("post_hoc_qualification"),
+            },
         },
         "concept_retention_baselines": {
             "aggregate": retention.get("aggregate"),
@@ -723,6 +749,108 @@ def _build_traces(output_dir: Path, stages: Mapping[str, Any]) -> list[str]:
     return files
 
 
+def _post_hoc_qualification(stages: Mapping[str, Any]) -> dict[str, Any]:
+    """Compare mesh against dense concept baselines trained with matched per-concept examples."""
+    concept = stages.get("concept_joint") or {}
+    matched = stages.get("concept_matched_examples") or {}
+    if not concept or not matched:
+        return {"available": False}
+    def run_key(record: Mapping[str, Any]) -> tuple[int, int]:
+        return int(record["dataset_seed"]), int(record["model_seed"])
+
+    def seq_metric(record: Mapping[str, Any], arm: str) -> float | None:
+        sequences = record.get("sequences", {})
+        if arm in sequences:
+            arm_sequences = sequences[arm]
+        elif record.get("arm") == arm:
+            arm_sequences = sequences
+        else:
+            return None
+        values = [
+            arm_sequences.get("seq5_heldout", {}).get("sequence_final_state_accuracy"),
+            arm_sequences.get("seq10_heldout", {}).get("sequence_final_state_accuracy"),
+        ]
+        if any(value is None for value in values):
+            return None
+        return float(np.mean(values))
+
+    mesh_by_key = {run_key(run): seq_metric(run, "mesh") for run in concept.get("runs", [])}
+    arms: dict[str, Any] = {}
+    for arm in ("monolithic", "modular"):
+        matched_runs = [run for run in matched.get("runs", []) if run.get("arm") == arm]
+        arm_metrics = {run_key(run): seq_metric(run, arm) for run in matched_runs}
+        paired = [mesh_by_key[key] - arm_metrics[key] for key in mesh_by_key
+                  if key in arm_metrics and mesh_by_key[key] is not None
+                  and arm_metrics[key] is not None]
+        arm_mean = mean_std([value for value in arm_metrics.values()
+                             if value is not None])[0]
+        mesh_mean = mean_std([value for value in mesh_by_key.values()
+                              if value is not None])[0]
+        arms[arm] = {
+            "matched_steps": int(matched.get("matched_steps_per_baseline", 0)),
+            "seq5_seq10_final_state_accuracy_mean": arm_mean,
+            "individual_mean_accuracy": (
+                matched.get("aggregate", {}).get(arm, {}).get("individual_mean_accuracy", {})
+                .get("mean")),
+            "mesh_mean": mesh_mean,
+            "mesh_minus_baseline": (None if mesh_mean is None or arm_mean is None
+                                    else float(mesh_mean - arm_mean)),
+            "paired_mean_difference": mean_std(paired)[0],
+            "positive_fraction": (sum(1 for v in paired if v > 0) / len(paired))
+            if paired else None,
+            "runs": len(matched_runs),
+        }
+    best_arm = max(arms, key=lambda arm: arms[arm]["seq5_seq10_final_state_accuracy_mean"]
+                   if arms[arm]["seq5_seq10_final_state_accuracy_mean"] is not None else -1.0)
+    best = arms[best_arm]
+    mesh_mean = best["mesh_mean"]
+    improvement = best["mesh_minus_baseline"]
+    positive_fraction = best["positive_fraction"]
+    survives = bool(improvement is not None and improvement >= 0.05
+                    and positive_fraction is not None and positive_fraction >= 0.8)
+    mesh_flops = (concept.get("aggregate", {}).get("training", {}).get("mesh", {})
+                  .get("estimated_training_flops_total"))
+    matched_flops = {}
+    for arm in ("monolithic", "modular"):
+        matched_flops[arm] = (matched.get("aggregate", {}).get(arm, {})
+                              .get("training", {}).get("estimated_training_flops_per_run"))
+    compute_ratios = {
+        arm: (None if mesh_flops is None or matched_flops[arm] is None
+              else float(matched_flops[arm] / mesh_flops))
+        for arm in ("monolithic", "modular")}
+    return {
+        "available": True,
+        "description": "Post-hoc diagnostic added after the pre-registered result: joint dense "
+                       "concept baselines trained with individual_steps * 10 optimizer steps "
+                       "(same total/per-concept training examples as the 10 independent mesh "
+                       "concept models). Not part of the frozen gate thresholds.",
+        "mesh_individual_steps": int(matched.get("individual_steps_per_mesh_concept", 0)),
+        "matched_baseline_steps": int(matched.get("matched_steps_per_baseline", 0)),
+        "arms": arms,
+        "strongest_matched_baseline_arm": best_arm,
+        "mesh_mean": mesh_mean,
+        "matched_baseline_mean": best["seq5_seq10_final_state_accuracy_mean"],
+        "mesh_minus_matched_baseline": improvement,
+        "positive_fraction": positive_fraction,
+        "accuracy_advantage_survives_matched_examples": survives,
+        "estimated_training_flops_proxy": {
+            "mesh_per_run": mesh_flops,
+            "monolithic_matched_examples_per_run": matched_flops["monolithic"],
+            "modular_matched_examples_per_run": matched_flops["modular"],
+            "baseline_to_mesh_ratio": compute_ratios,
+        },
+        "conclusion": (
+            "The pre-registered concept-sequence accuracy advantage does NOT survive matching "
+            "per-concept training examples: the dense baselines reach the same accuracy as "
+            "mesh. The pre-registered advantage is explained by the frozen comparator's "
+            "smaller per-concept training budget. Under matched examples, mesh retains a "
+            "training-compute (FLOP proxy) efficiency signal only."
+            if not survives else
+            "Mesh retains a >=5 percentage-point concept-sequence accuracy advantage even "
+            "after matching per-concept training examples."),
+    }
+
+
 def assemble_m21_artifacts(
     output_dir: str | Path, *, protocol: M21Protocol, tracker: ResourceTracker,
     device: str | torch.device = "cpu", smoke: bool = False,
@@ -731,6 +859,20 @@ def assemble_m21_artifacts(
     output_dir = Path(output_dir)
     stages = _load_all_stage_files(output_dir)
     target_device = torch.device(device)
+    for domain_key in ("domain_screening", "domain_confirmation"):
+        if stages.get(domain_key):
+            try:
+                stages[domain_key] = domain_module.refresh_domain_comparisons(stages[domain_key])
+                write_json(_stage_path(output_dir, domain_key), stages[domain_key])
+            except Exception:
+                pass
+    if stages.get("concept_joint"):
+        try:
+            stages["concept_joint"] = concept_module.refresh_concept_aggregate(
+                stages["concept_joint"])
+            write_json(_stage_path(output_dir, "concept_joint"), stages["concept_joint"])
+        except Exception:
+            pass
     resources = tracker.summary()
     write_json(_stage_path(output_dir, "resource_state"), resources)
     write_json(output_dir / "resource_usage.json", resources)
@@ -760,6 +902,8 @@ def assemble_m21_artifacts(
     write_json(output_dir / "propagation_results.json", stages.get("propagation_results", {}))
     concept_stage = dict(stages.get("concept_joint", {}))
     concept_stage["screening"] = stages.get("concept_screening", {})
+    concept_stage["post_hoc_matched_examples_diagnostic"] = stages.get(
+        "concept_matched_examples", {})
     write_json(output_dir / "concept_results.json", concept_stage)
     write_json(output_dir / "retention_results.json", {
         "concept_retention": stages.get("concept_retention", {}),
@@ -770,11 +914,13 @@ def assemble_m21_artifacts(
                     "rerun in M2.1; this file reports M2.1 concept retention.",
         },
     })
-    stages_for_report = {**stages, "smoke": bool(smoke)}
+    stages_for_report = {**stages, "smoke": bool(smoke), "resource_usage": resources}
     confirmation = evaluate_m21_confirmation(protocol.to_dict(), stages_for_report)
+    pre_registered_decision = confirmation.get("decision")
+    confirmation["pre_registered_decision"] = pre_registered_decision
     if smoke:
         confirmation["smoke"] = True
-        confirmation["computed_gate_decision"] = confirmation.get("decision")
+        confirmation["computed_gate_decision"] = pre_registered_decision
         confirmation["decision"] = "SMOKE_ONLY"
         confirmation["recommendation"] = "SMOKE_ONLY"
         confirmation["reasons"] = [
@@ -782,6 +928,35 @@ def assemble_m21_artifacts(
             "experimental paths only and does not constitute a research decision.",
             *confirmation.get("reasons", []),
         ]
+    else:
+        qualification = _post_hoc_qualification(stages)
+        confirmation["post_hoc_qualification"] = qualification
+        if (pre_registered_decision == "PROCEED" and qualification.get("available")
+                and not qualification.get("accuracy_advantage_survives_matched_examples")):
+            confirmation["decision"] = "REVISE"
+            confirmation["recommendation"] = "REVISE"
+            compute_ratios = qualification.get(
+                "estimated_training_flops_proxy", {}).get("baseline_to_mesh_ratio", {})
+            confirmation["reasons"] = [
+                f"Pre-registered decision rule output: PROCEED ({'; '.join(confirmation.get('reasons', []))})",
+                "Post-hoc fairness qualification: joint dense concept baselines trained with "
+                f"matched per-concept training examples ({qualification.get('matched_baseline_steps')} "
+                "steps) reach "
+                f"{_fmt_metric(qualification.get('matched_baseline_mean'))} on the seq5/seq10 "
+                f"metric versus mesh {_fmt_metric(qualification.get('mesh_mean'))} "
+                f"(mesh minus matched baseline "
+                f"{_fmt_metric(qualification.get('mesh_minus_matched_baseline'))}); the "
+                "pre-registered >=5pp concept-sequence accuracy advantage does not survive "
+                "matched training examples and was a comparator training-budget confound.",
+                "Matched-example dense baselines require a larger estimated training FLOPs "
+                f"proxy than mesh (monolithic x{_fmt_metric(compute_ratios.get('monolithic'))}, "
+                f"modular x{_fmt_metric(compute_ratios.get('modular'))}); this training-compute "
+                "efficiency signal was not a pre-registered Gate D threshold and requires a new "
+                "protocol to confirm.",
+                "Final research recommendation: REVISE with a narrowly defined follow-up "
+                "(matched-example/compute concept baselines in a new frozen protocol; arithmetic "
+                "Gate A/B reliability still failing). Do not start M3 learned routing.",
+            ]
     confirmation["formal_protocol_run"] = bool(
         protocol.created_before_formal_run and not smoke
         and stages.get("gate_b_confirmation") and stages.get("propagation_results")

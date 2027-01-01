@@ -1129,8 +1129,9 @@ def _train_mesh_set(
     concepts: Sequence[int], cache: _StateCache, splits: Mapping[str, np.ndarray],
     *, config: Mapping[str, Any], spec: M21TrainingSpec, seed: int, device: torch.device,
     tracker: ResourceTracker, save_root: Path | None = None,
-) -> dict[int, MicroModel]:
+) -> tuple[dict[int, MicroModel], dict[int, dict[str, Any]]]:
     models: dict[int, MicroModel] = {}
+    results: dict[int, dict[str, Any]] = {}
     for concept_index in concepts:
         model_config = MicroArchitectureConfig(
             input_dim=STATE_DIM, output_dim=int(TARGET_VOCAB_SIZE[concept_index]),
@@ -1138,12 +1139,13 @@ def _train_mesh_set(
             num_hidden_layers=int(config["num_hidden_layers"]),
             activation=config["activation"])
         save_dir = (save_root / CONCEPTS[concept_index] / "v1") if save_root else None
-        model, _result = train_concept_classifier(
+        model, result = train_concept_classifier(
             concept_index, cache, splits, model_config, spec,
             seed=seed * 1000 + 100 + concept_index, device=device, tracker=tracker,
             save_directory=save_dir)
         models[int(concept_index)] = model
-    return models
+        results[int(concept_index)] = result
+    return models, results
 
 
 def _evaluate_joint_arms(
@@ -1165,7 +1167,7 @@ def _evaluate_joint_arms(
                                     eval_every=max(100, baseline_steps // 8), batch_size=256)
     all_concepts = tuple(range(len(CONCEPTS)))
     mesh_save = output_dir / "models" / "concepts" / f"pair{dataset_seed}" / f"seed{seed}" / "mesh"
-    mesh_models = _train_mesh_set(
+    mesh_models, mesh_results = _train_mesh_set(
         all_concepts, cache, splits, config=concept_config, spec=indiv_spec, seed=seed,
         device=device, tracker=tracker, save_root=mesh_save)
     mono_cfg = concept_config.get("monolithic", {})
@@ -1218,6 +1220,8 @@ def _evaluate_joint_arms(
                          "num_models": len(mesh_models),
                          "steps_total": int(concept_config["individual_steps"]) * len(mesh_models),
                          "examples_total": int(concept_config["individual_steps"]) * 256 * len(mesh_models),
+                         "train_seconds": float(sum(
+                             result["train_seconds"] for result in mesh_results.values())),
                          "estimated_training_flops": float(sum(
                              6 * m.param_count() * int(concept_config["individual_steps"]) * 256
                              for m in mesh_models.values()))}},
@@ -1253,7 +1257,7 @@ def _evaluate_retention_arms(
     # MeshConcept: independent old models, then new models; old checkpoints frozen.
     mesh_root = (output_dir / "models" / "concept_retention" / f"pair{dataset_seed}" /
                  f"seed{seed}" / "mesh")
-    old_models = _train_mesh_set(
+    old_models, old_results = _train_mesh_set(
         OLD_INDICES, cache, splits, config=concept_config, spec=indiv_spec, seed=seed,
         device=device, tracker=tracker, save_root=mesh_root / "old")
     old_hashes_before = {}
@@ -1267,7 +1271,7 @@ def _evaluate_retention_arms(
             "tensor_sha256": manifest["tensor_sha256"],
             "weights_sha256": manifest["weights_sha256"]}
     old_before = evaluate_individual_mesh(old_models, cache, splits, OLD_INDICES)
-    new_models = _train_mesh_set(
+    new_models, new_results = _train_mesh_set(
         NEW_INDICES, cache, splits, config=concept_config, spec=indiv_spec, seed=seed,
         device=device, tracker=tracker, save_root=mesh_root / "new")
     old_hashes_after = {}
@@ -1316,6 +1320,9 @@ def _evaluate_retention_arms(
         "new_stage_cost": {
             "num_models": len(NEW_INDICES), "steps_total": indiv_spec.steps * len(NEW_INDICES),
             "examples_total": indiv_spec.steps * 256 * len(NEW_INDICES),
+            "train_seconds": float(sum(new_results[c]["train_seconds"] for c in NEW_INDICES)),
+            "old_stage_train_seconds": float(sum(
+                old_results[c]["train_seconds"] for c in OLD_INDICES)),
             "estimated_training_flops": float(sum(
                 6 * new_models[c].param_count() * indiv_spec.steps * 256 for c in NEW_INDICES))},
     }
@@ -1487,7 +1494,9 @@ def run_concept_experiment(
                 for key in ("sequence_final_state_accuracy", "zero_error_sequence_fraction",
                             "step_full_state_accuracy", "step_target_variable_accuracy",
                             "mean_steps_before_first_error", "invalid_state_frequency",
-                            "latency_ms_per_sequence", "mean_active_parameters_per_step",
+                            "latency_ms_per_sequence", "latency_ms_per_step_per_sequence",
+                            "mean_activated_models_per_step",
+                            "mean_active_parameters_per_step",
                             "activated_parameter_work_per_sequence")}
     for arm in ("mesh", "monolithic", "modular"):
         if arm == "mesh":
@@ -1500,13 +1509,24 @@ def run_concept_experiment(
                 "estimated_training_flops_total": mean_std(
                     [run["training"]["mesh"]["training_cost"]["estimated_training_flops"]
                      for run in joint_runs])[0],
+                "mean_train_seconds": mean_std(
+                    [run["training"]["mesh"]["training_cost"]["train_seconds"]
+                     for run in joint_runs])[0],
             }
         else:
+            active_values = []
+            for run in joint_runs:
+                train = run["training"][arm]
+                active_values.append(float(train.get(
+                    "active_param_count_per_call", train.get("param_count", 0))))
             aggregate["training"][arm] = {
                 "param_count_total": mean_std(
                     [float(run["training"][arm]["param_count"]) for run in joint_runs])[0],
+                "active_param_count_per_step_mean": mean_std(active_values)[0],
                 "estimated_training_flops_total": mean_std(
                     [run["training"][arm]["estimated_training_flops"] for run in joint_runs])[0],
+                "mean_train_seconds": mean_std(
+                    [run["training"][arm]["train_seconds"] for run in joint_runs])[0],
             }
     retention_arms = ("mesh", "monolithic_sequential", "monolithic_replay",
                       "modular_frozen_experts")
@@ -1568,10 +1588,9 @@ def run_concept_experiment(
             for i in range(len(CONCEPTS))],
         "simulator_deterministic": True,
         "valid_state_count": N_VALID_STATES,
-        "suite_manifest": (
-            _evaluate_joint_arms.__name__ and {
-                name: suite.to_manifest() for name, suite in
-                generate_sequence_suites(dataset_pairs[0][0]).items()}),
+        "suite_manifest": {
+            name: suite.to_manifest() for name, suite in
+            generate_sequence_suites(dataset_pairs[0][0]).items()},
         "aggregate": aggregate,
         "runs": joint_runs,
     }
@@ -1585,3 +1604,182 @@ def run_concept_experiment(
         "runs": retention_runs,
     }
     return concept_result, retention_result
+
+
+def refresh_concept_aggregate(result: Mapping[str, Any]) -> dict[str, Any]:
+    """Recompute derived aggregate fields from stored per-run concept results."""
+    runs = result.get("runs", [])
+    if not runs:
+        return dict(result)
+    updated = dict(result)
+    aggregate = dict(updated.get("aggregate", {}))
+    arms = ("mesh", "monolithic", "modular", "symbolic")
+    suite_names = list(runs[0]["sequences"]["mesh"].keys())
+    metric_keys = ("sequence_final_state_accuracy", "zero_error_sequence_fraction",
+                   "step_full_state_accuracy", "step_target_variable_accuracy",
+                   "mean_steps_before_first_error", "invalid_state_frequency",
+                   "latency_ms_per_sequence", "latency_ms_per_step_per_sequence",
+                   "mean_activated_models_per_step", "mean_active_parameters_per_step",
+                   "activated_parameter_work_per_sequence")
+    aggregate["individual"] = {}
+    aggregate["sequences"] = {}
+    for arm in arms:
+        values = [run["individual_transition"][arm]["mean_accuracy"] for run in runs]
+        aggregate["individual"][arm] = {
+            "mean_accuracy": {"mean": mean_std(values)[0], "std": mean_std(values)[1]},
+            "runs": len(values)}
+        aggregate["sequences"][arm] = {}
+        for suite_name in suite_names:
+            per_suite = [run["sequences"][arm][suite_name] for run in runs]
+            aggregate["sequences"][arm][suite_name] = {
+                key: {"mean": mean_std([item[key] for item in per_suite])[0],
+                      "std": mean_std([item[key] for item in per_suite])[1]}
+                for key in metric_keys if key in per_suite[0]}
+    training: dict[str, Any] = {}
+    mesh_runs = [run["training"]["mesh"] for run in runs]
+    mesh_seconds = [r["training_cost"].get("train_seconds") for r in mesh_runs]
+    training["mesh"] = {
+        "param_count_total": mean_std([float(r["param_count_total"]) for r in mesh_runs])[0],
+        "active_param_count_per_step_mean": mean_std(
+            [r["active_param_count_per_step_mean"] for r in mesh_runs])[0],
+        "estimated_training_flops_total": mean_std(
+            [r["training_cost"]["estimated_training_flops"] for r in mesh_runs])[0],
+        "mean_train_seconds": (mean_std([float(v) for v in mesh_seconds if v is not None])[0]
+                               if any(v is not None for v in mesh_seconds) else None),
+    }
+    for arm in ("monolithic", "modular"):
+        arm_runs = [run["training"][arm] for run in runs]
+        if arm == "monolithic":
+            active = [float(r.get("active_param_count_per_call", r.get("param_count", 0)))
+                      for r in arm_runs]
+        else:
+            active = [float(r.get("active_param_count_per_call", r.get("param_count", 0)))
+                      for r in arm_runs]
+        training[arm] = {
+            "param_count_total": mean_std([float(r["param_count"]) for r in arm_runs])[0],
+            "active_param_count_per_step_mean": mean_std(active)[0],
+            "estimated_training_flops_total": mean_std(
+                [r["estimated_training_flops"] for r in arm_runs])[0],
+            "mean_train_seconds": mean_std([r["train_seconds"] for r in arm_runs])[0],
+        }
+    training["symbolic"] = {"param_count_total": 0.0,
+                            "estimated_training_flops_total": 0.0}
+    aggregate["training"] = training
+    updated["aggregate"] = aggregate
+    return updated
+
+
+def run_matched_examples_concept_diagnostic(
+    output_dir: str | Path, *, protocol: Mapping[str, Any],
+    dataset_pairs: Sequence[tuple[int, int]], seeds: Sequence[int],
+    device: str | torch.device = "cpu", tracker: ResourceTracker | None = None,
+    smoke: bool = False,
+) -> dict[str, Any]:
+    """Post-hoc fairness check: train dense concept baselines with matched per-concept examples.
+
+    The frozen protocol trained joint baselines for ``baseline_steps`` total optimizer steps
+    while each independent mesh concept model received ``individual_steps`` steps on its own
+    concept.  This diagnostic gives each joint baseline ``individual_steps * num_concepts``
+    steps, so every concept receives the same expected number of training examples as an
+    independent concept model.  It was added after observing the pre-registered result and is
+    reported only as a qualification of Gate D, not as a substitution for the frozen protocol.
+    """
+    target_device = torch.device(device)
+    concept_config = protocol.get("selected_concept_config", {
+        "hidden_dim": 32, "num_hidden_layers": 2, "activation": "relu",
+        "individual_steps": 800, "baseline_steps": 1000})
+    individual_steps = int(concept_config.get("individual_steps", 800))
+    matched_steps = 3 if smoke else individual_steps * len(CONCEPTS)
+    mono_cfg = concept_config.get("monolithic", {})
+    modular_cfg = concept_config.get("modular", {})
+    all_concepts = tuple(range(len(CONCEPTS)))
+    spec = M21TrainingSpec(steps=matched_steps, eval_every=max(1, min(1000, matched_steps)),
+                           batch_size=256)
+    runs: list[dict[str, Any]] = []
+    for dataset_seed, suite_seed in dataset_pairs:
+        splits = state_splits(dataset_seed)
+        suites = generate_sequence_suites(dataset_seed, split=splits)
+        cache = _StateCache(target_device)
+        for seed in seeds:
+            for arm in ("monolithic", "modular"):
+                if arm == "monolithic":
+                    model = build_concept_monolithic(
+                        int(seed) * 1000 + 800, hidden_dim=int(mono_cfg.get("hidden_dim", 114)),
+                        num_hidden_layers=int(mono_cfg.get("num_hidden_layers", 2)),
+                        activation=mono_cfg.get("activation", "relu"), device=target_device)
+                    trained = train_monolithic_concepts(
+                        model, cache, splits, train_concepts=all_concepts, spec=spec,
+                        seed=int(seed), tracker=tracker)
+                    individual = evaluate_individual_monolithic(model, cache, splits)
+                    sequences = {
+                        name: evaluate_sequences_monolithic(model, suite, device=target_device)
+                        for name, suite in suites.items()}
+                    active_params = int(model.param_count())
+                else:
+                    model = build_concept_modular(
+                        int(seed) * 1000 + 900, trunk_hidden=int(modular_cfg.get("trunk_hidden", 44)),
+                        trunk_layers=int(modular_cfg.get("trunk_layers", 2)),
+                        head_hidden=int(modular_cfg.get("head_hidden", 34)),
+                        activation=modular_cfg.get("activation", "relu"), device=target_device)
+                    trained = train_modular_concepts(
+                        model, cache, splits, train_concepts=all_concepts, spec=spec,
+                        seed=int(seed), tracker=tracker)
+                    individual = evaluate_individual_modular(model, cache, splits)
+                    sequences = {
+                        name: evaluate_sequences_modular(model, suite, device=target_device)
+                        for name, suite in suites.items()}
+                    active_params = int(model.active_parameter_count_per_call())
+                runs.append({
+                    "dataset_seed": int(dataset_seed), "suite_seed": int(suite_seed),
+                    "model_seed": int(seed), "arm": arm, "matched_steps": matched_steps,
+                    "param_count": int(model.param_count()),
+                    "active_param_count_per_step": active_params,
+                    "training": trained,
+                    "individual": individual, "sequences": sequences,
+                })
+    aggregate: dict[str, Any] = {}
+    for arm in ("monolithic", "modular"):
+        arm_runs = [run for run in runs if run["arm"] == arm]
+        aggregate[arm] = {
+            "individual_mean_accuracy": {
+                "mean": mean_std([run["individual"]["mean_accuracy"] for run in arm_runs])[0],
+                "std": mean_std([run["individual"]["mean_accuracy"] for run in arm_runs])[1]},
+            "sequences": {
+                suite_name: {
+                    key: {"mean": mean_std(
+                        [run["sequences"][suite_name][key] for run in arm_runs])[0],
+                        "std": mean_std(
+                            [run["sequences"][suite_name][key] for run in arm_runs])[1]}
+                    for key in ("sequence_final_state_accuracy", "step_full_state_accuracy",
+                                "step_target_variable_accuracy", "invalid_state_frequency",
+                                "latency_ms_per_sequence")
+                } for suite_name in arm_runs[0]["sequences"]
+            },
+            "training": {
+                "matched_steps": matched_steps,
+                "steps_per_run": matched_steps,
+                "examples_per_run": matched_steps * 256,
+                "param_count": int(arm_runs[0]["param_count"]),
+                "active_param_count_per_step": int(arm_runs[0]["active_param_count_per_step"]),
+                "estimated_training_flops_per_run": mean_std(
+                    [run["training"]["estimated_training_flops"] for run in arm_runs])[0],
+                "mean_train_seconds": mean_std(
+                    [run["training"]["train_seconds"] for run in arm_runs])[0],
+            },
+            "runs": len(arm_runs),
+        }
+    return {
+        "stage": "G_post_hoc_matched_examples_diagnostic",
+        "post_hoc": True,
+        "note": "Added after observing the pre-registered confirmation result. Joint dense "
+                "baselines are trained with individual_steps * num_concepts steps so each "
+                "concept receives the same expected number of training examples as an "
+                "independent mesh concept model. Used only to qualify the interpretation of "
+                "Gate D; the frozen protocol's pre-registered result is unchanged.",
+        "individual_steps_per_mesh_concept": individual_steps,
+        "matched_steps_per_baseline": matched_steps,
+        "dataset_pairs": [list(pair) for pair in dataset_pairs],
+        "model_seeds": [int(seed) for seed in seeds],
+        "aggregate": aggregate,
+        "runs": runs,
+    }

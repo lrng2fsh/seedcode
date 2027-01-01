@@ -1,0 +1,379 @@
+{
+  "confirmation_dataset_seeds": [
+    20270101,
+    20270111
+  ],
+  "decision": "REVISE",
+  "formal_protocol_run": true,
+  "gate_a_primitive_reliability": {
+    "checks": {
+      "add_sub_exact_min": {
+        "observed": 0.9990990990990991,
+        "satisfied": true,
+        "threshold": 0.99
+      },
+      "comparisons_exact_min": {
+        "observed": 0.9391891891891891,
+        "satisfied": false,
+        "threshold": 0.99
+      },
+      "division_mae_max": {
+        "observed": 0.20863747446263775,
+        "satisfied": false,
+        "threshold": 0.1
+      },
+      "division_rmse_max": {
+        "observed": 0.6404452066402246,
+        "satisfied": false,
+        "threshold": 0.25
+      },
+      "mul_exact_min": {
+        "observed": 0.3189189189189189,
+        "satisfied": false,
+        "threshold": 0.95
+      },
+      "other_ops_exact_min": {
+        "observed": 0.9099999999999999,
+        "satisfied": false,
+        "threshold": 0.99
+      }
+    },
+    "per_op": {
+      "abs": {
+        "extrapolation_exact_match": 0.1206,
+        "extrapolation_mae": 2.162195517539978,
+        "param_count": 2528,
+        "test_exact_match": 0.9,
+        "test_exact_match_std": 0.10540925533894596,
+        "test_mae": 0.16717181205749512,
+        "test_mse": 0.09698683037051523,
+        "test_rmse": 0.263063365856585
+      },
+      "add": {
+        "extrapolation_exact_match": 0.6,
+        "extrapolation_mae": 0.6882275928020477,
+        "param_count": 1016,
+        "test_exact_match": 0.9981981981981981,
+        "test_exact_match_std": 0.003798531723925989,
+        "test_mae": 0.06481084608816887,
+        "test_mse": 0.007809826383687951,
+        "test_rmse": 0.08591620404738295
+      },
+      "div": {
+        "extrapolation_exact_match": 0.6801999999999999,
+        "extrapolation_mae": 0.8261527300532338,
+        "param_count": 9927,
+        "test_exact_match": 0.8742857142857142,
+        "test_exact_match_std": 0.021437387956995756,
+        "test_mae": 0.20863747446263775,
+        "test_mse": 0.41104116832525606,
+        "test_rmse": 0.6404452066402246
+      },
+      "gt": {
+        "extrapolation_exact_match": 0.9668000000000001,
+        "extrapolation_mae": 0.15418654404282572,
+        "param_count": 503,
+        "test_exact_match": 0.9963963963963964,
+        "test_exact_match_std": 0.004652232247696606,
+        "test_mae": 0.0882299960196555,
+        "test_mse": 0.02159825346490627,
+        "test_rmse": 0.14278080343924973
+      },
+      "lt": {
+        "extrapolation_exact_match": 0.7856,
+        "extrapolation_mae": 0.32187014915049084,
+        "param_count": 96,
+        "test_exact_match": 0.881981981981982,
+        "test_exact_match_std": 0.2304870830798069,
+        "test_mae": 0.2514052414410823,
+        "test_mse": 0.09587259897860306,
+        "test_rmse": 0.2879806309510789
+      },
+      "max": {
+        "extrapolation_exact_match": 0.5392,
+        "extrapolation_mae": 0.8414837929487229,
+        "param_count": 4968,
+        "test_exact_match": 1.0,
+        "test_exact_match_std": 0.0,
+        "test_mae": 0.05251087326187272,
+        "test_mse": 0.005026527442854732,
+        "test_rmse": 0.07047138925093886
+      },
+      "min": {
+        "extrapolation_exact_match": 0.5272,
+        "extrapolation_mae": 0.8523374306440354,
+        "param_count": 4968,
+        "test_exact_match": 1.0,
+        "test_exact_match_std": 0.0,
+        "test_mae": 0.056567290129962276,
+        "test_mse": 0.006581030587152603,
+        "test_rmse": 0.07930561156800915
+      },
+      "mul": {
+        "extrapolation_exact_match": 0.03400000000000001,
+        "extrapolation_mae": 24.167606081151963,
+        "param_count": 1016,
+        "test_exact_match": 0.3189189189189189,
+        "test_exact_match_std": 0.07134265525717297,
+        "test_mae": 0.9521910325900927,
+        "test_mse": 1.7420529345956972,
+        "test_rmse": 1.301386746578936
+      },
+      "neg": {
+        "extrapolation_exact_match": 0.023799999999999998,
+        "extrapolation_mae": 3.1198755226135253,
+        "param_count": 503,
+        "test_exact_match": 0.74,
+        "test_exact_match_std": 0.09660917830792962,
+        "test_mae": 0.47242959827184683,
+        "test_mse": 0.5535697500730191,
+        "test_rmse": 0.7195919492651389
+      },
+      "sub": {
+        "extrapolation_exact_match": 0.6302,
+        "extrapolation_mae": 0.5647361092820764,
+        "param_count": 1016,
+        "test_exact_match": 1.0,
+        "test_exact_match_std": 0.0,
+        "test_mae": 0.05295691077119193,
+        "test_mse": 0.004975356571212241,
+        "test_rmse": 0.06803856462495027
+      }
+    },
+    "satisfied": false
+  },
+  "gate_b_composition": {
+    "absolute_improvement_over_phase1": 0.12343333333333328,
+    "fully_learned_heldout_composition": {
+      "mean": 0.5123333333333333,
+      "std": 0.027871200922778977
+    },
+    "fully_learned_propagation_F0_mean_depth_exact": 0.7842285714285714,
+    "fully_symbolic_F4_mean_depth_exact": 1.0,
+    "meaningful_improvement_satisfied": true,
+    "meaningful_improvement_threshold": 0.05,
+    "perfect_intermediate_diagnostic_F1_mean_depth_exact": 0.8209428571428573,
+    "phase1_reference": 0.3889,
+    "satisfied": false,
+    "suites": {
+      "comp_extrapolation": {
+        "exact_match": 0.06633333333333333,
+        "mae": 48.709254873951274
+      },
+      "comp_observed_combos": {
+        "exact_match": 0.5776666666666667,
+        "mae": 2.4238024527262914
+      },
+      "comp_unseen_combos": {
+        "exact_match": 0.693,
+        "mae": 1.0137409109649067
+      },
+      "comp_unseen_structures": {
+        "exact_match": 0.26633333333333337,
+        "mae": 7.93310203095277
+      },
+      "depth_2": {
+        "exact_match": 0.5813333333333334,
+        "mae": 2.2251650627152992
+      },
+      "depth_3": {
+        "exact_match": 0.45166666666666666,
+        "mae": 4.384357115770869
+      },
+      "depth_4": {
+        "exact_match": 0.273,
+        "mae": 10.547756340126195
+      }
+    },
+    "threshold_min": 0.95
+  },
+  "gate_c_concept_reliability": {
+    "checks": {
+      "frozen_checkpoints_unchanged": {
+        "observed": true,
+        "satisfied": true,
+        "threshold": true
+      },
+      "individual_transition_min": {
+        "observed": 1.0,
+        "satisfied": true,
+        "threshold": 0.99
+      },
+      "isolated_performance_unchanged": {
+        "observed": 0.0,
+        "satisfied": true,
+        "threshold": 0.0
+      },
+      "seq10_heldout_min": {
+        "observed": 1.0,
+        "satisfied": true,
+        "threshold": 0.9
+      },
+      "seq5_heldout_min": {
+        "observed": 1.0,
+        "satisfied": true,
+        "threshold": 0.95
+      }
+    },
+    "satisfied": true
+  },
+  "gate_d_architectural_advantage": {
+    "active_parameter_observation": {
+      "active_fraction_of_phase1_monolithic": 0.4749642090193271,
+      "mesh_mean_active_parameters_per_call": 2654.1,
+      "mesh_total_parameters_all_primitives": 26541,
+      "note": "structural observation; primary accuracy claims use the thresholds above",
+      "phase1_monolithic_active_parameters_per_call": 5588,
+      "total_parameter_budget_ratio_vs_phase1_monolithic": 4.749642090193271
+    },
+    "any_advantage_satisfied": true,
+    "arithmetic_composition_advantage": {
+      "absolute_improvement": 0.1363333333333333,
+      "comparator_mean": 0.376,
+      "comparator_name": "modular_matched_examples",
+      "mesh_mean": 0.5123333333333333,
+      "metric": "confirmed heldout composition exact-match minus recorded Phase 1 strongest non-mesh learned baseline (reference-only comparator; not a matched M2.1 baseline run)",
+      "min_absolute_improvement": 0.05,
+      "satisfied": true
+    },
+    "concept_retention_advantage": {
+      "absolute_improvement": -0.2394829599845576,
+      "arm_means": {
+        "mesh": 1.0,
+        "modular_frozen_experts": 1.0,
+        "monolithic_replay": 1.2394829599845576,
+        "monolithic_sequential": 0.9656077193760961
+      },
+      "comparator_arm": "monolithic_replay",
+      "comparator_mean": 1.2394829599845576,
+      "mesh_mean": 1.0,
+      "metric": "old_capability_retention (mean old-concept accuracy after / before)",
+      "min_absolute_improvement": 0.05,
+      "min_positive_fraction": 0.8,
+      "mixed_sequence_accuracy_by_arm": {
+        "mesh": 1.0,
+        "modular_frozen_experts": 0.4993333333333333,
+        "monolithic_replay": 0.9863333333333332,
+        "monolithic_sequential": 0.6723333333333333
+      },
+      "paired_differences": [
+        -0.25018962283320856,
+        -0.2519258777256337,
+        -0.24959481181180787,
+        -0.2510569334760753,
+        -0.2517805317146069,
+        -0.22939363823242465,
+        -0.22866490404287743,
+        -0.22823074122014653,
+        -0.22654321204224814,
+        -0.22744932674654628
+      ],
+      "positive_fraction": 0.0,
+      "satisfied": false
+    },
+    "concept_sequence_advantage": {
+      "absolute_improvement": 0.3045,
+      "arm_means": {
+        "mesh": 1.0,
+        "modular": 0.694,
+        "monolithic": 0.6955
+      },
+      "comparator_arm": "monolithic",
+      "comparator_mean": 0.6955,
+      "mesh_mean": 1.0,
+      "metric": "mean of seq5_heldout and seq10_heldout final full-state accuracy",
+      "min_absolute_improvement": 0.05,
+      "min_positive_fraction": 0.8,
+      "paired_differences": [
+        0.29833333333333334,
+        0.30000000000000004,
+        0.30000000000000004,
+        0.31000000000000005,
+        0.30166666666666675,
+        0.30499999999999994,
+        0.30499999999999994,
+        0.30666666666666664,
+        0.30833333333333335,
+        0.31000000000000005
+      ],
+      "positive_fraction": 1.0,
+      "satisfied": true
+    },
+    "thresholds": {
+      "accuracy_min_absolute_improvement": 0.05,
+      "arithmetic_composition_comparator": "strongest non-mesh learned baseline on heldout composition",
+      "concept_sequence_comparator": "strongest of the monolithic and modular joint concept baselines (symbolic execution is a correctness reference, not a learned baseline)",
+      "min_positive_seed_fraction": 0.8,
+      "retention_comparator": "strongest of monolithic_sequential, monolithic_replay and modular_frozen_experts",
+      "symbolic_controls_are_not_learned_baselines": true
+    }
+  },
+  "integrity_ok": true,
+  "post_hoc_qualification": {
+    "accuracy_advantage_survives_matched_examples": false,
+    "arms": {
+      "modular": {
+        "individual_mean_accuracy": 1.0,
+        "matched_steps": 8000,
+        "mesh_mean": 1.0,
+        "mesh_minus_baseline": 0.0,
+        "paired_mean_difference": 0.0,
+        "positive_fraction": 0.0,
+        "runs": 10,
+        "seq5_seq10_final_state_accuracy_mean": 1.0
+      },
+      "monolithic": {
+        "individual_mean_accuracy": 1.0,
+        "matched_steps": 8000,
+        "mesh_mean": 1.0,
+        "mesh_minus_baseline": 0.0,
+        "paired_mean_difference": 0.0,
+        "positive_fraction": 0.0,
+        "runs": 10,
+        "seq5_seq10_final_state_accuracy_mean": 1.0
+      }
+    },
+    "available": true,
+    "conclusion": "The pre-registered concept-sequence accuracy advantage does NOT survive matching per-concept training examples: the dense baselines reach the same accuracy as mesh. The pre-registered advantage is explained by the frozen comparator's smaller per-concept training budget. Under matched examples, mesh retains a training-compute (FLOP proxy) efficiency signal only.",
+    "description": "Post-hoc diagnostic added after the pre-registered result: joint dense concept baselines trained with individual_steps * 10 optimizer steps (same total/per-concept training examples as the 10 independent mesh concept models). Not part of the frozen gate thresholds.",
+    "estimated_training_flops_proxy": {
+      "baseline_to_mesh_ratio": {
+        "modular": 2.3882017126546145,
+        "monolithic": 10.060093144373779
+      },
+      "mesh_per_run": 24537907200.0,
+      "modular_matched_examples_per_run": 58601472000.0,
+      "monolithic_matched_examples_per_run": 246853632000.0
+    },
+    "matched_baseline_mean": 1.0,
+    "matched_baseline_steps": 8000,
+    "mesh_individual_steps": 800,
+    "mesh_mean": 1.0,
+    "mesh_minus_matched_baseline": 0.0,
+    "positive_fraction": 0.0,
+    "strongest_matched_baseline_arm": "monolithic"
+  },
+  "pre_registered_decision": "PROCEED",
+  "proceed_paths": {
+    "arithmetic": false,
+    "concept": true
+  },
+  "protocol_id": "meshconcept-m21-v1",
+  "protocol_sha256": "238b84eee7e568f5e562c619e452a99972c31b1e882b47a36305f4c8936583fa",
+  "reasons": [
+    "Pre-registered decision rule output: PROCEED (Gate C concept reliability/composition/retention passed and a pre-registered concept-sequence or concept-retention advantage of at least 5 percentage points was demonstrated against the strongest relevant learned baseline.; PROCEED only recommends review for M3 learned routing; M3 is not implemented or started automatically.)",
+    "Post-hoc fairness qualification: joint dense concept baselines trained with matched per-concept training examples (8000 steps) reach 1.0000 on the seq5/seq10 metric versus mesh 1.0000 (mesh minus matched baseline 0.0000); the pre-registered >=5pp concept-sequence accuracy advantage does not survive matched training examples and was a comparator training-budget confound.",
+    "Matched-example dense baselines require a larger estimated training FLOPs proxy than mesh (monolithic x10.0601, modular x2.3882); this training-compute efficiency signal was not a pre-registered Gate D threshold and requires a new protocol to confirm.",
+    "Final research recommendation: REVISE with a narrowly defined follow-up (matched-example/compute concept baselines in a new frozen protocol; arithmetic Gate A/B reliability still failing). Do not start M3 learned routing."
+  ],
+  "recommendation": "REVISE",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "selected_domain_condition": "E0",
+  "selected_representation": "C1"
+}

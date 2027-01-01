@@ -115,17 +115,20 @@ def run_phase1_reproduction(
                         f"{group}.{key}: reference={reference_value}, "
                         f"reproduced={reproduced_value}, diff={difference}")
     checkpoint_reference_match: dict[str, bool] = {}
+    checkpoint_weights_match: dict[str, bool] = {}
     if not smoke and PHASE1_FULL_METRICS.exists():
         full = read_json(PHASE1_FULL_METRICS)
         old_hashes = full.get("per_seed", {}).get("42", {}).get("arms", {}).get(
             "mesh", {}).get("checkpoint_hashes", {})
         for op, data in reproduced["checkpoint_hashes"].items():
             old = old_hashes.get(op, {})
-            # Manifest hashes include creation timestamps and are therefore expected to differ;
-            # tensor and weights-file hashes check weight reproducibility.
+            # Manifest hashes include creation timestamps and are therefore expected to differ.
+            # Tensor state hashes check weight reproducibility; weights-file byte hashes can
+            # differ when safetensors headers are serialized differently.
             checkpoint_reference_match[op] = bool(
-                old and old.get("tensor_sha256") == data.get("tensor_sha256")
-                and old.get("weights_sha256") == data.get("weights_sha256"))
+                old and old.get("tensor_sha256") == data.get("tensor_sha256"))
+            checkpoint_weights_match[op] = bool(
+                old and old.get("weights_sha256") == data.get("weights_sha256"))
     reproduced_ok = (bool(reference) and not discrepancies) if not smoke else None
     return {
         "stage": "A_phase1_reproduction",
@@ -160,6 +163,7 @@ def run_phase1_reproduction(
              for item in group.values() if item["absolute_difference"] is not None],
             default=None),
         "checkpoint_tensor_hash_matches_recorded_formal_run": checkpoint_reference_match,
+        "checkpoint_weights_file_hash_matches_recorded_formal_run": checkpoint_weights_match,
         "reproduced_within_tolerance": reproduced_ok,
         "discrepancies": discrepancies,
         "tolerance": tolerance,

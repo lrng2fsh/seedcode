@@ -1,0 +1,436 @@
+{
+  "confirmation_dataset_seeds": [
+    20270101,
+    20270111
+  ],
+  "created_before_formal_run": true,
+  "dev_dataset_seed": 20261231,
+  "dev_suite_seed": 20261232,
+  "fingerprints": {
+    "confirmation": {
+      "20270101": {
+        "bundle_fingerprint": "4412c18444c71eddbc64f306fb5a0f4a55e4bd6adb2bcff532f4731e3c7edd9e",
+        "concept_sequence_suite_fingerprints": {
+          "retention_mixed_sequences": "5c11cad088c175350c6a81d980a032dd37b67c8eb60dd393929942a7b7727bff",
+          "seq10_heldout": "9d965c23a484ed1f94de8b96d68aa14d9d038af19cb1c0ee81b026c03d2ed3d8",
+          "seq5_heldout": "7d376eaec13ca6411acf5ca4303a066f48a028e47751daecf76ab2a447ed3ba6",
+          "seq8_heldout": "8ed34a03ec0d43bf583a75debde592e1905b4595f0e289b546ac8bbff64df350",
+          "unseen_combinations": "588627bbb0231bebcc75a317bbaf4abbea2fe81ec7420204c075956ac6b0ff58",
+          "unseen_initial_states": "73f9ab6f0a1ef0c6e14be4a43127070a31b256d998eaf5c1585c4e6d7ac0fab0"
+        },
+        "concept_split_fingerprints": {
+          "test": "5075fb7440317bbbb22c18424eeae0a21a1d619c602a6ecfd633ba3dc6e9e3c7",
+          "train": "35fd87fb4a816d130da1d6d4b477adbeac4792528b60c069c08ed01537036a0d",
+          "validation": "5974b1f76cfaa03cf58009629f0f79e883eb2fecee39c8240e62d90e1c01758f"
+        },
+        "dataset_seed": 20270101,
+        "suite_seed": 20270102
+      },
+      "20270111": {
+        "bundle_fingerprint": "d1cd58fd7d5c467512476dac59244705f3b84ae63f6d324272183dc0f70231f5",
+        "concept_sequence_suite_fingerprints": {
+          "retention_mixed_sequences": "ec2d212ec67de0ca5043208107e2419443bc17518fd2283de982f3c36f70bc78",
+          "seq10_heldout": "fc778d91d9f3e522d36a5f3efd2d447551d0a126deac4cd9840eae9ebbf9e938",
+          "seq5_heldout": "973a2c221799a504d8edfb1b353e72c3a8c21c0df17cb553ad55da84a80ef5e8",
+          "seq8_heldout": "d0525bdcf492a0751fb16d8b967500458029b8859242c9d1e38e35d96f976cc6",
+          "unseen_combinations": "860a2db49588e3524083c0f027c3dacefaedc72422c68c4a67aa03f19899513a",
+          "unseen_initial_states": "65fb8537ae567a55da552db734a0ab229e6c8b33ef8bdb45d8bd757cc16219df"
+        },
+        "concept_split_fingerprints": {
+          "test": "fcb5144744ca2e4c3080e46d95e05e9c5906d8c2b3c1060b0ce46d229536817e",
+          "train": "b8206c892e05d0d8abf25d4c59f1540276b7d3c0f7a430764db46d32c805ee29",
+          "validation": "ccf1dcae2d029ab8c6bd460960d047633c06ae2951f913ede33b74e01577d072"
+        },
+        "dataset_seed": 20270111,
+        "suite_seed": 20270112
+      }
+    },
+    "development": {
+      "bundle_fingerprint": "4c2279fee18a57d6b053445fb2618d23e820de548f5e9e019d536224e18099c9",
+      "concept_sequence_suite_fingerprints": {
+        "retention_mixed_sequences": "598fa4605b77b020ea38b7925e04ccbc1a08f2533aa800d8ba9c0b45cc498f37",
+        "seq10_heldout": "95c244e8e603affdcaf574929bdedfac276914a3eade1e7eae62412f058e92fc",
+        "seq5_heldout": "2a701f27f94c1c45378e754a9d192ccce4ed4d76c55b434c036ed8979d963166",
+        "seq8_heldout": "6d0b35894ce393a7e13a9cfaebeb560fa1b56630e6d2b15e3c816c4be3034b01",
+        "unseen_combinations": "1105d94afe774111e06ce98b7b7516dd0532d42c7e96a1ce151e9da7f6a3296c",
+        "unseen_initial_states": "2034a49982c6b555ce73b110e80929b8ff88178165916976212985907e78fd5b"
+      },
+      "concept_split_fingerprints": {
+        "test": "681905fab98ec7dad844175dcc64e6ef7b88c6fc771249e9dc0efecc5ed01ee0",
+        "train": "c61e54dd80a63da1dd3f7f80cdad0a320d9c9d049cd22140dcbeb89469ea76b5",
+        "validation": "41a225d154643c6a0ac7e15df720c845ae95cb37a649b3671592e7699df08911"
+      },
+      "dataset_seed": 20261231,
+      "suite_seed": 20261232
+    },
+    "selection": {
+      "capacity_configs_fingerprint": "9c24961c711e3538b02b1895b9310192856c5b6c328615563e66bc147c5a326b",
+      "confirmation_dataset_seeds": [
+        20270101,
+        20270111
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "selected_concept_config": {
+        "activation": "relu",
+        "baseline_steps": 1000,
+        "hidden_dim": 32,
+        "individual_steps": 800,
+        "modular": {
+          "activation": "relu",
+          "head_hidden": 34,
+          "trunk_hidden": 44,
+          "trunk_layers": 2
+        },
+        "monolithic": {
+          "activation": "relu",
+          "hidden_dim": 114,
+          "num_hidden_layers": 2
+        },
+        "num_hidden_layers": 2
+      },
+      "selected_domain_condition": "E0",
+      "selected_representation": "C1"
+    }
+  },
+  "phase1_reference": {
+    "active_parameters_per_call": 552,
+    "add_sub_in_domain_exact_match": 0.973,
+    "composition_extrapolation_exact_match": 0.0573,
+    "heldout_composition_exact_match": 0.3889,
+    "mul_exact_match": 0.0631,
+    "phase1_baseline_name": "modular_matched_examples",
+    "phase1_evidence": "docs/evidence/meshconcept-v01/report.md",
+    "phase1_modular_active_parameters": 924,
+    "phase1_monolithic_active_parameters": 5588,
+    "phase1_monolithic_total_parameters": 5588,
+    "phase1_protocol_sha256": "e17b629b34f998a676db0dbce7b4c6ce80611b4404e148733d81043a326977c2",
+    "primitive_extrapolation_exact_match": 0.527,
+    "primitive_test_exact_match": 0.821,
+    "retention": 1.0,
+    "strongest_phase1_neural_baseline_heldout_composition": 0.376,
+    "total_parameters": 5520
+  },
+  "protocol_id": "meshconcept-m21-v1",
+  "protocol_sha256": "238b84eee7e568f5e562c619e452a99972c31b1e882b47a36305f4c8936583fa",
+  "resource_budget": {
+    "max_gpu_memory_mb": null,
+    "max_hours": 8.0,
+    "max_parameters_per_model": 25000,
+    "max_stage_seconds": null
+  },
+  "schema_version": "meshconcept-m21-protocol-v1",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "selected_capacity_configs": {
+    "abs": {
+      "config": {
+        "activation": "relu",
+        "hidden_dim": 42,
+        "input_dim": 8,
+        "loss": "mse",
+        "num_hidden_layers": 2,
+        "output_dim": 8
+      },
+      "meets_reliability_threshold": true,
+      "param_count": 2528,
+      "selection_metrics_validation": {
+        "exact_match_accuracy": 1.0,
+        "mae": 0.19658637046813965,
+        "mse": 0.07257443623698616,
+        "rmse": 0.26939642951788756
+      },
+      "selection_rule": "smallest actual parameter count meeting validation reliability threshold; if none, best validation score",
+      "source_stage": "D1_capacity",
+      "target_budget": 2500
+    },
+    "add": {
+      "config": {
+        "activation": "gelu",
+        "hidden_dim": 24,
+        "input_dim": 8,
+        "loss": "mse",
+        "num_hidden_layers": 2,
+        "output_dim": 8
+      },
+      "meets_reliability_threshold": true,
+      "param_count": 1016,
+      "selection_metrics_validation": {
+        "exact_match_accuracy": 1.0,
+        "mae": 0.13977460913134343,
+        "mse": 0.031120053536395596,
+        "rmse": 0.17640876830927538
+      },
+      "selection_rule": "smallest actual parameter count meeting validation reliability threshold; if none, best validation score",
+      "source_stage": "D2_layers_activations",
+      "target_budget": 1000
+    },
+    "div": {
+      "config": {
+        "activation": "relu",
+        "hidden_dim": 91,
+        "input_dim": 8,
+        "loss": "mse",
+        "num_hidden_layers": 2,
+        "output_dim": 8
+      },
+      "meets_reliability_threshold": false,
+      "param_count": 9927,
+      "selection_metrics_validation": {
+        "exact_match_accuracy": 0.7777777777777778,
+        "mae": 0.2537757440447867,
+        "mse": 0.4505576399330425,
+        "rmse": 0.6712359048300698
+      },
+      "selection_rule": "smallest actual parameter count meeting validation reliability threshold; if none, best validation score",
+      "source_stage": "D1_capacity",
+      "target_budget": 10000
+    },
+    "gt": {
+      "config": {
+        "activation": "relu",
+        "hidden_dim": 15,
+        "input_dim": 8,
+        "loss": "mse",
+        "num_hidden_layers": 2,
+        "output_dim": 8
+      },
+      "meets_reliability_threshold": true,
+      "param_count": 503,
+      "selection_metrics_validation": {
+        "exact_match_accuracy": 1.0,
+        "mae": 0.1849786422469399,
+        "mse": 0.05634464658750788,
+        "rmse": 0.23737027317570303
+      },
+      "selection_rule": "smallest actual parameter count meeting validation reliability threshold; if none, best validation score",
+      "source_stage": "D1_capacity",
+      "target_budget": 500
+    },
+    "lt": {
+      "config": {
+        "activation": "relu",
+        "hidden_dim": 4,
+        "input_dim": 8,
+        "loss": "mse",
+        "num_hidden_layers": 2,
+        "output_dim": 8
+      },
+      "meets_reliability_threshold": false,
+      "param_count": 96,
+      "selection_metrics_validation": {
+        "exact_match_accuracy": 0.9848484848484849,
+        "mae": 0.3404438572399544,
+        "mse": 0.12472788378177431,
+        "rmse": 0.3531683504814302
+      },
+      "selection_rule": "smallest actual parameter count meeting validation reliability threshold; if none, best validation score",
+      "source_stage": "D1_capacity",
+      "target_budget": 100
+    },
+    "max": {
+      "config": {
+        "activation": "relu",
+        "hidden_dim": 62,
+        "input_dim": 8,
+        "loss": "mse",
+        "num_hidden_layers": 2,
+        "output_dim": 8
+      },
+      "meets_reliability_threshold": false,
+      "param_count": 4968,
+      "selection_metrics_validation": {
+        "exact_match_accuracy": 0.9848484848484849,
+        "mae": 0.16141374364043726,
+        "mse": 0.04120882440567811,
+        "rmse": 0.20299956750120948
+      },
+      "selection_rule": "smallest actual parameter count meeting validation reliability threshold; if none, best validation score",
+      "source_stage": "D1_capacity",
+      "target_budget": 5000
+    },
+    "min": {
+      "config": {
+        "activation": "relu",
+        "hidden_dim": 62,
+        "input_dim": 8,
+        "loss": "mse",
+        "num_hidden_layers": 2,
+        "output_dim": 8
+      },
+      "meets_reliability_threshold": false,
+      "param_count": 4968,
+      "selection_metrics_validation": {
+        "exact_match_accuracy": 0.9393939393939394,
+        "mae": 0.1651540958520138,
+        "mse": 0.0563323898250949,
+        "rmse": 0.23734445395899795
+      },
+      "selection_rule": "smallest actual parameter count meeting validation reliability threshold; if none, best validation score",
+      "source_stage": "D1_capacity",
+      "target_budget": 5000
+    },
+    "mul": {
+      "config": {
+        "activation": "silu",
+        "hidden_dim": 24,
+        "input_dim": 8,
+        "loss": "mse",
+        "num_hidden_layers": 2,
+        "output_dim": 8
+      },
+      "meets_reliability_threshold": false,
+      "param_count": 1016,
+      "selection_metrics_validation": {
+        "exact_match_accuracy": 0.22727272727272727,
+        "mae": 1.6123722475586515,
+        "mse": 4.674813511136392,
+        "rmse": 2.1621317053168596
+      },
+      "selection_rule": "smallest actual parameter count meeting validation reliability threshold; if none, best validation score",
+      "source_stage": "D2_layers_activations",
+      "target_budget": 1000
+    },
+    "neg": {
+      "config": {
+        "activation": "relu",
+        "hidden_dim": 15,
+        "input_dim": 8,
+        "loss": "mse",
+        "num_hidden_layers": 2,
+        "output_dim": 8
+      },
+      "meets_reliability_threshold": true,
+      "param_count": 503,
+      "selection_metrics_validation": {
+        "exact_match_accuracy": 1.0,
+        "mae": 0.2703644434611003,
+        "mse": 0.08028942195611914,
+        "rmse": 0.283353881138267
+      },
+      "selection_rule": "smallest actual parameter count meeting validation reliability threshold; if none, best validation score",
+      "source_stage": "D1_capacity",
+      "target_budget": 500
+    },
+    "sub": {
+      "config": {
+        "activation": "gelu",
+        "hidden_dim": 24,
+        "input_dim": 8,
+        "loss": "mse",
+        "num_hidden_layers": 2,
+        "output_dim": 8
+      },
+      "meets_reliability_threshold": true,
+      "param_count": 1016,
+      "selection_metrics_validation": {
+        "exact_match_accuracy": 1.0,
+        "mae": 0.1459943832773151,
+        "mse": 0.029410335500524604,
+        "rmse": 0.17149441827804368
+      },
+      "selection_rule": "smallest actual parameter count meeting validation reliability threshold; if none, best validation score",
+      "source_stage": "D2_layers_activations",
+      "target_budget": 1000
+    }
+  },
+  "selected_concept_config": {
+    "activation": "relu",
+    "baseline_steps": 1000,
+    "hidden_dim": 32,
+    "individual_steps": 800,
+    "modular": {
+      "activation": "relu",
+      "head_hidden": 34,
+      "trunk_hidden": 44,
+      "trunk_layers": 2
+    },
+    "monolithic": {
+      "activation": "relu",
+      "hidden_dim": 114,
+      "num_hidden_layers": 2
+    },
+    "num_hidden_layers": 2
+  },
+  "selected_domain_condition": "E0",
+  "selected_representation": "C1",
+  "thresholds": {
+    "decision_rule": {
+      "proceed": "Gate C (concept reliability, composition and retention integrity) passes AND a concept-sequence accuracy or retention advantage of at least 5 percentage points over the strongest relevant learned baseline is demonstrated; OR Gate A and Gate B pass AND an arithmetic advantage is demonstrated.",
+      "revise": "No full PROCEED path is satisfied but at least one gate passes with a specific, experimentally isolated bottleneck and a narrowly defined follow-up experiment.",
+      "stop": "MeshConcept demonstrates no meaningful advantage over conventional alternatives within the research budget, or integrity checks fail."
+    },
+    "gate_a": {
+      "add_sub_exact_min": 0.99,
+      "comparisons_exact_min": 0.99,
+      "division_mae_max": 0.1,
+      "division_rmse_max": 0.25,
+      "mul_exact_min": 0.95,
+      "other_ops_exact_min": 0.99,
+      "per_op_reliability": {
+        "abs": {
+          "min_exact_match": 0.99
+        },
+        "add": {
+          "min_exact_match": 0.99
+        },
+        "div": {
+          "max_mae": 0.1,
+          "max_rmse": 0.25
+        },
+        "gt": {
+          "min_exact_match": 0.99
+        },
+        "lt": {
+          "min_exact_match": 0.99
+        },
+        "max": {
+          "min_exact_match": 0.99
+        },
+        "min": {
+          "min_exact_match": 0.99
+        },
+        "mul": {
+          "min_exact_match": 0.95
+        },
+        "neg": {
+          "min_exact_match": 0.99
+        },
+        "sub": {
+          "min_exact_match": 0.99
+        }
+      }
+    },
+    "gate_b": {
+      "heldout_composition_exact_min": 0.95,
+      "meaningful_improvement_over_phase1_min": 0.05,
+      "phase1_reference_heldout_composition": 0.3889
+    },
+    "gate_c": {
+      "frozen_checkpoints_unchanged": true,
+      "individual_transition_min": 0.99,
+      "max_isolated_degradation": 0.0,
+      "seq10_heldout_min": 0.9,
+      "seq5_heldout_min": 0.95
+    },
+    "gate_d": {
+      "accuracy_min_absolute_improvement": 0.05,
+      "arithmetic_composition_comparator": "strongest non-mesh learned baseline on heldout composition",
+      "concept_sequence_comparator": "strongest of the monolithic and modular joint concept baselines (symbolic execution is a correctness reference, not a learned baseline)",
+      "min_positive_seed_fraction": 0.8,
+      "retention_comparator": "strongest of monolithic_sequential, monolithic_replay and modular_frozen_experts",
+      "symbolic_controls_are_not_learned_baselines": true
+    }
+  },
+  "version": "0.1.0"
+}

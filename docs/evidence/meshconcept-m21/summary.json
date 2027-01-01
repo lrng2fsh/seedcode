@@ -1,0 +1,3916 @@
+{
+  "capacity_confirmation": {
+    "abs": {
+      "config": {
+        "activation": "relu",
+        "hidden_dim": 42,
+        "input_dim": 8,
+        "num_hidden_layers": 2,
+        "output_dim": 8
+      },
+      "extrapolation_exact_match": {
+        "mean": 0.1206,
+        "std": 0.09516325154409366
+      },
+      "extrapolation_mae": {
+        "mean": 2.162195517539978,
+        "std": 0.39299804016792034
+      },
+      "mean_estimated_training_flops": 3883008000.0,
+      "mean_train_seconds": 2.421402909979224,
+      "param_count": 2528,
+      "runs": 10,
+      "test_exact_match": {
+        "mean": 0.9,
+        "std": 0.10540925533894596
+      },
+      "test_mae": {
+        "mean": 0.16717181205749512,
+        "std": 0.09632394146896855
+      },
+      "test_mse": {
+        "mean": 0.09698683037051523,
+        "std": 0.09255687606348022
+      },
+      "test_rmse": {
+        "mean": 0.263063365856585,
+        "std": 0.1757033355615834
+      },
+      "validation_exact_match": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "add": {
+      "config": {
+        "activation": "gelu",
+        "hidden_dim": 24,
+        "input_dim": 8,
+        "num_hidden_layers": 2,
+        "output_dim": 8
+      },
+      "extrapolation_exact_match": {
+        "mean": 0.6,
+        "std": 0.1505574825624936
+      },
+      "extrapolation_mae": {
+        "mean": 0.6882275928020477,
+        "std": 0.24604673800944343
+      },
+      "mean_estimated_training_flops": 1560576000.0,
+      "mean_train_seconds": 2.383906520041637,
+      "param_count": 1016,
+      "runs": 10,
+      "test_exact_match": {
+        "mean": 0.9981981981981981,
+        "std": 0.003798531723925989
+      },
+      "test_mae": {
+        "mean": 0.06481084608816887,
+        "std": 0.01547468995321691
+      },
+      "test_mse": {
+        "mean": 0.007809826383687951,
+        "std": 0.003829717072409705
+      },
+      "test_rmse": {
+        "mean": 0.08591620404738295,
+        "std": 0.02181315265248133
+      },
+      "validation_exact_match": {
+        "mean": 0.9984848484848484,
+        "std": 0.004791329788133904
+      }
+    },
+    "div": {
+      "config": {
+        "activation": "relu",
+        "hidden_dim": 91,
+        "input_dim": 8,
+        "num_hidden_layers": 2,
+        "output_dim": 8
+      },
+      "extrapolation_exact_match": {
+        "mean": 0.6801999999999999,
+        "std": 0.04838227407268538
+      },
+      "extrapolation_mae": {
+        "mean": 0.8261527300532338,
+        "std": 0.07510096594269114
+      },
+      "mean_estimated_training_flops": 15247872000.0,
+      "mean_train_seconds": 2.4247807099949568,
+      "param_count": 9927,
+      "runs": 10,
+      "test_exact_match": {
+        "mean": 0.8742857142857142,
+        "std": 0.021437387956995756
+      },
+      "test_mae": {
+        "mean": 0.20863747446263775,
+        "std": 0.017859803983557503
+      },
+      "test_mse": {
+        "mean": 0.41104116832525606,
+        "std": 0.039960944286778856
+      },
+      "test_rmse": {
+        "mean": 0.6404452066402246,
+        "std": 0.03111101299854318
+      },
+      "validation_exact_match": {
+        "mean": 0.8714285714285716,
+        "std": 0.04196270911936159
+      }
+    },
+    "gt": {
+      "config": {
+        "activation": "relu",
+        "hidden_dim": 15,
+        "input_dim": 8,
+        "num_hidden_layers": 2,
+        "output_dim": 8
+      },
+      "extrapolation_exact_match": {
+        "mean": 0.9668000000000001,
+        "std": 0.027635725670467445
+      },
+      "extrapolation_mae": {
+        "mean": 0.15418654404282572,
+        "std": 0.041532555939144865
+      },
+      "mean_estimated_training_flops": 772608000.0,
+      "mean_train_seconds": 2.3856020099949093,
+      "param_count": 503,
+      "runs": 10,
+      "test_exact_match": {
+        "mean": 0.9963963963963964,
+        "std": 0.004652232247696606
+      },
+      "test_mae": {
+        "mean": 0.0882299960196555,
+        "std": 0.030040189756598553
+      },
+      "test_mse": {
+        "mean": 0.02159825346490627,
+        "std": 0.010285087091902696
+      },
+      "test_rmse": {
+        "mean": 0.14278080343924973,
+        "std": 0.036695377155842944
+      },
+      "validation_exact_match": {
+        "mean": 0.9954545454545454,
+        "std": 0.007318877144540114
+      }
+    },
+    "lt": {
+      "config": {
+        "activation": "relu",
+        "hidden_dim": 4,
+        "input_dim": 8,
+        "num_hidden_layers": 2,
+        "output_dim": 8
+      },
+      "extrapolation_exact_match": {
+        "mean": 0.7856,
+        "std": 0.181349999234139
+      },
+      "extrapolation_mae": {
+        "mean": 0.32187014915049084,
+        "std": 0.11008771758737854
+      },
+      "mean_estimated_training_flops": 147456000.0,
+      "mean_train_seconds": 2.4026292900322006,
+      "param_count": 96,
+      "runs": 10,
+      "test_exact_match": {
+        "mean": 0.881981981981982,
+        "std": 0.2304870830798069
+      },
+      "test_mae": {
+        "mean": 0.2514052414410823,
+        "std": 0.14009968366765346
+      },
+      "test_mse": {
+        "mean": 0.09587259897860306,
+        "std": 0.08593483507383852
+      },
+      "test_rmse": {
+        "mean": 0.2879806309510789,
+        "std": 0.11990623733021821
+      },
+      "validation_exact_match": {
+        "mean": 0.9015151515151516,
+        "std": 0.19195241605030197
+      }
+    },
+    "max": {
+      "config": {
+        "activation": "relu",
+        "hidden_dim": 62,
+        "input_dim": 8,
+        "num_hidden_layers": 2,
+        "output_dim": 8
+      },
+      "extrapolation_exact_match": {
+        "mean": 0.5392,
+        "std": 0.0662265472114888
+      },
+      "extrapolation_mae": {
+        "mean": 0.8414837929487229,
+        "std": 0.18292228322843082
+      },
+      "mean_estimated_training_flops": 7630848000.0,
+      "mean_train_seconds": 2.3845311899902297,
+      "param_count": 4968,
+      "runs": 10,
+      "test_exact_match": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "test_mae": {
+        "mean": 0.05251087326187272,
+        "std": 0.005692562788971432
+      },
+      "test_mse": {
+        "mean": 0.005026527442854732,
+        "std": 0.0011657003918323422
+      },
+      "test_rmse": {
+        "mean": 0.07047138925093886,
+        "std": 0.008186081676804942
+      },
+      "validation_exact_match": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "min": {
+      "config": {
+        "activation": "relu",
+        "hidden_dim": 62,
+        "input_dim": 8,
+        "num_hidden_layers": 2,
+        "output_dim": 8
+      },
+      "extrapolation_exact_match": {
+        "mean": 0.5272,
+        "std": 0.028082418382721665
+      },
+      "extrapolation_mae": {
+        "mean": 0.8523374306440354,
+        "std": 0.153607379801818
+      },
+      "mean_estimated_training_flops": 7630848000.0,
+      "mean_train_seconds": 2.433660920034163,
+      "param_count": 4968,
+      "runs": 10,
+      "test_exact_match": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "test_mae": {
+        "mean": 0.056567290129962276,
+        "std": 0.013809084039693512
+      },
+      "test_mse": {
+        "mean": 0.006581030587152603,
+        "std": 0.0028729618887275267
+      },
+      "test_rmse": {
+        "mean": 0.07930561156800915,
+        "std": 0.018001560456331396
+      },
+      "validation_exact_match": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "mul": {
+      "config": {
+        "activation": "silu",
+        "hidden_dim": 24,
+        "input_dim": 8,
+        "num_hidden_layers": 2,
+        "output_dim": 8
+      },
+      "extrapolation_exact_match": {
+        "mean": 0.03400000000000001,
+        "std": 0.018257418583505537
+      },
+      "extrapolation_mae": {
+        "mean": 24.167606081151963,
+        "std": 2.8222257390255305
+      },
+      "mean_estimated_training_flops": 1560576000.0,
+      "mean_train_seconds": 2.3994638699572532,
+      "param_count": 1016,
+      "runs": 10,
+      "test_exact_match": {
+        "mean": 0.3189189189189189,
+        "std": 0.07134265525717297
+      },
+      "test_mae": {
+        "mean": 0.9521910325900927,
+        "std": 0.16115608902021136
+      },
+      "test_mse": {
+        "mean": 1.7420529345956972,
+        "std": 0.6269590772583473
+      },
+      "test_rmse": {
+        "mean": 1.301386746578936,
+        "std": 0.23200926807251343
+      },
+      "validation_exact_match": {
+        "mean": 0.29848484848484846,
+        "std": 0.06926745121613613
+      }
+    },
+    "neg": {
+      "config": {
+        "activation": "relu",
+        "hidden_dim": 15,
+        "input_dim": 8,
+        "num_hidden_layers": 2,
+        "output_dim": 8
+      },
+      "extrapolation_exact_match": {
+        "mean": 0.023799999999999998,
+        "std": 0.03351218683802456
+      },
+      "extrapolation_mae": {
+        "mean": 3.1198755226135253,
+        "std": 0.5463880438472286
+      },
+      "mean_estimated_training_flops": 772608000.0,
+      "mean_train_seconds": 2.3949780099559574,
+      "param_count": 503,
+      "runs": 10,
+      "test_exact_match": {
+        "mean": 0.74,
+        "std": 0.09660917830792962
+      },
+      "test_mae": {
+        "mean": 0.47242959827184683,
+        "std": 0.13642830432492167
+      },
+      "test_mse": {
+        "mean": 0.5535697500730191,
+        "std": 0.3277502294659453
+      },
+      "test_rmse": {
+        "mean": 0.7195919492651389,
+        "std": 0.19932434936782717
+      },
+      "validation_exact_match": {
+        "mean": 0.4999999999999999,
+        "std": 0.1756820922315766
+      }
+    },
+    "sub": {
+      "config": {
+        "activation": "gelu",
+        "hidden_dim": 24,
+        "input_dim": 8,
+        "num_hidden_layers": 2,
+        "output_dim": 8
+      },
+      "extrapolation_exact_match": {
+        "mean": 0.6302,
+        "std": 0.15948653722353984
+      },
+      "extrapolation_mae": {
+        "mean": 0.5647361092820764,
+        "std": 0.15775675290575128
+      },
+      "mean_estimated_training_flops": 1560576000.0,
+      "mean_train_seconds": 2.3943560600746423,
+      "param_count": 1016,
+      "runs": 10,
+      "test_exact_match": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "test_mae": {
+        "mean": 0.05295691077119193,
+        "std": 0.016154583816790778
+      },
+      "test_mse": {
+        "mean": 0.004975356571212241,
+        "std": 0.002764794901433141
+      },
+      "test_rmse": {
+        "mean": 0.06803856462495027,
+        "std": 0.01961037976256186
+      },
+      "validation_exact_match": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    }
+  },
+  "concept_aggregate": {
+    "individual": {
+      "mesh": {
+        "mean_accuracy": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "runs": 10
+      },
+      "modular": {
+        "mean_accuracy": {
+          "mean": 0.9435832726955413,
+          "std": 0.0018129155071822758
+        },
+        "runs": 10
+      },
+      "monolithic": {
+        "mean_accuracy": {
+          "mean": 0.9388608428835867,
+          "std": 0.0021339066539655016
+        },
+        "runs": 10
+      },
+      "symbolic": {
+        "mean_accuracy": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "runs": 10
+      }
+    },
+    "sequences": {
+      "mesh": {
+        "retention_mixed_sequences": {
+          "activated_parameter_work_per_sequence": {
+            "mean": 11980.134999999998,
+            "std": 1.4493772609105073
+          },
+          "invalid_state_frequency": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_sequence": {
+            "mean": 0.15114803340596458,
+            "std": 0.014348032030519152
+          },
+          "latency_ms_per_step_per_sequence": {
+            "mean": 0.0251913389009941,
+            "std": 0.002391338671753193
+          },
+          "mean_activated_models_per_step": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "mean_active_parameters_per_step": {
+            "mean": 1996.689166666667,
+            "std": 0.2415628768183779
+          },
+          "mean_steps_before_first_error": {
+            "mean": 6.0,
+            "std": 0.0
+          },
+          "sequence_final_state_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "step_full_state_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "step_target_variable_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "zero_error_sequence_fraction": {
+            "mean": 1.0,
+            "std": 0.0
+          }
+        },
+        "seq10_heldout": {
+          "activated_parameter_work_per_sequence": {
+            "mean": 19968.065,
+            "std": 0.8696263565451539
+          },
+          "invalid_state_frequency": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_sequence": {
+            "mean": 0.2649688330323746,
+            "std": 0.012209658893176049
+          },
+          "latency_ms_per_step_per_sequence": {
+            "mean": 0.026496883303237455,
+            "std": 0.0012209658893176049
+          },
+          "mean_activated_models_per_step": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "mean_active_parameters_per_step": {
+            "mean": 1996.8064999999995,
+            "std": 0.08696263565461125
+          },
+          "mean_steps_before_first_error": {
+            "mean": 10.0,
+            "std": 0.0
+          },
+          "sequence_final_state_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "step_full_state_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "step_target_variable_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "zero_error_sequence_fraction": {
+            "mean": 1.0,
+            "std": 0.0
+          }
+        },
+        "seq5_heldout": {
+          "activated_parameter_work_per_sequence": {
+            "mean": 9984.775,
+            "std": 2.2610285270208514
+          },
+          "invalid_state_frequency": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_sequence": {
+            "mean": 0.1266648000261436,
+            "std": 0.008988883450704551
+          },
+          "latency_ms_per_step_per_sequence": {
+            "mean": 0.025332960005228722,
+            "std": 0.0017977766901409102
+          },
+          "mean_activated_models_per_step": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "mean_active_parameters_per_step": {
+            "mean": 1996.9549999999995,
+            "std": 0.4522057054040505
+          },
+          "mean_steps_before_first_error": {
+            "mean": 5.0,
+            "std": 0.0
+          },
+          "sequence_final_state_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "step_full_state_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "step_target_variable_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "zero_error_sequence_fraction": {
+            "mean": 1.0,
+            "std": 0.0
+          }
+        },
+        "seq8_heldout": {
+          "activated_parameter_work_per_sequence": {
+            "mean": 15976.602499999999,
+            "std": 3.0436922479118733
+          },
+          "invalid_state_frequency": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_sequence": {
+            "mean": 0.31581279973033816,
+            "std": 0.018934151543207642
+          },
+          "latency_ms_per_step_per_sequence": {
+            "mean": 0.03947659996629227,
+            "std": 0.0023667689429009552
+          },
+          "mean_activated_models_per_step": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "mean_active_parameters_per_step": {
+            "mean": 1997.0753124999999,
+            "std": 0.38046153098898416
+          },
+          "mean_steps_before_first_error": {
+            "mean": 8.0,
+            "std": 0.0
+          },
+          "sequence_final_state_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "step_full_state_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "step_target_variable_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "zero_error_sequence_fraction": {
+            "mean": 1.0,
+            "std": 0.0
+          }
+        },
+        "unseen_combinations": {
+          "activated_parameter_work_per_sequence": {
+            "mean": 9980.320000000002,
+            "std": 0.9276014469828395
+          },
+          "invalid_state_frequency": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_sequence": {
+            "mean": 0.13748559999900561,
+            "std": 0.01713982413661509
+          },
+          "latency_ms_per_step_per_sequence": {
+            "mean": 0.027497119999801124,
+            "std": 0.003427964827323016
+          },
+          "mean_activated_models_per_step": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "mean_active_parameters_per_step": {
+            "mean": 1996.0639999999999,
+            "std": 0.1855202893965919
+          },
+          "mean_steps_before_first_error": {
+            "mean": 5.0,
+            "std": 0.0
+          },
+          "sequence_final_state_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "step_full_state_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "step_target_variable_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "zero_error_sequence_fraction": {
+            "mean": 1.0,
+            "std": 0.0
+          }
+        },
+        "unseen_initial_states": {
+          "activated_parameter_work_per_sequence": {
+            "mean": 9986.645,
+            "std": 1.2174768991645577
+          },
+          "invalid_state_frequency": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_sequence": {
+            "mean": 0.13178636669181287,
+            "std": 0.01575181542955488
+          },
+          "latency_ms_per_step_per_sequence": {
+            "mean": 0.026357273338362575,
+            "std": 0.0031503630859109756
+          },
+          "mean_activated_models_per_step": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "mean_active_parameters_per_step": {
+            "mean": 1997.3290000000002,
+            "std": 0.24349537983295944
+          },
+          "mean_steps_before_first_error": {
+            "mean": 5.0,
+            "std": 0.0
+          },
+          "sequence_final_state_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "step_full_state_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "step_target_variable_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "zero_error_sequence_fraction": {
+            "mean": 1.0,
+            "std": 0.0
+          }
+        }
+      },
+      "modular": {
+        "retention_mixed_sequences": {
+          "activated_parameter_work_per_sequence": {
+            "mean": 28615.658333333333,
+            "std": 1.5372183070250172
+          },
+          "invalid_state_frequency": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_sequence": {
+            "mean": 0.12615773337893188,
+            "std": 0.020175157904410268
+          },
+          "latency_ms_per_step_per_sequence": {
+            "mean": 0.021026288896488648,
+            "std": 0.0033625263174017115
+          },
+          "mean_activated_models_per_step": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "mean_active_parameters_per_step": {
+            "mean": 4769.276388888889,
+            "std": 0.25620305117067643
+          },
+          "mean_steps_before_first_error": {
+            "mean": 4.917666666666666,
+            "std": 0.1973281405723177
+          },
+          "sequence_final_state_accuracy": {
+            "mean": 0.7366666666666667,
+            "std": 0.03456966485800898
+          },
+          "step_full_state_accuracy": {
+            "mean": 0.827611111111111,
+            "std": 0.030709544634970453
+          },
+          "step_target_variable_accuracy": {
+            "mean": 0.9432222222222222,
+            "std": 0.006424618289409017
+          },
+          "zero_error_sequence_fraction": {
+            "mean": 0.7146666666666667,
+            "std": 0.034719333213145555
+          }
+        },
+        "seq10_heldout": {
+          "activated_parameter_work_per_sequence": {
+            "mean": 47694.008333333324,
+            "std": 0.9223309842157773
+          },
+          "invalid_state_frequency": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_sequence": {
+            "mean": 0.20977890002541244,
+            "std": 0.016555179775607148
+          },
+          "latency_ms_per_step_per_sequence": {
+            "mean": 0.02097789000254124,
+            "std": 0.0016555179775607147
+          },
+          "mean_activated_models_per_step": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "mean_active_parameters_per_step": {
+            "mean": 4769.400833333333,
+            "std": 0.0922330984216736
+          },
+          "mean_steps_before_first_error": {
+            "mean": 7.553333333333335,
+            "std": 0.07979913053766893
+          },
+          "sequence_final_state_accuracy": {
+            "mean": 0.6296666666666667,
+            "std": 0.011701007659467348
+          },
+          "step_full_state_accuracy": {
+            "mean": 0.7748999999999999,
+            "std": 0.008505698888406946
+          },
+          "step_target_variable_accuracy": {
+            "mean": 0.9433,
+            "std": 0.0019779650348305793
+          },
+          "zero_error_sequence_fraction": {
+            "mean": 0.5826666666666667,
+            "std": 0.011737877907772688
+          }
+        },
+        "seq5_heldout": {
+          "activated_parameter_work_per_sequence": {
+            "mean": 23847.791666666664,
+            "std": 2.3980605589606374
+          },
+          "invalid_state_frequency": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_sequence": {
+            "mean": 0.10366823330211142,
+            "std": 0.009210818137054171
+          },
+          "latency_ms_per_step_per_sequence": {
+            "mean": 0.020733646660422288,
+            "std": 0.0018421636274108333
+          },
+          "mean_activated_models_per_step": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "mean_active_parameters_per_step": {
+            "mean": 4769.558333333334,
+            "std": 0.4796121117921275
+          },
+          "mean_steps_before_first_error": {
+            "mean": 4.191000000000001,
+            "std": 0.08026268600932858
+          },
+          "sequence_final_state_accuracy": {
+            "mean": 0.7583333333333333,
+            "std": 0.02127132191008516
+          },
+          "step_full_state_accuracy": {
+            "mean": 0.8438666666666667,
+            "std": 0.017491585278514802
+          },
+          "step_target_variable_accuracy": {
+            "mean": 0.9417333333333332,
+            "std": 0.004345566777450774
+          },
+          "zero_error_sequence_fraction": {
+            "mean": 0.7443333333333333,
+            "std": 0.01743063855668597
+          }
+        },
+        "seq8_heldout": {
+          "activated_parameter_work_per_sequence": {
+            "mean": 38157.4875,
+            "std": 3.2281584447552207
+          },
+          "invalid_state_frequency": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_sequence": {
+            "mean": 0.24916604987811297,
+            "std": 0.022722487718582252
+          },
+          "latency_ms_per_step_per_sequence": {
+            "mean": 0.03114575623476412,
+            "std": 0.0028403109648227815
+          },
+          "mean_activated_models_per_step": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "mean_active_parameters_per_step": {
+            "mean": 4769.6859375,
+            "std": 0.4035198055944026
+          },
+          "mean_steps_before_first_error": {
+            "mean": 6.289,
+            "std": 0.11711343029540024
+          },
+          "sequence_final_state_accuracy": {
+            "mean": 0.675,
+            "std": 0.0208166599946613
+          },
+          "step_full_state_accuracy": {
+            "mean": 0.7986875,
+            "std": 0.015608185397056525
+          },
+          "step_target_variable_accuracy": {
+            "mean": 0.9430624999999999,
+            "std": 0.003390781006395629
+          },
+          "zero_error_sequence_fraction": {
+            "mean": 0.6489999999999999,
+            "std": 0.020110804171997825
+          }
+        },
+        "unseen_combinations": {
+          "activated_parameter_work_per_sequence": {
+            "mean": 23843.066666666666,
+            "std": 0.9838197164959344
+          },
+          "invalid_state_frequency": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_sequence": {
+            "mean": 0.10512616663860777,
+            "std": 0.008775476154864084
+          },
+          "latency_ms_per_step_per_sequence": {
+            "mean": 0.021025233327721556,
+            "std": 0.0017550952309728163
+          },
+          "mean_activated_models_per_step": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "mean_active_parameters_per_step": {
+            "mean": 4768.613333333333,
+            "std": 0.19676394329966623
+          },
+          "mean_steps_before_first_error": {
+            "mean": 4.273333333333333,
+            "std": 0.04758358467858627
+          },
+          "sequence_final_state_accuracy": {
+            "mean": 0.7846666666666666,
+            "std": 0.009054021683317042
+          },
+          "step_full_state_accuracy": {
+            "mean": 0.8604666666666667,
+            "std": 0.008147104310242691
+          },
+          "step_target_variable_accuracy": {
+            "mean": 0.9474,
+            "std": 0.002297610137877821
+          },
+          "zero_error_sequence_fraction": {
+            "mean": 0.772,
+            "std": 0.010909277963229831
+          }
+        },
+        "unseen_initial_states": {
+          "activated_parameter_work_per_sequence": {
+            "mean": 23849.775,
+            "std": 1.2912633779024716
+          },
+          "invalid_state_frequency": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_sequence": {
+            "mean": 0.10236773337237537,
+            "std": 0.011519601516598555
+          },
+          "latency_ms_per_step_per_sequence": {
+            "mean": 0.020473546674475075,
+            "std": 0.0023039203033197106
+          },
+          "mean_activated_models_per_step": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "mean_active_parameters_per_step": {
+            "mean": 4769.954999999999,
+            "std": 0.25825267558030257
+          },
+          "mean_steps_before_first_error": {
+            "mean": 4.185666666666667,
+            "std": 0.06194481813539514
+          },
+          "sequence_final_state_accuracy": {
+            "mean": 0.7500000000000001,
+            "std": 0.017916128329552337
+          },
+          "step_full_state_accuracy": {
+            "mean": 0.8417333333333333,
+            "std": 0.012453171543084169
+          },
+          "step_target_variable_accuracy": {
+            "mean": 0.9428000000000001,
+            "std": 0.003910100879630726
+          },
+          "zero_error_sequence_fraction": {
+            "mean": 0.7386666666666667,
+            "std": 0.016495416497685003
+          }
+        }
+      },
+      "monolithic": {
+        "retention_mixed_sequences": {
+          "activated_parameter_work_per_sequence": {
+            "mean": 120534.0,
+            "std": 0.0
+          },
+          "invalid_state_frequency": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_sequence": {
+            "mean": 0.03266879986040294,
+            "std": 0.007120102610690667
+          },
+          "latency_ms_per_step_per_sequence": {
+            "mean": 0.005444799976733824,
+            "std": 0.0011866837684484444
+          },
+          "mean_activated_models_per_step": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "mean_active_parameters_per_step": {
+            "mean": 20089.0,
+            "std": 0.0
+          },
+          "mean_steps_before_first_error": {
+            "mean": 4.892,
+            "std": 0.13302000220889454
+          },
+          "sequence_final_state_accuracy": {
+            "mean": 0.7306666666666666,
+            "std": 0.022596842344686497
+          },
+          "step_full_state_accuracy": {
+            "mean": 0.8182777777777778,
+            "std": 0.023672505510544842
+          },
+          "step_target_variable_accuracy": {
+            "mean": 0.9398333333333333,
+            "std": 0.004157809516147312
+          },
+          "zero_error_sequence_fraction": {
+            "mean": 0.722,
+            "std": 0.020012341870967853
+          }
+        },
+        "seq10_heldout": {
+          "activated_parameter_work_per_sequence": {
+            "mean": 200890.0,
+            "std": 0.0
+          },
+          "invalid_state_frequency": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_sequence": {
+            "mean": 0.05554459996831913,
+            "std": 0.007424360670428361
+          },
+          "latency_ms_per_step_per_sequence": {
+            "mean": 0.005554459996831914,
+            "std": 0.000742436067042836
+          },
+          "mean_activated_models_per_step": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "mean_active_parameters_per_step": {
+            "mean": 20089.0,
+            "std": 0.0
+          },
+          "mean_steps_before_first_error": {
+            "mean": 7.5646666666666675,
+            "std": 0.04756282395129843
+          },
+          "sequence_final_state_accuracy": {
+            "mean": 0.6383333333333333,
+            "std": 0.015010284540118102
+          },
+          "step_full_state_accuracy": {
+            "mean": 0.7684333333333333,
+            "std": 0.003300018705521229
+          },
+          "step_target_variable_accuracy": {
+            "mean": 0.9440666666666665,
+            "std": 0.0017694248211017234
+          },
+          "zero_error_sequence_fraction": {
+            "mean": 0.61,
+            "std": 0.010061539042374907
+          }
+        },
+        "seq5_heldout": {
+          "activated_parameter_work_per_sequence": {
+            "mean": 100445.0,
+            "std": 0.0
+          },
+          "invalid_state_frequency": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_sequence": {
+            "mean": 0.0268564666621387,
+            "std": 0.0018065402169864327
+          },
+          "latency_ms_per_step_per_sequence": {
+            "mean": 0.005371293332427741,
+            "std": 0.0003613080433972863
+          },
+          "mean_activated_models_per_step": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "mean_active_parameters_per_step": {
+            "mean": 20089.0,
+            "std": 0.0
+          },
+          "mean_steps_before_first_error": {
+            "mean": 4.178,
+            "std": 0.057803413116365665
+          },
+          "sequence_final_state_accuracy": {
+            "mean": 0.7526666666666666,
+            "std": 0.009913203565864651
+          },
+          "step_full_state_accuracy": {
+            "mean": 0.8397333333333332,
+            "std": 0.011147495981908524
+          },
+          "step_target_variable_accuracy": {
+            "mean": 0.9372,
+            "std": 0.004846278959478721
+          },
+          "zero_error_sequence_fraction": {
+            "mean": 0.7436666666666667,
+            "std": 0.01180604574145731
+          }
+        },
+        "seq8_heldout": {
+          "activated_parameter_work_per_sequence": {
+            "mean": 160712.0,
+            "std": 0.0
+          },
+          "invalid_state_frequency": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_sequence": {
+            "mean": 0.06286645005457103,
+            "std": 0.006166449263087506
+          },
+          "latency_ms_per_step_per_sequence": {
+            "mean": 0.007858306256821379,
+            "std": 0.0007708061578859382
+          },
+          "mean_activated_models_per_step": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "mean_active_parameters_per_step": {
+            "mean": 20089.0,
+            "std": 0.0
+          },
+          "mean_steps_before_first_error": {
+            "mean": 6.292,
+            "std": 0.17655971605474818
+          },
+          "sequence_final_state_accuracy": {
+            "mean": 0.7095,
+            "std": 0.06015951019304152
+          },
+          "step_full_state_accuracy": {
+            "mean": 0.7994375,
+            "std": 0.02800584326429833
+          },
+          "step_target_variable_accuracy": {
+            "mean": 0.9459375,
+            "std": 0.008412385462320796
+          },
+          "zero_error_sequence_fraction": {
+            "mean": 0.6834999999999999,
+            "std": 0.045768135446205595
+          }
+        },
+        "unseen_combinations": {
+          "activated_parameter_work_per_sequence": {
+            "mean": 100445.0,
+            "std": 0.0
+          },
+          "invalid_state_frequency": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_sequence": {
+            "mean": 0.02859873363437752,
+            "std": 0.0037610543750170003
+          },
+          "latency_ms_per_step_per_sequence": {
+            "mean": 0.005719746726875504,
+            "std": 0.0007522108750034001
+          },
+          "mean_activated_models_per_step": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "mean_active_parameters_per_step": {
+            "mean": 20089.0,
+            "std": 0.0
+          },
+          "mean_steps_before_first_error": {
+            "mean": 4.2396666666666665,
+            "std": 0.07838571928389963
+          },
+          "sequence_final_state_accuracy": {
+            "mean": 0.7846666666666666,
+            "std": 0.011674600476945502
+          },
+          "step_full_state_accuracy": {
+            "mean": 0.8512666666666668,
+            "std": 0.014286141087098836
+          },
+          "step_target_variable_accuracy": {
+            "mean": 0.9451333333333334,
+            "std": 0.0063014793481617325
+          },
+          "zero_error_sequence_fraction": {
+            "mean": 0.7779999999999999,
+            "std": 0.011674600476945502
+          }
+        },
+        "unseen_initial_states": {
+          "activated_parameter_work_per_sequence": {
+            "mean": 100445.0,
+            "std": 0.0
+          },
+          "invalid_state_frequency": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_sequence": {
+            "mean": 0.02608809992671013,
+            "std": 0.003204086082371945
+          },
+          "latency_ms_per_step_per_sequence": {
+            "mean": 0.005217619985342026,
+            "std": 0.000640817216474389
+          },
+          "mean_activated_models_per_step": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "mean_active_parameters_per_step": {
+            "mean": 20089.0,
+            "std": 0.0
+          },
+          "mean_steps_before_first_error": {
+            "mean": 4.214666666666667,
+            "std": 0.04645985921759258
+          },
+          "sequence_final_state_accuracy": {
+            "mean": 0.7613333333333333,
+            "std": 0.005018484351393869
+          },
+          "step_full_state_accuracy": {
+            "mean": 0.8455333333333334,
+            "std": 0.009573884230512643
+          },
+          "step_target_variable_accuracy": {
+            "mean": 0.9419333333333333,
+            "std": 0.0012746338133066495
+          },
+          "zero_error_sequence_fraction": {
+            "mean": 0.7526666666666667,
+            "std": 0.004661372658534008
+          }
+        }
+      },
+      "symbolic": {
+        "retention_mixed_sequences": {
+          "activated_parameter_work_per_sequence": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "invalid_state_frequency": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_sequence": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_step_per_sequence": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mean_activated_models_per_step": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mean_active_parameters_per_step": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mean_steps_before_first_error": {
+            "mean": 6.0,
+            "std": 0.0
+          },
+          "sequence_final_state_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "step_full_state_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "step_target_variable_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "zero_error_sequence_fraction": {
+            "mean": 1.0,
+            "std": 0.0
+          }
+        },
+        "seq10_heldout": {
+          "activated_parameter_work_per_sequence": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "invalid_state_frequency": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_sequence": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_step_per_sequence": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mean_activated_models_per_step": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mean_active_parameters_per_step": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mean_steps_before_first_error": {
+            "mean": 10.0,
+            "std": 0.0
+          },
+          "sequence_final_state_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "step_full_state_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "step_target_variable_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "zero_error_sequence_fraction": {
+            "mean": 1.0,
+            "std": 0.0
+          }
+        },
+        "seq5_heldout": {
+          "activated_parameter_work_per_sequence": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "invalid_state_frequency": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_sequence": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_step_per_sequence": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mean_activated_models_per_step": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mean_active_parameters_per_step": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mean_steps_before_first_error": {
+            "mean": 5.0,
+            "std": 0.0
+          },
+          "sequence_final_state_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "step_full_state_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "step_target_variable_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "zero_error_sequence_fraction": {
+            "mean": 1.0,
+            "std": 0.0
+          }
+        },
+        "seq8_heldout": {
+          "activated_parameter_work_per_sequence": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "invalid_state_frequency": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_sequence": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_step_per_sequence": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mean_activated_models_per_step": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mean_active_parameters_per_step": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mean_steps_before_first_error": {
+            "mean": 8.0,
+            "std": 0.0
+          },
+          "sequence_final_state_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "step_full_state_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "step_target_variable_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "zero_error_sequence_fraction": {
+            "mean": 1.0,
+            "std": 0.0
+          }
+        },
+        "unseen_combinations": {
+          "activated_parameter_work_per_sequence": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "invalid_state_frequency": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_sequence": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_step_per_sequence": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mean_activated_models_per_step": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mean_active_parameters_per_step": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mean_steps_before_first_error": {
+            "mean": 5.0,
+            "std": 0.0
+          },
+          "sequence_final_state_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "step_full_state_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "step_target_variable_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "zero_error_sequence_fraction": {
+            "mean": 1.0,
+            "std": 0.0
+          }
+        },
+        "unseen_initial_states": {
+          "activated_parameter_work_per_sequence": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "invalid_state_frequency": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_sequence": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "latency_ms_per_step_per_sequence": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mean_activated_models_per_step": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mean_active_parameters_per_step": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "mean_steps_before_first_error": {
+            "mean": 5.0,
+            "std": 0.0
+          },
+          "sequence_final_state_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "step_full_state_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "step_target_variable_accuracy": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "zero_error_sequence_fraction": {
+            "mean": 1.0,
+            "std": 0.0
+          }
+        }
+      }
+    },
+    "training": {
+      "mesh": {
+        "active_param_count_per_step_mean": 1996.9000000000003,
+        "estimated_training_flops_total": 24537907200.0,
+        "mean_train_seconds": null,
+        "param_count_total": 19969.0
+      },
+      "modular": {
+        "active_param_count_per_step_mean": 4769.0,
+        "estimated_training_flops_total": 7325184000.0,
+        "mean_train_seconds": 21.61844669000711,
+        "param_count_total": 19579.0
+      },
+      "monolithic": {
+        "active_param_count_per_step_mean": 20089.0,
+        "estimated_training_flops_total": 30856704000.0,
+        "mean_train_seconds": 5.912490760046057,
+        "param_count_total": 20089.0
+      },
+      "symbolic": {
+        "estimated_training_flops_total": 0.0,
+        "param_count_total": 0.0
+      }
+    }
+  },
+  "concept_retention_aggregate": {
+    "mesh": {
+      "frozen_checkpoints_unchanged_all_runs": true,
+      "isolated_performance_unchanged_all_runs": true,
+      "max_isolated_degradation": 0.0,
+      "mixed_sequence_final_state_accuracy": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "mixed_step_full_state_accuracy": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "mixed_step_target_variable_accuracy": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "new_accuracy": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "new_stage_estimated_flops": {
+        "mean": 12208128000.0,
+        "std": 0.0
+      },
+      "new_stage_examples": {
+        "mean": 1024000.0,
+        "std": 0.0
+      },
+      "new_stage_steps": {
+        "mean": 4000.0,
+        "std": 0.0
+      },
+      "old_after_accuracy": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "old_before_accuracy": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "old_capability_retention": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "parameter_growth": {
+        "mean": 9935.0,
+        "std": 0.0
+      },
+      "runs": 10,
+      "total_parameters": {
+        "mean": 19969.0,
+        "std": 0.0
+      }
+    },
+    "modular_frozen_experts": {
+      "frozen_checkpoints_unchanged_all_runs": true,
+      "isolated_performance_unchanged_all_runs": true,
+      "max_isolated_degradation": 0.0,
+      "mixed_sequence_final_state_accuracy": {
+        "mean": 0.4993333333333333,
+        "std": 0.048222734252273906
+      },
+      "mixed_step_full_state_accuracy": {
+        "mean": 0.6395000000000001,
+        "std": 0.03623147083321346
+      },
+      "mixed_step_target_variable_accuracy": {
+        "mean": 0.8447222222222223,
+        "std": 0.025296933455453773
+      },
+      "new_accuracy": {
+        "mean": 0.7686229103803635,
+        "std": 0.04315039577308556
+      },
+      "new_stage_estimated_flops": {
+        "mean": 7325184000.0,
+        "std": 0.0
+      },
+      "new_stage_examples": {
+        "mean": 256000.0,
+        "std": 0.0
+      },
+      "new_stage_steps": {
+        "mean": 1000.0,
+        "std": 0.0
+      },
+      "old_after_accuracy": {
+        "mean": 0.8974333065748216,
+        "std": 0.013107848653984715
+      },
+      "old_before_accuracy": {
+        "mean": 0.8974333065748216,
+        "std": 0.013107848653984715
+      },
+      "old_capability_retention": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "parameter_growth": {
+        "mean": 8175.0,
+        "std": 0.0
+      },
+      "runs": 10,
+      "total_parameters": {
+        "mean": 8175.0,
+        "std": 0.0
+      }
+    },
+    "monolithic_replay": {
+      "frozen_checkpoints_unchanged_all_runs": false,
+      "isolated_performance_unchanged_all_runs": false,
+      "max_isolated_degradation": 0.0,
+      "mixed_sequence_final_state_accuracy": {
+        "mean": 0.9863333333333332,
+        "std": 0.0039907299991262316
+      },
+      "mixed_step_full_state_accuracy": {
+        "mean": 0.9894444444444443,
+        "std": 0.0034940670859468694
+      },
+      "mixed_step_target_variable_accuracy": {
+        "mean": 0.9969999999999999,
+        "std": 0.000986882414405511
+      },
+      "new_accuracy": {
+        "mean": 0.9911030888557434,
+        "std": 0.001236782891865096
+      },
+      "new_stage_estimated_flops": {
+        "mean": 61713408000.0,
+        "std": 0.0
+      },
+      "new_stage_examples": {
+        "mean": 512000.0,
+        "std": 0.0
+      },
+      "new_stage_steps": {
+        "mean": 1000.0,
+        "std": 0.0
+      },
+      "old_after_accuracy": {
+        "mean": 0.9998125433921814,
+        "std": 0.0002806819927417314
+      },
+      "old_before_accuracy": {
+        "mean": 0.8906416654586792,
+        "std": 0.00248289186777967
+      },
+      "old_capability_retention": {
+        "mean": 1.2394829599845576,
+        "std": 0.0120857036392187
+      },
+      "parameter_growth": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "runs": 10,
+      "total_parameters": {
+        "mean": 20089.0,
+        "std": 0.0
+      }
+    },
+    "monolithic_sequential": {
+      "frozen_checkpoints_unchanged_all_runs": false,
+      "isolated_performance_unchanged_all_runs": false,
+      "max_isolated_degradation": 0.11751984357833863,
+      "mixed_sequence_final_state_accuracy": {
+        "mean": 0.6723333333333333,
+        "std": 0.025917723570208252
+      },
+      "mixed_step_full_state_accuracy": {
+        "mean": 0.7717222222222222,
+        "std": 0.022849855846558527
+      },
+      "mixed_step_target_variable_accuracy": {
+        "mean": 0.9209999999999999,
+        "std": 0.006251474448850974
+      },
+      "new_accuracy": {
+        "mean": 0.9924729549884796,
+        "std": 0.002021951577196537
+      },
+      "new_stage_estimated_flops": {
+        "mean": 30856704000.0,
+        "std": 0.0
+      },
+      "new_stage_examples": {
+        "mean": 256000.0,
+        "std": 0.0
+      },
+      "new_stage_steps": {
+        "mean": 1000.0,
+        "std": 0.0
+      },
+      "old_after_accuracy": {
+        "mean": 0.8563085669279099,
+        "std": 0.0025707106850834365
+      },
+      "old_before_accuracy": {
+        "mean": 0.8906416654586792,
+        "std": 0.00248289186777967
+      },
+      "old_capability_retention": {
+        "mean": 0.9656077193760961,
+        "std": 0.001301534330937316
+      },
+      "parameter_growth": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "runs": 10,
+      "total_parameters": {
+        "mean": 20089.0,
+        "std": 0.0
+      }
+    }
+  },
+  "concept_screening": {
+    "candidates": {
+      "16": {
+        "hidden_dim": 16,
+        "mean_param_count": 749.2,
+        "mean_test_accuracy": 0.9428983417447728,
+        "mean_validation_accuracy": 0.9448856799037305,
+        "per_concept": {
+          "cooling": {
+            "param_count": 756,
+            "test_accuracy": 0.9668348954578226,
+            "train_seconds": 0.9815754001028836,
+            "validation_accuracy": 0.9783393501805054
+          },
+          "freezing": {
+            "param_count": 739,
+            "test_accuracy": 1.0,
+            "train_seconds": 0.9774995998013765,
+            "validation_accuracy": 1.0
+          },
+          "heating": {
+            "param_count": 756,
+            "test_accuracy": 1.0,
+            "train_seconds": 0.9906705000903457,
+            "validation_accuracy": 1.0
+          },
+          "melting": {
+            "param_count": 739,
+            "test_accuracy": 0.9841384282624369,
+            "train_seconds": 0.971295699942857,
+            "validation_accuracy": 0.9747292418772563
+          },
+          "movement": {
+            "param_count": 756,
+            "test_accuracy": 0.7635183850036049,
+            "train_seconds": 0.945387199986726,
+            "validation_accuracy": 0.7713598074608905
+          }
+        }
+      },
+      "32": {
+        "hidden_dim": 32,
+        "mean_param_count": 2006.8,
+        "mean_test_accuracy": 1.0,
+        "mean_validation_accuracy": 1.0,
+        "per_concept": {
+          "cooling": {
+            "param_count": 2020,
+            "test_accuracy": 1.0,
+            "train_seconds": 0.965313000138849,
+            "validation_accuracy": 1.0
+          },
+          "freezing": {
+            "param_count": 1987,
+            "test_accuracy": 1.0,
+            "train_seconds": 0.966848700074479,
+            "validation_accuracy": 1.0
+          },
+          "heating": {
+            "param_count": 2020,
+            "test_accuracy": 1.0,
+            "train_seconds": 0.973499400075525,
+            "validation_accuracy": 1.0
+          },
+          "melting": {
+            "param_count": 1987,
+            "test_accuracy": 1.0,
+            "train_seconds": 1.0034209999721497,
+            "validation_accuracy": 1.0
+          },
+          "movement": {
+            "param_count": 2020,
+            "test_accuracy": 1.0,
+            "train_seconds": 0.9857744001783431,
+            "validation_accuracy": 1.0
+          }
+        }
+      },
+      "64": {
+        "hidden_dim": 64,
+        "mean_param_count": 6058.0,
+        "mean_test_accuracy": 1.0,
+        "mean_validation_accuracy": 1.0,
+        "per_concept": {
+          "cooling": {
+            "param_count": 6084,
+            "test_accuracy": 1.0,
+            "train_seconds": 0.9769260000903159,
+            "validation_accuracy": 1.0
+          },
+          "freezing": {
+            "param_count": 6019,
+            "test_accuracy": 1.0,
+            "train_seconds": 0.9806973000522703,
+            "validation_accuracy": 1.0
+          },
+          "heating": {
+            "param_count": 6084,
+            "test_accuracy": 1.0,
+            "train_seconds": 0.9505183999426663,
+            "validation_accuracy": 1.0
+          },
+          "melting": {
+            "param_count": 6019,
+            "test_accuracy": 1.0,
+            "train_seconds": 0.9953386001288891,
+            "validation_accuracy": 1.0
+          },
+          "movement": {
+            "param_count": 6084,
+            "test_accuracy": 1.0,
+            "train_seconds": 0.981328200083226,
+            "validation_accuracy": 1.0
+          }
+        }
+      }
+    },
+    "dataset_seed": 20261231,
+    "hidden_options": [
+      16,
+      32,
+      64
+    ],
+    "model_seed": 42,
+    "screening_concepts": [
+      "heating",
+      "cooling",
+      "melting",
+      "freezing",
+      "movement"
+    ],
+    "selected_hidden_dim": 32,
+    "selection_rule": "highest mean validation transition accuracy on old concepts; ties broken by smaller hidden width",
+    "stage": "G_screening",
+    "steps": 400,
+    "validation_ranking": [
+      32,
+      64,
+      16
+    ]
+  },
+  "decision": "REVISE",
+  "domain_confirmation": {
+    "comparisons": {
+      "E1_vs_E0": {
+        "comp_extrapolation": {
+          "baseline_E0_mean": 0.06633333333333333,
+          "condition_mean": 0.08866666666666667,
+          "improvement": 0.022333333333333344
+        },
+        "comp_observed_combos": {
+          "baseline_E0_mean": 0.5776666666666667,
+          "condition_mean": 0.512,
+          "improvement": -0.06566666666666665
+        },
+        "comp_unseen_combos": {
+          "baseline_E0_mean": 0.693,
+          "condition_mean": 0.665,
+          "improvement": -0.027999999999999914
+        },
+        "comp_unseen_structures": {
+          "baseline_E0_mean": 0.26633333333333337,
+          "condition_mean": 0.2586666666666667,
+          "improvement": -0.007666666666666655
+        },
+        "depth_2": {
+          "baseline_E0_mean": 0.5813333333333334,
+          "condition_mean": 0.6293333333333333,
+          "improvement": 0.04799999999999993
+        },
+        "depth_3": {
+          "baseline_E0_mean": 0.45166666666666666,
+          "condition_mean": 0.42366666666666664,
+          "improvement": -0.028000000000000025
+        },
+        "depth_4": {
+          "baseline_E0_mean": 0.273,
+          "condition_mean": 0.258,
+          "improvement": -0.015000000000000013
+        },
+        "heldout_composition_exact_match": {
+          "baseline_E0_mean": 0.5123333333333333,
+          "condition_mean": 0.47855555555555557,
+          "improvement": -0.03377777777777774
+        },
+        "mean_far_extrapolation_exact_match": {
+          "baseline_E0_mean": 0.27182,
+          "condition_mean": 0.51676,
+          "improvement": 0.24494
+        },
+        "mean_fractional_intermediate_exact_match": {
+          "baseline_E0_mean": 0.9309177371541502,
+          "condition_mean": 0.9122624341238472,
+          "improvement": -0.01865530303030294
+        },
+        "mean_fractional_leaf_exact_match": {
+          "baseline_E0_mean": 0.8280000000000001,
+          "condition_mean": 0.76306,
+          "improvement": -0.06494000000000011
+        },
+        "mean_in_domain_intermediate_exact_match": {
+          "baseline_E0_mean": 0.8967800319825217,
+          "condition_mean": 0.8664679428668458,
+          "improvement": -0.030312089115675844
+        },
+        "mean_out_of_domain_intermediate_exact_match": {
+          "baseline_E0_mean": 0.3103585333908991,
+          "condition_mean": 0.5334834280051045,
+          "improvement": 0.22312489461420543
+        },
+        "mean_wide_heldout_exact_match": {
+          "baseline_E0_mean": 0.49030999999999997,
+          "condition_mean": 0.85531,
+          "improvement": 0.36500000000000005
+        }
+      },
+      "E2_vs_E0": {
+        "comp_extrapolation": {
+          "baseline_E0_mean": 0.06633333333333333,
+          "condition_mean": 0.11466666666666667,
+          "improvement": 0.04833333333333334
+        },
+        "comp_observed_combos": {
+          "baseline_E0_mean": 0.5776666666666667,
+          "condition_mean": 0.6603333333333333,
+          "improvement": 0.08266666666666667
+        },
+        "comp_unseen_combos": {
+          "baseline_E0_mean": 0.693,
+          "condition_mean": 0.6916666666666667,
+          "improvement": -0.0013333333333332975
+        },
+        "comp_unseen_structures": {
+          "baseline_E0_mean": 0.26633333333333337,
+          "condition_mean": 0.26599999999999996,
+          "improvement": -0.00033333333333340764
+        },
+        "depth_2": {
+          "baseline_E0_mean": 0.5813333333333334,
+          "condition_mean": 0.583,
+          "improvement": 0.0016666666666665941
+        },
+        "depth_3": {
+          "baseline_E0_mean": 0.45166666666666666,
+          "condition_mean": 0.44799999999999995,
+          "improvement": -0.003666666666666707
+        },
+        "depth_4": {
+          "baseline_E0_mean": 0.273,
+          "condition_mean": 0.2676666666666666,
+          "improvement": -0.005333333333333412
+        },
+        "heldout_composition_exact_match": {
+          "baseline_E0_mean": 0.5123333333333333,
+          "condition_mean": 0.5393333333333333,
+          "improvement": 0.027000000000000024
+        },
+        "mean_far_extrapolation_exact_match": {
+          "baseline_E0_mean": 0.27182,
+          "condition_mean": 0.30304,
+          "improvement": 0.03121999999999997
+        },
+        "mean_fractional_intermediate_exact_match": {
+          "baseline_E0_mean": 0.9309177371541502,
+          "condition_mean": 0.9281199220465526,
+          "improvement": -0.002797815107597579
+        },
+        "mean_fractional_leaf_exact_match": {
+          "baseline_E0_mean": 0.8280000000000001,
+          "condition_mean": 0.80934,
+          "improvement": -0.01866000000000012
+        },
+        "mean_in_domain_intermediate_exact_match": {
+          "baseline_E0_mean": 0.8967800319825217,
+          "condition_mean": 0.8871694415619293,
+          "improvement": -0.009610590420592313
+        },
+        "mean_out_of_domain_intermediate_exact_match": {
+          "baseline_E0_mean": 0.3103585333908991,
+          "condition_mean": 0.34880087257938963,
+          "improvement": 0.03844233918849055
+        },
+        "mean_wide_heldout_exact_match": {
+          "baseline_E0_mean": 0.49030999999999997,
+          "condition_mean": 0.5261399999999999,
+          "improvement": 0.03582999999999997
+        }
+      }
+    },
+    "leakage_checks": {
+      "20270101": {
+        "E0": {
+          "leaf_eval_overlaps": {
+            "abs": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "add": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "div": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "gt": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "lt": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "max": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "min": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "mul": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "neg": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "sub": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            }
+          },
+          "total_overlaps": 0
+        },
+        "E1": {
+          "leaf_eval_overlaps": {
+            "abs": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "add": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "div": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "gt": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "lt": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "max": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "min": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "mul": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "neg": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "sub": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            }
+          },
+          "total_overlaps": 0
+        },
+        "E2": {
+          "leaf_eval_overlaps": {
+            "abs": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "add": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "div": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "gt": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "lt": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "max": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "min": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "mul": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "neg": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "sub": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            }
+          },
+          "total_overlaps": 0
+        }
+      },
+      "20270111": {
+        "E0": {
+          "leaf_eval_overlaps": {
+            "abs": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "add": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "div": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "gt": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "lt": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "max": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "min": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "mul": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "neg": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "sub": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            }
+          },
+          "total_overlaps": 0
+        },
+        "E1": {
+          "leaf_eval_overlaps": {
+            "abs": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "add": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "div": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "gt": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "lt": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "max": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "min": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "mul": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "neg": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "sub": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            }
+          },
+          "total_overlaps": 0
+        },
+        "E2": {
+          "leaf_eval_overlaps": {
+            "abs": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "add": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "div": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "gt": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "lt": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "max": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "min": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "mul": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "neg": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            },
+            "sub": {
+              "far_extrapolation_leaf": 0,
+              "fractional_leaf": 0,
+              "in_domain_leaf": 0,
+              "wide_heldout_leaf": 0
+            }
+          },
+          "total_overlaps": 0
+        }
+      }
+    },
+    "summary_by_condition": {
+      "E0": {
+        "comp_extrapolation": {
+          "exact_match": {
+            "mean": 0.06633333333333333,
+            "std": 0.023224614443503315
+          },
+          "mae": {
+            "mean": 48.709254873951274,
+            "std": 5.857096027558571
+          },
+          "runs": 10
+        },
+        "comp_observed_combos": {
+          "exact_match": {
+            "mean": 0.5776666666666667,
+            "std": 0.03774671925896097
+          },
+          "mae": {
+            "mean": 2.4238024527262914,
+            "std": 0.5503704085533296
+          },
+          "runs": 10
+        },
+        "comp_unseen_combos": {
+          "exact_match": {
+            "mean": 0.693,
+            "std": 0.06786788181987154
+          },
+          "mae": {
+            "mean": 1.0137409109649067,
+            "std": 0.2011835948424643
+          },
+          "runs": 10
+        },
+        "comp_unseen_structures": {
+          "exact_match": {
+            "mean": 0.26633333333333337,
+            "std": 0.02873677903203145
+          },
+          "mae": {
+            "mean": 7.93310203095277,
+            "std": 0.7133945134445644
+          },
+          "runs": 10
+        },
+        "depth_2": {
+          "exact_match": {
+            "mean": 0.5813333333333334,
+            "std": 0.02649015656921884
+          },
+          "mae": {
+            "mean": 2.2251650627152992,
+            "std": 0.5539904254469169
+          },
+          "runs": 10
+        },
+        "depth_3": {
+          "exact_match": {
+            "mean": 0.45166666666666666,
+            "std": 0.025300661192746002
+          },
+          "mae": {
+            "mean": 4.384357115770869,
+            "std": 0.47955695375093427
+          },
+          "runs": 10
+        },
+        "depth_4": {
+          "exact_match": {
+            "mean": 0.273,
+            "std": 0.036053800676348634
+          },
+          "mae": {
+            "mean": 10.547756340126195,
+            "std": 0.7379952103789749
+          },
+          "runs": 10
+        },
+        "heldout_composition_exact_match": {
+          "mean": 0.5123333333333333,
+          "std": 0.027871200922778977
+        },
+        "mean_far_extrapolation_exact_match": 0.27182,
+        "mean_fractional_intermediate_exact_match": 0.9309177371541502,
+        "mean_fractional_leaf_exact_match": 0.8280000000000001,
+        "mean_fractional_leaf_mae": 0.18804318138289644,
+        "mean_in_domain_intermediate_exact_match": 0.8967800319825217,
+        "mean_out_of_domain_intermediate_exact_match": 0.3103585333908991,
+        "mean_wide_heldout_exact_match": 0.49030999999999997
+      },
+      "E1": {
+        "comp_extrapolation": {
+          "exact_match": {
+            "mean": 0.08866666666666667,
+            "std": 0.012785022101015578
+          },
+          "mae": {
+            "mean": 18.882739467571177,
+            "std": 3.7365020677956418
+          },
+          "runs": 10
+        },
+        "comp_observed_combos": {
+          "exact_match": {
+            "mean": 0.512,
+            "std": 0.046777645816652086
+          },
+          "mae": {
+            "mean": 1.6639352041105506,
+            "std": 0.2726038097723284
+          },
+          "runs": 10
+        },
+        "comp_unseen_combos": {
+          "exact_match": {
+            "mean": 0.665,
+            "std": 0.07054024330781632
+          },
+          "mae": {
+            "mean": 1.0308222551424984,
+            "std": 0.20811150566370407
+          },
+          "runs": 10
+        },
+        "comp_unseen_structures": {
+          "exact_match": {
+            "mean": 0.2586666666666667,
+            "std": 0.054278659153540014
+          },
+          "mae": {
+            "mean": 4.9265705104966955,
+            "std": 0.4275863127547144
+          },
+          "runs": 10
+        },
+        "depth_2": {
+          "exact_match": {
+            "mean": 0.6293333333333333,
+            "std": 0.04781135770845592
+          },
+          "mae": {
+            "mean": 1.4954953105139235,
+            "std": 0.3116348926239723
+          },
+          "runs": 10
+        },
+        "depth_3": {
+          "exact_match": {
+            "mean": 0.42366666666666664,
+            "std": 0.04420630646032528
+          },
+          "mae": {
+            "mean": 2.784055972837523,
+            "std": 0.2913006340206224
+          },
+          "runs": 10
+        },
+        "depth_4": {
+          "exact_match": {
+            "mean": 0.258,
+            "std": 0.06053669431034942
+          },
+          "mae": {
+            "mean": 6.4333003758651515,
+            "std": 0.6177338458181233
+          },
+          "runs": 10
+        },
+        "heldout_composition_exact_match": {
+          "mean": 0.47855555555555557,
+          "std": 0.046593269735408005
+        },
+        "mean_far_extrapolation_exact_match": 0.51676,
+        "mean_fractional_intermediate_exact_match": 0.9122624341238472,
+        "mean_fractional_leaf_exact_match": 0.76306,
+        "mean_fractional_leaf_mae": 0.3590500165220574,
+        "mean_in_domain_intermediate_exact_match": 0.8664679428668458,
+        "mean_out_of_domain_intermediate_exact_match": 0.5334834280051045,
+        "mean_wide_heldout_exact_match": 0.85531
+      },
+      "E2": {
+        "comp_extrapolation": {
+          "exact_match": {
+            "mean": 0.11466666666666667,
+            "std": 0.023317454914799425
+          },
+          "mae": {
+            "mean": 28.118075149960816,
+            "std": 5.323698610264658
+          },
+          "runs": 10
+        },
+        "comp_observed_combos": {
+          "exact_match": {
+            "mean": 0.6603333333333333,
+            "std": 0.029874221927984505
+          },
+          "mae": {
+            "mean": 0.9366054836741201,
+            "std": 0.20713971668436296
+          },
+          "runs": 10
+        },
+        "comp_unseen_combos": {
+          "exact_match": {
+            "mean": 0.6916666666666667,
+            "std": 0.06224701886857467
+          },
+          "mae": {
+            "mean": 0.7963513710513002,
+            "std": 0.14807840168705988
+          },
+          "runs": 10
+        },
+        "comp_unseen_structures": {
+          "exact_match": {
+            "mean": 0.26599999999999996,
+            "std": 0.048197126086136736
+          },
+          "mae": {
+            "mean": 7.0374335696051515,
+            "std": 0.6177141411169045
+          },
+          "runs": 10
+        },
+        "depth_2": {
+          "exact_match": {
+            "mean": 0.583,
+            "std": 0.03601954202106696
+          },
+          "mae": {
+            "mean": 1.9215586049556734,
+            "std": 0.4449947271580822
+          },
+          "runs": 10
+        },
+        "depth_3": {
+          "exact_match": {
+            "mean": 0.44799999999999995,
+            "std": 0.03960296783990306
+          },
+          "mae": {
+            "mean": 3.838943016922039,
+            "std": 0.43836144522474846
+          },
+          "runs": 10
+        },
+        "depth_4": {
+          "exact_match": {
+            "mean": 0.2676666666666666,
+            "std": 0.042833297305072036
+          },
+          "mae": {
+            "mean": 9.240179087976614,
+            "std": 0.6510702595223823
+          },
+          "runs": 10
+        },
+        "heldout_composition_exact_match": {
+          "mean": 0.5393333333333333,
+          "std": 0.039918297903900925
+        },
+        "mean_far_extrapolation_exact_match": 0.30304,
+        "mean_fractional_intermediate_exact_match": 0.9281199220465526,
+        "mean_fractional_leaf_exact_match": 0.80934,
+        "mean_fractional_leaf_mae": 0.21488550213194396,
+        "mean_in_domain_intermediate_exact_match": 0.8871694415619293,
+        "mean_out_of_domain_intermediate_exact_match": 0.34880087257938963,
+        "mean_wide_heldout_exact_match": 0.5261399999999999
+      }
+    }
+  },
+  "formal_protocol_run": true,
+  "gates": {
+    "gate_a_primitive_reliability": {
+      "checks": {
+        "add_sub_exact_min": {
+          "observed": 0.9990990990990991,
+          "satisfied": true,
+          "threshold": 0.99
+        },
+        "comparisons_exact_min": {
+          "observed": 0.9391891891891891,
+          "satisfied": false,
+          "threshold": 0.99
+        },
+        "division_mae_max": {
+          "observed": 0.20863747446263775,
+          "satisfied": false,
+          "threshold": 0.1
+        },
+        "division_rmse_max": {
+          "observed": 0.6404452066402246,
+          "satisfied": false,
+          "threshold": 0.25
+        },
+        "mul_exact_min": {
+          "observed": 0.3189189189189189,
+          "satisfied": false,
+          "threshold": 0.95
+        },
+        "other_ops_exact_min": {
+          "observed": 0.9099999999999999,
+          "satisfied": false,
+          "threshold": 0.99
+        }
+      },
+      "per_op": {
+        "abs": {
+          "extrapolation_exact_match": 0.1206,
+          "extrapolation_mae": 2.162195517539978,
+          "param_count": 2528,
+          "test_exact_match": 0.9,
+          "test_exact_match_std": 0.10540925533894596,
+          "test_mae": 0.16717181205749512,
+          "test_mse": 0.09698683037051523,
+          "test_rmse": 0.263063365856585
+        },
+        "add": {
+          "extrapolation_exact_match": 0.6,
+          "extrapolation_mae": 0.6882275928020477,
+          "param_count": 1016,
+          "test_exact_match": 0.9981981981981981,
+          "test_exact_match_std": 0.003798531723925989,
+          "test_mae": 0.06481084608816887,
+          "test_mse": 0.007809826383687951,
+          "test_rmse": 0.08591620404738295
+        },
+        "div": {
+          "extrapolation_exact_match": 0.6801999999999999,
+          "extrapolation_mae": 0.8261527300532338,
+          "param_count": 9927,
+          "test_exact_match": 0.8742857142857142,
+          "test_exact_match_std": 0.021437387956995756,
+          "test_mae": 0.20863747446263775,
+          "test_mse": 0.41104116832525606,
+          "test_rmse": 0.6404452066402246
+        },
+        "gt": {
+          "extrapolation_exact_match": 0.9668000000000001,
+          "extrapolation_mae": 0.15418654404282572,
+          "param_count": 503,
+          "test_exact_match": 0.9963963963963964,
+          "test_exact_match_std": 0.004652232247696606,
+          "test_mae": 0.0882299960196555,
+          "test_mse": 0.02159825346490627,
+          "test_rmse": 0.14278080343924973
+        },
+        "lt": {
+          "extrapolation_exact_match": 0.7856,
+          "extrapolation_mae": 0.32187014915049084,
+          "param_count": 96,
+          "test_exact_match": 0.881981981981982,
+          "test_exact_match_std": 0.2304870830798069,
+          "test_mae": 0.2514052414410823,
+          "test_mse": 0.09587259897860306,
+          "test_rmse": 0.2879806309510789
+        },
+        "max": {
+          "extrapolation_exact_match": 0.5392,
+          "extrapolation_mae": 0.8414837929487229,
+          "param_count": 4968,
+          "test_exact_match": 1.0,
+          "test_exact_match_std": 0.0,
+          "test_mae": 0.05251087326187272,
+          "test_mse": 0.005026527442854732,
+          "test_rmse": 0.07047138925093886
+        },
+        "min": {
+          "extrapolation_exact_match": 0.5272,
+          "extrapolation_mae": 0.8523374306440354,
+          "param_count": 4968,
+          "test_exact_match": 1.0,
+          "test_exact_match_std": 0.0,
+          "test_mae": 0.056567290129962276,
+          "test_mse": 0.006581030587152603,
+          "test_rmse": 0.07930561156800915
+        },
+        "mul": {
+          "extrapolation_exact_match": 0.03400000000000001,
+          "extrapolation_mae": 24.167606081151963,
+          "param_count": 1016,
+          "test_exact_match": 0.3189189189189189,
+          "test_exact_match_std": 0.07134265525717297,
+          "test_mae": 0.9521910325900927,
+          "test_mse": 1.7420529345956972,
+          "test_rmse": 1.301386746578936
+        },
+        "neg": {
+          "extrapolation_exact_match": 0.023799999999999998,
+          "extrapolation_mae": 3.1198755226135253,
+          "param_count": 503,
+          "test_exact_match": 0.74,
+          "test_exact_match_std": 0.09660917830792962,
+          "test_mae": 0.47242959827184683,
+          "test_mse": 0.5535697500730191,
+          "test_rmse": 0.7195919492651389
+        },
+        "sub": {
+          "extrapolation_exact_match": 0.6302,
+          "extrapolation_mae": 0.5647361092820764,
+          "param_count": 1016,
+          "test_exact_match": 1.0,
+          "test_exact_match_std": 0.0,
+          "test_mae": 0.05295691077119193,
+          "test_mse": 0.004975356571212241,
+          "test_rmse": 0.06803856462495027
+        }
+      },
+      "satisfied": false
+    },
+    "gate_b_composition": {
+      "absolute_improvement_over_phase1": 0.12343333333333328,
+      "fully_learned_heldout_composition": {
+        "mean": 0.5123333333333333,
+        "std": 0.027871200922778977
+      },
+      "fully_learned_propagation_F0_mean_depth_exact": 0.7842285714285714,
+      "fully_symbolic_F4_mean_depth_exact": 1.0,
+      "meaningful_improvement_satisfied": true,
+      "meaningful_improvement_threshold": 0.05,
+      "perfect_intermediate_diagnostic_F1_mean_depth_exact": 0.8209428571428573,
+      "phase1_reference": 0.3889,
+      "satisfied": false,
+      "suites": {
+        "comp_extrapolation": {
+          "exact_match": 0.06633333333333333,
+          "mae": 48.709254873951274
+        },
+        "comp_observed_combos": {
+          "exact_match": 0.5776666666666667,
+          "mae": 2.4238024527262914
+        },
+        "comp_unseen_combos": {
+          "exact_match": 0.693,
+          "mae": 1.0137409109649067
+        },
+        "comp_unseen_structures": {
+          "exact_match": 0.26633333333333337,
+          "mae": 7.93310203095277
+        },
+        "depth_2": {
+          "exact_match": 0.5813333333333334,
+          "mae": 2.2251650627152992
+        },
+        "depth_3": {
+          "exact_match": 0.45166666666666666,
+          "mae": 4.384357115770869
+        },
+        "depth_4": {
+          "exact_match": 0.273,
+          "mae": 10.547756340126195
+        }
+      },
+      "threshold_min": 0.95
+    },
+    "gate_c_concept_reliability": {
+      "checks": {
+        "frozen_checkpoints_unchanged": {
+          "observed": true,
+          "satisfied": true,
+          "threshold": true
+        },
+        "individual_transition_min": {
+          "observed": 1.0,
+          "satisfied": true,
+          "threshold": 0.99
+        },
+        "isolated_performance_unchanged": {
+          "observed": 0.0,
+          "satisfied": true,
+          "threshold": 0.0
+        },
+        "seq10_heldout_min": {
+          "observed": 1.0,
+          "satisfied": true,
+          "threshold": 0.9
+        },
+        "seq5_heldout_min": {
+          "observed": 1.0,
+          "satisfied": true,
+          "threshold": 0.95
+        }
+      },
+      "satisfied": true
+    },
+    "gate_d_architectural_advantage": {
+      "active_parameter_observation": {
+        "active_fraction_of_phase1_monolithic": 0.4749642090193271,
+        "mesh_mean_active_parameters_per_call": 2654.1,
+        "mesh_total_parameters_all_primitives": 26541,
+        "note": "structural observation; primary accuracy claims use the thresholds above",
+        "phase1_monolithic_active_parameters_per_call": 5588,
+        "total_parameter_budget_ratio_vs_phase1_monolithic": 4.749642090193271
+      },
+      "any_advantage_satisfied": true,
+      "arithmetic_composition_advantage": {
+        "absolute_improvement": 0.1363333333333333,
+        "comparator_mean": 0.376,
+        "comparator_name": "modular_matched_examples",
+        "mesh_mean": 0.5123333333333333,
+        "metric": "confirmed heldout composition exact-match minus recorded Phase 1 strongest non-mesh learned baseline (reference-only comparator; not a matched M2.1 baseline run)",
+        "min_absolute_improvement": 0.05,
+        "satisfied": true
+      },
+      "concept_retention_advantage": {
+        "absolute_improvement": -0.2394829599845576,
+        "arm_means": {
+          "mesh": 1.0,
+          "modular_frozen_experts": 1.0,
+          "monolithic_replay": 1.2394829599845576,
+          "monolithic_sequential": 0.9656077193760961
+        },
+        "comparator_arm": "monolithic_replay",
+        "comparator_mean": 1.2394829599845576,
+        "mesh_mean": 1.0,
+        "metric": "old_capability_retention (mean old-concept accuracy after / before)",
+        "min_absolute_improvement": 0.05,
+        "min_positive_fraction": 0.8,
+        "mixed_sequence_accuracy_by_arm": {
+          "mesh": 1.0,
+          "modular_frozen_experts": 0.4993333333333333,
+          "monolithic_replay": 0.9863333333333332,
+          "monolithic_sequential": 0.6723333333333333
+        },
+        "paired_differences": [
+          -0.25018962283320856,
+          -0.2519258777256337,
+          -0.24959481181180787,
+          -0.2510569334760753,
+          -0.2517805317146069,
+          -0.22939363823242465,
+          -0.22866490404287743,
+          -0.22823074122014653,
+          -0.22654321204224814,
+          -0.22744932674654628
+        ],
+        "positive_fraction": 0.0,
+        "satisfied": false
+      },
+      "concept_sequence_advantage": {
+        "absolute_improvement": 0.3045,
+        "arm_means": {
+          "mesh": 1.0,
+          "modular": 0.694,
+          "monolithic": 0.6955
+        },
+        "comparator_arm": "monolithic",
+        "comparator_mean": 0.6955,
+        "mesh_mean": 1.0,
+        "metric": "mean of seq5_heldout and seq10_heldout final full-state accuracy",
+        "min_absolute_improvement": 0.05,
+        "min_positive_fraction": 0.8,
+        "paired_differences": [
+          0.29833333333333334,
+          0.30000000000000004,
+          0.30000000000000004,
+          0.31000000000000005,
+          0.30166666666666675,
+          0.30499999999999994,
+          0.30499999999999994,
+          0.30666666666666664,
+          0.30833333333333335,
+          0.31000000000000005
+        ],
+        "positive_fraction": 1.0,
+        "satisfied": true
+      },
+      "thresholds": {
+        "accuracy_min_absolute_improvement": 0.05,
+        "arithmetic_composition_comparator": "strongest non-mesh learned baseline on heldout composition",
+        "concept_sequence_comparator": "strongest of the monolithic and modular joint concept baselines (symbolic execution is a correctness reference, not a learned baseline)",
+        "min_positive_seed_fraction": 0.8,
+        "retention_comparator": "strongest of monolithic_sequential, monolithic_replay and modular_frozen_experts",
+        "symbolic_controls_are_not_learned_baselines": true
+      }
+    }
+  },
+  "matched_examples_diagnostic": {
+    "aggregate": {
+      "modular": {
+        "individual_mean_accuracy": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "runs": 10,
+        "sequences": {
+          "retention_mixed_sequences": {
+            "invalid_state_frequency": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "latency_ms_per_sequence": {
+              "mean": 0.13177786658828455,
+              "std": 0.02799658376367189
+            },
+            "sequence_final_state_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "step_full_state_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "step_target_variable_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            }
+          },
+          "seq10_heldout": {
+            "invalid_state_frequency": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "latency_ms_per_sequence": {
+              "mean": 0.22184173335942128,
+              "std": 0.047498587553275
+            },
+            "sequence_final_state_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "step_full_state_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "step_target_variable_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            }
+          },
+          "seq5_heldout": {
+            "invalid_state_frequency": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "latency_ms_per_sequence": {
+              "mean": 0.11192676657810807,
+              "std": 0.037279452545863845
+            },
+            "sequence_final_state_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "step_full_state_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "step_target_variable_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            }
+          },
+          "seq8_heldout": {
+            "invalid_state_frequency": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "latency_ms_per_sequence": {
+              "mean": 0.2545528500340879,
+              "std": 0.07911089046408816
+            },
+            "sequence_final_state_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "step_full_state_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "step_target_variable_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            }
+          },
+          "unseen_combinations": {
+            "invalid_state_frequency": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "latency_ms_per_sequence": {
+              "mean": 0.11235583325227101,
+              "std": 0.02501150737126626
+            },
+            "sequence_final_state_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "step_full_state_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "step_target_variable_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            }
+          },
+          "unseen_initial_states": {
+            "invalid_state_frequency": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "latency_ms_per_sequence": {
+              "mean": 0.1127909333445132,
+              "std": 0.035810893992210144
+            },
+            "sequence_final_state_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "step_full_state_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "step_target_variable_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            }
+          }
+        },
+        "training": {
+          "active_param_count_per_step": 4769,
+          "estimated_training_flops_per_run": 58601472000.0,
+          "examples_per_run": 2048000,
+          "matched_steps": 8000,
+          "mean_train_seconds": 181.25159026002513,
+          "param_count": 19579,
+          "steps_per_run": 8000
+        }
+      },
+      "monolithic": {
+        "individual_mean_accuracy": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "runs": 10,
+        "sequences": {
+          "retention_mixed_sequences": {
+            "invalid_state_frequency": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "latency_ms_per_sequence": {
+              "mean": 0.03582263318821787,
+              "std": 0.009722214234004423
+            },
+            "sequence_final_state_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "step_full_state_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "step_target_variable_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            }
+          },
+          "seq10_heldout": {
+            "invalid_state_frequency": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "latency_ms_per_sequence": {
+              "mean": 0.06124949983010689,
+              "std": 0.022396504017028272
+            },
+            "sequence_final_state_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "step_full_state_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "step_target_variable_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            }
+          },
+          "seq5_heldout": {
+            "invalid_state_frequency": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "latency_ms_per_sequence": {
+              "mean": 0.03212429994406799,
+              "std": 0.010354540766887957
+            },
+            "sequence_final_state_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "step_full_state_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "step_target_variable_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            }
+          },
+          "seq8_heldout": {
+            "invalid_state_frequency": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "latency_ms_per_sequence": {
+              "mean": 0.06818965007551014,
+              "std": 0.014255397624964293
+            },
+            "sequence_final_state_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "step_full_state_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "step_target_variable_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            }
+          },
+          "unseen_combinations": {
+            "invalid_state_frequency": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "latency_ms_per_sequence": {
+              "mean": 0.030590633396059275,
+              "std": 0.00716653235113795
+            },
+            "sequence_final_state_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "step_full_state_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "step_target_variable_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            }
+          },
+          "unseen_initial_states": {
+            "invalid_state_frequency": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "latency_ms_per_sequence": {
+              "mean": 0.031201533429945517,
+              "std": 0.011855729879007548
+            },
+            "sequence_final_state_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "step_full_state_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "step_target_variable_accuracy": {
+              "mean": 1.0,
+              "std": 0.0
+            }
+          }
+        },
+        "training": {
+          "active_param_count_per_step": 20089,
+          "estimated_training_flops_per_run": 246853632000.0,
+          "examples_per_run": 2048000,
+          "matched_steps": 8000,
+          "mean_train_seconds": 49.59434538995847,
+          "param_count": 20089,
+          "steps_per_run": 8000
+        }
+      }
+    },
+    "individual_steps_per_mesh_concept": 800,
+    "matched_steps_per_baseline": 8000,
+    "note": "Added after observing the pre-registered confirmation result. Joint dense baselines are trained with individual_steps * num_concepts steps so each concept receives the same expected number of training examples as an independent mesh concept model. Used only to qualify the interpretation of Gate D; the frozen protocol's pre-registered result is unchanged."
+  },
+  "note_full_artifacts": "Full raw results, models/ (600 checkpoint files), plots/ (38 SVGs), traces/ and stage files remain in outputs/meshconcept/m21/ (gitignored).",
+  "phase1_reproduction": {
+    "checkpoint_tensor_hash_matches_recorded_formal_run": {
+      "abs": true,
+      "add": true,
+      "div": true,
+      "gt": true,
+      "lt": true,
+      "max": true,
+      "min": true,
+      "mul": true,
+      "neg": true,
+      "sub": true
+    },
+    "checkpoint_weights_file_hash_matches_recorded_formal_run": {
+      "abs": true,
+      "add": false,
+      "div": true,
+      "gt": true,
+      "lt": true,
+      "max": false,
+      "min": true,
+      "mul": true,
+      "neg": true,
+      "sub": true
+    },
+    "dataset_fingerprints": {
+      "abs": "07297802c072bba48965d7ca211b8a940205290ea3aca1209c6999cc423bd549",
+      "add": "da285246f3302ac6a159d92eadfb49c747b98377c33f7a94d89f2420d22b23bd",
+      "div": "428eb31dd3606d349e8f528c469f7b7aa2630beb7b302686e3aa4768bcadfb67",
+      "gt": "ee1bf4d46bad4f092e902dc57ae820f0ec02b1d391996e7d0c30f0cdc0a44e92",
+      "lt": "9cac9fda05a1e24c872044ee23a5f6d570aa38330b12841dae8b941ba52d2c5b",
+      "max": "41211ed3789a823c4aaa0a33e0ee97188bd78cae56cda5ff2ae7ada208faf9da",
+      "min": "c5b364812d62958bfc9aef4924800240e0ba12a454970f56b7608e770bc935d7",
+      "mul": "97ba70941e335548483cbfd01eb6445d52ebec6581067af1d863b5898029990f",
+      "neg": "eccd9fcb5fbc68d3e4caeba0f62ee7085896b9d1f8e026671547213e1125211d",
+      "sub": "b9e547aa44c690c12817b7e08c0292b99c4bdb0f630351ce21afcc6e2765d3b6"
+    },
+    "discrepancies": [],
+    "environment": {
+      "cuda_available": true,
+      "cuda_device_name": "NVIDIA GeForce GTX 1060",
+      "git_branch": "research/meshconcept",
+      "git_commit": "c584c4eb52bbd5eba9e19d37a0a27fbb499a421a",
+      "git_dirty": false,
+      "platform": "Windows-10-10.0.19045-SP0",
+      "python_version": "3.12.0",
+      "resolved_device": "cuda",
+      "torch_cuda_version": "11.8",
+      "torch_version": "2.7.1+cu118"
+    },
+    "formal_protocol_run": false,
+    "max_absolute_difference": 1.1102230246251565e-16,
+    "phase1_protocol_sha256": "e17b629b34f998a676db0dbce7b4c6ce80611b4404e148733d81043a326977c2",
+    "reproduced_within_tolerance": true,
+    "runtime_seconds": 414.94302910007536,
+    "smoke": false
+  },
+  "post_hoc_qualification": {
+    "accuracy_advantage_survives_matched_examples": false,
+    "arms": {
+      "modular": {
+        "individual_mean_accuracy": 1.0,
+        "matched_steps": 8000,
+        "mesh_mean": 1.0,
+        "mesh_minus_baseline": 0.0,
+        "paired_mean_difference": 0.0,
+        "positive_fraction": 0.0,
+        "runs": 10,
+        "seq5_seq10_final_state_accuracy_mean": 1.0
+      },
+      "monolithic": {
+        "individual_mean_accuracy": 1.0,
+        "matched_steps": 8000,
+        "mesh_mean": 1.0,
+        "mesh_minus_baseline": 0.0,
+        "paired_mean_difference": 0.0,
+        "positive_fraction": 0.0,
+        "runs": 10,
+        "seq5_seq10_final_state_accuracy_mean": 1.0
+      }
+    },
+    "available": true,
+    "conclusion": "The pre-registered concept-sequence accuracy advantage does NOT survive matching per-concept training examples: the dense baselines reach the same accuracy as mesh. The pre-registered advantage is explained by the frozen comparator's smaller per-concept training budget. Under matched examples, mesh retains a training-compute (FLOP proxy) efficiency signal only.",
+    "description": "Post-hoc diagnostic added after the pre-registered result: joint dense concept baselines trained with individual_steps * 10 optimizer steps (same total/per-concept training examples as the 10 independent mesh concept models). Not part of the frozen gate thresholds.",
+    "estimated_training_flops_proxy": {
+      "baseline_to_mesh_ratio": {
+        "modular": 2.3882017126546145,
+        "monolithic": 10.060093144373779
+      },
+      "mesh_per_run": 24537907200.0,
+      "modular_matched_examples_per_run": 58601472000.0,
+      "monolithic_matched_examples_per_run": 246853632000.0
+    },
+    "matched_baseline_mean": 1.0,
+    "matched_baseline_steps": 8000,
+    "mesh_individual_steps": 800,
+    "mesh_mean": 1.0,
+    "mesh_minus_matched_baseline": 0.0,
+    "positive_fraction": 0.0,
+    "strongest_matched_baseline_arm": "monolithic"
+  },
+  "pre_registered_decision": "PROCEED",
+  "primitive_diagnostics_summary": {
+    "abs": {
+      "bias_test": 0.2946449279785156,
+      "extrapolation_exact_match": 0.316,
+      "extrapolation_mae": 0.7808809452056885,
+      "max_abs_error_test": 1.045724630355835,
+      "non_finite_fraction_test": 0.0,
+      "suspected_causes": [
+        "in_domain_generalization_gap",
+        "numerical_representation_or_extrapolation_limitation"
+      ],
+      "test_exact_match": 0.8,
+      "test_mae": 0.39403610229492186,
+      "test_rmse": 0.5153757757738973
+    },
+    "add": {
+      "bias_test": -0.02075904837666868,
+      "extrapolation_exact_match": 0.642,
+      "extrapolation_mae": 0.39807110169529913,
+      "max_abs_error_test": 0.4371004104614258,
+      "non_finite_fraction_test": 0.0,
+      "suspected_causes": [
+        "numerical_representation_or_extrapolation_limitation"
+      ],
+      "test_exact_match": 1.0,
+      "test_mae": 0.1422297702011493,
+      "test_rmse": 0.1730561969440324
+    },
+    "div": {
+      "bias_test": -0.25821329411533145,
+      "extrapolation_exact_match": 0.242,
+      "extrapolation_mae": 1.659818825801536,
+      "max_abs_error_test": 8.64740252494812,
+      "non_finite_fraction_test": 0.0,
+      "suspected_causes": [
+        "underfitting_or_insufficient_capacity_or_optimization",
+        "numerical_representation_or_extrapolation_limitation"
+      ],
+      "test_exact_match": 0.6857142857142857,
+      "test_mae": 0.7867053347129942,
+      "test_rmse": 1.8197999261366422
+    },
+    "gt": {
+      "bias_test": 0.011155001248593803,
+      "extrapolation_exact_match": 0.87,
+      "extrapolation_mae": 0.2542616645134985,
+      "max_abs_error_test": 0.6274639368057251,
+      "non_finite_fraction_test": 0.0,
+      "suspected_causes": [
+        "no_major_axis_flagged_within_this_diagnostic_budget"
+      ],
+      "test_exact_match": 0.972972972972973,
+      "test_mae": 0.11299291128913562,
+      "test_rmse": 0.17314409193053829
+    },
+    "lt": {
+      "bias_test": 0.0010297830040390428,
+      "extrapolation_exact_match": 0.998,
+      "extrapolation_mae": 0.13249659332633018,
+      "max_abs_error_test": 0.33229851722717285,
+      "non_finite_fraction_test": 0.0,
+      "suspected_causes": [
+        "no_major_axis_flagged_within_this_diagnostic_budget"
+      ],
+      "test_exact_match": 1.0,
+      "test_mae": 0.051461463575964574,
+      "test_rmse": 0.08922104895214349
+    },
+    "max": {
+      "bias_test": 0.060539304337523005,
+      "extrapolation_exact_match": 0.418,
+      "extrapolation_mae": 0.7017030082941055,
+      "max_abs_error_test": 0.9923717975616455,
+      "non_finite_fraction_test": 0.0,
+      "suspected_causes": [
+        "underfitting_or_insufficient_capacity_or_optimization",
+        "numerical_representation_or_extrapolation_limitation"
+      ],
+      "test_exact_match": 0.8828828828828829,
+      "test_mae": 0.2519097130175109,
+      "test_rmse": 0.32237451162375685
+    },
+    "min": {
+      "bias_test": -0.03501884531867397,
+      "extrapolation_exact_match": 0.472,
+      "extrapolation_mae": 0.6391559199690818,
+      "max_abs_error_test": 0.7701663970947266,
+      "non_finite_fraction_test": 0.0,
+      "suspected_causes": [
+        "numerical_representation_or_extrapolation_limitation"
+      ],
+      "test_exact_match": 0.963963963963964,
+      "test_mae": 0.17090582216645148,
+      "test_rmse": 0.22500984457602324
+    },
+    "mul": {
+      "bias_test": 0.16712208803709563,
+      "extrapolation_exact_match": 0.006,
+      "extrapolation_mae": 68.34101600658893,
+      "max_abs_error_test": 34.51465606689453,
+      "non_finite_fraction_test": 0.0,
+      "suspected_causes": [
+        "underfitting_or_insufficient_capacity_or_optimization",
+        "numerical_representation_or_extrapolation_limitation"
+      ],
+      "test_exact_match": 0.018018018018018018,
+      "test_mae": 6.231198331257245,
+      "test_rmse": 7.852805115494052
+    },
+    "neg": {
+      "bias_test": 0.06480493545532226,
+      "extrapolation_exact_match": 0.254,
+      "extrapolation_mae": 0.7216637344360352,
+      "max_abs_error_test": 0.5160243511199951,
+      "non_finite_fraction_test": 0.0,
+      "suspected_causes": [
+        "numerical_representation_or_extrapolation_limitation"
+      ],
+      "test_exact_match": 0.8,
+      "test_mae": 0.32935504913330077,
+      "test_rmse": 0.3584836608421324
+    },
+    "sub": {
+      "bias_test": -0.06529622276624043,
+      "extrapolation_exact_match": 0.74,
+      "extrapolation_mae": 0.3511281682252884,
+      "max_abs_error_test": 0.4862191677093506,
+      "non_finite_fraction_test": 0.0,
+      "suspected_causes": [
+        "numerical_representation_or_extrapolation_limitation"
+      ],
+      "test_exact_match": 1.0,
+      "test_mae": 0.15809723949647164,
+      "test_rmse": 0.20310854747540888
+    }
+  },
+  "propagation": {
+    "F4_mean_depth_exact": 1.0,
+    "F5_depth_error_growth": {
+      "0.01": {
+        "1": 0.0,
+        "10": 0.008602765278444847,
+        "2": 0.03360333309483944,
+        "3": 0.019953093220984323,
+        "4": 0.021518045365236906,
+        "5": 0.038348109774576866,
+        "8": 0.036413466460842765
+      },
+      "0.05": {
+        "1": 0.0,
+        "10": 0.038013826392224614,
+        "2": 0.08801666547419781,
+        "3": 0.059765466104920284,
+        "4": 0.10759022682618555,
+        "5": 0.06774054887288469,
+        "8": 0.08206733230421591
+      },
+      "0.1": {
+        "1": 0.0,
+        "10": 0.07477765278444916,
+        "2": 0.156033330948396,
+        "3": 0.1095309322098407,
+        "4": 0.21518045365237043,
+        "5": 0.10448109774576902,
+        "8": 0.13913466460843146
+      },
+      "0.25": {
+        "1": 0.0,
+        "10": 0.1852344651082047,
+        "2": 0.36008332737098914,
+        "3": 0.2588273305246014,
+        "4": 0.5469433473612187,
+        "5": 0.20834322563647042,
+        "8": 0.31033666152107847
+      },
+      "0.5": {
+        "1": 0.0,
+        "10": 0.38171893021640935,
+        "2": 0.7001666547419787,
+        "3": 0.5029179227987415,
+        "4": 1.1138775428005367,
+        "5": 0.36606057108570156,
+        "8": 0.6107957053761366
+      }
+    },
+    "F5_single_op_amplification": {
+      "abs": {
+        "0.01": 0.8510984602638495,
+        "0.05": 0.8376856767395248,
+        "0.1": 0.7780521712358838,
+        "0.25": 0.8417114049062183,
+        "0.5": 0.8037422156195038
+      },
+      "add": {
+        "0.01": 0.7685547753663265,
+        "0.05": 0.8136514521825942,
+        "0.1": 0.8185069835507146,
+        "0.25": 0.8184867739924412,
+        "0.5": 0.8074237393539202
+      },
+      "div": {
+        "0.01": 0.5530146305365129,
+        "0.05": 0.49276635057537554,
+        "0.1": 0.6623683493455306,
+        "0.25": 0.5546333406923617,
+        "0.5": 0.3976022946307912
+      },
+      "gt": {
+        "0.01": 0.4629176963578052,
+        "0.05": 0.1620211937252318,
+        "0.1": 0.034718827226835385,
+        "0.25": 0.027775061781468314,
+        "0.5": 0.013887530890734157
+      },
+      "lt": {
+        "0.01": 0.5786471204472565,
+        "0.05": 0.13887530890734154,
+        "0.1": 0.0810105968626159,
+        "0.25": 0.037033415708624416,
+        "0.5": 0.027775061781468314
+      },
+      "max": {
+        "0.01": 0.5660392346602184,
+        "0.05": 0.5560438119559995,
+        "0.1": 0.5791048139733056,
+        "0.25": 0.5744122028355613,
+        "0.5": 0.5820889122604841
+      },
+      "min": {
+        "0.01": 0.581292063670026,
+        "0.05": 0.5491264883290808,
+        "0.1": 0.5581579891827503,
+        "0.25": 0.5965235010062928,
+        "0.5": 0.5588285156061381
+      },
+      "mul": {
+        "0.01": 9.10751247906537,
+        "0.05": 9.101819907747153,
+        "0.1": 8.95841032450926,
+        "0.25": 9.165048836813412,
+        "0.5": 9.276628429202479
+      },
+      "neg": {
+        "0.01": 0.8229479001225131,
+        "0.05": 0.8336031114521373,
+        "0.1": 0.8130533926475791,
+        "0.25": 0.8095355597693275,
+        "0.5": 0.8335908848231753
+      },
+      "sub": {
+        "0.01": 0.7830734010111843,
+        "0.05": 0.7421428860715066,
+        "0.1": 0.798452270670386,
+        "0.25": 0.7946776551526631,
+        "0.5": 0.7780668369010402
+      }
+    },
+    "failure_attribution": {
+      "f0_mean_depth_exact": 0.7842285714285714,
+      "f1_mean_depth_exact": 0.8209428571428573,
+      "f2_single_learned_mean_depth_exact": {
+        "abs": 0.9904285714285715,
+        "add": 0.9871428571428572,
+        "div": 0.9881428571428572,
+        "gt": 0.9907142857142858,
+        "lt": 0.9435714285714286,
+        "max": 0.9185714285714285,
+        "min": 0.9850000000000001,
+        "mul": 0.8801428571428571,
+        "neg": 0.9735714285714286,
+        "sub": 0.9907142857142858
+      },
+      "f3_fix_improvement_mean_depth_exact": {
+        "abs": 0.03262857142857156,
+        "add": 0.030914285714285672,
+        "div": 0.032771428571428673,
+        "gt": 0.023057142857142776,
+        "lt": 0.027342857142857224,
+        "max": 0.06305714285714281,
+        "min": 0.030200000000000005,
+        "mul": 0.07648571428571438,
+        "neg": 0.03234285714285712,
+        "sub": 0.030200000000000116
+      },
+      "f4_mean_depth_exact": 1.0,
+      "node_error_removed_by_perfect_inputs": {
+        "abs": 0.04710683042002914,
+        "add": 0.13399094343930484,
+        "div": 0.00724659496597152,
+        "gt": 0.0018986419488986328,
+        "lt": -0.047851603301671874,
+        "max": 0.32972416114807146,
+        "min": 0.024955356631392533,
+        "mul": 0.4792697200264251,
+        "neg": 1.4629352082482407,
+        "sub": 0.06792144096743893
+      },
+      "node_exact_match_f0": {
+        "abs": 0.9422857142857143,
+        "add": 0.91825,
+        "div": 0.9371428571428572,
+        "gt": 0.9813333333333333,
+        "lt": 0.8636923076923076,
+        "max": 0.483,
+        "min": 0.96825,
+        "mul": 0.25742857142857145,
+        "neg": 0.6088571428571429,
+        "sub": 0.9323076923076923
+      },
+      "node_exact_match_f1_perfect_inputs": {
+        "abs": 0.9508571428571428,
+        "add": 0.99875,
+        "div": 0.9457142857142857,
+        "gt": 0.99,
+        "lt": 0.8470769230769231,
+        "max": 0.5753333333333334,
+        "min": 0.973,
+        "mul": 0.3062857142857143,
+        "neg": 0.7285714285714285,
+        "sub": 0.9698461538461538
+      },
+      "node_mae_f0": {
+        "abs": 0.11692140133721488,
+        "add": 0.18999024604260922,
+        "div": 0.09806978384675014,
+        "gt": 0.10796631795167923,
+        "lt": 0.2801646973444865,
+        "max": 3.844210442900658,
+        "min": 0.08746070776061407,
+        "mul": 1.972797258517572,
+        "neg": 3.9517359666483745,
+        "sub": 0.11654020441600528
+      },
+      "node_mae_f1_perfect_inputs": {
+        "abs": 0.06981457091718574,
+        "add": 0.055999302603304386,
+        "div": 0.09082318888077862,
+        "gt": 0.1060676760027806,
+        "lt": 0.3280163006461584,
+        "max": 3.5144862817525864,
+        "min": 0.06250535112922154,
+        "mul": 1.4935275384911468,
+        "neg": 2.4888007584001337,
+        "sub": 0.04861876344856635
+      },
+      "ranking_by_fixing_symbolic_benefit": [
+        "mul",
+        "max",
+        "div",
+        "abs",
+        "neg",
+        "add",
+        "sub",
+        "min",
+        "lt",
+        "gt"
+      ],
+      "ranking_by_node_error": [
+        "neg",
+        "max",
+        "mul",
+        "lt",
+        "add",
+        "abs",
+        "sub",
+        "gt",
+        "div",
+        "min"
+      ],
+      "ranking_by_single_learned_accuracy": [
+        "sub",
+        "gt",
+        "abs",
+        "div",
+        "add",
+        "min",
+        "neg",
+        "lt",
+        "max",
+        "mul"
+      ]
+    }
+  },
+  "protocol_id": "meshconcept-m21-v1",
+  "protocol_sha256": "238b84eee7e568f5e562c619e452a99972c31b1e882b47a36305f4c8936583fa",
+  "reasons": [
+    "Pre-registered decision rule output: PROCEED (Gate C concept reliability/composition/retention passed and a pre-registered concept-sequence or concept-retention advantage of at least 5 percentage points was demonstrated against the strongest relevant learned baseline.; PROCEED only recommends review for M3 learned routing; M3 is not implemented or started automatically.)",
+    "Post-hoc fairness qualification: joint dense concept baselines trained with matched per-concept training examples (8000 steps) reach 1.0000 on the seq5/seq10 metric versus mesh 1.0000 (mesh minus matched baseline 0.0000); the pre-registered >=5pp concept-sequence accuracy advantage does not survive matched training examples and was a comparator training-budget confound.",
+    "Matched-example dense baselines require a larger estimated training FLOPs proxy than mesh (monolithic x10.0601, modular x2.3882); this training-compute efficiency signal was not a pre-registered Gate D threshold and requires a new protocol to confirm.",
+    "Final research recommendation: REVISE with a narrowly defined follow-up (matched-example/compute concept baselines in a new frozen protocol; arithmetic Gate A/B reliability still failing). Do not start M3 learned routing."
+  ],
+  "representation_confirmation": {
+    "C0": {
+      "add_sub_exact_match": 0.9716216216216216,
+      "comparisons_exact_match": 0.9995495495495496,
+      "mean_encode_decode_ms_per_sample": 0.005357013687296444,
+      "mean_extrapolation_exact_match": 0.5079199999999999,
+      "mean_extrapolation_mae": 7.07906666496597,
+      "mean_test_exact_match": 0.8207490347490346,
+      "mean_test_exact_match_std_across_runs": 0.28750148661776787,
+      "mean_test_mae": 0.8042617831872202,
+      "mean_validation_exact_match": 0.8229797979797979,
+      "mul_exact_match": 0.05765765765765766,
+      "representation": "C0",
+      "runs": 100,
+      "total_train_seconds": 237.65806510206312
+    },
+    "C1": {
+      "add_sub_exact_match": 0.9148648648648647,
+      "comparisons_exact_match": 0.9990990990990991,
+      "mean_encode_decode_ms_per_sample": 0.00646965826111628,
+      "mean_extrapolation_exact_match": 0.38212,
+      "mean_extrapolation_mae": 7.189045876401255,
+      "mean_test_exact_match": 0.7945482625482625,
+      "mean_test_exact_match_std_across_runs": 0.2745973693302568,
+      "mean_test_mae": 0.5969327621940519,
+      "mean_validation_exact_match": 0.7775541125541124,
+      "mul_exact_match": 0.1135135135135135,
+      "representation": "C1",
+      "runs": 100,
+      "total_train_seconds": 236.59013219946064
+    }
+  },
+  "resource_budget": {
+    "max_gpu_memory_mb": null,
+    "max_hours": 8.0,
+    "max_parameters_per_model": 25000,
+    "max_stage_seconds": null
+  },
+  "resource_totals": {
+    "device": "cuda",
+    "estimated_training_flops": 8285783961600.0,
+    "evaluation_calls": 0,
+    "gpu_hours": 1.682146730916704,
+    "peak_gpu_memory_allocated_mb": 27.24072265625,
+    "training_examples": 330393600,
+    "training_steps": 1280600,
+    "wall_seconds": 6055.728231300134
+  },
+  "schema_version": "meshconcept-m21-evidence-summary-v1"
+}

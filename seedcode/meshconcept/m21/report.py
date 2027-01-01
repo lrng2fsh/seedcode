@@ -492,6 +492,8 @@ def render_m21_report(protocol: Mapping[str, Any], stages: Mapping[str, Any],
     gate_c = confirmation["gate_c_concept_reliability"]
     gate_d = confirmation["gate_d_architectural_advantage"]
     decision = confirmation["decision"]
+    pre_registered_decision = confirmation.get("pre_registered_decision")
+    qualification = confirmation.get("post_hoc_qualification") or {}
     lines.append("# MeshConcept M2.1 — Micro-Model Reliability and Composition Diagnostics")
     lines.append("")
     lines.append(f"- Protocol: `{protocol['protocol_id']}` SHA-256 `{protocol['protocol_sha256']}`")
@@ -517,12 +519,24 @@ def render_m21_report(protocol: Mapping[str, Any], stages: Mapping[str, Any],
     lines.append("")
     lines.append(f"### **{decision}**")
     lines.append("")
+    if pre_registered_decision and pre_registered_decision != decision:
+        lines.append(f"- Pre-registered decision-rule output: **{pre_registered_decision}** "
+                     f"(see post-hoc matched-training-examples qualification below; the final "
+                     f"recommendation is **{decision}**).")
     for reason in confirmation.get("reasons", []):
         lines.append(f"- {reason}")
     lines.append("")
-    lines.append("This decision follows the pre-registered M2.1 decision rule. PROCEED (if it "
-                 "had occurred) only recommends review for M3 learned routing; M3 is not "
-                 "implemented and was not started automatically.")
+    if pre_registered_decision and pre_registered_decision != decision:
+        lines.append(f"The frozen pre-registered decision rule outputs **{pre_registered_decision}**. "
+                     f"The final recommendation is **{decision}** because the post-hoc matched-"
+                     f"training-examples diagnostic below shows that the pre-registered Gate D "
+                     f"accuracy advantage was caused by a comparator training-budget confound. "
+                     f"PROCEED only recommends review for M3 learned routing; M3 is not implemented "
+                     f"and was not started automatically.")
+    else:
+        lines.append("This decision follows the pre-registered M2.1 decision rule. PROCEED (if it "
+                     "had occurred) only recommends review for M3 learned routing; M3 is not "
+                     "implemented and was not started automatically.")
     lines.append("")
     rows = [
         ["Gate A — primitive reliability", _fmt(gate_a["satisfied"]),
@@ -543,6 +557,50 @@ def render_m21_report(protocol: Mapping[str, Any], stages: Mapping[str, Any],
     ]
     lines.append(_markdown_table(["Gate", "Satisfied", "Observed criteria"], rows))
     lines.append("")
+    if qualification.get("available"):
+        lines.append("### 1.1 Post-hoc matched-training-examples qualification (not part of the "
+                     "frozen gate thresholds)")
+        lines.append("")
+        lines.append(f"After the pre-registered result was observed, the joint dense concept "
+                     f"baselines were retrained with {qualification.get('matched_baseline_steps')} "
+                     f"optimizer steps (individual mesh concept budget "
+                     f"{qualification.get('mesh_individual_steps')} steps × 10 concepts) so each "
+                     f"concept receives the same expected number of training examples as an "
+                     f"independent concept model. This diagnostic qualifies the interpretation "
+                     f"of Gate D; it does not alter the frozen protocol's pre-registered result.")
+        lines.append("")
+        qrows = []
+        for arm in ("monolithic", "modular"):
+            entry = qualification.get("arms", {}).get(arm, {})
+            qrows.append([
+                arm, str(entry.get("matched_steps")),
+                _fmt(entry.get("individual_mean_accuracy")),
+                _fmt(entry.get("seq5_seq10_final_state_accuracy_mean")),
+                _fmt(entry.get("mesh_minus_baseline")),
+                _fmt(entry.get("positive_fraction"), 2),
+                _fmt(entry.get("runs")),
+            ])
+        qrows.append([
+            "mesh", str(qualification.get("mesh_individual_steps")), _fmt(1.0),
+            _fmt(qualification.get("mesh_mean")), "reference", "reference", "10"])
+        lines.append(_markdown_table(
+            ["Arm (matched examples)", "Baseline steps", "Individual accuracy",
+             "seq5/seq10 final-state accuracy", "Mesh − baseline", "Positive fraction", "Runs"],
+            qrows))
+        lines.append("")
+        lines.append(f"- Matched-baseline accuracy advantage survives: "
+                     f"**{_fmt(qualification.get('accuracy_advantage_survives_matched_examples'))}**. "
+                     f"{qualification.get('conclusion')}")
+        ratios = _get(qualification, "estimated_training_flops_proxy", "baseline_to_mesh_ratio",
+                      default={})
+        lines.append(f"- Estimated training FLOPs proxy (per confirmation run): mesh "
+                     f"{_fmt(_get(qualification, 'estimated_training_flops_proxy', 'mesh_per_run'), 0)}; "
+                     f"matched monolithic "
+                     f"{_fmt(_get(qualification, 'estimated_training_flops_proxy', 'monolithic_matched_examples_per_run'), 0)} "
+                     f"(×{_fmt(ratios.get('monolithic'), 2)} mesh); matched modular "
+                     f"{_fmt(_get(qualification, 'estimated_training_flops_proxy', 'modular_matched_examples_per_run'), 0)} "
+                     f"(×{_fmt(ratios.get('modular'), 2)} mesh).")
+        lines.append("")
 
     # Stage A
     repro = stages.get("phase1_reproduction") or {}
@@ -565,9 +623,13 @@ def render_m21_report(protocol: Mapping[str, Any], stages: Mapping[str, Any],
                  f"discrepancies: {repro.get('discrepancies') or 'none'}.")
     if repro.get("checkpoint_tensor_hash_matches_recorded_formal_run"):
         matches = repro["checkpoint_tensor_hash_matches_recorded_formal_run"]
-        lines.append(f"- Mesh seed-42 checkpoint tensor/manifest hashes equal to the recorded "
+        weights_matches = repro.get("checkpoint_weights_file_hash_matches_recorded_formal_run") or {}
+        lines.append(f"- Mesh seed-42 checkpoint tensor state hashes equal to the recorded "
                      f"formal Phase 1 run: {sum(1 for v in matches.values() if v)}/"
-                     f"{len(matches)} primitives.")
+                     f"{len(matches)} primitives; weights-file byte hashes equal: "
+                     f"{sum(1 for v in weights_matches.values() if v)}/"
+                     f"{len(weights_matches)} (manifest hashes include timestamps and are not "
+                     f"compared; safetensors headers can differ while tensor content is identical).")
     if repro.get("smoke"):
         lines.append("- Smoke mode: reproduction benchmark ran with reduced steps; comparison "
                      "against full Phase 1 evidence is explicitly disabled.")
@@ -731,24 +793,31 @@ def render_m21_report(protocol: Mapping[str, Any], stages: Mapping[str, Any],
             ["Condition", "Held-out comp", "Observed combos", "Unseen combos",
              "Unseen structures", "Fractional leaf", "Out-of-domain intermediate"], rows))
         lines.append("")
+    def _suite_stat(summary: Mapping[str, Any], key: str) -> Any:
+        value = summary.get(key)
+        if isinstance(value, Mapping) and "exact_match" in value:
+            return value.get("exact_match")
+        return value
+
     rows = []
     for condition in ("E0", "E1", "E2"):
         summary = _get(domain, "conditions_results", condition, "aggregate", "summary") or {}
         rows.append([
             condition,
             _fmt_ms(summary.get("heldout_composition_exact_match")),
-            _fmt_ms(summary.get("comp_observed_combos")),
-            _fmt_ms(summary.get("comp_unseen_combos")),
-            _fmt_ms(summary.get("comp_unseen_structures")),
-            _fmt_ms(summary.get("comp_extrapolation")),
+            _fmt_ms(_suite_stat(summary, "comp_observed_combos")),
+            _fmt_ms(_suite_stat(summary, "comp_unseen_combos")),
+            _fmt_ms(_suite_stat(summary, "comp_unseen_structures")),
+            _fmt_ms(_suite_stat(summary, "comp_extrapolation")),
             _fmt_ms(summary.get("mean_wide_heldout_exact_match")),
             _fmt_ms(summary.get("mean_far_extrapolation_exact_match")),
             _fmt_ms(summary.get("mean_fractional_leaf_exact_match")),
             _fmt_ms(summary.get("mean_in_domain_intermediate_exact_match")),
             _fmt_ms(summary.get("mean_out_of_domain_intermediate_exact_match")),
             _fmt_ms(summary.get("mean_fractional_intermediate_exact_match")),
-            _fmt_ms(summary.get("depth_2")), _fmt_ms(summary.get("depth_3")),
-            _fmt_ms(summary.get("depth_4")),
+            _fmt_ms(_suite_stat(summary, "depth_2")),
+            _fmt_ms(_suite_stat(summary, "depth_3")),
+            _fmt_ms(_suite_stat(summary, "depth_4")),
         ])
     lines.append("Confirmation on independent datasets × five seeds (mean ± std across runs; "
                  "`n/a` = category absent):")
@@ -944,10 +1013,16 @@ def render_m21_report(protocol: Mapping[str, Any], stages: Mapping[str, Any],
     lines.append("## 9. Architectural advantage (Gate D) and baseline comparison")
     lines.append("")
     cseq = gate_d["concept_sequence_advantage"]
-    lines.append(f"- Concept sequence advantage: mesh {_fmt(cseq['mesh_mean'])} vs "
-                 f"`{cseq['comparator_arm']}` {_fmt(cseq['comparator_mean'])}; improvement "
+    lines.append(f"- Concept sequence advantage (frozen protocol comparator): mesh "
+                 f"{_fmt(cseq['mesh_mean'])} vs `{cseq['comparator_arm']}` "
+                 f"{_fmt(cseq['comparator_mean'])}; improvement "
                  f"{_fmt(cseq['absolute_improvement'])}; positive paired fraction "
-                 f"{_fmt(cseq['positive_fraction'], 2)}; satisfied: {_fmt(cseq['satisfied'])}.")
+                 f"{_fmt(cseq['positive_fraction'], 2)}; satisfied: {_fmt(cseq['satisfied'])}."
+                 + (" **Qualified by Section 1.1:** this pre-registered accuracy advantage does "
+                    "not survive matched per-concept training examples."
+                    if qualification.get("available")
+                    and not qualification.get("accuracy_advantage_survives_matched_examples")
+                    else ""))
     cret = gate_d["concept_retention_advantage"]
     lines.append(f"- Concept retention advantage: mesh {_fmt(cret['mesh_mean'])} vs "
                  f"`{cret['comparator_arm']}` {_fmt(cret['comparator_mean'])}; improvement "
@@ -1002,12 +1077,18 @@ def render_m21_report(protocol: Mapping[str, Any], stages: Mapping[str, Any],
                  f"(and a large extrapolation gap), not solely to unused input/output slots. "
                  f"See the per-op diagnostic table and `primitive_diagnostics.json`.")
     rows_sel = protocol["selected_capacity_configs"]
-    smallest = ", ".join(f"{op}:{_get(rows_sel, op, 'param_count')} params" for op in PRIMITIVE_OPS)
+    reliable = ", ".join(f"{op}:{_get(rows_sel, op, 'param_count')} params"
+                         for op in PRIMITIVE_OPS
+                         if _get(rows_sel, op, "meets_reliability_threshold"))
+    fallback = ", ".join(f"{op}:{_get(rows_sel, op, 'param_count')} params"
+                         for op in PRIMITIVE_OPS
+                         if not _get(rows_sel, op, "meets_reliability_threshold"))
     lines.append(f"2. **What is the minimum reliable model size per capability?** "
-                 f"Development screening validated smallest reliable configurations "
-                 f"(confirmation results in Gate A): {smallest}. Capabilities with "
-                 f"`meets_reliability_threshold=false` in development are flagged in "
-                 f"`capacity_results.json`.")
+                 f"Development screening found configurations meeting the validation reliability "
+                 f"threshold for: {reliable or 'none'}. For capabilities with no passing "
+                 f"configuration the frozen selection is the best-validation fallback, **not** "
+                 f"a reliable size: {fallback or 'none'}. Confirmation Gate A results (above) "
+                 f"show which capabilities remained reliable on independent data.")
     rep_sel_summary = _get(rep_screen_summary, selected_rep, "summary") or {}
     c0_summary = _get(rep_screen_summary, "C0", "summary") or {}
     lines.append(f"3. **Does normalization materially improve performance?** In development "
@@ -1044,16 +1125,45 @@ def render_m21_report(protocol: Mapping[str, Any], stages: Mapping[str, Any],
                  f"task is a discrete, fully observable synthetic world and is not directly "
                  f"comparable to continuous arithmetic; it shows only that discrete concept "
                  f"transitions compose more reliably in this synthetic setting.")
-    lines.append(f"7. **Does MeshConcept outperform conventional modular networks?** On concept "
-                 f"sequences: mesh {_fmt(cseq['mesh_mean'])} vs strongest joint learned baseline "
-                 f"`{cseq['comparator_arm']}` {_fmt(cseq['comparator_mean'])} (difference "
-                 f"{_fmt(cseq['absolute_improvement'])}, threshold 0.05, satisfied "
-                 f"{_fmt(cseq['satisfied'])}). On concept retention: mesh "
-                 f"{_fmt(cret['mesh_mean'])} vs strongest of sequential/replay/frozen-modular "
-                 f"`{cret['comparator_arm']}` {_fmt(cret['comparator_mean'])} (difference "
-                 f"{_fmt(cret['absolute_improvement'])}, satisfied {_fmt(cret['satisfied'])}). "
-                 f"Arithmetic composition vs the recorded Phase 1 modular baseline improvement is "
-                 f"{_fmt(aadv['absolute_improvement'])} (satisfied {_fmt(aadv['satisfied'])}).")
+    if qualification.get("available"):
+        q_arm = qualification.get("strongest_matched_baseline_arm")
+        q_entry = _get(qualification, "arms", q_arm, default={}) or {}
+        q_ratios = _get(qualification, "estimated_training_flops_proxy",
+                        "baseline_to_mesh_ratio", default={}) or {}
+        concept_line = (
+            f"7. **Does MeshConcept outperform conventional modular networks?** By the frozen "
+            f"protocol comparator: mesh {_fmt(cseq['mesh_mean'])} vs "
+            f"`{cseq['comparator_arm']}` {_fmt(cseq['comparator_mean'])} (difference "
+            f"{_fmt(cseq['absolute_improvement'])}; satisfied {_fmt(cseq['satisfied'])}). "
+            f"**Post-hoc matched-examples check:** the dense baselines trained with "
+            f"{qualification.get('matched_baseline_steps')} steps reach "
+            f"{_fmt(q_entry.get('seq5_seq10_final_state_accuracy_mean'))} vs mesh "
+            f"{_fmt(qualification.get('mesh_mean'))} (mesh difference "
+            f"{_fmt(q_entry.get('mesh_minus_baseline'))}); the concept-sequence accuracy "
+            f"advantage does **not** survive matched per-concept training examples "
+            f"(survives: {_fmt(qualification.get('accuracy_advantage_survives_matched_examples'))}). "
+            f"At matched accuracy, dense baselines required a larger estimated training FLOPs "
+            f"proxy (monolithic ×{_fmt(q_ratios.get('monolithic'), 2)}, modular "
+            f"×{_fmt(q_ratios.get('modular'), 2)} mesh), an unregistered compute-efficiency "
+            f"signal only. On concept retention: mesh {_fmt(cret['mesh_mean'])} vs strongest of "
+            f"sequential/replay/frozen-modular `{cret['comparator_arm']}` "
+            f"{_fmt(cret['comparator_mean'])} (difference {_fmt(cret['absolute_improvement'])}, "
+            f"satisfied {_fmt(cret['satisfied'])}). Arithmetic composition vs the recorded "
+            f"Phase 1 modular baseline improvement is {_fmt(aadv['absolute_improvement'])} "
+            f"(reference-only comparator; satisfied {_fmt(aadv['satisfied'])}).")
+    else:
+        concept_line = (
+            f"7. **Does MeshConcept outperform conventional modular networks?** On concept "
+            f"sequences: mesh {_fmt(cseq['mesh_mean'])} vs strongest joint learned baseline "
+            f"`{cseq['comparator_arm']}` {_fmt(cseq['comparator_mean'])} (difference "
+            f"{_fmt(cseq['absolute_improvement'])}, threshold 0.05, satisfied "
+            f"{_fmt(cseq['satisfied'])}). On concept retention: mesh "
+            f"{_fmt(cret['mesh_mean'])} vs strongest of sequential/replay/frozen-modular "
+            f"`{cret['comparator_arm']}` {_fmt(cret['comparator_mean'])} (difference "
+            f"{_fmt(cret['absolute_improvement'])}, satisfied {_fmt(cret['satisfied'])}). "
+            f"Arithmetic composition vs the recorded Phase 1 modular baseline improvement is "
+            f"{_fmt(aadv['absolute_improvement'])} (satisfied {_fmt(aadv['satisfied'])}).")
+    lines.append(concept_line)
     lines.append(f"8. **Does independent training provide benefits beyond freezing experts?** "
                  f"The frozen-modular-experts retention baseline achieved old-capability "
                  f"retention {_fmt(_get(retention_stage, 'aggregate', 'modular_frozen_experts', 'old_capability_retention', 'mean'))} "
@@ -1073,10 +1183,14 @@ def render_m21_report(protocol: Mapping[str, Any], stages: Mapping[str, Any],
                  f"active parameter work are in the Stage G table. Arithmetic primitive "
                  f"encode/decode costs are included in `representation_results.json`.")
     lines.append(f"10. **Is there sufficient evidence to proceed to learned routing?** The "
-                 f"pre-registered decision is **{decision}** (Gate D advantage satisfied: "
+                 f"final research decision is **{decision}**"
+                 + (f" (pre-registered decision-rule output: **{pre_registered_decision}**, "
+                    f"qualified by the post-hoc matched-training-examples diagnostic)."
+                    if pre_registered_decision and pre_registered_decision != decision else ".")
+                 + f" Pre-registered Gate D advantage satisfied: "
                  f"{_fmt(gate_d['any_advantage_satisfied'])}; Gate C satisfied: "
                  f"{_fmt(gate_c['satisfied'])}; Gate A satisfied: {_fmt(gate_a['satisfied'])}; "
-                 f"Gate B satisfied: {_fmt(gate_b['satisfied'])}). M3 learned routing must "
+                 f"Gate B satisfied: {_fmt(gate_b['satisfied'])}. M3 learned routing must "
                  f"not be started automatically; review the unresolved issues below.")
     lines.append("")
 
@@ -1099,6 +1213,20 @@ def render_m21_report(protocol: Mapping[str, Any], stages: Mapping[str, Any],
     if not gate_d["any_advantage_satisfied"]:
         failures.append("Gate D: no >=5 percentage-point advantage over the strongest relevant "
                         "learned baseline was demonstrated on any pre-registered metric.")
+    if qualification.get("available"):
+        if not qualification.get("accuracy_advantage_survives_matched_examples"):
+            failures.append(
+                "Training-budget confound in the pre-registered concept-sequence advantage: "
+                f"with matched per-concept examples ({qualification.get('matched_baseline_steps')} "
+                f"baseline steps) the strongest dense baseline reaches "
+                f"{_fmt(qualification.get('matched_baseline_mean'))} vs mesh "
+                f"{_fmt(qualification.get('mesh_mean'))}; the accuracy advantage disappears. "
+                "Only a training-FLOPs-proxy efficiency signal remains, which was not a "
+                "pre-registered Gate D criterion.")
+        else:
+            failures.append(
+                "Post-hoc matched-examples diagnostic: concept-sequence accuracy advantage "
+                "survives matched per-concept examples (see Section 1.1).")
     if failures:
         lines.extend(f"- {item}" for item in failures)
     else:
@@ -1114,8 +1242,10 @@ def render_m21_report(protocol: Mapping[str, Any], stages: Mapping[str, Any],
                  "implementation of published Next Concept Modeling. High concept accuracy "
                  "does not establish realistic-physics or open-ended concept understanding.")
     lines.append("- Dense concept baselines and mesh have different parameter/active-parameter "
-                 "budgets; matched optimization steps are not matched active compute. Concept "
-                 "baseline comparison is not a matched-FLOPs comparison.")
+                 "budgets; the pre-registered concept comparison did not match training examples "
+                 "per concept (see Section 1.1). The post-hoc matched-examples diagnostic matches "
+                 "expected per-concept examples and uses the 6*params*examples FLOPs proxy; it is "
+                 "not a measured-hardware-FLOPs or wall-clock-matched comparison.")
     lines.append("- Arithmetic baseline comparisons use the preserved Phase 1 baselines where "
                  "M2.1 did not rerun them with the selected representation; arithmetic advantage "
                  "comparisons using those numbers are labelled reference-only.")

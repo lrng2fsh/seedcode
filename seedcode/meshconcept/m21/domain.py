@@ -658,6 +658,61 @@ def _aggregate_condition_runs(runs: Sequence[Mapping[str, Any]]) -> dict[str, An
     }
 
 
+def _domain_summary_value(summary: Mapping[str, Any], key: str) -> float | None:
+    if key not in summary:
+        return None
+    value = summary[key]
+    if isinstance(value, Mapping):
+        if "mean" in value:
+            return value.get("mean")
+        nested = value.get("exact_match")
+        if isinstance(nested, Mapping):
+            return nested.get("mean")
+        return None
+    return float(value) if isinstance(value, (int, float)) else None
+
+
+def compute_domain_comparisons(conditions_results: Mapping[str, Any],
+                               conditions: Sequence[str] = ("E0", "E1", "E2")
+                               ) -> dict[str, Any]:
+    comparisons: dict[str, Any] = {}
+    if "E0" not in conditions_results:
+        return comparisons
+    baseline = conditions_results["E0"]["aggregate"]["summary"]
+    for condition in conditions:
+        if condition == "E0" or condition not in conditions_results:
+            continue
+        candidate = conditions_results[condition]["aggregate"]["summary"]
+        comparison: dict[str, Any] = {}
+        for key in ("heldout_composition_exact_match", "comp_observed_combos",
+                    "comp_unseen_combos", "comp_unseen_structures",
+                    "comp_extrapolation", "depth_2", "depth_3", "depth_4",
+                    "mean_far_extrapolation_exact_match",
+                    "mean_wide_heldout_exact_match",
+                    "mean_fractional_leaf_exact_match",
+                    "mean_out_of_domain_intermediate_exact_match",
+                    "mean_in_domain_intermediate_exact_match",
+                    "mean_fractional_intermediate_exact_match"):
+            base_value = _domain_summary_value(baseline, key)
+            cand_value = _domain_summary_value(candidate, key)
+            comparison[key] = {
+                "baseline_E0_mean": base_value, "condition_mean": cand_value,
+                "improvement": (None if base_value is None or cand_value is None
+                                else float(cand_value - base_value)),
+            }
+        comparisons[f"{condition}_vs_E0"] = comparison
+    return comparisons
+
+
+def refresh_domain_comparisons(result: Mapping[str, Any]) -> dict[str, Any]:
+    """Recompute derived comparisons from stored condition results (bug-fix helper)."""
+    updated = dict(result)
+    conditions = list(updated.get("conditions", ["E0", "E1", "E2"]))
+    updated["comparisons"] = compute_domain_comparisons(
+        updated.get("conditions_results", {}), conditions)
+    return updated
+
+
 def run_domain_experiment(
     output_dir: str | Path, *, device: str | torch.device, tracker: ResourceTracker,
     representation_name: str, protocol_like: Mapping[str, Any] | None,
@@ -702,30 +757,7 @@ def run_domain_experiment(
             "aggregate": _aggregate_condition_runs(runs),
             "runs": runs,
         }
-    comparisons: dict[str, Any] = {}
-    if "E0" in aggregated:
-        baseline = aggregated["E0"]["aggregate"]["summary"]
-        for condition in conditions:
-            if condition == "E0":
-                continue
-            candidate = aggregated[condition]["aggregate"]["summary"]
-            comparison: dict[str, Any] = {}
-            for key in ("heldout_composition_exact_match", "comp_observed_combos",
-                        "comp_unseen_combos", "comp_unseen_structures",
-                        "comp_extrapolation", "mean_far_extrapolation_exact_match",
-                        "mean_wide_heldout_exact_match", "mean_fractional_leaf_exact_match"):
-                base_value = baseline.get(key)
-                cand_value = candidate.get(key)
-                if isinstance(base_value, dict):
-                    base_value = base_value.get("mean")
-                if isinstance(cand_value, dict):
-                    cand_value = cand_value.get("mean")
-                comparison[key] = {
-                    "baseline_E0_mean": base_value, "condition_mean": cand_value,
-                    "improvement": (None if base_value is None or cand_value is None
-                                    else float(cand_value - base_value)),
-                }
-            comparisons[f"{condition}_vs_E0"] = comparison
+    comparisons = compute_domain_comparisons(aggregated, conditions)
     return {
         "stage": "E_domain",
         "representation": representation_name,
