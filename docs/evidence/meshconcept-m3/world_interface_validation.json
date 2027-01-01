@@ -1,0 +1,1794 @@
+{
+  "runs": [
+    {
+      "all_separation_checks_passed": true,
+      "candidate_concepts": {
+        "candidate_count": 3,
+        "indices": [
+          5,
+          4,
+          3
+        ],
+        "retrieval_overhead_ms": 2.166900085285306,
+        "scores": [
+          5.886072158813477,
+          5.885633945465088,
+          -6.819083213806152
+        ]
+      },
+      "dataset_seed": 20290121,
+      "gap_assessment": {
+        "evidence": {
+          "verified_success": true
+        },
+        "status": "PRELIMINARY"
+      },
+      "interfaces_implemented": [
+        "observe",
+        "predict",
+        "retrieve_concepts",
+        "plan",
+        "execute_prediction",
+        "verify",
+        "detect_knowledge_gap"
+      ],
+      "model_seed": 42,
+      "note": "Internal world model never validates its own predictions as ground truth.",
+      "observed_state": {
+        "observable_mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "source": "external_synthetic_environment",
+        "state": [
+          0,
+          3,
+          2,
+          0,
+          1,
+          2,
+          0,
+          0
+        ]
+      },
+      "plan": {
+        "concept_indices": [
+          5
+        ],
+        "max_depth": 5,
+        "mode": "bounded_graph",
+        "search_budget": 900
+      },
+      "separation_checks": {
+        "external_observations_have_source_external": true,
+        "internal_predictions_marked_internal": true,
+        "prediction_and_observation_stored_separately": true,
+        "verification_does_not_use_prediction_as_ground_truth": true,
+        "verification_evidence_count": 2,
+        "verified_matching_external_observation": true
+      },
+      "trajectory_length": 2,
+      "verification_correct_external": {
+        "compared_variables": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "mismatch_count": 0,
+        "mismatched_variables": [],
+        "observed": {
+          "goal_state": [
+            0,
+            2,
+            2,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          "observable_mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "predicted_state": [
+            0,
+            2,
+            2,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          "source": "external_observation"
+        },
+        "verified": true
+      },
+      "verification_mismatched_external": {
+        "compared_variables": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "mismatch_count": 8,
+        "mismatched_variables": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "observed": {
+          "goal_state": [
+            2,
+            1,
+            1,
+            1,
+            2,
+            1,
+            2,
+            3
+          ],
+          "observable_mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "predicted_state": [
+            0,
+            2,
+            2,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          "source": "external_observation"
+        },
+        "verified": false
+      }
+    },
+    {
+      "all_separation_checks_passed": true,
+      "candidate_concepts": {
+        "candidate_count": 3,
+        "indices": [
+          5,
+          4,
+          3
+        ],
+        "retrieval_overhead_ms": 2.0135000813752413,
+        "scores": [
+          6.013700485229492,
+          6.011631488800049,
+          -6.561561107635498
+        ]
+      },
+      "dataset_seed": 20290121,
+      "gap_assessment": {
+        "evidence": {
+          "verified_success": true
+        },
+        "status": "PRELIMINARY"
+      },
+      "interfaces_implemented": [
+        "observe",
+        "predict",
+        "retrieve_concepts",
+        "plan",
+        "execute_prediction",
+        "verify",
+        "detect_knowledge_gap"
+      ],
+      "model_seed": 43,
+      "note": "Internal world model never validates its own predictions as ground truth.",
+      "observed_state": {
+        "observable_mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "source": "external_synthetic_environment",
+        "state": [
+          0,
+          3,
+          2,
+          0,
+          1,
+          2,
+          0,
+          0
+        ]
+      },
+      "plan": {
+        "concept_indices": [
+          5
+        ],
+        "max_depth": 5,
+        "mode": "bounded_graph",
+        "search_budget": 900
+      },
+      "separation_checks": {
+        "external_observations_have_source_external": true,
+        "internal_predictions_marked_internal": true,
+        "prediction_and_observation_stored_separately": true,
+        "verification_does_not_use_prediction_as_ground_truth": true,
+        "verification_evidence_count": 2,
+        "verified_matching_external_observation": true
+      },
+      "trajectory_length": 2,
+      "verification_correct_external": {
+        "compared_variables": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "mismatch_count": 0,
+        "mismatched_variables": [],
+        "observed": {
+          "goal_state": [
+            0,
+            2,
+            2,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          "observable_mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "predicted_state": [
+            0,
+            2,
+            2,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          "source": "external_observation"
+        },
+        "verified": true
+      },
+      "verification_mismatched_external": {
+        "compared_variables": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "mismatch_count": 8,
+        "mismatched_variables": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "observed": {
+          "goal_state": [
+            2,
+            1,
+            1,
+            1,
+            2,
+            1,
+            2,
+            3
+          ],
+          "observable_mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "predicted_state": [
+            0,
+            2,
+            2,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          "source": "external_observation"
+        },
+        "verified": false
+      }
+    },
+    {
+      "all_separation_checks_passed": true,
+      "candidate_concepts": {
+        "candidate_count": 3,
+        "indices": [
+          5,
+          4,
+          3
+        ],
+        "retrieval_overhead_ms": 2.0880999509245157,
+        "scores": [
+          7.000375747680664,
+          6.998564720153809,
+          -6.943377494812012
+        ]
+      },
+      "dataset_seed": 20290121,
+      "gap_assessment": {
+        "evidence": {
+          "verified_success": true
+        },
+        "status": "PRELIMINARY"
+      },
+      "interfaces_implemented": [
+        "observe",
+        "predict",
+        "retrieve_concepts",
+        "plan",
+        "execute_prediction",
+        "verify",
+        "detect_knowledge_gap"
+      ],
+      "model_seed": 44,
+      "note": "Internal world model never validates its own predictions as ground truth.",
+      "observed_state": {
+        "observable_mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "source": "external_synthetic_environment",
+        "state": [
+          0,
+          3,
+          2,
+          0,
+          1,
+          2,
+          0,
+          0
+        ]
+      },
+      "plan": {
+        "concept_indices": [
+          5
+        ],
+        "max_depth": 5,
+        "mode": "bounded_graph",
+        "search_budget": 900
+      },
+      "separation_checks": {
+        "external_observations_have_source_external": true,
+        "internal_predictions_marked_internal": true,
+        "prediction_and_observation_stored_separately": true,
+        "verification_does_not_use_prediction_as_ground_truth": true,
+        "verification_evidence_count": 2,
+        "verified_matching_external_observation": true
+      },
+      "trajectory_length": 2,
+      "verification_correct_external": {
+        "compared_variables": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "mismatch_count": 0,
+        "mismatched_variables": [],
+        "observed": {
+          "goal_state": [
+            0,
+            2,
+            2,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          "observable_mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "predicted_state": [
+            0,
+            2,
+            2,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          "source": "external_observation"
+        },
+        "verified": true
+      },
+      "verification_mismatched_external": {
+        "compared_variables": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "mismatch_count": 8,
+        "mismatched_variables": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "observed": {
+          "goal_state": [
+            2,
+            1,
+            1,
+            1,
+            2,
+            1,
+            2,
+            3
+          ],
+          "observable_mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "predicted_state": [
+            0,
+            2,
+            2,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          "source": "external_observation"
+        },
+        "verified": false
+      }
+    },
+    {
+      "all_separation_checks_passed": true,
+      "candidate_concepts": {
+        "candidate_count": 3,
+        "indices": [
+          5,
+          4,
+          3
+        ],
+        "retrieval_overhead_ms": 2.0785999950021505,
+        "scores": [
+          6.420100212097168,
+          6.418269634246826,
+          -6.944032669067383
+        ]
+      },
+      "dataset_seed": 20290121,
+      "gap_assessment": {
+        "evidence": {
+          "verified_success": true
+        },
+        "status": "PRELIMINARY"
+      },
+      "interfaces_implemented": [
+        "observe",
+        "predict",
+        "retrieve_concepts",
+        "plan",
+        "execute_prediction",
+        "verify",
+        "detect_knowledge_gap"
+      ],
+      "model_seed": 45,
+      "note": "Internal world model never validates its own predictions as ground truth.",
+      "observed_state": {
+        "observable_mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "source": "external_synthetic_environment",
+        "state": [
+          0,
+          3,
+          2,
+          0,
+          1,
+          2,
+          0,
+          0
+        ]
+      },
+      "plan": {
+        "concept_indices": [
+          5
+        ],
+        "max_depth": 5,
+        "mode": "bounded_graph",
+        "search_budget": 900
+      },
+      "separation_checks": {
+        "external_observations_have_source_external": true,
+        "internal_predictions_marked_internal": true,
+        "prediction_and_observation_stored_separately": true,
+        "verification_does_not_use_prediction_as_ground_truth": true,
+        "verification_evidence_count": 2,
+        "verified_matching_external_observation": true
+      },
+      "trajectory_length": 2,
+      "verification_correct_external": {
+        "compared_variables": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "mismatch_count": 0,
+        "mismatched_variables": [],
+        "observed": {
+          "goal_state": [
+            0,
+            2,
+            2,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          "observable_mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "predicted_state": [
+            0,
+            2,
+            2,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          "source": "external_observation"
+        },
+        "verified": true
+      },
+      "verification_mismatched_external": {
+        "compared_variables": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "mismatch_count": 8,
+        "mismatched_variables": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "observed": {
+          "goal_state": [
+            2,
+            1,
+            1,
+            1,
+            2,
+            1,
+            2,
+            3
+          ],
+          "observable_mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "predicted_state": [
+            0,
+            2,
+            2,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          "source": "external_observation"
+        },
+        "verified": false
+      }
+    },
+    {
+      "all_separation_checks_passed": true,
+      "candidate_concepts": {
+        "candidate_count": 3,
+        "indices": [
+          4,
+          5,
+          3
+        ],
+        "retrieval_overhead_ms": 1.8692000303417444,
+        "scores": [
+          5.980960369110107,
+          5.980596542358398,
+          -7.4969658851623535
+        ]
+      },
+      "dataset_seed": 20290121,
+      "gap_assessment": {
+        "evidence": {
+          "verified_success": true
+        },
+        "status": "PRELIMINARY"
+      },
+      "interfaces_implemented": [
+        "observe",
+        "predict",
+        "retrieve_concepts",
+        "plan",
+        "execute_prediction",
+        "verify",
+        "detect_knowledge_gap"
+      ],
+      "model_seed": 46,
+      "note": "Internal world model never validates its own predictions as ground truth.",
+      "observed_state": {
+        "observable_mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "source": "external_synthetic_environment",
+        "state": [
+          0,
+          3,
+          2,
+          0,
+          1,
+          2,
+          0,
+          0
+        ]
+      },
+      "plan": {
+        "concept_indices": [
+          5
+        ],
+        "max_depth": 5,
+        "mode": "bounded_graph",
+        "search_budget": 900
+      },
+      "separation_checks": {
+        "external_observations_have_source_external": true,
+        "internal_predictions_marked_internal": true,
+        "prediction_and_observation_stored_separately": true,
+        "verification_does_not_use_prediction_as_ground_truth": true,
+        "verification_evidence_count": 2,
+        "verified_matching_external_observation": true
+      },
+      "trajectory_length": 2,
+      "verification_correct_external": {
+        "compared_variables": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "mismatch_count": 0,
+        "mismatched_variables": [],
+        "observed": {
+          "goal_state": [
+            0,
+            2,
+            2,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          "observable_mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "predicted_state": [
+            0,
+            2,
+            2,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          "source": "external_observation"
+        },
+        "verified": true
+      },
+      "verification_mismatched_external": {
+        "compared_variables": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "mismatch_count": 8,
+        "mismatched_variables": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "observed": {
+          "goal_state": [
+            2,
+            1,
+            1,
+            1,
+            2,
+            1,
+            2,
+            3
+          ],
+          "observable_mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "predicted_state": [
+            0,
+            2,
+            2,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          "source": "external_observation"
+        },
+        "verified": false
+      }
+    },
+    {
+      "all_separation_checks_passed": true,
+      "candidate_concepts": {
+        "candidate_count": 3,
+        "indices": [
+          7,
+          8,
+          6
+        ],
+        "retrieval_overhead_ms": 1.96719984523952,
+        "scores": [
+          5.762235164642334,
+          -7.697423458099365,
+          -7.704448223114014
+        ]
+      },
+      "dataset_seed": 20290131,
+      "gap_assessment": {
+        "evidence": {
+          "verified_success": true
+        },
+        "status": "PRELIMINARY"
+      },
+      "interfaces_implemented": [
+        "observe",
+        "predict",
+        "retrieve_concepts",
+        "plan",
+        "execute_prediction",
+        "verify",
+        "detect_knowledge_gap"
+      ],
+      "model_seed": 42,
+      "note": "Internal world model never validates its own predictions as ground truth.",
+      "observed_state": {
+        "observable_mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "source": "external_synthetic_environment",
+        "state": [
+          2,
+          3,
+          1,
+          2,
+          0,
+          1,
+          0,
+          2
+        ]
+      },
+      "plan": {
+        "concept_indices": [
+          7
+        ],
+        "max_depth": 5,
+        "mode": "bounded_graph",
+        "search_budget": 900
+      },
+      "separation_checks": {
+        "external_observations_have_source_external": true,
+        "internal_predictions_marked_internal": true,
+        "prediction_and_observation_stored_separately": true,
+        "verification_does_not_use_prediction_as_ground_truth": true,
+        "verification_evidence_count": 2,
+        "verified_matching_external_observation": true
+      },
+      "trajectory_length": 2,
+      "verification_correct_external": {
+        "compared_variables": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "mismatch_count": 0,
+        "mismatched_variables": [],
+        "observed": {
+          "goal_state": [
+            2,
+            3,
+            0,
+            2,
+            0,
+            1,
+            0,
+            2
+          ],
+          "observable_mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "predicted_state": [
+            2,
+            3,
+            0,
+            2,
+            0,
+            1,
+            0,
+            2
+          ],
+          "source": "external_observation"
+        },
+        "verified": true
+      },
+      "verification_mismatched_external": {
+        "compared_variables": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "mismatch_count": 6,
+        "mismatched_variables": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "observed": {
+          "goal_state": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "observable_mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "predicted_state": [
+            2,
+            3,
+            0,
+            2,
+            0,
+            1,
+            0,
+            2
+          ],
+          "source": "external_observation"
+        },
+        "verified": false
+      }
+    },
+    {
+      "all_separation_checks_passed": true,
+      "candidate_concepts": {
+        "candidate_count": 3,
+        "indices": [
+          7,
+          8,
+          6
+        ],
+        "retrieval_overhead_ms": 1.8738999497145414,
+        "scores": [
+          5.878381729125977,
+          -7.530590534210205,
+          -7.538859844207764
+        ]
+      },
+      "dataset_seed": 20290131,
+      "gap_assessment": {
+        "evidence": {
+          "verified_success": true
+        },
+        "status": "PRELIMINARY"
+      },
+      "interfaces_implemented": [
+        "observe",
+        "predict",
+        "retrieve_concepts",
+        "plan",
+        "execute_prediction",
+        "verify",
+        "detect_knowledge_gap"
+      ],
+      "model_seed": 43,
+      "note": "Internal world model never validates its own predictions as ground truth.",
+      "observed_state": {
+        "observable_mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "source": "external_synthetic_environment",
+        "state": [
+          2,
+          3,
+          1,
+          2,
+          0,
+          1,
+          0,
+          2
+        ]
+      },
+      "plan": {
+        "concept_indices": [
+          7
+        ],
+        "max_depth": 5,
+        "mode": "bounded_graph",
+        "search_budget": 900
+      },
+      "separation_checks": {
+        "external_observations_have_source_external": true,
+        "internal_predictions_marked_internal": true,
+        "prediction_and_observation_stored_separately": true,
+        "verification_does_not_use_prediction_as_ground_truth": true,
+        "verification_evidence_count": 2,
+        "verified_matching_external_observation": true
+      },
+      "trajectory_length": 2,
+      "verification_correct_external": {
+        "compared_variables": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "mismatch_count": 0,
+        "mismatched_variables": [],
+        "observed": {
+          "goal_state": [
+            2,
+            3,
+            0,
+            2,
+            0,
+            1,
+            0,
+            2
+          ],
+          "observable_mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "predicted_state": [
+            2,
+            3,
+            0,
+            2,
+            0,
+            1,
+            0,
+            2
+          ],
+          "source": "external_observation"
+        },
+        "verified": true
+      },
+      "verification_mismatched_external": {
+        "compared_variables": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "mismatch_count": 6,
+        "mismatched_variables": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "observed": {
+          "goal_state": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "observable_mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "predicted_state": [
+            2,
+            3,
+            0,
+            2,
+            0,
+            1,
+            0,
+            2
+          ],
+          "source": "external_observation"
+        },
+        "verified": false
+      }
+    },
+    {
+      "all_separation_checks_passed": true,
+      "candidate_concepts": {
+        "candidate_count": 3,
+        "indices": [
+          7,
+          8,
+          6
+        ],
+        "retrieval_overhead_ms": 1.8925999756902456,
+        "scores": [
+          6.470738410949707,
+          -7.430774211883545,
+          -7.436456203460693
+        ]
+      },
+      "dataset_seed": 20290131,
+      "gap_assessment": {
+        "evidence": {
+          "verified_success": true
+        },
+        "status": "PRELIMINARY"
+      },
+      "interfaces_implemented": [
+        "observe",
+        "predict",
+        "retrieve_concepts",
+        "plan",
+        "execute_prediction",
+        "verify",
+        "detect_knowledge_gap"
+      ],
+      "model_seed": 44,
+      "note": "Internal world model never validates its own predictions as ground truth.",
+      "observed_state": {
+        "observable_mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "source": "external_synthetic_environment",
+        "state": [
+          2,
+          3,
+          1,
+          2,
+          0,
+          1,
+          0,
+          2
+        ]
+      },
+      "plan": {
+        "concept_indices": [
+          7
+        ],
+        "max_depth": 5,
+        "mode": "bounded_graph",
+        "search_budget": 900
+      },
+      "separation_checks": {
+        "external_observations_have_source_external": true,
+        "internal_predictions_marked_internal": true,
+        "prediction_and_observation_stored_separately": true,
+        "verification_does_not_use_prediction_as_ground_truth": true,
+        "verification_evidence_count": 2,
+        "verified_matching_external_observation": true
+      },
+      "trajectory_length": 2,
+      "verification_correct_external": {
+        "compared_variables": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "mismatch_count": 0,
+        "mismatched_variables": [],
+        "observed": {
+          "goal_state": [
+            2,
+            3,
+            0,
+            2,
+            0,
+            1,
+            0,
+            2
+          ],
+          "observable_mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "predicted_state": [
+            2,
+            3,
+            0,
+            2,
+            0,
+            1,
+            0,
+            2
+          ],
+          "source": "external_observation"
+        },
+        "verified": true
+      },
+      "verification_mismatched_external": {
+        "compared_variables": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "mismatch_count": 6,
+        "mismatched_variables": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "observed": {
+          "goal_state": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "observable_mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "predicted_state": [
+            2,
+            3,
+            0,
+            2,
+            0,
+            1,
+            0,
+            2
+          ],
+          "source": "external_observation"
+        },
+        "verified": false
+      }
+    },
+    {
+      "all_separation_checks_passed": true,
+      "candidate_concepts": {
+        "candidate_count": 3,
+        "indices": [
+          7,
+          8,
+          6
+        ],
+        "retrieval_overhead_ms": 2.360199810937047,
+        "scores": [
+          6.244401931762695,
+          -7.933906555175781,
+          -7.945917129516602
+        ]
+      },
+      "dataset_seed": 20290131,
+      "gap_assessment": {
+        "evidence": {
+          "verified_success": true
+        },
+        "status": "PRELIMINARY"
+      },
+      "interfaces_implemented": [
+        "observe",
+        "predict",
+        "retrieve_concepts",
+        "plan",
+        "execute_prediction",
+        "verify",
+        "detect_knowledge_gap"
+      ],
+      "model_seed": 45,
+      "note": "Internal world model never validates its own predictions as ground truth.",
+      "observed_state": {
+        "observable_mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "source": "external_synthetic_environment",
+        "state": [
+          2,
+          3,
+          1,
+          2,
+          0,
+          1,
+          0,
+          2
+        ]
+      },
+      "plan": {
+        "concept_indices": [
+          7
+        ],
+        "max_depth": 5,
+        "mode": "bounded_graph",
+        "search_budget": 900
+      },
+      "separation_checks": {
+        "external_observations_have_source_external": true,
+        "internal_predictions_marked_internal": true,
+        "prediction_and_observation_stored_separately": true,
+        "verification_does_not_use_prediction_as_ground_truth": true,
+        "verification_evidence_count": 2,
+        "verified_matching_external_observation": true
+      },
+      "trajectory_length": 2,
+      "verification_correct_external": {
+        "compared_variables": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "mismatch_count": 0,
+        "mismatched_variables": [],
+        "observed": {
+          "goal_state": [
+            2,
+            3,
+            0,
+            2,
+            0,
+            1,
+            0,
+            2
+          ],
+          "observable_mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "predicted_state": [
+            2,
+            3,
+            0,
+            2,
+            0,
+            1,
+            0,
+            2
+          ],
+          "source": "external_observation"
+        },
+        "verified": true
+      },
+      "verification_mismatched_external": {
+        "compared_variables": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "mismatch_count": 6,
+        "mismatched_variables": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "observed": {
+          "goal_state": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "observable_mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "predicted_state": [
+            2,
+            3,
+            0,
+            2,
+            0,
+            1,
+            0,
+            2
+          ],
+          "source": "external_observation"
+        },
+        "verified": false
+      }
+    },
+    {
+      "all_separation_checks_passed": true,
+      "candidate_concepts": {
+        "candidate_count": 3,
+        "indices": [
+          7,
+          8,
+          6
+        ],
+        "retrieval_overhead_ms": 2.1494999527931213,
+        "scores": [
+          5.340898513793945,
+          -8.089018821716309,
+          -8.101412773132324
+        ]
+      },
+      "dataset_seed": 20290131,
+      "gap_assessment": {
+        "evidence": {
+          "verified_success": true
+        },
+        "status": "PRELIMINARY"
+      },
+      "interfaces_implemented": [
+        "observe",
+        "predict",
+        "retrieve_concepts",
+        "plan",
+        "execute_prediction",
+        "verify",
+        "detect_knowledge_gap"
+      ],
+      "model_seed": 46,
+      "note": "Internal world model never validates its own predictions as ground truth.",
+      "observed_state": {
+        "observable_mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "source": "external_synthetic_environment",
+        "state": [
+          2,
+          3,
+          1,
+          2,
+          0,
+          1,
+          0,
+          2
+        ]
+      },
+      "plan": {
+        "concept_indices": [
+          7
+        ],
+        "max_depth": 5,
+        "mode": "bounded_graph",
+        "search_budget": 900
+      },
+      "separation_checks": {
+        "external_observations_have_source_external": true,
+        "internal_predictions_marked_internal": true,
+        "prediction_and_observation_stored_separately": true,
+        "verification_does_not_use_prediction_as_ground_truth": true,
+        "verification_evidence_count": 2,
+        "verified_matching_external_observation": true
+      },
+      "trajectory_length": 2,
+      "verification_correct_external": {
+        "compared_variables": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "mismatch_count": 0,
+        "mismatched_variables": [],
+        "observed": {
+          "goal_state": [
+            2,
+            3,
+            0,
+            2,
+            0,
+            1,
+            0,
+            2
+          ],
+          "observable_mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "predicted_state": [
+            2,
+            3,
+            0,
+            2,
+            0,
+            1,
+            0,
+            2
+          ],
+          "source": "external_observation"
+        },
+        "verified": true
+      },
+      "verification_mismatched_external": {
+        "compared_variables": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "mismatch_count": 6,
+        "mismatched_variables": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "observed": {
+          "goal_state": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "observable_mask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "predicted_state": [
+            2,
+            3,
+            0,
+            2,
+            0,
+            1,
+            0,
+            2
+          ],
+          "source": "external_observation"
+        },
+        "verified": false
+      }
+    }
+  ]
+}

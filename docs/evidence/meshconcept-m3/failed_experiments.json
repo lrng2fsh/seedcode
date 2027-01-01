@@ -1,0 +1,2476 @@
+{
+  "failures": [
+    {
+      "dataset_seed": 20290121,
+      "depth": 10,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.62,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 10,
+      "mode": "greedy",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.62,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 10,
+      "mode": "learned_sequential",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.67,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "beam",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "goal_conditioned_beam",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.56,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "greedy",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.56,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "hybrid_retrieval_planning",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "learned_sequential",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.62,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "retrieval_planning",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "beam",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.82,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "goal_conditioned_beam",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.82,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.52,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "greedy",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.52,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "hybrid_retrieval_planning",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.82,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "learned_sequential",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.5,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "retrieval_planning",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.82,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 3,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.87,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 3,
+      "mode": "greedy",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.87,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 3,
+      "mode": "learned_sequential",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.86,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 5,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.75,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 5,
+      "mode": "greedy",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.75,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 5,
+      "mode": "learned_sequential",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.82,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "concept_count": 100,
+      "dataset_seed": 20290121,
+      "existing_degradation": 0.1775,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 42,
+      "new_concept_task_success": 0.24285714285714285,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 25,
+      "dataset_seed": 20290121,
+      "existing_degradation": 0.13249999999999995,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 42,
+      "new_concept_task_success": 0.2785714285714286,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 250,
+      "dataset_seed": 20290121,
+      "existing_degradation": 0.12250000000000005,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 42,
+      "new_concept_task_success": 0.014285714285714285,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 50,
+      "dataset_seed": 20290121,
+      "existing_degradation": 0.21999999999999997,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 42,
+      "new_concept_task_success": 0.2,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 10,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.62,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 10,
+      "mode": "greedy",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.62,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 10,
+      "mode": "learned_sequential",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.68,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "beam",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "goal_conditioned_beam",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.56,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "greedy",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.56,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "hybrid_retrieval_planning",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "learned_sequential",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.56,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "retrieval_planning",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "beam",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.82,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "goal_conditioned_beam",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.82,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.52,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "greedy",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.52,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "hybrid_retrieval_planning",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.82,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "learned_sequential",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.48,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "retrieval_planning",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.82,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 3,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.87,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 3,
+      "mode": "greedy",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.87,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 3,
+      "mode": "learned_sequential",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.84,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 5,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.75,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 5,
+      "mode": "greedy",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.75,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 5,
+      "mode": "learned_sequential",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.83,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "concept_count": 100,
+      "dataset_seed": 20290121,
+      "existing_degradation": 0.21750000000000003,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 43,
+      "new_concept_task_success": 0.11428571428571428,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 25,
+      "dataset_seed": 20290121,
+      "existing_degradation": 0.13249999999999995,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 43,
+      "new_concept_task_success": 0.29285714285714287,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 250,
+      "dataset_seed": 20290121,
+      "existing_degradation": 0.14749999999999996,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 43,
+      "new_concept_task_success": 0.06428571428571428,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 50,
+      "dataset_seed": 20290121,
+      "existing_degradation": 0.16500000000000004,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 43,
+      "new_concept_task_success": 0.18571428571428572,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 10,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.62,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 10,
+      "mode": "greedy",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.62,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 10,
+      "mode": "learned_sequential",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.66,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "beam",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "goal_conditioned_beam",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.56,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "greedy",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.56,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "hybrid_retrieval_planning",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "learned_sequential",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.6,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "retrieval_planning",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "beam",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.82,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "goal_conditioned_beam",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.82,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.52,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "greedy",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.52,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "hybrid_retrieval_planning",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.82,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "learned_sequential",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.52,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "retrieval_planning",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.82,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 3,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.87,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 3,
+      "mode": "greedy",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.87,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 3,
+      "mode": "learned_sequential",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.86,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 5,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.75,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 5,
+      "mode": "greedy",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.75,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 5,
+      "mode": "learned_sequential",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.83,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "concept_count": 100,
+      "dataset_seed": 20290121,
+      "existing_degradation": 0.24250000000000005,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 44,
+      "new_concept_task_success": 0.15,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 25,
+      "dataset_seed": 20290121,
+      "existing_degradation": 0.05249999999999999,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 44,
+      "new_concept_task_success": 0.15714285714285714,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 250,
+      "dataset_seed": 20290121,
+      "existing_degradation": 0.1825,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 44,
+      "new_concept_task_success": 0.1357142857142857,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 50,
+      "dataset_seed": 20290121,
+      "existing_degradation": 0.1975,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 44,
+      "new_concept_task_success": 0.20714285714285716,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 10,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.62,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 10,
+      "mode": "greedy",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.62,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 10,
+      "mode": "learned_sequential",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.67,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "beam",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "goal_conditioned_beam",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.56,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "greedy",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.56,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "hybrid_retrieval_planning",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "learned_sequential",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.58,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "retrieval_planning",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "beam",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.82,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "goal_conditioned_beam",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.82,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.52,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "greedy",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.52,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "hybrid_retrieval_planning",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.82,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "learned_sequential",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.48,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "retrieval_planning",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.82,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 3,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.87,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 3,
+      "mode": "greedy",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.87,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 3,
+      "mode": "learned_sequential",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.86,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 5,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.75,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 5,
+      "mode": "greedy",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.75,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 5,
+      "mode": "learned_sequential",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.82,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "concept_count": 100,
+      "dataset_seed": 20290121,
+      "existing_degradation": 0.25249999999999995,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 45,
+      "new_concept_task_success": 0.2,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 25,
+      "dataset_seed": 20290121,
+      "existing_degradation": 0.10750000000000004,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 45,
+      "new_concept_task_success": 0.14285714285714285,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 250,
+      "dataset_seed": 20290121,
+      "existing_degradation": 0.20499999999999996,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 45,
+      "new_concept_task_success": 0.12857142857142856,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 50,
+      "dataset_seed": 20290121,
+      "existing_degradation": 0.18999999999999995,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 45,
+      "new_concept_task_success": 0.2357142857142857,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 10,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.62,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 10,
+      "mode": "greedy",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.62,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 10,
+      "mode": "learned_sequential",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.7,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "beam",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "goal_conditioned_beam",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.56,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "greedy",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.56,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "hybrid_retrieval_planning",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "learned_sequential",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.64,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 15,
+      "mode": "retrieval_planning",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "beam",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.82,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "goal_conditioned_beam",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.82,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.52,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "greedy",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.52,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "hybrid_retrieval_planning",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.82,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "learned_sequential",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.52,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 20,
+      "mode": "retrieval_planning",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.82,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 3,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.87,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 3,
+      "mode": "greedy",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.87,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 3,
+      "mode": "learned_sequential",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.86,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 5,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.75,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 5,
+      "mode": "greedy",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.75,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290121,
+      "depth": 5,
+      "mode": "learned_sequential",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.84,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "concept_count": 100,
+      "dataset_seed": 20290121,
+      "existing_degradation": 0.15749999999999997,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 46,
+      "new_concept_task_success": 0.14285714285714285,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 25,
+      "dataset_seed": 20290121,
+      "existing_degradation": 0.04749999999999999,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 46,
+      "new_concept_task_success": 0.12142857142857143,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 250,
+      "dataset_seed": 20290121,
+      "existing_degradation": 0.16749999999999998,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 46,
+      "new_concept_task_success": 0.10714285714285714,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 50,
+      "dataset_seed": 20290121,
+      "existing_degradation": 0.15500000000000003,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 46,
+      "new_concept_task_success": 0.19285714285714287,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 10,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.57,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 10,
+      "mode": "greedy",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.57,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 10,
+      "mode": "learned_sequential",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.61,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "beam",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "goal_conditioned_beam",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.54,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "greedy",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.54,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "hybrid_retrieval_planning",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "learned_sequential",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.52,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "retrieval_planning",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "beam",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.84,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "goal_conditioned_beam",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.84,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.42,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "greedy",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.42,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "hybrid_retrieval_planning",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.84,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "learned_sequential",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.46,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "retrieval_planning",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.84,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 3,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.87,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 3,
+      "mode": "greedy",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.87,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 3,
+      "mode": "learned_sequential",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.87,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 5,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.79,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 5,
+      "mode": "greedy",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.79,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 5,
+      "mode": "learned_sequential",
+      "model_seed": 42,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.78,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "concept_count": 100,
+      "dataset_seed": 20290131,
+      "existing_degradation": 0.2825,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 42,
+      "new_concept_task_success": 0.15714285714285714,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 25,
+      "dataset_seed": 20290131,
+      "existing_degradation": 0.1925,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 42,
+      "new_concept_task_success": 0.2785714285714286,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 250,
+      "dataset_seed": 20290131,
+      "existing_degradation": 0.245,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 42,
+      "new_concept_task_success": 0.09285714285714286,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 50,
+      "dataset_seed": 20290131,
+      "existing_degradation": 0.3375,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 42,
+      "new_concept_task_success": 0.20714285714285716,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 10,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.57,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 10,
+      "mode": "greedy",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.57,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 10,
+      "mode": "learned_sequential",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.61,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "beam",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "goal_conditioned_beam",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.54,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "greedy",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.54,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "hybrid_retrieval_planning",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "learned_sequential",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.6,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "retrieval_planning",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "beam",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.84,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "goal_conditioned_beam",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.84,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.42,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "greedy",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.42,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "hybrid_retrieval_planning",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.84,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "learned_sequential",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.46,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "retrieval_planning",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.84,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 3,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.87,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 3,
+      "mode": "greedy",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.87,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 3,
+      "mode": "learned_sequential",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.87,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 5,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.79,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 5,
+      "mode": "greedy",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.79,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 5,
+      "mode": "learned_sequential",
+      "model_seed": 43,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.79,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "concept_count": 100,
+      "dataset_seed": 20290131,
+      "existing_degradation": 0.2825,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 43,
+      "new_concept_task_success": 0.19285714285714287,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 25,
+      "dataset_seed": 20290131,
+      "existing_degradation": 0.17500000000000004,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 43,
+      "new_concept_task_success": 0.3,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 250,
+      "dataset_seed": 20290131,
+      "existing_degradation": 0.21250000000000002,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 43,
+      "new_concept_task_success": 0.06428571428571428,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 50,
+      "dataset_seed": 20290131,
+      "existing_degradation": 0.265,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 43,
+      "new_concept_task_success": 0.22142857142857142,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 10,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.57,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 10,
+      "mode": "greedy",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.57,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 10,
+      "mode": "learned_sequential",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.61,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "beam",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "goal_conditioned_beam",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.54,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "greedy",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.54,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "hybrid_retrieval_planning",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "learned_sequential",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.5,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "retrieval_planning",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "beam",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.84,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "goal_conditioned_beam",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.84,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.42,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "greedy",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.42,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "hybrid_retrieval_planning",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.84,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "learned_sequential",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.46,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "retrieval_planning",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.84,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 3,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.87,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 3,
+      "mode": "greedy",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.87,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 3,
+      "mode": "learned_sequential",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.86,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 5,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.79,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 5,
+      "mode": "greedy",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.79,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 5,
+      "mode": "learned_sequential",
+      "model_seed": 44,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.78,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "concept_count": 100,
+      "dataset_seed": 20290131,
+      "existing_degradation": 0.245,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 44,
+      "new_concept_task_success": 0.18571428571428572,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 25,
+      "dataset_seed": 20290131,
+      "existing_degradation": 0.07499999999999996,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 44,
+      "new_concept_task_success": 0.09285714285714286,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 250,
+      "dataset_seed": 20290131,
+      "existing_degradation": 0.135,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 44,
+      "new_concept_task_success": 0.14285714285714285,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 50,
+      "dataset_seed": 20290131,
+      "existing_degradation": 0.27,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 44,
+      "new_concept_task_success": 0.18571428571428572,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 10,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.57,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 10,
+      "mode": "greedy",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.57,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 10,
+      "mode": "learned_sequential",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.62,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "beam",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "goal_conditioned_beam",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.54,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "greedy",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.54,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "hybrid_retrieval_planning",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "learned_sequential",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.54,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "retrieval_planning",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "beam",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.84,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "goal_conditioned_beam",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.84,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.42,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "greedy",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.42,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "hybrid_retrieval_planning",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.84,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "learned_sequential",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.46,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "retrieval_planning",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.84,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 3,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.87,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 3,
+      "mode": "greedy",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.87,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 3,
+      "mode": "learned_sequential",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 5,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.79,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 5,
+      "mode": "greedy",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.79,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 5,
+      "mode": "learned_sequential",
+      "model_seed": 45,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.78,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "concept_count": 100,
+      "dataset_seed": 20290131,
+      "existing_degradation": 0.22750000000000004,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 45,
+      "new_concept_task_success": 0.15714285714285714,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 25,
+      "dataset_seed": 20290131,
+      "existing_degradation": 0.14500000000000002,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 45,
+      "new_concept_task_success": 0.17857142857142858,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 250,
+      "dataset_seed": 20290131,
+      "existing_degradation": 0.19999999999999996,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 45,
+      "new_concept_task_success": 0.05,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 50,
+      "dataset_seed": 20290131,
+      "existing_degradation": 0.21999999999999997,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 45,
+      "new_concept_task_success": 0.21428571428571427,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 10,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.57,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 10,
+      "mode": "greedy",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.57,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 10,
+      "mode": "learned_sequential",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.63,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "beam",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "goal_conditioned_beam",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.54,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "greedy",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.54,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "hybrid_retrieval_planning",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "learned_sequential",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.62,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 15,
+      "mode": "retrieval_planning",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.88,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "beam",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.84,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "goal_conditioned_beam",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.84,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.42,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "greedy",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.42,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "hybrid_retrieval_planning",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.84,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "learned_sequential",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.48,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 20,
+      "mode": "retrieval_planning",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.84,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 3,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.87,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 3,
+      "mode": "greedy",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.87,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 3,
+      "mode": "learned_sequential",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.89,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 5,
+      "mode": "goal_conditioned_greedy",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.79,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 5,
+      "mode": "greedy",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.79,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "dataset_seed": 20290131,
+      "depth": 5,
+      "mode": "learned_sequential",
+      "model_seed": 46,
+      "note": "Preserved unsuccessful/imperfect configuration; primary mode is gate-scored separately.",
+      "task_success_rate": 0.79,
+      "type": "composition_mode_below_90pct"
+    },
+    {
+      "concept_count": 100,
+      "dataset_seed": 20290131,
+      "existing_degradation": 0.20750000000000002,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 46,
+      "new_concept_task_success": 0.22857142857142856,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 25,
+      "dataset_seed": 20290131,
+      "existing_degradation": 0.14,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 46,
+      "new_concept_task_success": 0.24285714285714285,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 250,
+      "dataset_seed": 20290131,
+      "existing_degradation": 0.16749999999999998,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 46,
+      "new_concept_task_success": 0.1,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    },
+    {
+      "concept_count": 50,
+      "dataset_seed": 20290131,
+      "existing_degradation": 0.20999999999999996,
+      "mechanism": "embedding_registration_no_retrain",
+      "model_seed": 46,
+      "new_concept_task_success": 0.29285714285714287,
+      "note": "All mechanisms including unsuccessful alternatives preserved.",
+      "type": "incremental_mechanism_below_threshold"
+    }
+  ],
+  "note": "Failed gate checks, unsuccessful alternative router/planner/mechanism configurations and unnecessary gap recommendations are preserved; no failed run is silently discarded.",
+  "schema_version": "meshconcept-m3-failed-experiments-v1"
+}

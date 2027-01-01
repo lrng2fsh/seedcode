@@ -1,0 +1,184 @@
+{
+  "runs": [
+    {
+      "all_checks_passed": true,
+      "checks": {
+        "evaluation_task_seed_independent_of_model_seed": true,
+        "hidden_role_labels_not_in_task_features": true,
+        "no_concept_name_rule_threshold_id_in_router_metadata_view": true,
+        "router_input_has_no_concept_identity_channel": true,
+        "task_features_depend_only_on_observations_goal": true,
+        "training_evaluation_state_pools_disjoint": true
+      },
+      "dataset_seed": 20290121,
+      "exposed_forbidden_metadata_keys": [],
+      "feature_hash": "230035c4fcb4a5bf240b2d812627e57119013fc822488baae58785e63704b636",
+      "feature_hash_after_concept_order_reversal": "230035c4fcb4a5bf240b2d812627e57119013fc822488baae58785e63704b636",
+      "model_seed": 42,
+      "note": "Audit checks observations/goal-only query features, metadata visibility and split isolation; task generation never passes concept ids/names/roles as router inputs.",
+      "state_overlap_train_vs_evaluation": 0
+    },
+    {
+      "all_checks_passed": true,
+      "checks": {
+        "evaluation_task_seed_independent_of_model_seed": true,
+        "hidden_role_labels_not_in_task_features": true,
+        "no_concept_name_rule_threshold_id_in_router_metadata_view": true,
+        "router_input_has_no_concept_identity_channel": true,
+        "task_features_depend_only_on_observations_goal": true,
+        "training_evaluation_state_pools_disjoint": true
+      },
+      "dataset_seed": 20290121,
+      "exposed_forbidden_metadata_keys": [],
+      "feature_hash": "230035c4fcb4a5bf240b2d812627e57119013fc822488baae58785e63704b636",
+      "feature_hash_after_concept_order_reversal": "230035c4fcb4a5bf240b2d812627e57119013fc822488baae58785e63704b636",
+      "model_seed": 43,
+      "note": "Audit checks observations/goal-only query features, metadata visibility and split isolation; task generation never passes concept ids/names/roles as router inputs.",
+      "state_overlap_train_vs_evaluation": 0
+    },
+    {
+      "all_checks_passed": true,
+      "checks": {
+        "evaluation_task_seed_independent_of_model_seed": true,
+        "hidden_role_labels_not_in_task_features": true,
+        "no_concept_name_rule_threshold_id_in_router_metadata_view": true,
+        "router_input_has_no_concept_identity_channel": true,
+        "task_features_depend_only_on_observations_goal": true,
+        "training_evaluation_state_pools_disjoint": true
+      },
+      "dataset_seed": 20290121,
+      "exposed_forbidden_metadata_keys": [],
+      "feature_hash": "230035c4fcb4a5bf240b2d812627e57119013fc822488baae58785e63704b636",
+      "feature_hash_after_concept_order_reversal": "230035c4fcb4a5bf240b2d812627e57119013fc822488baae58785e63704b636",
+      "model_seed": 44,
+      "note": "Audit checks observations/goal-only query features, metadata visibility and split isolation; task generation never passes concept ids/names/roles as router inputs.",
+      "state_overlap_train_vs_evaluation": 0
+    },
+    {
+      "all_checks_passed": true,
+      "checks": {
+        "evaluation_task_seed_independent_of_model_seed": true,
+        "hidden_role_labels_not_in_task_features": true,
+        "no_concept_name_rule_threshold_id_in_router_metadata_view": true,
+        "router_input_has_no_concept_identity_channel": true,
+        "task_features_depend_only_on_observations_goal": true,
+        "training_evaluation_state_pools_disjoint": true
+      },
+      "dataset_seed": 20290121,
+      "exposed_forbidden_metadata_keys": [],
+      "feature_hash": "230035c4fcb4a5bf240b2d812627e57119013fc822488baae58785e63704b636",
+      "feature_hash_after_concept_order_reversal": "230035c4fcb4a5bf240b2d812627e57119013fc822488baae58785e63704b636",
+      "model_seed": 45,
+      "note": "Audit checks observations/goal-only query features, metadata visibility and split isolation; task generation never passes concept ids/names/roles as router inputs.",
+      "state_overlap_train_vs_evaluation": 0
+    },
+    {
+      "all_checks_passed": true,
+      "checks": {
+        "evaluation_task_seed_independent_of_model_seed": true,
+        "hidden_role_labels_not_in_task_features": true,
+        "no_concept_name_rule_threshold_id_in_router_metadata_view": true,
+        "router_input_has_no_concept_identity_channel": true,
+        "task_features_depend_only_on_observations_goal": true,
+        "training_evaluation_state_pools_disjoint": true
+      },
+      "dataset_seed": 20290121,
+      "exposed_forbidden_metadata_keys": [],
+      "feature_hash": "230035c4fcb4a5bf240b2d812627e57119013fc822488baae58785e63704b636",
+      "feature_hash_after_concept_order_reversal": "230035c4fcb4a5bf240b2d812627e57119013fc822488baae58785e63704b636",
+      "model_seed": 46,
+      "note": "Audit checks observations/goal-only query features, metadata visibility and split isolation; task generation never passes concept ids/names/roles as router inputs.",
+      "state_overlap_train_vs_evaluation": 0
+    },
+    {
+      "all_checks_passed": true,
+      "checks": {
+        "evaluation_task_seed_independent_of_model_seed": true,
+        "hidden_role_labels_not_in_task_features": true,
+        "no_concept_name_rule_threshold_id_in_router_metadata_view": true,
+        "router_input_has_no_concept_identity_channel": true,
+        "task_features_depend_only_on_observations_goal": true,
+        "training_evaluation_state_pools_disjoint": true
+      },
+      "dataset_seed": 20290131,
+      "exposed_forbidden_metadata_keys": [],
+      "feature_hash": "0c7c4d6b577fb4d305d1caa276c4d1ceb8772335653fbdb15a86015997bf4d8a",
+      "feature_hash_after_concept_order_reversal": "0c7c4d6b577fb4d305d1caa276c4d1ceb8772335653fbdb15a86015997bf4d8a",
+      "model_seed": 42,
+      "note": "Audit checks observations/goal-only query features, metadata visibility and split isolation; task generation never passes concept ids/names/roles as router inputs.",
+      "state_overlap_train_vs_evaluation": 0
+    },
+    {
+      "all_checks_passed": true,
+      "checks": {
+        "evaluation_task_seed_independent_of_model_seed": true,
+        "hidden_role_labels_not_in_task_features": true,
+        "no_concept_name_rule_threshold_id_in_router_metadata_view": true,
+        "router_input_has_no_concept_identity_channel": true,
+        "task_features_depend_only_on_observations_goal": true,
+        "training_evaluation_state_pools_disjoint": true
+      },
+      "dataset_seed": 20290131,
+      "exposed_forbidden_metadata_keys": [],
+      "feature_hash": "0c7c4d6b577fb4d305d1caa276c4d1ceb8772335653fbdb15a86015997bf4d8a",
+      "feature_hash_after_concept_order_reversal": "0c7c4d6b577fb4d305d1caa276c4d1ceb8772335653fbdb15a86015997bf4d8a",
+      "model_seed": 43,
+      "note": "Audit checks observations/goal-only query features, metadata visibility and split isolation; task generation never passes concept ids/names/roles as router inputs.",
+      "state_overlap_train_vs_evaluation": 0
+    },
+    {
+      "all_checks_passed": true,
+      "checks": {
+        "evaluation_task_seed_independent_of_model_seed": true,
+        "hidden_role_labels_not_in_task_features": true,
+        "no_concept_name_rule_threshold_id_in_router_metadata_view": true,
+        "router_input_has_no_concept_identity_channel": true,
+        "task_features_depend_only_on_observations_goal": true,
+        "training_evaluation_state_pools_disjoint": true
+      },
+      "dataset_seed": 20290131,
+      "exposed_forbidden_metadata_keys": [],
+      "feature_hash": "0c7c4d6b577fb4d305d1caa276c4d1ceb8772335653fbdb15a86015997bf4d8a",
+      "feature_hash_after_concept_order_reversal": "0c7c4d6b577fb4d305d1caa276c4d1ceb8772335653fbdb15a86015997bf4d8a",
+      "model_seed": 44,
+      "note": "Audit checks observations/goal-only query features, metadata visibility and split isolation; task generation never passes concept ids/names/roles as router inputs.",
+      "state_overlap_train_vs_evaluation": 0
+    },
+    {
+      "all_checks_passed": true,
+      "checks": {
+        "evaluation_task_seed_independent_of_model_seed": true,
+        "hidden_role_labels_not_in_task_features": true,
+        "no_concept_name_rule_threshold_id_in_router_metadata_view": true,
+        "router_input_has_no_concept_identity_channel": true,
+        "task_features_depend_only_on_observations_goal": true,
+        "training_evaluation_state_pools_disjoint": true
+      },
+      "dataset_seed": 20290131,
+      "exposed_forbidden_metadata_keys": [],
+      "feature_hash": "0c7c4d6b577fb4d305d1caa276c4d1ceb8772335653fbdb15a86015997bf4d8a",
+      "feature_hash_after_concept_order_reversal": "0c7c4d6b577fb4d305d1caa276c4d1ceb8772335653fbdb15a86015997bf4d8a",
+      "model_seed": 45,
+      "note": "Audit checks observations/goal-only query features, metadata visibility and split isolation; task generation never passes concept ids/names/roles as router inputs.",
+      "state_overlap_train_vs_evaluation": 0
+    },
+    {
+      "all_checks_passed": true,
+      "checks": {
+        "evaluation_task_seed_independent_of_model_seed": true,
+        "hidden_role_labels_not_in_task_features": true,
+        "no_concept_name_rule_threshold_id_in_router_metadata_view": true,
+        "router_input_has_no_concept_identity_channel": true,
+        "task_features_depend_only_on_observations_goal": true,
+        "training_evaluation_state_pools_disjoint": true
+      },
+      "dataset_seed": 20290131,
+      "exposed_forbidden_metadata_keys": [],
+      "feature_hash": "0c7c4d6b577fb4d305d1caa276c4d1ceb8772335653fbdb15a86015997bf4d8a",
+      "feature_hash_after_concept_order_reversal": "0c7c4d6b577fb4d305d1caa276c4d1ceb8772335653fbdb15a86015997bf4d8a",
+      "model_seed": 46,
+      "note": "Audit checks observations/goal-only query features, metadata visibility and split isolation; task generation never passes concept ids/names/roles as router inputs.",
+      "state_overlap_train_vs_evaluation": 0
+    }
+  ]
+}

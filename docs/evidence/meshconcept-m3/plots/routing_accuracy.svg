@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430">
+<rect width="100%" height="100%" fill="white"/>
+<text x="380.0" y="22" text-anchor="middle" font-family="sans-serif" font-size="16">M3 learned routing architectures</text>
+<line x1="60" y1="350.0" x2="740" y2="350.0" stroke="#dddddd"/>
+<text x="54" y="354.0" text-anchor="end" font-family="sans-serif" font-size="11">-0.08</text>
+<line x1="60" y1="270.0" x2="740" y2="270.0" stroke="#dddddd"/>
+<text x="54" y="274.0" text-anchor="end" font-family="sans-serif" font-size="11">0.21</text>
+<line x1="60" y1="190.0" x2="740" y2="190.0" stroke="#dddddd"/>
+<text x="54" y="194.0" text-anchor="end" font-family="sans-serif" font-size="11">0.5</text>
+<line x1="60" y1="110.0" x2="740" y2="110.0" stroke="#dddddd"/>
+<text x="54" y="114.0" text-anchor="end" font-family="sans-serif" font-size="11">0.79</text>
+<line x1="60" y1="30.0" x2="740" y2="30.0" stroke="#dddddd"/>
+<text x="54" y="34.0" text-anchor="end" font-family="sans-serif" font-size="11">1.08</text>
+<rect x="71.3" y="52.1" width="44.3" height="297.9" fill="#1f77b4"/>
+<rect x="116.7" y="52.1" width="44.3" height="297.9" fill="#d62728"/>
+<text x="116.7" y="368" text-anchor="end" transform="rotate(-30 116.7 368)" font-family="sans-serif" font-size="11">hierarchical_compatibility_retrieval</text>
+<rect x="184.7" y="52.6" width="44.3" height="297.4" fill="#1f77b4"/>
+<rect x="230.0" y="52.9" width="44.3" height="297.1" fill="#d62728"/>
+<text x="230.0" y="368" text-anchor="end" transform="rotate(-30 230.0 368)" font-family="sans-serif" font-size="11">hybrid_retrieval_reranking</text>
+<rect x="298.0" y="52.1" width="44.3" height="297.9" fill="#1f77b4"/>
+<rect x="343.3" y="52.1" width="44.3" height="297.9" fill="#d62728"/>
+<text x="343.3" y="368" text-anchor="end" transform="rotate(-30 343.3 368)" font-family="sans-serif" font-size="11">learned_compatibility_scoring</text>
+<rect x="411.3" y="63.5" width="44.3" height="286.5" fill="#1f77b4"/>
+<rect x="456.7" y="68.0" width="44.3" height="282.0" fill="#d62728"/>
+<text x="456.7" y="368" text-anchor="end" transform="rotate(-30 456.7 368)" font-family="sans-serif" font-size="11">learned_embedding_similarity</text>
+<rect x="524.7" y="79.8" width="44.3" height="270.2" fill="#1f77b4"/>
+<rect x="570.0" y="90.9" width="44.3" height="259.1" fill="#d62728"/>
+<text x="570.0" y="368" text-anchor="end" transform="rotate(-30 570.0 368)" font-family="sans-serif" font-size="11">lightweight_neural_classifier</text>
+<rect x="638.0" y="171.9" width="44.3" height="178.1" fill="#1f77b4"/>
+<rect x="683.3" y="192.8" width="44.3" height="157.2" fill="#d62728"/>
+<text x="683.3" y="368" text-anchor="end" transform="rotate(-30 683.3 368)" font-family="sans-serif" font-size="11">nearest_neighbor_retrieval</text>
+<line x1="60" y1="350" x2="740" y2="350" stroke="#333333"/>
+<text x="16" y="190.0" text-anchor="middle" transform="rotate(-90 16 190.0)" font-family="sans-serif" font-size="12">accuracy</text>
+<rect x="590" y="34" width="10" height="10" fill="#1f77b4"/>
+<text x="606" y="43" font-family="sans-serif" font-size="11">task success</text>
+<rect x="590" y="50" width="10" height="10" fill="#d62728"/>
+<text x="606" y="59" font-family="sans-serif" font-size="11">identifiable selection</text>
+</svg>

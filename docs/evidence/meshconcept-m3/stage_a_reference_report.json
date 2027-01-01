@@ -1,0 +1,626 @@
+{
+  "gate": {
+    "checks": {
+      "checkpoint_integrity": {
+        "observed": true,
+        "satisfied": true
+      },
+      "continual_mixed_sequence": {
+        "observed": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "ci95_halfwidth": 0.0,
+          "mean": 1.0,
+          "n": 2,
+          "std": 0.0,
+          "values": [
+            1.0,
+            1.0
+          ]
+        },
+        "satisfied": true,
+        "threshold": 0.9
+      },
+      "continual_new_accuracy": {
+        "observed": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "ci95_halfwidth": 0.0,
+          "mean": 1.0,
+          "n": 4,
+          "std": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "satisfied": true,
+        "threshold": 0.95
+      },
+      "continual_old_degradation": {
+        "observed": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "ci95_halfwidth": 0.0,
+          "mean": 0.0,
+          "n": 2,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0
+          ]
+        },
+        "satisfied": true,
+        "threshold_max": 0.02
+      },
+      "no_evaluation_leakage": {
+        "observed": true,
+        "satisfied": true
+      },
+      "reference_heldout_composition": {
+        "observed": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "ci95_halfwidth": 0.0,
+          "mean": 1.0,
+          "n": 2,
+          "std": 0.0,
+          "values": [
+            1.0,
+            1.0
+          ]
+        },
+        "satisfied": true,
+        "threshold": 0.9
+      },
+      "reference_individual_id": {
+        "observed": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "ci95_halfwidth": 0.0,
+          "mean": 1.0,
+          "n": 2,
+          "std": 0.0,
+          "values": [
+            1.0,
+            1.0
+          ]
+        },
+        "satisfied": true,
+        "threshold": 0.98
+      },
+      "reference_ood_initial_state": {
+        "observed": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "ci95_halfwidth": 0.0,
+          "mean": 1.0,
+          "n": 2,
+          "std": 0.0,
+          "values": [
+            1.0,
+            1.0
+          ]
+        },
+        "satisfied": true,
+        "threshold": 0.9
+      },
+      "reproduction_within_m23_tolerance": {
+        "observed_deviations": {
+          "heldout": 0.0,
+          "individual": 0.0,
+          "ood": 0.0
+        },
+        "satisfied": true,
+        "tolerance": 0.05
+      },
+      "scaling_100_composition": {
+        "observed": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "ci95_halfwidth": 0.0,
+          "mean": 1.0,
+          "n": 2,
+          "std": 0.0,
+          "values": [
+            1.0,
+            1.0
+          ]
+        },
+        "satisfied": true,
+        "threshold": 0.9
+      },
+      "scaling_100_individual": {
+        "observed": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "ci95_halfwidth": 0.0,
+          "mean": 1.0,
+          "n": 2,
+          "std": 0.0,
+          "values": [
+            1.0,
+            1.0
+          ]
+        },
+        "satisfied": true,
+        "threshold": 0.9
+      },
+      "sparse_active_parameter_ratio": {
+        "observed": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "ci95_halfwidth": 0.0,
+          "mean": 1.0,
+          "n": 2,
+          "std": 0.0,
+          "values": [
+            1.0,
+            1.0
+          ]
+        },
+        "satisfied": true,
+        "threshold_max": 1.01
+      }
+    },
+    "satisfied": true,
+    "sequence_depth_reference": {
+      "seq10": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "ci95_halfwidth": 0.0,
+        "mean": 1.0,
+        "n": 2,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0
+        ]
+      },
+      "seq15": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "ci95_halfwidth": 0.0,
+        "mean": 1.0,
+        "n": 2,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0
+        ]
+      },
+      "seq20": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "ci95_halfwidth": 0.0,
+        "mean": 1.0,
+        "n": 2,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0
+        ]
+      },
+      "seq5": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "ci95_halfwidth": 0.0,
+        "mean": 1.0,
+        "n": 2,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "library_info": {
+    "20290121": {
+      "baseline_hashes_count": 250,
+      "concept_count": 250,
+      "library_root": "outputs\\meshconcept\\m3\\models\\m3\\library_ds20290121_n250",
+      "reused_cached_library": true,
+      "training_cost": {}
+    },
+    "20290131": {
+      "baseline_hashes_count": 250,
+      "concept_count": 250,
+      "library_root": "outputs\\meshconcept\\m3\\models\\m3\\library_ds20290131_n250",
+      "reused_cached_library": true,
+      "training_cost": {}
+    }
+  },
+  "reference_results": {
+    "20290121": {
+      "active_params_per_concept": 1476,
+      "active_params_ratio_100_vs_10": 1.0,
+      "checkpoint_integrity": {
+        "checked": 250,
+        "mismatches": [],
+        "missing": [],
+        "unchanged": true
+      },
+      "composition_100_oracle": {
+        "depth": 5,
+        "final_state_accuracy": 1.0,
+        "latency_ms_per_task": 0.4955550015438348,
+        "task_count": 80,
+        "zero_error_fraction": 1.0
+      },
+      "concept_count": 250,
+      "continual_learning_reproduction": {
+        "cumulative_flops": 342791323200.0,
+        "mixed_stage3_final_state_accuracy": 1.0,
+        "old_accuracy": 1.0,
+        "old_checkpoint_hashes_unchanged": true,
+        "old_degradation": 0.0,
+        "stage2_new_accuracy": 1.0,
+        "stage3_new_accuracy": 1.0,
+        "stage_costs": [
+          {
+            "estimated_training_flops": 12696081600.0,
+            "stage": 2,
+            "train_seconds": 3.5268239001743495
+          },
+          {
+            "estimated_training_flops": 12696081600.0,
+            "stage": 3,
+            "train_seconds": 3.5432883000466973
+          }
+        ]
+      },
+      "dataset_seed": 20290121,
+      "individual": {
+        "boundary": {
+          "count": 4000,
+          "latency_ms": 9.522799868136644,
+          "mean_accuracy": 1.0,
+          "per_concept": {
+            "t0_s1_boost_th1": 1.0,
+            "t0_s1_reduce_th1": 1.0,
+            "t0_s1_set_th1": 1.0,
+            "t1_s2_boost_th1": 1.0,
+            "t1_s2_reduce_th1": 1.0,
+            "t1_s2_set_th1": 1.0,
+            "t2_s3_boost_th1": 1.0,
+            "t2_s3_reduce_th1": 1.0,
+            "t2_s3_set_th1": 1.0,
+            "t3_s4_boost_th1": 1.0
+          }
+        },
+        "extrapolation": {
+          "count": 4000,
+          "latency_ms": 9.736699983477592,
+          "mean_accuracy": 1.0,
+          "per_concept": {
+            "t0_s1_boost_th1": 1.0,
+            "t0_s1_reduce_th1": 1.0,
+            "t0_s1_set_th1": 1.0,
+            "t1_s2_boost_th1": 1.0,
+            "t1_s2_reduce_th1": 1.0,
+            "t1_s2_set_th1": 1.0,
+            "t2_s3_boost_th1": 1.0,
+            "t2_s3_reduce_th1": 1.0,
+            "t2_s3_set_th1": 1.0,
+            "t3_s4_boost_th1": 1.0
+          }
+        },
+        "ood_test": {
+          "count": 5000,
+          "latency_ms": 8.940499974414706,
+          "mean_accuracy": 1.0,
+          "per_concept": {
+            "t0_s1_boost_th1": 1.0,
+            "t0_s1_reduce_th1": 1.0,
+            "t0_s1_set_th1": 1.0,
+            "t1_s2_boost_th1": 1.0,
+            "t1_s2_reduce_th1": 1.0,
+            "t1_s2_set_th1": 1.0,
+            "t2_s3_boost_th1": 1.0,
+            "t2_s3_reduce_th1": 1.0,
+            "t2_s3_set_th1": 1.0,
+            "t3_s4_boost_th1": 1.0
+          }
+        },
+        "structural": {
+          "count": 4000,
+          "latency_ms": 7.546400185674429,
+          "mean_accuracy": 1.0,
+          "per_concept": {
+            "t0_s1_boost_th1": 1.0,
+            "t0_s1_reduce_th1": 1.0,
+            "t0_s1_set_th1": 1.0,
+            "t1_s2_boost_th1": 1.0,
+            "t1_s2_reduce_th1": 1.0,
+            "t1_s2_set_th1": 1.0,
+            "t2_s3_boost_th1": 1.0,
+            "t2_s3_reduce_th1": 1.0,
+            "t2_s3_set_th1": 1.0,
+            "t3_s4_boost_th1": 1.0
+          }
+        },
+        "test_id": {
+          "count": 12000,
+          "latency_ms": 92.55809988826513,
+          "mean_accuracy": 1.0,
+          "per_concept": {
+            "t0_s1_boost_th1": 1.0,
+            "t0_s1_reduce_th1": 1.0,
+            "t0_s1_set_th1": 1.0,
+            "t1_s2_boost_th1": 1.0,
+            "t1_s2_reduce_th1": 1.0,
+            "t1_s2_set_th1": 1.0,
+            "t2_s3_boost_th1": 1.0,
+            "t2_s3_reduce_th1": 1.0,
+            "t2_s3_set_th1": 1.0,
+            "t3_s4_boost_th1": 1.0
+          }
+        }
+      },
+      "individual_100": {
+        "count": 120000,
+        "mean_accuracy": 1.0
+      },
+      "no_evaluation_leakage": true,
+      "post_experiment_checkpoint_integrity": {
+        "checked": 250,
+        "mismatches": [],
+        "missing": [],
+        "unchanged": true
+      },
+      "reference_values_m23": {
+        "active_params_per_concept": 1476,
+        "heldout_composition": 1.0,
+        "individual_id_accuracy": 1.0,
+        "ood_initial_state_accuracy": 1.0
+      },
+      "sequence_oracle_routing": {
+        "ood_initial_states_seq5": {
+          "depth": 5,
+          "final_state_accuracy": 1.0,
+          "latency_ms_per_task": 0.3753209998831153,
+          "task_count": 100,
+          "zero_error_fraction": 1.0
+        },
+        "seq10": {
+          "depth": 10,
+          "final_state_accuracy": 1.0,
+          "latency_ms_per_task": 0.7763059996068478,
+          "task_count": 100,
+          "zero_error_fraction": 1.0
+        },
+        "seq15": {
+          "depth": 15,
+          "final_state_accuracy": 1.0,
+          "latency_ms_per_task": 2.3356120008975267,
+          "task_count": 50,
+          "zero_error_fraction": 1.0
+        },
+        "seq20": {
+          "depth": 20,
+          "final_state_accuracy": 1.0,
+          "latency_ms_per_task": 3.129372000694275,
+          "task_count": 50,
+          "zero_error_fraction": 1.0
+        },
+        "seq5": {
+          "depth": 5,
+          "final_state_accuracy": 1.0,
+          "latency_ms_per_task": 0.3836259990930557,
+          "task_count": 100,
+          "zero_error_fraction": 1.0
+        }
+      }
+    },
+    "20290131": {
+      "active_params_per_concept": 1476,
+      "active_params_ratio_100_vs_10": 1.0,
+      "checkpoint_integrity": {
+        "checked": 250,
+        "mismatches": [],
+        "missing": [],
+        "unchanged": true
+      },
+      "composition_100_oracle": {
+        "depth": 5,
+        "final_state_accuracy": 1.0,
+        "latency_ms_per_task": 0.4475524998269975,
+        "task_count": 80,
+        "zero_error_fraction": 1.0
+      },
+      "concept_count": 250,
+      "continual_learning_reproduction": {
+        "cumulative_flops": 342791323200.0,
+        "mixed_stage3_final_state_accuracy": 1.0,
+        "old_accuracy": 1.0,
+        "old_checkpoint_hashes_unchanged": true,
+        "old_degradation": 0.0,
+        "stage2_new_accuracy": 1.0,
+        "stage3_new_accuracy": 1.0,
+        "stage_costs": [
+          {
+            "estimated_training_flops": 12696081600.0,
+            "stage": 2,
+            "train_seconds": 3.781540200347081
+          },
+          {
+            "estimated_training_flops": 12696081600.0,
+            "stage": 3,
+            "train_seconds": 3.7502025002613664
+          }
+        ]
+      },
+      "dataset_seed": 20290131,
+      "individual": {
+        "boundary": {
+          "count": 4000,
+          "latency_ms": 11.80840004235506,
+          "mean_accuracy": 1.0,
+          "per_concept": {
+            "t0_s1_boost_th1": 1.0,
+            "t0_s1_reduce_th1": 1.0,
+            "t0_s1_set_th1": 1.0,
+            "t1_s2_boost_th1": 1.0,
+            "t1_s2_reduce_th1": 1.0,
+            "t1_s2_set_th1": 1.0,
+            "t2_s3_boost_th1": 1.0,
+            "t2_s3_reduce_th1": 1.0,
+            "t2_s3_set_th1": 1.0,
+            "t3_s4_boost_th1": 1.0
+          }
+        },
+        "extrapolation": {
+          "count": 4000,
+          "latency_ms": 9.9651999771595,
+          "mean_accuracy": 1.0,
+          "per_concept": {
+            "t0_s1_boost_th1": 1.0,
+            "t0_s1_reduce_th1": 1.0,
+            "t0_s1_set_th1": 1.0,
+            "t1_s2_boost_th1": 1.0,
+            "t1_s2_reduce_th1": 1.0,
+            "t1_s2_set_th1": 1.0,
+            "t2_s3_boost_th1": 1.0,
+            "t2_s3_reduce_th1": 1.0,
+            "t2_s3_set_th1": 1.0,
+            "t3_s4_boost_th1": 1.0
+          }
+        },
+        "ood_test": {
+          "count": 5000,
+          "latency_ms": 8.492100052535534,
+          "mean_accuracy": 1.0,
+          "per_concept": {
+            "t0_s1_boost_th1": 1.0,
+            "t0_s1_reduce_th1": 1.0,
+            "t0_s1_set_th1": 1.0,
+            "t1_s2_boost_th1": 1.0,
+            "t1_s2_reduce_th1": 1.0,
+            "t1_s2_set_th1": 1.0,
+            "t2_s3_boost_th1": 1.0,
+            "t2_s3_reduce_th1": 1.0,
+            "t2_s3_set_th1": 1.0,
+            "t3_s4_boost_th1": 1.0
+          }
+        },
+        "structural": {
+          "count": 4000,
+          "latency_ms": 10.231800144538283,
+          "mean_accuracy": 1.0,
+          "per_concept": {
+            "t0_s1_boost_th1": 1.0,
+            "t0_s1_reduce_th1": 1.0,
+            "t0_s1_set_th1": 1.0,
+            "t1_s2_boost_th1": 1.0,
+            "t1_s2_reduce_th1": 1.0,
+            "t1_s2_set_th1": 1.0,
+            "t2_s3_boost_th1": 1.0,
+            "t2_s3_reduce_th1": 1.0,
+            "t2_s3_set_th1": 1.0,
+            "t3_s4_boost_th1": 1.0
+          }
+        },
+        "test_id": {
+          "count": 12000,
+          "latency_ms": 98.72290003113449,
+          "mean_accuracy": 1.0,
+          "per_concept": {
+            "t0_s1_boost_th1": 1.0,
+            "t0_s1_reduce_th1": 1.0,
+            "t0_s1_set_th1": 1.0,
+            "t1_s2_boost_th1": 1.0,
+            "t1_s2_reduce_th1": 1.0,
+            "t1_s2_set_th1": 1.0,
+            "t2_s3_boost_th1": 1.0,
+            "t2_s3_reduce_th1": 1.0,
+            "t2_s3_set_th1": 1.0,
+            "t3_s4_boost_th1": 1.0
+          }
+        }
+      },
+      "individual_100": {
+        "count": 120000,
+        "mean_accuracy": 1.0
+      },
+      "no_evaluation_leakage": true,
+      "post_experiment_checkpoint_integrity": {
+        "checked": 250,
+        "mismatches": [],
+        "missing": [],
+        "unchanged": true
+      },
+      "reference_values_m23": {
+        "active_params_per_concept": 1476,
+        "heldout_composition": 1.0,
+        "individual_id_accuracy": 1.0,
+        "ood_initial_state_accuracy": 1.0
+      },
+      "sequence_oracle_routing": {
+        "ood_initial_states_seq5": {
+          "depth": 5,
+          "final_state_accuracy": 1.0,
+          "latency_ms_per_task": 0.41376099921762943,
+          "task_count": 100,
+          "zero_error_fraction": 1.0
+        },
+        "seq10": {
+          "depth": 10,
+          "final_state_accuracy": 1.0,
+          "latency_ms_per_task": 0.7516570016741753,
+          "task_count": 100,
+          "zero_error_fraction": 1.0
+        },
+        "seq15": {
+          "depth": 15,
+          "final_state_accuracy": 1.0,
+          "latency_ms_per_task": 2.2850199975073338,
+          "task_count": 50,
+          "zero_error_fraction": 1.0
+        },
+        "seq20": {
+          "depth": 20,
+          "final_state_accuracy": 1.0,
+          "latency_ms_per_task": 3.0888900021091104,
+          "task_count": 50,
+          "zero_error_fraction": 1.0
+        },
+        "seq5": {
+          "depth": 5,
+          "final_state_accuracy": 1.0,
+          "latency_ms_per_task": 0.37060200003907084,
+          "task_count": 100,
+          "zero_error_fraction": 1.0
+        }
+      }
+    }
+  }
+}

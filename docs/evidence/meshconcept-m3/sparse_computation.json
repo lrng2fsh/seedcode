@@ -1,0 +1,1249 @@
+{
+  "gate": {
+    "candidate_count_mean": {
+      "ci95": [
+        12.59688888888889,
+        12.632277777777778
+      ],
+      "ci95_halfwidth": 0.0176944444444446,
+      "mean": 12.614583333333334,
+      "n": 10,
+      "std": 0.028548339987631455,
+      "values": [
+        12.641666666666667,
+        12.641666666666667,
+        12.641666666666667,
+        12.641666666666667,
+        12.641666666666667,
+        12.5875,
+        12.5875,
+        12.5875,
+        12.5875,
+        12.5875
+      ]
+    },
+    "candidate_count_p95": {
+      "ci95": [
+        15.0,
+        15.0
+      ],
+      "ci95_halfwidth": 0.0,
+      "mean": 15.0,
+      "n": 10,
+      "std": 0.0,
+      "values": [
+        15.0,
+        15.0,
+        15.0,
+        15.0,
+        15.0,
+        15.0,
+        15.0,
+        15.0,
+        15.0,
+        15.0
+      ]
+    },
+    "checks": {
+      "inference_cost_reduction_vs_exhaustive": {
+        "observed_proxy_ratio": {
+          "ci95": [
+            3.827376669115731,
+            3.837716409732603
+          ],
+          "ci95_halfwidth": 0.005169870308436103,
+          "mean": 3.832546539424167,
+          "n": 10,
+          "std": 0.008341104786905765,
+          "values": [
+            3.82463347262554,
+            3.82463347262554,
+            3.82463347262554,
+            3.82463347262554,
+            3.82463347262554,
+            3.8404596062227934,
+            3.8404596062227934,
+            3.8404596062227934,
+            3.8404596062227934,
+            3.8404596062227934
+          ]
+        },
+        "observed_wall_clock_ratio_cold": {
+          "ci95": [
+            1.0739702229105508,
+            1.142435522999486
+          ],
+          "ci95_halfwidth": 0.03423265004446752,
+          "mean": 1.1082028729550184,
+          "n": 10,
+          "std": 0.0552311961652968,
+          "values": [
+            1.0899541543838513,
+            1.1015107537745432,
+            1.204542460392103,
+            1.0954275121949042,
+            1.093401313505108,
+            1.138350586198226,
+            1.132910774792478,
+            0.9982661719965837,
+            1.1570998346526467,
+            1.070565167659739
+          ]
+        },
+        "satisfied": true,
+        "threshold": 2.0
+      },
+      "mean_candidate_retrieval_fraction": {
+        "observed": {
+          "ci95": [
+            0.1259688888888889,
+            0.12632277777777778
+          ],
+          "ci95_halfwidth": 0.00017694444444444306,
+          "mean": 0.12614583333333335,
+          "n": 10,
+          "std": 0.00028548339987630986,
+          "values": [
+            0.12641666666666668,
+            0.12641666666666668,
+            0.12641666666666668,
+            0.12641666666666668,
+            0.12641666666666668,
+            0.12587500000000001,
+            0.12587500000000001,
+            0.12587500000000001,
+            0.12587500000000001,
+            0.12587500000000001
+          ]
+        },
+        "satisfied": true,
+        "threshold_max": 0.35
+      },
+      "no_exhaustive_model_execution": {
+        "observed": true,
+        "satisfied": true
+      },
+      "p95_concept_model_executions": {
+        "observed": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "ci95_halfwidth": 0.0,
+          "mean": 1.0,
+          "n": 10,
+          "std": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "satisfied": true,
+        "threshold_max": 5.0
+      },
+      "registered_concepts": {
+        "observed": {
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "ci95_halfwidth": 0.0,
+          "mean": 100.0,
+          "n": 10,
+          "std": 0.0,
+          "values": [
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "satisfied": true,
+        "threshold": 100
+      }
+    },
+    "model_executions_mean": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "ci95_halfwidth": 0.0,
+      "mean": 1.0,
+      "n": 10,
+      "std": 0.0,
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "model_executions_p95": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "ci95_halfwidth": 0.0,
+      "mean": 1.0,
+      "n": 10,
+      "std": 0.0,
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "satisfied": true,
+    "wall_clock_reduction_cold": {
+      "ci95": [
+        1.0739702229105508,
+        1.142435522999486
+      ],
+      "ci95_halfwidth": 0.03423265004446752,
+      "mean": 1.1082028729550184,
+      "n": 10,
+      "std": 0.0552311961652968,
+      "values": [
+        1.0899541543838513,
+        1.1015107537745432,
+        1.204542460392103,
+        1.0954275121949042,
+        1.093401313505108,
+        1.138350586198226,
+        1.132910774792478,
+        0.9982661719965837,
+        1.1570998346526467,
+        1.070565167659739
+      ]
+    }
+  },
+  "runs": [
+    {
+      "counts_evaluated": [
+        100,
+        250
+      ],
+      "dataset_seed": 20290121,
+      "model_seed": 42,
+      "note": "Sparse inference includes capability retrieval, compatibility reranking, model loading, selected concept execution and verification overhead. Exhaustive control executes all registered concept models per query.",
+      "primary_kind": "hierarchical_compatibility_retrieval",
+      "results_by_count": {
+        "100": {
+          "all_routing_and_verification_overhead_included": true,
+          "candidate_retrieval_count": {
+            "mean": 12.641666666666667,
+            "mean_fraction_of_library": 0.12641666666666668,
+            "p95": 15.0
+          },
+          "concept_model_executions": {
+            "forward_calls": 92,
+            "mean": 1.0,
+            "p95": 1.0,
+            "total": 240
+          },
+          "exhaustive_control": {
+            "candidate_count_mean": 100.0,
+            "forward_calls": 100,
+            "inference_cost_proxy": 70848000.0,
+            "loaded_models": 100,
+            "model_executions_mean": 100.0,
+            "model_executions_total": 24000,
+            "model_load_ms_total": 605.8294011745602,
+            "task_success_rate": 1.0,
+            "wall_clock_ms_total_cold": 710.7118000276387
+          },
+          "identifiable_selection_accuracy": 1.0,
+          "inference_cost_reduction_proxy": 3.82463347262554,
+          "no_exhaustive_model_execution": true,
+          "registered_concepts": 100,
+          "sparse_router": {
+            "candidate_scoring_ms_total": 12.705200118944049,
+            "inference_cost_proxy": 18524128.0,
+            "loaded_models": 92,
+            "model_load_ms_total": 546.6233983170241,
+            "oracle_routing": false,
+            "routing_algorithm": "hierarchical_compatibility_retrieval",
+            "wall_clock_ms_per_query_cold": 2.716902499863257,
+            "wall_clock_ms_total_cold": 652.0565999671817
+          },
+          "task_count": 240,
+          "task_success_rate": 1.0,
+          "valid_selection_accuracy": 1.0,
+          "verified_task_success_rate": 1.0,
+          "wall_clock_reduction_cold": 1.0899541543838513
+        },
+        "250": {
+          "all_routing_and_verification_overhead_included": true,
+          "candidate_retrieval_count": {
+            "mean": 31.38125,
+            "mean_fraction_of_library": 0.125525,
+            "p95": 33.0
+          },
+          "concept_model_executions": {
+            "forward_calls": 97,
+            "mean": 1.0,
+            "p95": 1.0,
+            "total": 160
+          },
+          "exhaustive_control": {
+            "candidate_count_mean": 250.0,
+            "forward_calls": 250,
+            "inference_cost_proxy": 118080000.0,
+            "loaded_models": 250,
+            "model_executions_mean": 250.0,
+            "model_executions_total": 40000,
+            "model_load_ms_total": 1484.7254001069814,
+            "task_success_rate": 1.0,
+            "wall_clock_ms_total_cold": 1737.1769999153912
+          },
+          "identifiable_selection_accuracy": 1.0,
+          "inference_cost_reduction_proxy": 3.941829703342597,
+          "no_exhaustive_model_execution": true,
+          "registered_concepts": 250,
+          "sparse_router": {
+            "candidate_scoring_ms_total": 26.568799978122115,
+            "inference_cost_proxy": 29955632.0,
+            "loaded_models": 97,
+            "model_load_ms_total": 581.4568002242595,
+            "oracle_routing": false,
+            "routing_algorithm": "hierarchical_compatibility_retrieval",
+            "wall_clock_ms_per_query_cold": 4.3998156252200715,
+            "wall_clock_ms_total_cold": 703.9705000352114
+          },
+          "task_count": 160,
+          "task_success_rate": 1.0,
+          "valid_selection_accuracy": 1.0,
+          "verified_task_success_rate": 1.0,
+          "wall_clock_reduction_cold": 2.4676843700531492
+        }
+      }
+    },
+    {
+      "counts_evaluated": [
+        100,
+        250
+      ],
+      "dataset_seed": 20290121,
+      "model_seed": 43,
+      "note": "Sparse inference includes capability retrieval, compatibility reranking, model loading, selected concept execution and verification overhead. Exhaustive control executes all registered concept models per query.",
+      "primary_kind": "hierarchical_compatibility_retrieval",
+      "results_by_count": {
+        "100": {
+          "all_routing_and_verification_overhead_included": true,
+          "candidate_retrieval_count": {
+            "mean": 12.641666666666667,
+            "mean_fraction_of_library": 0.12641666666666668,
+            "p95": 15.0
+          },
+          "concept_model_executions": {
+            "forward_calls": 92,
+            "mean": 1.0,
+            "p95": 1.0,
+            "total": 240
+          },
+          "exhaustive_control": {
+            "candidate_count_mean": 100.0,
+            "forward_calls": 100,
+            "inference_cost_proxy": 70848000.0,
+            "loaded_models": 100,
+            "model_executions_mean": 100.0,
+            "model_executions_total": 24000,
+            "model_load_ms_total": 596.2066997308284,
+            "task_success_rate": 1.0,
+            "wall_clock_ms_total_cold": 700.502899941057
+          },
+          "identifiable_selection_accuracy": 1.0,
+          "inference_cost_reduction_proxy": 3.82463347262554,
+          "no_exhaustive_model_execution": true,
+          "registered_concepts": 100,
+          "sparse_router": {
+            "candidate_scoring_ms_total": 13.300100108608603,
+            "inference_cost_proxy": 18524128.0,
+            "loaded_models": 92,
+            "model_load_ms_total": 535.1072007324547,
+            "oracle_routing": false,
+            "routing_algorithm": "hierarchical_compatibility_retrieval",
+            "wall_clock_ms_per_query_cold": 2.649780833356393,
+            "wall_clock_ms_total_cold": 635.9474000055343
+          },
+          "task_count": 240,
+          "task_success_rate": 1.0,
+          "valid_selection_accuracy": 1.0,
+          "verified_task_success_rate": 1.0,
+          "wall_clock_reduction_cold": 1.1015107537745432
+        },
+        "250": {
+          "all_routing_and_verification_overhead_included": true,
+          "candidate_retrieval_count": {
+            "mean": 31.38125,
+            "mean_fraction_of_library": 0.125525,
+            "p95": 33.0
+          },
+          "concept_model_executions": {
+            "forward_calls": 107,
+            "mean": 1.0,
+            "p95": 1.0,
+            "total": 160
+          },
+          "exhaustive_control": {
+            "candidate_count_mean": 250.0,
+            "forward_calls": 250,
+            "inference_cost_proxy": 118080000.0,
+            "loaded_models": 250,
+            "model_executions_mean": 250.0,
+            "model_executions_total": 40000,
+            "model_load_ms_total": 1579.8284986522049,
+            "task_success_rate": 1.0,
+            "wall_clock_ms_total_cold": 1837.1397000737488
+          },
+          "identifiable_selection_accuracy": 1.0,
+          "inference_cost_reduction_proxy": 3.941829703342597,
+          "no_exhaustive_model_execution": true,
+          "registered_concepts": 250,
+          "sparse_router": {
+            "candidate_scoring_ms_total": 26.40919992700219,
+            "inference_cost_proxy": 29955632.0,
+            "loaded_models": 107,
+            "model_load_ms_total": 622.7322004269809,
+            "oracle_routing": false,
+            "routing_algorithm": "hierarchical_compatibility_retrieval",
+            "wall_clock_ms_per_query_cold": 4.6988006244646385,
+            "wall_clock_ms_total_cold": 751.8080999143422
+          },
+          "task_count": 160,
+          "task_success_rate": 1.0,
+          "valid_selection_accuracy": 1.0,
+          "verified_task_success_rate": 1.0,
+          "wall_clock_reduction_cold": 2.4436285007877205
+        }
+      }
+    },
+    {
+      "counts_evaluated": [
+        100,
+        250
+      ],
+      "dataset_seed": 20290121,
+      "model_seed": 44,
+      "note": "Sparse inference includes capability retrieval, compatibility reranking, model loading, selected concept execution and verification overhead. Exhaustive control executes all registered concept models per query.",
+      "primary_kind": "hierarchical_compatibility_retrieval",
+      "results_by_count": {
+        "100": {
+          "all_routing_and_verification_overhead_included": true,
+          "candidate_retrieval_count": {
+            "mean": 12.641666666666667,
+            "mean_fraction_of_library": 0.12641666666666668,
+            "p95": 15.0
+          },
+          "concept_model_executions": {
+            "forward_calls": 88,
+            "mean": 1.0,
+            "p95": 1.0,
+            "total": 240
+          },
+          "exhaustive_control": {
+            "candidate_count_mean": 100.0,
+            "forward_calls": 100,
+            "inference_cost_proxy": 70848000.0,
+            "loaded_models": 100,
+            "model_executions_mean": 100.0,
+            "model_executions_total": 24000,
+            "model_load_ms_total": 639.8967981804162,
+            "task_success_rate": 1.0,
+            "wall_clock_ms_total_cold": 748.883199878037
+          },
+          "identifiable_selection_accuracy": 1.0,
+          "inference_cost_reduction_proxy": 3.82463347262554,
+          "no_exhaustive_model_execution": true,
+          "registered_concepts": 100,
+          "sparse_router": {
+            "candidate_scoring_ms_total": 12.89290003478527,
+            "inference_cost_proxy": 18524128.0,
+            "loaded_models": 88,
+            "model_load_ms_total": 521.1446983739734,
+            "oracle_routing": false,
+            "routing_algorithm": "hierarchical_compatibility_retrieval",
+            "wall_clock_ms_per_query_cold": 2.590482916760569,
+            "wall_clock_ms_total_cold": 621.7159000225365
+          },
+          "task_count": 240,
+          "task_success_rate": 1.0,
+          "valid_selection_accuracy": 1.0,
+          "verified_task_success_rate": 1.0,
+          "wall_clock_reduction_cold": 1.204542460392103
+        },
+        "250": {
+          "all_routing_and_verification_overhead_included": true,
+          "candidate_retrieval_count": {
+            "mean": 31.38125,
+            "mean_fraction_of_library": 0.125525,
+            "p95": 33.0
+          },
+          "concept_model_executions": {
+            "forward_calls": 105,
+            "mean": 1.0,
+            "p95": 1.0,
+            "total": 160
+          },
+          "exhaustive_control": {
+            "candidate_count_mean": 250.0,
+            "forward_calls": 250,
+            "inference_cost_proxy": 118080000.0,
+            "loaded_models": 250,
+            "model_executions_mean": 250.0,
+            "model_executions_total": 40000,
+            "model_load_ms_total": 1486.7776967585087,
+            "task_success_rate": 1.0,
+            "wall_clock_ms_total_cold": 1747.5145000498742
+          },
+          "identifiable_selection_accuracy": 1.0,
+          "inference_cost_reduction_proxy": 3.941829703342597,
+          "no_exhaustive_model_execution": true,
+          "registered_concepts": 250,
+          "sparse_router": {
+            "candidate_scoring_ms_total": 28.490600176155567,
+            "inference_cost_proxy": 29955632.0,
+            "loaded_models": 105,
+            "model_load_ms_total": 617.5788016989827,
+            "oracle_routing": false,
+            "routing_algorithm": "hierarchical_compatibility_retrieval",
+            "wall_clock_ms_per_query_cold": 4.675383750873152,
+            "wall_clock_ms_total_cold": 748.0614001397043
+          },
+          "task_count": 160,
+          "task_success_rate": 1.0,
+          "valid_selection_accuracy": 1.0,
+          "verified_task_success_rate": 1.0,
+          "wall_clock_reduction_cold": 2.3360575745834726
+        }
+      }
+    },
+    {
+      "counts_evaluated": [
+        100,
+        250
+      ],
+      "dataset_seed": 20290121,
+      "model_seed": 45,
+      "note": "Sparse inference includes capability retrieval, compatibility reranking, model loading, selected concept execution and verification overhead. Exhaustive control executes all registered concept models per query.",
+      "primary_kind": "hierarchical_compatibility_retrieval",
+      "results_by_count": {
+        "100": {
+          "all_routing_and_verification_overhead_included": true,
+          "candidate_retrieval_count": {
+            "mean": 12.641666666666667,
+            "mean_fraction_of_library": 0.12641666666666668,
+            "p95": 15.0
+          },
+          "concept_model_executions": {
+            "forward_calls": 88,
+            "mean": 1.0,
+            "p95": 1.0,
+            "total": 240
+          },
+          "exhaustive_control": {
+            "candidate_count_mean": 100.0,
+            "forward_calls": 100,
+            "inference_cost_proxy": 70848000.0,
+            "loaded_models": 100,
+            "model_executions_mean": 100.0,
+            "model_executions_total": 24000,
+            "model_load_ms_total": 593.3100993279368,
+            "task_success_rate": 1.0,
+            "wall_clock_ms_total_cold": 700.4502001218498
+          },
+          "identifiable_selection_accuracy": 1.0,
+          "inference_cost_reduction_proxy": 3.82463347262554,
+          "no_exhaustive_model_execution": true,
+          "registered_concepts": 100,
+          "sparse_router": {
+            "candidate_scoring_ms_total": 12.474700110033154,
+            "inference_cost_proxy": 18524128.0,
+            "loaded_models": 88,
+            "model_load_ms_total": 538.2012990303338,
+            "oracle_routing": false,
+            "routing_algorithm": "hierarchical_compatibility_retrieval",
+            "wall_clock_ms_per_query_cold": 2.664295417101433,
+            "wall_clock_ms_total_cold": 639.4309001043439
+          },
+          "task_count": 240,
+          "task_success_rate": 1.0,
+          "valid_selection_accuracy": 1.0,
+          "verified_task_success_rate": 1.0,
+          "wall_clock_reduction_cold": 1.0954275121949042
+        },
+        "250": {
+          "all_routing_and_verification_overhead_included": true,
+          "candidate_retrieval_count": {
+            "mean": 31.38125,
+            "mean_fraction_of_library": 0.125525,
+            "p95": 33.0
+          },
+          "concept_model_executions": {
+            "forward_calls": 113,
+            "mean": 1.0,
+            "p95": 1.0,
+            "total": 160
+          },
+          "exhaustive_control": {
+            "candidate_count_mean": 250.0,
+            "forward_calls": 250,
+            "inference_cost_proxy": 118080000.0,
+            "loaded_models": 250,
+            "model_executions_mean": 250.0,
+            "model_executions_total": 40000,
+            "model_load_ms_total": 1487.7968004439026,
+            "task_success_rate": 1.0,
+            "wall_clock_ms_total_cold": 1747.5644000805914
+          },
+          "identifiable_selection_accuracy": 1.0,
+          "inference_cost_reduction_proxy": 3.941829703342597,
+          "no_exhaustive_model_execution": true,
+          "registered_concepts": 250,
+          "sparse_router": {
+            "candidate_scoring_ms_total": 24.627499980852008,
+            "inference_cost_proxy": 29955632.0,
+            "loaded_models": 113,
+            "model_load_ms_total": 671.4117014780641,
+            "oracle_routing": false,
+            "routing_algorithm": "hierarchical_compatibility_retrieval",
+            "wall_clock_ms_per_query_cold": 5.043288123852108,
+            "wall_clock_ms_total_cold": 806.9260998163372
+          },
+          "task_count": 160,
+          "task_success_rate": 1.0,
+          "valid_selection_accuracy": 1.0,
+          "verified_task_success_rate": 1.0,
+          "wall_clock_reduction_cold": 2.1657056333638867
+        }
+      }
+    },
+    {
+      "counts_evaluated": [
+        100,
+        250
+      ],
+      "dataset_seed": 20290121,
+      "model_seed": 46,
+      "note": "Sparse inference includes capability retrieval, compatibility reranking, model loading, selected concept execution and verification overhead. Exhaustive control executes all registered concept models per query.",
+      "primary_kind": "hierarchical_compatibility_retrieval",
+      "results_by_count": {
+        "100": {
+          "all_routing_and_verification_overhead_included": true,
+          "candidate_retrieval_count": {
+            "mean": 12.641666666666667,
+            "mean_fraction_of_library": 0.12641666666666668,
+            "p95": 15.0
+          },
+          "concept_model_executions": {
+            "forward_calls": 91,
+            "mean": 1.0,
+            "p95": 1.0,
+            "total": 240
+          },
+          "exhaustive_control": {
+            "candidate_count_mean": 100.0,
+            "forward_calls": 100,
+            "inference_cost_proxy": 70848000.0,
+            "loaded_models": 100,
+            "model_executions_mean": 100.0,
+            "model_executions_total": 24000,
+            "model_load_ms_total": 612.6514996867627,
+            "task_success_rate": 1.0,
+            "wall_clock_ms_total_cold": 722.6285999640822
+          },
+          "identifiable_selection_accuracy": 1.0,
+          "inference_cost_reduction_proxy": 3.82463347262554,
+          "no_exhaustive_model_execution": true,
+          "registered_concepts": 100,
+          "sparse_router": {
+            "candidate_scoring_ms_total": 12.284899828955531,
+            "inference_cost_proxy": 18524128.0,
+            "loaded_models": 91,
+            "model_load_ms_total": 557.6900006271899,
+            "oracle_routing": false,
+            "routing_algorithm": "hierarchical_compatibility_retrieval",
+            "wall_clock_ms_per_query_cold": 2.7537487495768196,
+            "wall_clock_ms_total_cold": 660.8996998984367
+          },
+          "task_count": 240,
+          "task_success_rate": 1.0,
+          "valid_selection_accuracy": 1.0,
+          "verified_task_success_rate": 1.0,
+          "wall_clock_reduction_cold": 1.093401313505108
+        },
+        "250": {
+          "all_routing_and_verification_overhead_included": true,
+          "candidate_retrieval_count": {
+            "mean": 31.38125,
+            "mean_fraction_of_library": 0.125525,
+            "p95": 33.0
+          },
+          "concept_model_executions": {
+            "forward_calls": 106,
+            "mean": 1.0,
+            "p95": 1.0,
+            "total": 160
+          },
+          "exhaustive_control": {
+            "candidate_count_mean": 250.0,
+            "forward_calls": 250,
+            "inference_cost_proxy": 118080000.0,
+            "loaded_models": 250,
+            "model_executions_mean": 250.0,
+            "model_executions_total": 40000,
+            "model_load_ms_total": 1622.8670009877533,
+            "task_success_rate": 1.0,
+            "wall_clock_ms_total_cold": 1900.6199000868946
+          },
+          "identifiable_selection_accuracy": 1.0,
+          "inference_cost_reduction_proxy": 3.941829703342597,
+          "no_exhaustive_model_execution": true,
+          "registered_concepts": 250,
+          "sparse_router": {
+            "candidate_scoring_ms_total": 25.047400034964085,
+            "inference_cost_proxy": 29955632.0,
+            "loaded_models": 106,
+            "model_load_ms_total": 662.2651999350637,
+            "oracle_routing": false,
+            "routing_algorithm": "hierarchical_compatibility_retrieval",
+            "wall_clock_ms_per_query_cold": 4.982825000479352,
+            "wall_clock_ms_total_cold": 797.2520000766963
+          },
+          "task_count": 160,
+          "task_success_rate": 1.0,
+          "valid_selection_accuracy": 1.0,
+          "verified_task_success_rate": 1.0,
+          "wall_clock_reduction_cold": 2.383963790500436
+        }
+      }
+    },
+    {
+      "counts_evaluated": [
+        100,
+        250
+      ],
+      "dataset_seed": 20290131,
+      "model_seed": 42,
+      "note": "Sparse inference includes capability retrieval, compatibility reranking, model loading, selected concept execution and verification overhead. Exhaustive control executes all registered concept models per query.",
+      "primary_kind": "hierarchical_compatibility_retrieval",
+      "results_by_count": {
+        "100": {
+          "all_routing_and_verification_overhead_included": true,
+          "candidate_retrieval_count": {
+            "mean": 12.5875,
+            "mean_fraction_of_library": 0.12587500000000001,
+            "p95": 15.0
+          },
+          "concept_model_executions": {
+            "forward_calls": 96,
+            "mean": 1.0,
+            "p95": 1.0,
+            "total": 240
+          },
+          "exhaustive_control": {
+            "candidate_count_mean": 100.0,
+            "forward_calls": 100,
+            "inference_cost_proxy": 70848000.0,
+            "loaded_models": 100,
+            "model_executions_mean": 100.0,
+            "model_executions_total": 24000,
+            "model_load_ms_total": 680.8201984968036,
+            "task_success_rate": 1.0,
+            "wall_clock_ms_total_cold": 784.9073000252247
+          },
+          "identifiable_selection_accuracy": 1.0,
+          "inference_cost_reduction_proxy": 3.8404596062227934,
+          "no_exhaustive_model_execution": true,
+          "registered_concepts": 100,
+          "sparse_router": {
+            "candidate_scoring_ms_total": 14.587299898266792,
+            "inference_cost_proxy": 18447792.0,
+            "loaded_models": 96,
+            "model_load_ms_total": 580.0297004170716,
+            "oracle_routing": false,
+            "routing_algorithm": "hierarchical_compatibility_retrieval",
+            "wall_clock_ms_per_query_cold": 2.8729699998317906,
+            "wall_clock_ms_total_cold": 689.5127999596298
+          },
+          "task_count": 240,
+          "task_success_rate": 1.0,
+          "valid_selection_accuracy": 1.0,
+          "verified_task_success_rate": 1.0,
+          "wall_clock_reduction_cold": 1.138350586198226
+        },
+        "250": {
+          "all_routing_and_verification_overhead_included": true,
+          "candidate_retrieval_count": {
+            "mean": 31.04375,
+            "mean_fraction_of_library": 0.124175,
+            "p95": 33.0
+          },
+          "concept_model_executions": {
+            "forward_calls": 101,
+            "mean": 1.0,
+            "p95": 1.0,
+            "total": 160
+          },
+          "exhaustive_control": {
+            "candidate_count_mean": 250.0,
+            "forward_calls": 250,
+            "inference_cost_proxy": 118080000.0,
+            "loaded_models": 250,
+            "model_executions_mean": 250.0,
+            "model_executions_total": 40000,
+            "model_load_ms_total": 1514.3632013350725,
+            "task_success_rate": 1.0,
+            "wall_clock_ms_total_cold": 1767.9890000727028
+          },
+          "identifiable_selection_accuracy": 1.0,
+          "inference_cost_reduction_proxy": 3.984001373346815,
+          "no_exhaustive_model_execution": true,
+          "registered_concepts": 250,
+          "sparse_router": {
+            "candidate_scoring_ms_total": 28.193699894472957,
+            "inference_cost_proxy": 29638544.0,
+            "loaded_models": 101,
+            "model_load_ms_total": 590.2630020864308,
+            "oracle_routing": false,
+            "routing_algorithm": "hierarchical_compatibility_retrieval",
+            "wall_clock_ms_per_query_cold": 4.474513749300968,
+            "wall_clock_ms_total_cold": 715.9221998881549
+          },
+          "task_count": 160,
+          "task_success_rate": 1.0,
+          "valid_selection_accuracy": 1.0,
+          "verified_task_success_rate": 1.0,
+          "wall_clock_reduction_cold": 2.4695267172171884
+        }
+      }
+    },
+    {
+      "counts_evaluated": [
+        100,
+        250
+      ],
+      "dataset_seed": 20290131,
+      "model_seed": 43,
+      "note": "Sparse inference includes capability retrieval, compatibility reranking, model loading, selected concept execution and verification overhead. Exhaustive control executes all registered concept models per query.",
+      "primary_kind": "hierarchical_compatibility_retrieval",
+      "results_by_count": {
+        "100": {
+          "all_routing_and_verification_overhead_included": true,
+          "candidate_retrieval_count": {
+            "mean": 12.5875,
+            "mean_fraction_of_library": 0.12587500000000001,
+            "p95": 15.0
+          },
+          "concept_model_executions": {
+            "forward_calls": 87,
+            "mean": 1.0,
+            "p95": 1.0,
+            "total": 240
+          },
+          "exhaustive_control": {
+            "candidate_count_mean": 100.0,
+            "forward_calls": 100,
+            "inference_cost_proxy": 70848000.0,
+            "loaded_models": 100,
+            "model_executions_mean": 100.0,
+            "model_executions_total": 24000,
+            "model_load_ms_total": 598.8685991615057,
+            "task_success_rate": 1.0,
+            "wall_clock_ms_total_cold": 701.5660998877138
+          },
+          "identifiable_selection_accuracy": 1.0,
+          "inference_cost_reduction_proxy": 3.8404596062227934,
+          "no_exhaustive_model_execution": true,
+          "registered_concepts": 100,
+          "sparse_router": {
+            "candidate_scoring_ms_total": 13.233199948444963,
+            "inference_cost_proxy": 18447792.0,
+            "loaded_models": 87,
+            "model_load_ms_total": 519.4973011966795,
+            "oracle_routing": false,
+            "routing_algorithm": "hierarchical_compatibility_retrieval",
+            "wall_clock_ms_per_query_cold": 2.5802491669310257,
+            "wall_clock_ms_total_cold": 619.2598000634462
+          },
+          "task_count": 240,
+          "task_success_rate": 1.0,
+          "valid_selection_accuracy": 1.0,
+          "verified_task_success_rate": 1.0,
+          "wall_clock_reduction_cold": 1.132910774792478
+        },
+        "250": {
+          "all_routing_and_verification_overhead_included": true,
+          "candidate_retrieval_count": {
+            "mean": 31.04375,
+            "mean_fraction_of_library": 0.124175,
+            "p95": 33.0
+          },
+          "concept_model_executions": {
+            "forward_calls": 99,
+            "mean": 1.0,
+            "p95": 1.0,
+            "total": 160
+          },
+          "exhaustive_control": {
+            "candidate_count_mean": 250.0,
+            "forward_calls": 250,
+            "inference_cost_proxy": 118080000.0,
+            "loaded_models": 250,
+            "model_executions_mean": 250.0,
+            "model_executions_total": 40000,
+            "model_load_ms_total": 1521.3694018311799,
+            "task_success_rate": 1.0,
+            "wall_clock_ms_total_cold": 1784.3961000908166
+          },
+          "identifiable_selection_accuracy": 1.0,
+          "inference_cost_reduction_proxy": 3.984001373346815,
+          "no_exhaustive_model_execution": true,
+          "registered_concepts": 250,
+          "sparse_router": {
+            "candidate_scoring_ms_total": 24.687400087714195,
+            "inference_cost_proxy": 29638544.0,
+            "loaded_models": 99,
+            "model_load_ms_total": 590.1117015164346,
+            "oracle_routing": false,
+            "routing_algorithm": "hierarchical_compatibility_retrieval",
+            "wall_clock_ms_per_query_cold": 4.444052500184625,
+            "wall_clock_ms_total_cold": 711.0484000295401
+          },
+          "task_count": 160,
+          "task_success_rate": 1.0,
+          "valid_selection_accuracy": 1.0,
+          "verified_task_success_rate": 1.0,
+          "wall_clock_reduction_cold": 2.509528324677596
+        }
+      }
+    },
+    {
+      "counts_evaluated": [
+        100,
+        250
+      ],
+      "dataset_seed": 20290131,
+      "model_seed": 44,
+      "note": "Sparse inference includes capability retrieval, compatibility reranking, model loading, selected concept execution and verification overhead. Exhaustive control executes all registered concept models per query.",
+      "primary_kind": "hierarchical_compatibility_retrieval",
+      "results_by_count": {
+        "100": {
+          "all_routing_and_verification_overhead_included": true,
+          "candidate_retrieval_count": {
+            "mean": 12.5875,
+            "mean_fraction_of_library": 0.12587500000000001,
+            "p95": 15.0
+          },
+          "concept_model_executions": {
+            "forward_calls": 92,
+            "mean": 1.0,
+            "p95": 1.0,
+            "total": 240
+          },
+          "exhaustive_control": {
+            "candidate_count_mean": 100.0,
+            "forward_calls": 100,
+            "inference_cost_proxy": 70848000.0,
+            "loaded_models": 100,
+            "model_executions_mean": 100.0,
+            "model_executions_total": 24000,
+            "model_load_ms_total": 590.5567998997867,
+            "task_success_rate": 1.0,
+            "wall_clock_ms_total_cold": 692.8677998948842
+          },
+          "identifiable_selection_accuracy": 1.0,
+          "inference_cost_reduction_proxy": 3.8404596062227934,
+          "no_exhaustive_model_execution": true,
+          "registered_concepts": 100,
+          "sparse_router": {
+            "candidate_scoring_ms_total": 13.11489986255765,
+            "inference_cost_proxy": 18447792.0,
+            "loaded_models": 92,
+            "model_load_ms_total": 587.7908985130489,
+            "oracle_routing": false,
+            "routing_algorithm": "hierarchical_compatibility_retrieval",
+            "wall_clock_ms_per_query_cold": 2.89196333324071,
+            "wall_clock_ms_total_cold": 694.0711999777704
+          },
+          "task_count": 240,
+          "task_success_rate": 1.0,
+          "valid_selection_accuracy": 1.0,
+          "verified_task_success_rate": 1.0,
+          "wall_clock_reduction_cold": 0.9982661719965837
+        },
+        "250": {
+          "all_routing_and_verification_overhead_included": true,
+          "candidate_retrieval_count": {
+            "mean": 31.04375,
+            "mean_fraction_of_library": 0.124175,
+            "p95": 33.0
+          },
+          "concept_model_executions": {
+            "forward_calls": 102,
+            "mean": 1.0,
+            "p95": 1.0,
+            "total": 160
+          },
+          "exhaustive_control": {
+            "candidate_count_mean": 250.0,
+            "forward_calls": 250,
+            "inference_cost_proxy": 118080000.0,
+            "loaded_models": 250,
+            "model_executions_mean": 250.0,
+            "model_executions_total": 40000,
+            "model_load_ms_total": 1584.3029022216797,
+            "task_success_rate": 1.0,
+            "wall_clock_ms_total_cold": 1843.3795999735594
+          },
+          "identifiable_selection_accuracy": 1.0,
+          "inference_cost_reduction_proxy": 3.984001373346815,
+          "no_exhaustive_model_execution": true,
+          "registered_concepts": 250,
+          "sparse_router": {
+            "candidate_scoring_ms_total": 27.623399859294295,
+            "inference_cost_proxy": 29638544.0,
+            "loaded_models": 102,
+            "model_load_ms_total": 617.5954015925527,
+            "oracle_routing": false,
+            "routing_algorithm": "hierarchical_compatibility_retrieval",
+            "wall_clock_ms_per_query_cold": 4.660628124838695,
+            "wall_clock_ms_total_cold": 745.7004999741912
+          },
+          "task_count": 160,
+          "task_success_rate": 1.0,
+          "valid_selection_accuracy": 1.0,
+          "verified_task_success_rate": 1.0,
+          "wall_clock_reduction_cold": 2.4720106799410204
+        }
+      }
+    },
+    {
+      "counts_evaluated": [
+        100,
+        250
+      ],
+      "dataset_seed": 20290131,
+      "model_seed": 45,
+      "note": "Sparse inference includes capability retrieval, compatibility reranking, model loading, selected concept execution and verification overhead. Exhaustive control executes all registered concept models per query.",
+      "primary_kind": "hierarchical_compatibility_retrieval",
+      "results_by_count": {
+        "100": {
+          "all_routing_and_verification_overhead_included": true,
+          "candidate_retrieval_count": {
+            "mean": 12.5875,
+            "mean_fraction_of_library": 0.12587500000000001,
+            "p95": 15.0
+          },
+          "concept_model_executions": {
+            "forward_calls": 93,
+            "mean": 1.0,
+            "p95": 1.0,
+            "total": 240
+          },
+          "exhaustive_control": {
+            "candidate_count_mean": 100.0,
+            "forward_calls": 100,
+            "inference_cost_proxy": 70848000.0,
+            "loaded_models": 100,
+            "model_executions_mean": 100.0,
+            "model_executions_total": 24000,
+            "model_load_ms_total": 663.724600803107,
+            "task_success_rate": 1.0,
+            "wall_clock_ms_total_cold": 765.0131999980658
+          },
+          "identifiable_selection_accuracy": 1.0,
+          "inference_cost_reduction_proxy": 3.8404596062227934,
+          "no_exhaustive_model_execution": true,
+          "registered_concepts": 100,
+          "sparse_router": {
+            "candidate_scoring_ms_total": 12.9592998418957,
+            "inference_cost_proxy": 18447792.0,
+            "loaded_models": 93,
+            "model_load_ms_total": 557.5736006721854,
+            "oracle_routing": false,
+            "routing_algorithm": "hierarchical_compatibility_retrieval",
+            "wall_clock_ms_per_query_cold": 2.7547795829984048,
+            "wall_clock_ms_total_cold": 661.1470999196172
+          },
+          "task_count": 240,
+          "task_success_rate": 1.0,
+          "valid_selection_accuracy": 1.0,
+          "verified_task_success_rate": 1.0,
+          "wall_clock_reduction_cold": 1.1570998346526467
+        },
+        "250": {
+          "all_routing_and_verification_overhead_included": true,
+          "candidate_retrieval_count": {
+            "mean": 31.04375,
+            "mean_fraction_of_library": 0.124175,
+            "p95": 33.0
+          },
+          "concept_model_executions": {
+            "forward_calls": 100,
+            "mean": 1.0,
+            "p95": 1.0,
+            "total": 160
+          },
+          "exhaustive_control": {
+            "candidate_count_mean": 250.0,
+            "forward_calls": 250,
+            "inference_cost_proxy": 118080000.0,
+            "loaded_models": 250,
+            "model_executions_mean": 250.0,
+            "model_executions_total": 40000,
+            "model_load_ms_total": 1468.4998006559908,
+            "task_success_rate": 1.0,
+            "wall_clock_ms_total_cold": 1723.7202001269907
+          },
+          "identifiable_selection_accuracy": 1.0,
+          "inference_cost_reduction_proxy": 3.984001373346815,
+          "no_exhaustive_model_execution": true,
+          "registered_concepts": 250,
+          "sparse_router": {
+            "candidate_scoring_ms_total": 24.663400137796998,
+            "inference_cost_proxy": 29638544.0,
+            "loaded_models": 100,
+            "model_load_ms_total": 589.8794997483492,
+            "oracle_routing": false,
+            "routing_algorithm": "hierarchical_compatibility_retrieval",
+            "wall_clock_ms_per_query_cold": 4.458019376033917,
+            "wall_clock_ms_total_cold": 713.2831001654267
+          },
+          "task_count": 160,
+          "task_success_rate": 1.0,
+          "valid_selection_accuracy": 1.0,
+          "verified_task_success_rate": 1.0,
+          "wall_clock_reduction_cold": 2.4166003648862846
+        }
+      }
+    },
+    {
+      "counts_evaluated": [
+        100,
+        250
+      ],
+      "dataset_seed": 20290131,
+      "model_seed": 46,
+      "note": "Sparse inference includes capability retrieval, compatibility reranking, model loading, selected concept execution and verification overhead. Exhaustive control executes all registered concept models per query.",
+      "primary_kind": "hierarchical_compatibility_retrieval",
+      "results_by_count": {
+        "100": {
+          "all_routing_and_verification_overhead_included": true,
+          "candidate_retrieval_count": {
+            "mean": 12.5875,
+            "mean_fraction_of_library": 0.12587500000000001,
+            "p95": 15.0
+          },
+          "concept_model_executions": {
+            "forward_calls": 91,
+            "mean": 1.0,
+            "p95": 1.0,
+            "total": 240
+          },
+          "exhaustive_control": {
+            "candidate_count_mean": 100.0,
+            "forward_calls": 100,
+            "inference_cost_proxy": 70848000.0,
+            "loaded_models": 100,
+            "model_executions_mean": 100.0,
+            "model_executions_total": 24000,
+            "model_load_ms_total": 584.9063014611602,
+            "task_success_rate": 1.0,
+            "wall_clock_ms_total_cold": 688.2883999496698
+          },
+          "identifiable_selection_accuracy": 1.0,
+          "inference_cost_reduction_proxy": 3.8404596062227934,
+          "no_exhaustive_model_execution": true,
+          "registered_concepts": 100,
+          "sparse_router": {
+            "candidate_scoring_ms_total": 21.493100095540285,
+            "inference_cost_proxy": 18447792.0,
+            "loaded_models": 91,
+            "model_load_ms_total": 531.663199653849,
+            "oracle_routing": false,
+            "routing_algorithm": "hierarchical_compatibility_retrieval",
+            "wall_clock_ms_per_query_cold": 2.6788358334063864,
+            "wall_clock_ms_total_cold": 642.9206000175327
+          },
+          "task_count": 240,
+          "task_success_rate": 1.0,
+          "valid_selection_accuracy": 1.0,
+          "verified_task_success_rate": 1.0,
+          "wall_clock_reduction_cold": 1.070565167659739
+        },
+        "250": {
+          "all_routing_and_verification_overhead_included": true,
+          "candidate_retrieval_count": {
+            "mean": 31.04375,
+            "mean_fraction_of_library": 0.124175,
+            "p95": 33.0
+          },
+          "concept_model_executions": {
+            "forward_calls": 104,
+            "mean": 1.0,
+            "p95": 1.0,
+            "total": 160
+          },
+          "exhaustive_control": {
+            "candidate_count_mean": 250.0,
+            "forward_calls": 250,
+            "inference_cost_proxy": 118080000.0,
+            "loaded_models": 250,
+            "model_executions_mean": 250.0,
+            "model_executions_total": 40000,
+            "model_load_ms_total": 1476.87110141851,
+            "task_success_rate": 1.0,
+            "wall_clock_ms_total_cold": 1730.2045000251383
+          },
+          "identifiable_selection_accuracy": 1.0,
+          "inference_cost_reduction_proxy": 3.984001373346815,
+          "no_exhaustive_model_execution": true,
+          "registered_concepts": 250,
+          "sparse_router": {
+            "candidate_scoring_ms_total": 25.80499998293817,
+            "inference_cost_proxy": 29638544.0,
+            "loaded_models": 104,
+            "model_load_ms_total": 620.2050999272615,
+            "oracle_routing": false,
+            "routing_algorithm": "hierarchical_compatibility_retrieval",
+            "wall_clock_ms_per_query_cold": 4.673769998771604,
+            "wall_clock_ms_total_cold": 747.8031998034567
+          },
+          "task_count": 160,
+          "task_success_rate": 1.0,
+          "valid_selection_accuracy": 1.0,
+          "verified_task_success_rate": 1.0,
+          "wall_clock_reduction_cold": 2.3137163634494793
+        }
+      }
+    }
+  ]
+}

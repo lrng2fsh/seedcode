@@ -1,0 +1,67 @@
+{
+  "audit": {
+    "artifact": "stages/audit.json",
+    "extra": {},
+    "key": "d624c8bf7cc1d4388eec6d25b08882043ddda2b60821d525139a03590dbad4ae"
+  },
+  "confirmation_run_ds20290121_seed42_n250": {
+    "artifact": "stages/confirmation_runs/run_ds20290121_seed42.json",
+    "extra": {},
+    "key": "acc6abd7c30d84f60d89ae36d07edb01002a987b5aaeee6903b4fe84fe86ae8e"
+  },
+  "confirmation_run_ds20290121_seed43_n250": {
+    "artifact": "stages/confirmation_runs/run_ds20290121_seed43.json",
+    "extra": {},
+    "key": "6b66f446b0a0b814c24aece1ba8e4277d2fcaddcacee9a4cc16b636ad401e128"
+  },
+  "confirmation_run_ds20290121_seed44_n250": {
+    "artifact": "stages/confirmation_runs/run_ds20290121_seed44.json",
+    "extra": {},
+    "key": "cf5c13bf03d3f01c402c8ad688dcec1d2e4dd0a424203afd7a93afad52988625"
+  },
+  "confirmation_run_ds20290121_seed45_n250": {
+    "artifact": "stages/confirmation_runs/run_ds20290121_seed45.json",
+    "extra": {},
+    "key": "1b2203ea9903df54edc7bade91103a1398592b32f4897b1dd2ac1f43d32a59cf"
+  },
+  "confirmation_run_ds20290121_seed46_n250": {
+    "artifact": "stages/confirmation_runs/run_ds20290121_seed46.json",
+    "extra": {},
+    "key": "49ddddddc61435918c0b3036909f93c4cd3a3571948a9286c1804224fbe37e53"
+  },
+  "confirmation_run_ds20290131_seed42_n250": {
+    "artifact": "stages/confirmation_runs/run_ds20290131_seed42.json",
+    "extra": {},
+    "key": "a68f6e1fead800f0ebfd7471f931c24562fb8517f9e1250264560ec9e6d14d67"
+  },
+  "confirmation_run_ds20290131_seed43_n250": {
+    "artifact": "stages/confirmation_runs/run_ds20290131_seed43.json",
+    "extra": {},
+    "key": "1fc91231309004d47d3ac4e250d64c8cbcc02a1004e7695e5e9752502740bdf1"
+  },
+  "confirmation_run_ds20290131_seed44_n250": {
+    "artifact": "stages/confirmation_runs/run_ds20290131_seed44.json",
+    "extra": {},
+    "key": "12652b94820de8c5ceb4363b60b85cf44b70751daf9a09a58841cfe54e818797"
+  },
+  "confirmation_run_ds20290131_seed45_n250": {
+    "artifact": "stages/confirmation_runs/run_ds20290131_seed45.json",
+    "extra": {},
+    "key": "6ee22eb9ef071e134a55040d2467b8a29bb43aa726d035f04ce0abc2702b1403"
+  },
+  "confirmation_run_ds20290131_seed46_n250": {
+    "artifact": "stages/confirmation_runs/run_ds20290131_seed46.json",
+    "extra": {},
+    "key": "2c364643e67bb2e6a51d32e53c48f12142f0a69efc12b222969702e76efff403"
+  },
+  "stage_a_ds20290121_n250_confirmation": {
+    "artifact": "stages/reference_ds20290121_n250_confirmation.json",
+    "extra": {},
+    "key": "ad669ec9d377994767f0cbe2aee33232374d8f9e2086f2967deef60720b8b1bd"
+  },
+  "stage_a_ds20290131_n250_confirmation": {
+    "artifact": "stages/reference_ds20290131_n250_confirmation.json",
+    "extra": {},
+    "key": "d40aa9c21450a7be9f0d8de2006434efc3250552d5c85f9488e4265487d3ce79"
+  }
+}

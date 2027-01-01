@@ -1,0 +1,3173 @@
+{
+  "audit_dataset_seed": 20290111,
+  "confirmation_dataset_seeds": [
+    20290121,
+    20290131
+  ],
+  "created_before_formal_run": true,
+  "definitions": {
+    "ambiguous_tasks": "Task success is verified by goal equality, accepting any valid concept or plan; arbitrary reference concept identity is never required.",
+    "cost_accounting": "All router parameters, concept descriptors/embeddings, indexes, retrieval/search expansions, model loading, verification and planning overhead are recorded; estimated FLOPs proxies are separate from measured wall-clock. Sparse claims require lower cost than exhaustive concept evaluation.",
+    "knowledge_gap": "POTENTIAL_KNOWLEDGE_GAP is a hypothesis, not proof of a missing concept; SEARCH_EXHAUSTED, INSUFFICIENT_EVIDENCE, AMBIGUOUS and OUTSIDE_COMPETENCE are reported separately and never collapsed into gap positives.",
+    "reference_library": "Frozen M2.3 H architecture (local-role 8-d input, hidden 32, 2 layers, 140 steps, boundary_mixture + training-only exact-rule rollouts) used as the frozen concept checkpoint library; checkpoints are registered lazily and never modified by routing experiments.",
+    "resource_budget": "M3 compute budget 8 GPU-hours tracked separately from historical M2 research; persistent ResourceTracker, per-step enforcement, stage cache/resume, checkpointing and CPU smoke mode.",
+    "role_conditions": {
+      "D1_declared_roles": "Declared source/target roles available to router/executor.",
+      "D2_source_hidden": "Source variable role withheld; target role declared; system must bind source through permitted variable candidates and model/goal verification; hidden fields are not read.",
+      "D3_fully_hidden": "Both roles withheld; exploratory role-binding search over permitted variable pairs; no manual task-specific role assignment during inference; not formal qualification gate."
+    },
+    "task_information": "Router inference receives only initial state, desired outcome/goal, observations/masks, permitted horizon/constraints and interaction history where applicable. Concept ids, names, indices, ordering, rules/thresholds and hidden role labels are never inference inputs.",
+    "verification": "Independent symbolic verifier uses exact world rules/concept specs only for benchmark ground-truth labels; router/planner inference uses only external goals and frozen model predictions; models never validate their own predictions as ground truth."
+  },
+  "dev_dataset_seed": 20290101,
+  "evaluation_config": {
+    "audit_library_concepts": 100,
+    "audit_model_seeds": [
+      42,
+      43
+    ],
+    "confirmation_library_concepts": 250,
+    "development_model_seeds": [
+      42
+    ],
+    "gap_counts": {
+      "ambiguous_goal": 40,
+      "impossible_goal": 40,
+      "information_missing": 40,
+      "known_composition": 40,
+      "known_single": 80,
+      "known_unfamiliar_inputs": 40,
+      "no_action": 20,
+      "stochastic_outcome": 40,
+      "withheld_concept": 80
+    }
+  },
+  "fingerprints": {
+    "audit": {
+      "world": {
+        "base_split_fingerprint": "f2839fc8ef3e62d5d0d921f9a6d6a63a429a3f17e392335526bfc9a557e5680d",
+        "dataset_seed": 20290111,
+        "split_fingerprint": "40fea0c4c9c210aaa63567f7efd95aeb93b4ea055de53a47eec089baa3081eff"
+      }
+    },
+    "confirmation": {
+      "20290121": {
+        "base_split_fingerprint": "1ce7a412ecc8b235bba6ceb80f9a4c2cac58d854c03bf6d51ee9a079db59b422",
+        "dataset_seed": 20290121,
+        "split_fingerprint": "b4b66f532146f09669301bc513abc6482821aa4aa276df9d62b6a2d110dd5222"
+      },
+      "20290131": {
+        "base_split_fingerprint": "8cf4878adcb2ca3896007d64a479a33ececae13dd1c69f34a056ae0d6f7ff104",
+        "dataset_seed": 20290131,
+        "split_fingerprint": "0caaf55f05d46b1e8d011b612b1a37b0bcd8bb8afa5840935243a4bd29f720fc"
+      }
+    },
+    "development": {
+      "world": {
+        "base_split_fingerprint": "ac41a051da37c0372e077a7d663801aa6b504e8d0f573cbc42bce78040e5445b",
+        "dataset_seed": 20290101,
+        "split_fingerprint": "c24adc0fecde45af91e50bf5fea8e235316860016a5059d27e2df55ec3e2f642"
+      }
+    },
+    "selection": {
+      "audit_dataset_seed": 20290111,
+      "confirmation_dataset_seeds": [
+        20290121,
+        20290131
+      ],
+      "dev_dataset_seed": 20290101,
+      "library_concepts": [
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s1_boost",
+          "index": 0,
+          "name": "t0_s1_boost_th1",
+          "rule": "boost",
+          "source_var": 1,
+          "target_var": 0,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s1_reduce",
+          "index": 1,
+          "name": "t0_s1_reduce_th1",
+          "rule": "reduce",
+          "source_var": 1,
+          "target_var": 0,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s1_set",
+          "index": 2,
+          "name": "t0_s1_set_th1",
+          "rule": "set",
+          "source_var": 1,
+          "target_var": 0,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s2_boost",
+          "index": 3,
+          "name": "t1_s2_boost_th1",
+          "rule": "boost",
+          "source_var": 2,
+          "target_var": 1,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s2_reduce",
+          "index": 4,
+          "name": "t1_s2_reduce_th1",
+          "rule": "reduce",
+          "source_var": 2,
+          "target_var": 1,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s2_set",
+          "index": 5,
+          "name": "t1_s2_set_th1",
+          "rule": "set",
+          "source_var": 2,
+          "target_var": 1,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s3_boost",
+          "index": 6,
+          "name": "t2_s3_boost_th1",
+          "rule": "boost",
+          "source_var": 3,
+          "target_var": 2,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s3_reduce",
+          "index": 7,
+          "name": "t2_s3_reduce_th1",
+          "rule": "reduce",
+          "source_var": 3,
+          "target_var": 2,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s3_set",
+          "index": 8,
+          "name": "t2_s3_set_th1",
+          "rule": "set",
+          "source_var": 3,
+          "target_var": 2,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s4_boost",
+          "index": 9,
+          "name": "t3_s4_boost_th1",
+          "rule": "boost",
+          "source_var": 4,
+          "target_var": 3,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s4_reduce",
+          "index": 10,
+          "name": "t3_s4_reduce_th1",
+          "rule": "reduce",
+          "source_var": 4,
+          "target_var": 3,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s4_set",
+          "index": 11,
+          "name": "t3_s4_set_th1",
+          "rule": "set",
+          "source_var": 4,
+          "target_var": 3,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s5_boost",
+          "index": 12,
+          "name": "t4_s5_boost_th1",
+          "rule": "boost",
+          "source_var": 5,
+          "target_var": 4,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s5_reduce",
+          "index": 13,
+          "name": "t4_s5_reduce_th1",
+          "rule": "reduce",
+          "source_var": 5,
+          "target_var": 4,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s5_set",
+          "index": 14,
+          "name": "t4_s5_set_th1",
+          "rule": "set",
+          "source_var": 5,
+          "target_var": 4,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s6_boost",
+          "index": 15,
+          "name": "t5_s6_boost_th1",
+          "rule": "boost",
+          "source_var": 6,
+          "target_var": 5,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s6_reduce",
+          "index": 16,
+          "name": "t5_s6_reduce_th1",
+          "rule": "reduce",
+          "source_var": 6,
+          "target_var": 5,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s6_set",
+          "index": 17,
+          "name": "t5_s6_set_th1",
+          "rule": "set",
+          "source_var": 6,
+          "target_var": 5,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s7_boost",
+          "index": 18,
+          "name": "t6_s7_boost_th1",
+          "rule": "boost",
+          "source_var": 7,
+          "target_var": 6,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s7_reduce",
+          "index": 19,
+          "name": "t6_s7_reduce_th1",
+          "rule": "reduce",
+          "source_var": 7,
+          "target_var": 6,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s7_set",
+          "index": 20,
+          "name": "t6_s7_set_th1",
+          "rule": "set",
+          "source_var": 7,
+          "target_var": 6,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s0_boost",
+          "index": 21,
+          "name": "t7_s0_boost_th1",
+          "rule": "boost",
+          "source_var": 0,
+          "target_var": 7,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s0_reduce",
+          "index": 22,
+          "name": "t7_s0_reduce_th1",
+          "rule": "reduce",
+          "source_var": 0,
+          "target_var": 7,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s0_set",
+          "index": 23,
+          "name": "t7_s0_set_th1",
+          "rule": "set",
+          "source_var": 0,
+          "target_var": 7,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s2_boost",
+          "index": 24,
+          "name": "t0_s2_boost_th1",
+          "rule": "boost",
+          "source_var": 2,
+          "target_var": 0,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s2_reduce",
+          "index": 25,
+          "name": "t0_s2_reduce_th1",
+          "rule": "reduce",
+          "source_var": 2,
+          "target_var": 0,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s2_set",
+          "index": 26,
+          "name": "t0_s2_set_th1",
+          "rule": "set",
+          "source_var": 2,
+          "target_var": 0,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s3_boost",
+          "index": 27,
+          "name": "t1_s3_boost_th1",
+          "rule": "boost",
+          "source_var": 3,
+          "target_var": 1,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s3_reduce",
+          "index": 28,
+          "name": "t1_s3_reduce_th1",
+          "rule": "reduce",
+          "source_var": 3,
+          "target_var": 1,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s3_set",
+          "index": 29,
+          "name": "t1_s3_set_th1",
+          "rule": "set",
+          "source_var": 3,
+          "target_var": 1,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s4_boost",
+          "index": 30,
+          "name": "t2_s4_boost_th1",
+          "rule": "boost",
+          "source_var": 4,
+          "target_var": 2,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s4_reduce",
+          "index": 31,
+          "name": "t2_s4_reduce_th1",
+          "rule": "reduce",
+          "source_var": 4,
+          "target_var": 2,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s4_set",
+          "index": 32,
+          "name": "t2_s4_set_th1",
+          "rule": "set",
+          "source_var": 4,
+          "target_var": 2,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s5_boost",
+          "index": 33,
+          "name": "t3_s5_boost_th1",
+          "rule": "boost",
+          "source_var": 5,
+          "target_var": 3,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s5_reduce",
+          "index": 34,
+          "name": "t3_s5_reduce_th1",
+          "rule": "reduce",
+          "source_var": 5,
+          "target_var": 3,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s5_set",
+          "index": 35,
+          "name": "t3_s5_set_th1",
+          "rule": "set",
+          "source_var": 5,
+          "target_var": 3,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s6_boost",
+          "index": 36,
+          "name": "t4_s6_boost_th1",
+          "rule": "boost",
+          "source_var": 6,
+          "target_var": 4,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s6_reduce",
+          "index": 37,
+          "name": "t4_s6_reduce_th1",
+          "rule": "reduce",
+          "source_var": 6,
+          "target_var": 4,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s6_set",
+          "index": 38,
+          "name": "t4_s6_set_th1",
+          "rule": "set",
+          "source_var": 6,
+          "target_var": 4,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s7_boost",
+          "index": 39,
+          "name": "t5_s7_boost_th1",
+          "rule": "boost",
+          "source_var": 7,
+          "target_var": 5,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s7_reduce",
+          "index": 40,
+          "name": "t5_s7_reduce_th1",
+          "rule": "reduce",
+          "source_var": 7,
+          "target_var": 5,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s7_set",
+          "index": 41,
+          "name": "t5_s7_set_th1",
+          "rule": "set",
+          "source_var": 7,
+          "target_var": 5,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s0_boost",
+          "index": 42,
+          "name": "t6_s0_boost_th1",
+          "rule": "boost",
+          "source_var": 0,
+          "target_var": 6,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s0_reduce",
+          "index": 43,
+          "name": "t6_s0_reduce_th1",
+          "rule": "reduce",
+          "source_var": 0,
+          "target_var": 6,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s0_set",
+          "index": 44,
+          "name": "t6_s0_set_th1",
+          "rule": "set",
+          "source_var": 0,
+          "target_var": 6,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s1_boost",
+          "index": 45,
+          "name": "t7_s1_boost_th1",
+          "rule": "boost",
+          "source_var": 1,
+          "target_var": 7,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s1_reduce",
+          "index": 46,
+          "name": "t7_s1_reduce_th1",
+          "rule": "reduce",
+          "source_var": 1,
+          "target_var": 7,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s1_set",
+          "index": 47,
+          "name": "t7_s1_set_th1",
+          "rule": "set",
+          "source_var": 1,
+          "target_var": 7,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s3_boost",
+          "index": 48,
+          "name": "t0_s3_boost_th1",
+          "rule": "boost",
+          "source_var": 3,
+          "target_var": 0,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s3_reduce",
+          "index": 49,
+          "name": "t0_s3_reduce_th1",
+          "rule": "reduce",
+          "source_var": 3,
+          "target_var": 0,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s3_set",
+          "index": 50,
+          "name": "t0_s3_set_th1",
+          "rule": "set",
+          "source_var": 3,
+          "target_var": 0,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s4_boost",
+          "index": 51,
+          "name": "t1_s4_boost_th1",
+          "rule": "boost",
+          "source_var": 4,
+          "target_var": 1,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s4_reduce",
+          "index": 52,
+          "name": "t1_s4_reduce_th1",
+          "rule": "reduce",
+          "source_var": 4,
+          "target_var": 1,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s4_set",
+          "index": 53,
+          "name": "t1_s4_set_th1",
+          "rule": "set",
+          "source_var": 4,
+          "target_var": 1,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s5_boost",
+          "index": 54,
+          "name": "t2_s5_boost_th1",
+          "rule": "boost",
+          "source_var": 5,
+          "target_var": 2,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s5_reduce",
+          "index": 55,
+          "name": "t2_s5_reduce_th1",
+          "rule": "reduce",
+          "source_var": 5,
+          "target_var": 2,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s5_set",
+          "index": 56,
+          "name": "t2_s5_set_th1",
+          "rule": "set",
+          "source_var": 5,
+          "target_var": 2,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s6_boost",
+          "index": 57,
+          "name": "t3_s6_boost_th1",
+          "rule": "boost",
+          "source_var": 6,
+          "target_var": 3,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s6_reduce",
+          "index": 58,
+          "name": "t3_s6_reduce_th1",
+          "rule": "reduce",
+          "source_var": 6,
+          "target_var": 3,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s6_set",
+          "index": 59,
+          "name": "t3_s6_set_th1",
+          "rule": "set",
+          "source_var": 6,
+          "target_var": 3,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s7_boost",
+          "index": 60,
+          "name": "t4_s7_boost_th1",
+          "rule": "boost",
+          "source_var": 7,
+          "target_var": 4,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s7_reduce",
+          "index": 61,
+          "name": "t4_s7_reduce_th1",
+          "rule": "reduce",
+          "source_var": 7,
+          "target_var": 4,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s7_set",
+          "index": 62,
+          "name": "t4_s7_set_th1",
+          "rule": "set",
+          "source_var": 7,
+          "target_var": 4,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s0_boost",
+          "index": 63,
+          "name": "t5_s0_boost_th1",
+          "rule": "boost",
+          "source_var": 0,
+          "target_var": 5,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s0_reduce",
+          "index": 64,
+          "name": "t5_s0_reduce_th1",
+          "rule": "reduce",
+          "source_var": 0,
+          "target_var": 5,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s0_set",
+          "index": 65,
+          "name": "t5_s0_set_th1",
+          "rule": "set",
+          "source_var": 0,
+          "target_var": 5,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s1_boost",
+          "index": 66,
+          "name": "t6_s1_boost_th1",
+          "rule": "boost",
+          "source_var": 1,
+          "target_var": 6,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s1_reduce",
+          "index": 67,
+          "name": "t6_s1_reduce_th1",
+          "rule": "reduce",
+          "source_var": 1,
+          "target_var": 6,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s1_set",
+          "index": 68,
+          "name": "t6_s1_set_th1",
+          "rule": "set",
+          "source_var": 1,
+          "target_var": 6,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s2_boost",
+          "index": 69,
+          "name": "t7_s2_boost_th1",
+          "rule": "boost",
+          "source_var": 2,
+          "target_var": 7,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s2_reduce",
+          "index": 70,
+          "name": "t7_s2_reduce_th1",
+          "rule": "reduce",
+          "source_var": 2,
+          "target_var": 7,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s2_set",
+          "index": 71,
+          "name": "t7_s2_set_th1",
+          "rule": "set",
+          "source_var": 2,
+          "target_var": 7,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s4_boost",
+          "index": 72,
+          "name": "t0_s4_boost_th1",
+          "rule": "boost",
+          "source_var": 4,
+          "target_var": 0,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s4_reduce",
+          "index": 73,
+          "name": "t0_s4_reduce_th1",
+          "rule": "reduce",
+          "source_var": 4,
+          "target_var": 0,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s4_set",
+          "index": 74,
+          "name": "t0_s4_set_th1",
+          "rule": "set",
+          "source_var": 4,
+          "target_var": 0,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s5_boost",
+          "index": 75,
+          "name": "t1_s5_boost_th1",
+          "rule": "boost",
+          "source_var": 5,
+          "target_var": 1,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s5_reduce",
+          "index": 76,
+          "name": "t1_s5_reduce_th1",
+          "rule": "reduce",
+          "source_var": 5,
+          "target_var": 1,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s5_set",
+          "index": 77,
+          "name": "t1_s5_set_th1",
+          "rule": "set",
+          "source_var": 5,
+          "target_var": 1,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s6_boost",
+          "index": 78,
+          "name": "t2_s6_boost_th1",
+          "rule": "boost",
+          "source_var": 6,
+          "target_var": 2,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s6_reduce",
+          "index": 79,
+          "name": "t2_s6_reduce_th1",
+          "rule": "reduce",
+          "source_var": 6,
+          "target_var": 2,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s6_set",
+          "index": 80,
+          "name": "t2_s6_set_th1",
+          "rule": "set",
+          "source_var": 6,
+          "target_var": 2,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s7_boost",
+          "index": 81,
+          "name": "t3_s7_boost_th1",
+          "rule": "boost",
+          "source_var": 7,
+          "target_var": 3,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s7_reduce",
+          "index": 82,
+          "name": "t3_s7_reduce_th1",
+          "rule": "reduce",
+          "source_var": 7,
+          "target_var": 3,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s7_set",
+          "index": 83,
+          "name": "t3_s7_set_th1",
+          "rule": "set",
+          "source_var": 7,
+          "target_var": 3,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s0_boost",
+          "index": 84,
+          "name": "t4_s0_boost_th1",
+          "rule": "boost",
+          "source_var": 0,
+          "target_var": 4,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s0_reduce",
+          "index": 85,
+          "name": "t4_s0_reduce_th1",
+          "rule": "reduce",
+          "source_var": 0,
+          "target_var": 4,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s0_set",
+          "index": 86,
+          "name": "t4_s0_set_th1",
+          "rule": "set",
+          "source_var": 0,
+          "target_var": 4,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s1_boost",
+          "index": 87,
+          "name": "t5_s1_boost_th1",
+          "rule": "boost",
+          "source_var": 1,
+          "target_var": 5,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s1_reduce",
+          "index": 88,
+          "name": "t5_s1_reduce_th1",
+          "rule": "reduce",
+          "source_var": 1,
+          "target_var": 5,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s1_set",
+          "index": 89,
+          "name": "t5_s1_set_th1",
+          "rule": "set",
+          "source_var": 1,
+          "target_var": 5,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s2_boost",
+          "index": 90,
+          "name": "t6_s2_boost_th1",
+          "rule": "boost",
+          "source_var": 2,
+          "target_var": 6,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s2_reduce",
+          "index": 91,
+          "name": "t6_s2_reduce_th1",
+          "rule": "reduce",
+          "source_var": 2,
+          "target_var": 6,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s2_set",
+          "index": 92,
+          "name": "t6_s2_set_th1",
+          "rule": "set",
+          "source_var": 2,
+          "target_var": 6,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s3_boost",
+          "index": 93,
+          "name": "t7_s3_boost_th1",
+          "rule": "boost",
+          "source_var": 3,
+          "target_var": 7,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s3_reduce",
+          "index": 94,
+          "name": "t7_s3_reduce_th1",
+          "rule": "reduce",
+          "source_var": 3,
+          "target_var": 7,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s3_set",
+          "index": 95,
+          "name": "t7_s3_set_th1",
+          "rule": "set",
+          "source_var": 3,
+          "target_var": 7,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s5_boost",
+          "index": 96,
+          "name": "t0_s5_boost_th1",
+          "rule": "boost",
+          "source_var": 5,
+          "target_var": 0,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s5_reduce",
+          "index": 97,
+          "name": "t0_s5_reduce_th1",
+          "rule": "reduce",
+          "source_var": 5,
+          "target_var": 0,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s5_set",
+          "index": 98,
+          "name": "t0_s5_set_th1",
+          "rule": "set",
+          "source_var": 5,
+          "target_var": 0,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s6_boost",
+          "index": 99,
+          "name": "t1_s6_boost_th1",
+          "rule": "boost",
+          "source_var": 6,
+          "target_var": 1,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s6_reduce",
+          "index": 100,
+          "name": "t1_s6_reduce_th1",
+          "rule": "reduce",
+          "source_var": 6,
+          "target_var": 1,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s6_set",
+          "index": 101,
+          "name": "t1_s6_set_th1",
+          "rule": "set",
+          "source_var": 6,
+          "target_var": 1,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s7_boost",
+          "index": 102,
+          "name": "t2_s7_boost_th1",
+          "rule": "boost",
+          "source_var": 7,
+          "target_var": 2,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s7_reduce",
+          "index": 103,
+          "name": "t2_s7_reduce_th1",
+          "rule": "reduce",
+          "source_var": 7,
+          "target_var": 2,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s7_set",
+          "index": 104,
+          "name": "t2_s7_set_th1",
+          "rule": "set",
+          "source_var": 7,
+          "target_var": 2,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s0_boost",
+          "index": 105,
+          "name": "t3_s0_boost_th1",
+          "rule": "boost",
+          "source_var": 0,
+          "target_var": 3,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s0_reduce",
+          "index": 106,
+          "name": "t3_s0_reduce_th1",
+          "rule": "reduce",
+          "source_var": 0,
+          "target_var": 3,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s0_set",
+          "index": 107,
+          "name": "t3_s0_set_th1",
+          "rule": "set",
+          "source_var": 0,
+          "target_var": 3,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s1_boost",
+          "index": 108,
+          "name": "t4_s1_boost_th1",
+          "rule": "boost",
+          "source_var": 1,
+          "target_var": 4,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s1_reduce",
+          "index": 109,
+          "name": "t4_s1_reduce_th1",
+          "rule": "reduce",
+          "source_var": 1,
+          "target_var": 4,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s1_set",
+          "index": 110,
+          "name": "t4_s1_set_th1",
+          "rule": "set",
+          "source_var": 1,
+          "target_var": 4,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s2_boost",
+          "index": 111,
+          "name": "t5_s2_boost_th1",
+          "rule": "boost",
+          "source_var": 2,
+          "target_var": 5,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s2_reduce",
+          "index": 112,
+          "name": "t5_s2_reduce_th1",
+          "rule": "reduce",
+          "source_var": 2,
+          "target_var": 5,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s2_set",
+          "index": 113,
+          "name": "t5_s2_set_th1",
+          "rule": "set",
+          "source_var": 2,
+          "target_var": 5,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s3_boost",
+          "index": 114,
+          "name": "t6_s3_boost_th1",
+          "rule": "boost",
+          "source_var": 3,
+          "target_var": 6,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s3_reduce",
+          "index": 115,
+          "name": "t6_s3_reduce_th1",
+          "rule": "reduce",
+          "source_var": 3,
+          "target_var": 6,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s3_set",
+          "index": 116,
+          "name": "t6_s3_set_th1",
+          "rule": "set",
+          "source_var": 3,
+          "target_var": 6,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s4_boost",
+          "index": 117,
+          "name": "t7_s4_boost_th1",
+          "rule": "boost",
+          "source_var": 4,
+          "target_var": 7,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s4_reduce",
+          "index": 118,
+          "name": "t7_s4_reduce_th1",
+          "rule": "reduce",
+          "source_var": 4,
+          "target_var": 7,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s4_set",
+          "index": 119,
+          "name": "t7_s4_set_th1",
+          "rule": "set",
+          "source_var": 4,
+          "target_var": 7,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s6_boost",
+          "index": 120,
+          "name": "t0_s6_boost_th1",
+          "rule": "boost",
+          "source_var": 6,
+          "target_var": 0,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s6_reduce",
+          "index": 121,
+          "name": "t0_s6_reduce_th1",
+          "rule": "reduce",
+          "source_var": 6,
+          "target_var": 0,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s6_set",
+          "index": 122,
+          "name": "t0_s6_set_th1",
+          "rule": "set",
+          "source_var": 6,
+          "target_var": 0,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s7_boost",
+          "index": 123,
+          "name": "t1_s7_boost_th1",
+          "rule": "boost",
+          "source_var": 7,
+          "target_var": 1,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s7_reduce",
+          "index": 124,
+          "name": "t1_s7_reduce_th1",
+          "rule": "reduce",
+          "source_var": 7,
+          "target_var": 1,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s7_set",
+          "index": 125,
+          "name": "t1_s7_set_th1",
+          "rule": "set",
+          "source_var": 7,
+          "target_var": 1,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s0_boost",
+          "index": 126,
+          "name": "t2_s0_boost_th1",
+          "rule": "boost",
+          "source_var": 0,
+          "target_var": 2,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s0_reduce",
+          "index": 127,
+          "name": "t2_s0_reduce_th1",
+          "rule": "reduce",
+          "source_var": 0,
+          "target_var": 2,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s0_set",
+          "index": 128,
+          "name": "t2_s0_set_th1",
+          "rule": "set",
+          "source_var": 0,
+          "target_var": 2,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s1_boost",
+          "index": 129,
+          "name": "t3_s1_boost_th1",
+          "rule": "boost",
+          "source_var": 1,
+          "target_var": 3,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s1_reduce",
+          "index": 130,
+          "name": "t3_s1_reduce_th1",
+          "rule": "reduce",
+          "source_var": 1,
+          "target_var": 3,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s1_set",
+          "index": 131,
+          "name": "t3_s1_set_th1",
+          "rule": "set",
+          "source_var": 1,
+          "target_var": 3,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s2_boost",
+          "index": 132,
+          "name": "t4_s2_boost_th1",
+          "rule": "boost",
+          "source_var": 2,
+          "target_var": 4,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s2_reduce",
+          "index": 133,
+          "name": "t4_s2_reduce_th1",
+          "rule": "reduce",
+          "source_var": 2,
+          "target_var": 4,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s2_set",
+          "index": 134,
+          "name": "t4_s2_set_th1",
+          "rule": "set",
+          "source_var": 2,
+          "target_var": 4,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s3_boost",
+          "index": 135,
+          "name": "t5_s3_boost_th1",
+          "rule": "boost",
+          "source_var": 3,
+          "target_var": 5,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s3_reduce",
+          "index": 136,
+          "name": "t5_s3_reduce_th1",
+          "rule": "reduce",
+          "source_var": 3,
+          "target_var": 5,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s3_set",
+          "index": 137,
+          "name": "t5_s3_set_th1",
+          "rule": "set",
+          "source_var": 3,
+          "target_var": 5,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s4_boost",
+          "index": 138,
+          "name": "t6_s4_boost_th1",
+          "rule": "boost",
+          "source_var": 4,
+          "target_var": 6,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s4_reduce",
+          "index": 139,
+          "name": "t6_s4_reduce_th1",
+          "rule": "reduce",
+          "source_var": 4,
+          "target_var": 6,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s4_set",
+          "index": 140,
+          "name": "t6_s4_set_th1",
+          "rule": "set",
+          "source_var": 4,
+          "target_var": 6,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s5_boost",
+          "index": 141,
+          "name": "t7_s5_boost_th1",
+          "rule": "boost",
+          "source_var": 5,
+          "target_var": 7,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s5_reduce",
+          "index": 142,
+          "name": "t7_s5_reduce_th1",
+          "rule": "reduce",
+          "source_var": 5,
+          "target_var": 7,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s5_set",
+          "index": 143,
+          "name": "t7_s5_set_th1",
+          "rule": "set",
+          "source_var": 5,
+          "target_var": 7,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s7_boost",
+          "index": 144,
+          "name": "t0_s7_boost_th1",
+          "rule": "boost",
+          "source_var": 7,
+          "target_var": 0,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s7_reduce",
+          "index": 145,
+          "name": "t0_s7_reduce_th1",
+          "rule": "reduce",
+          "source_var": 7,
+          "target_var": 0,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s7_set",
+          "index": 146,
+          "name": "t0_s7_set_th1",
+          "rule": "set",
+          "source_var": 7,
+          "target_var": 0,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s0_boost",
+          "index": 147,
+          "name": "t1_s0_boost_th1",
+          "rule": "boost",
+          "source_var": 0,
+          "target_var": 1,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s0_reduce",
+          "index": 148,
+          "name": "t1_s0_reduce_th1",
+          "rule": "reduce",
+          "source_var": 0,
+          "target_var": 1,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s0_set",
+          "index": 149,
+          "name": "t1_s0_set_th1",
+          "rule": "set",
+          "source_var": 0,
+          "target_var": 1,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s1_boost",
+          "index": 150,
+          "name": "t2_s1_boost_th1",
+          "rule": "boost",
+          "source_var": 1,
+          "target_var": 2,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s1_reduce",
+          "index": 151,
+          "name": "t2_s1_reduce_th1",
+          "rule": "reduce",
+          "source_var": 1,
+          "target_var": 2,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s1_set",
+          "index": 152,
+          "name": "t2_s1_set_th1",
+          "rule": "set",
+          "source_var": 1,
+          "target_var": 2,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s2_boost",
+          "index": 153,
+          "name": "t3_s2_boost_th1",
+          "rule": "boost",
+          "source_var": 2,
+          "target_var": 3,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s2_reduce",
+          "index": 154,
+          "name": "t3_s2_reduce_th1",
+          "rule": "reduce",
+          "source_var": 2,
+          "target_var": 3,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s2_set",
+          "index": 155,
+          "name": "t3_s2_set_th1",
+          "rule": "set",
+          "source_var": 2,
+          "target_var": 3,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s3_boost",
+          "index": 156,
+          "name": "t4_s3_boost_th1",
+          "rule": "boost",
+          "source_var": 3,
+          "target_var": 4,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s3_reduce",
+          "index": 157,
+          "name": "t4_s3_reduce_th1",
+          "rule": "reduce",
+          "source_var": 3,
+          "target_var": 4,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s3_set",
+          "index": 158,
+          "name": "t4_s3_set_th1",
+          "rule": "set",
+          "source_var": 3,
+          "target_var": 4,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s4_boost",
+          "index": 159,
+          "name": "t5_s4_boost_th1",
+          "rule": "boost",
+          "source_var": 4,
+          "target_var": 5,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s4_reduce",
+          "index": 160,
+          "name": "t5_s4_reduce_th1",
+          "rule": "reduce",
+          "source_var": 4,
+          "target_var": 5,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s4_set",
+          "index": 161,
+          "name": "t5_s4_set_th1",
+          "rule": "set",
+          "source_var": 4,
+          "target_var": 5,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s5_boost",
+          "index": 162,
+          "name": "t6_s5_boost_th1",
+          "rule": "boost",
+          "source_var": 5,
+          "target_var": 6,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s5_reduce",
+          "index": 163,
+          "name": "t6_s5_reduce_th1",
+          "rule": "reduce",
+          "source_var": 5,
+          "target_var": 6,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s5_set",
+          "index": 164,
+          "name": "t6_s5_set_th1",
+          "rule": "set",
+          "source_var": 5,
+          "target_var": 6,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s6_boost",
+          "index": 165,
+          "name": "t7_s6_boost_th1",
+          "rule": "boost",
+          "source_var": 6,
+          "target_var": 7,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s6_reduce",
+          "index": 166,
+          "name": "t7_s6_reduce_th1",
+          "rule": "reduce",
+          "source_var": 6,
+          "target_var": 7,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s6_set",
+          "index": 167,
+          "name": "t7_s6_set_th1",
+          "rule": "set",
+          "source_var": 6,
+          "target_var": 7,
+          "threshold": 1
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s1_boost",
+          "index": 168,
+          "name": "t0_s1_boost_th2",
+          "rule": "boost",
+          "source_var": 1,
+          "target_var": 0,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s1_reduce",
+          "index": 169,
+          "name": "t0_s1_reduce_th2",
+          "rule": "reduce",
+          "source_var": 1,
+          "target_var": 0,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s1_set",
+          "index": 170,
+          "name": "t0_s1_set_th2",
+          "rule": "set",
+          "source_var": 1,
+          "target_var": 0,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s2_boost",
+          "index": 171,
+          "name": "t1_s2_boost_th2",
+          "rule": "boost",
+          "source_var": 2,
+          "target_var": 1,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s2_reduce",
+          "index": 172,
+          "name": "t1_s2_reduce_th2",
+          "rule": "reduce",
+          "source_var": 2,
+          "target_var": 1,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s2_set",
+          "index": 173,
+          "name": "t1_s2_set_th2",
+          "rule": "set",
+          "source_var": 2,
+          "target_var": 1,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s3_boost",
+          "index": 174,
+          "name": "t2_s3_boost_th2",
+          "rule": "boost",
+          "source_var": 3,
+          "target_var": 2,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s3_reduce",
+          "index": 175,
+          "name": "t2_s3_reduce_th2",
+          "rule": "reduce",
+          "source_var": 3,
+          "target_var": 2,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s3_set",
+          "index": 176,
+          "name": "t2_s3_set_th2",
+          "rule": "set",
+          "source_var": 3,
+          "target_var": 2,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s4_boost",
+          "index": 177,
+          "name": "t3_s4_boost_th2",
+          "rule": "boost",
+          "source_var": 4,
+          "target_var": 3,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s4_reduce",
+          "index": 178,
+          "name": "t3_s4_reduce_th2",
+          "rule": "reduce",
+          "source_var": 4,
+          "target_var": 3,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s4_set",
+          "index": 179,
+          "name": "t3_s4_set_th2",
+          "rule": "set",
+          "source_var": 4,
+          "target_var": 3,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s5_boost",
+          "index": 180,
+          "name": "t4_s5_boost_th2",
+          "rule": "boost",
+          "source_var": 5,
+          "target_var": 4,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s5_reduce",
+          "index": 181,
+          "name": "t4_s5_reduce_th2",
+          "rule": "reduce",
+          "source_var": 5,
+          "target_var": 4,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s5_set",
+          "index": 182,
+          "name": "t4_s5_set_th2",
+          "rule": "set",
+          "source_var": 5,
+          "target_var": 4,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s6_boost",
+          "index": 183,
+          "name": "t5_s6_boost_th2",
+          "rule": "boost",
+          "source_var": 6,
+          "target_var": 5,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s6_reduce",
+          "index": 184,
+          "name": "t5_s6_reduce_th2",
+          "rule": "reduce",
+          "source_var": 6,
+          "target_var": 5,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s6_set",
+          "index": 185,
+          "name": "t5_s6_set_th2",
+          "rule": "set",
+          "source_var": 6,
+          "target_var": 5,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s7_boost",
+          "index": 186,
+          "name": "t6_s7_boost_th2",
+          "rule": "boost",
+          "source_var": 7,
+          "target_var": 6,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s7_reduce",
+          "index": 187,
+          "name": "t6_s7_reduce_th2",
+          "rule": "reduce",
+          "source_var": 7,
+          "target_var": 6,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s7_set",
+          "index": 188,
+          "name": "t6_s7_set_th2",
+          "rule": "set",
+          "source_var": 7,
+          "target_var": 6,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s0_boost",
+          "index": 189,
+          "name": "t7_s0_boost_th2",
+          "rule": "boost",
+          "source_var": 0,
+          "target_var": 7,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s0_reduce",
+          "index": 190,
+          "name": "t7_s0_reduce_th2",
+          "rule": "reduce",
+          "source_var": 0,
+          "target_var": 7,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s0_set",
+          "index": 191,
+          "name": "t7_s0_set_th2",
+          "rule": "set",
+          "source_var": 0,
+          "target_var": 7,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s2_boost",
+          "index": 192,
+          "name": "t0_s2_boost_th2",
+          "rule": "boost",
+          "source_var": 2,
+          "target_var": 0,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s2_reduce",
+          "index": 193,
+          "name": "t0_s2_reduce_th2",
+          "rule": "reduce",
+          "source_var": 2,
+          "target_var": 0,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s2_set",
+          "index": 194,
+          "name": "t0_s2_set_th2",
+          "rule": "set",
+          "source_var": 2,
+          "target_var": 0,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s3_boost",
+          "index": 195,
+          "name": "t1_s3_boost_th2",
+          "rule": "boost",
+          "source_var": 3,
+          "target_var": 1,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s3_reduce",
+          "index": 196,
+          "name": "t1_s3_reduce_th2",
+          "rule": "reduce",
+          "source_var": 3,
+          "target_var": 1,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s3_set",
+          "index": 197,
+          "name": "t1_s3_set_th2",
+          "rule": "set",
+          "source_var": 3,
+          "target_var": 1,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s4_boost",
+          "index": 198,
+          "name": "t2_s4_boost_th2",
+          "rule": "boost",
+          "source_var": 4,
+          "target_var": 2,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s4_reduce",
+          "index": 199,
+          "name": "t2_s4_reduce_th2",
+          "rule": "reduce",
+          "source_var": 4,
+          "target_var": 2,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s4_set",
+          "index": 200,
+          "name": "t2_s4_set_th2",
+          "rule": "set",
+          "source_var": 4,
+          "target_var": 2,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s5_boost",
+          "index": 201,
+          "name": "t3_s5_boost_th2",
+          "rule": "boost",
+          "source_var": 5,
+          "target_var": 3,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s5_reduce",
+          "index": 202,
+          "name": "t3_s5_reduce_th2",
+          "rule": "reduce",
+          "source_var": 5,
+          "target_var": 3,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s5_set",
+          "index": 203,
+          "name": "t3_s5_set_th2",
+          "rule": "set",
+          "source_var": 5,
+          "target_var": 3,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s6_boost",
+          "index": 204,
+          "name": "t4_s6_boost_th2",
+          "rule": "boost",
+          "source_var": 6,
+          "target_var": 4,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s6_reduce",
+          "index": 205,
+          "name": "t4_s6_reduce_th2",
+          "rule": "reduce",
+          "source_var": 6,
+          "target_var": 4,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s6_set",
+          "index": 206,
+          "name": "t4_s6_set_th2",
+          "rule": "set",
+          "source_var": 6,
+          "target_var": 4,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s7_boost",
+          "index": 207,
+          "name": "t5_s7_boost_th2",
+          "rule": "boost",
+          "source_var": 7,
+          "target_var": 5,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s7_reduce",
+          "index": 208,
+          "name": "t5_s7_reduce_th2",
+          "rule": "reduce",
+          "source_var": 7,
+          "target_var": 5,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s7_set",
+          "index": 209,
+          "name": "t5_s7_set_th2",
+          "rule": "set",
+          "source_var": 7,
+          "target_var": 5,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s0_boost",
+          "index": 210,
+          "name": "t6_s0_boost_th2",
+          "rule": "boost",
+          "source_var": 0,
+          "target_var": 6,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s0_reduce",
+          "index": 211,
+          "name": "t6_s0_reduce_th2",
+          "rule": "reduce",
+          "source_var": 0,
+          "target_var": 6,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s0_set",
+          "index": 212,
+          "name": "t6_s0_set_th2",
+          "rule": "set",
+          "source_var": 0,
+          "target_var": 6,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s1_boost",
+          "index": 213,
+          "name": "t7_s1_boost_th2",
+          "rule": "boost",
+          "source_var": 1,
+          "target_var": 7,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s1_reduce",
+          "index": 214,
+          "name": "t7_s1_reduce_th2",
+          "rule": "reduce",
+          "source_var": 1,
+          "target_var": 7,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s1_set",
+          "index": 215,
+          "name": "t7_s1_set_th2",
+          "rule": "set",
+          "source_var": 1,
+          "target_var": 7,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s3_boost",
+          "index": 216,
+          "name": "t0_s3_boost_th2",
+          "rule": "boost",
+          "source_var": 3,
+          "target_var": 0,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s3_reduce",
+          "index": 217,
+          "name": "t0_s3_reduce_th2",
+          "rule": "reduce",
+          "source_var": 3,
+          "target_var": 0,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s3_set",
+          "index": 218,
+          "name": "t0_s3_set_th2",
+          "rule": "set",
+          "source_var": 3,
+          "target_var": 0,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s4_boost",
+          "index": 219,
+          "name": "t1_s4_boost_th2",
+          "rule": "boost",
+          "source_var": 4,
+          "target_var": 1,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s4_reduce",
+          "index": 220,
+          "name": "t1_s4_reduce_th2",
+          "rule": "reduce",
+          "source_var": 4,
+          "target_var": 1,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s4_set",
+          "index": 221,
+          "name": "t1_s4_set_th2",
+          "rule": "set",
+          "source_var": 4,
+          "target_var": 1,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s5_boost",
+          "index": 222,
+          "name": "t2_s5_boost_th2",
+          "rule": "boost",
+          "source_var": 5,
+          "target_var": 2,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s5_reduce",
+          "index": 223,
+          "name": "t2_s5_reduce_th2",
+          "rule": "reduce",
+          "source_var": 5,
+          "target_var": 2,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s5_set",
+          "index": 224,
+          "name": "t2_s5_set_th2",
+          "rule": "set",
+          "source_var": 5,
+          "target_var": 2,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s6_boost",
+          "index": 225,
+          "name": "t3_s6_boost_th2",
+          "rule": "boost",
+          "source_var": 6,
+          "target_var": 3,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s6_reduce",
+          "index": 226,
+          "name": "t3_s6_reduce_th2",
+          "rule": "reduce",
+          "source_var": 6,
+          "target_var": 3,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s6_set",
+          "index": 227,
+          "name": "t3_s6_set_th2",
+          "rule": "set",
+          "source_var": 6,
+          "target_var": 3,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s7_boost",
+          "index": 228,
+          "name": "t4_s7_boost_th2",
+          "rule": "boost",
+          "source_var": 7,
+          "target_var": 4,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s7_reduce",
+          "index": 229,
+          "name": "t4_s7_reduce_th2",
+          "rule": "reduce",
+          "source_var": 7,
+          "target_var": 4,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t4_s7_set",
+          "index": 230,
+          "name": "t4_s7_set_th2",
+          "rule": "set",
+          "source_var": 7,
+          "target_var": 4,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s0_boost",
+          "index": 231,
+          "name": "t5_s0_boost_th2",
+          "rule": "boost",
+          "source_var": 0,
+          "target_var": 5,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s0_reduce",
+          "index": 232,
+          "name": "t5_s0_reduce_th2",
+          "rule": "reduce",
+          "source_var": 0,
+          "target_var": 5,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t5_s0_set",
+          "index": 233,
+          "name": "t5_s0_set_th2",
+          "rule": "set",
+          "source_var": 0,
+          "target_var": 5,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s1_boost",
+          "index": 234,
+          "name": "t6_s1_boost_th2",
+          "rule": "boost",
+          "source_var": 1,
+          "target_var": 6,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s1_reduce",
+          "index": 235,
+          "name": "t6_s1_reduce_th2",
+          "rule": "reduce",
+          "source_var": 1,
+          "target_var": 6,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t6_s1_set",
+          "index": 236,
+          "name": "t6_s1_set_th2",
+          "rule": "set",
+          "source_var": 1,
+          "target_var": 6,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s2_boost",
+          "index": 237,
+          "name": "t7_s2_boost_th2",
+          "rule": "boost",
+          "source_var": 2,
+          "target_var": 7,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s2_reduce",
+          "index": 238,
+          "name": "t7_s2_reduce_th2",
+          "rule": "reduce",
+          "source_var": 2,
+          "target_var": 7,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t7_s2_set",
+          "index": 239,
+          "name": "t7_s2_set_th2",
+          "rule": "set",
+          "source_var": 2,
+          "target_var": 7,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s4_boost",
+          "index": 240,
+          "name": "t0_s4_boost_th2",
+          "rule": "boost",
+          "source_var": 4,
+          "target_var": 0,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s4_reduce",
+          "index": 241,
+          "name": "t0_s4_reduce_th2",
+          "rule": "reduce",
+          "source_var": 4,
+          "target_var": 0,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t0_s4_set",
+          "index": 242,
+          "name": "t0_s4_set_th2",
+          "rule": "set",
+          "source_var": 4,
+          "target_var": 0,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s5_boost",
+          "index": 243,
+          "name": "t1_s5_boost_th2",
+          "rule": "boost",
+          "source_var": 5,
+          "target_var": 1,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s5_reduce",
+          "index": 244,
+          "name": "t1_s5_reduce_th2",
+          "rule": "reduce",
+          "source_var": 5,
+          "target_var": 1,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t1_s5_set",
+          "index": 245,
+          "name": "t1_s5_set_th2",
+          "rule": "set",
+          "source_var": 5,
+          "target_var": 1,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s6_boost",
+          "index": 246,
+          "name": "t2_s6_boost_th2",
+          "rule": "boost",
+          "source_var": 6,
+          "target_var": 2,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s6_reduce",
+          "index": 247,
+          "name": "t2_s6_reduce_th2",
+          "rule": "reduce",
+          "source_var": 6,
+          "target_var": 2,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t2_s6_set",
+          "index": 248,
+          "name": "t2_s6_set_th2",
+          "rule": "set",
+          "source_var": 6,
+          "target_var": 2,
+          "threshold": 2
+        },
+        {
+          "context_min": 0,
+          "context_var": null,
+          "family_key": "t3_s7_boost",
+          "index": 249,
+          "name": "t3_s7_boost_th2",
+          "rule": "boost",
+          "source_var": 7,
+          "target_var": 3,
+          "threshold": 2
+        }
+      ],
+      "library_config": {
+        "activation": "relu",
+        "batch_size": 1024,
+        "composition_training": "rollout",
+        "coverage": "boundary_mixture",
+        "eval_every": 20,
+        "hidden_dim": 32,
+        "incremental_concept_counts": [
+          10,
+          25,
+          50,
+          100,
+          250
+        ],
+        "learning_rate": 0.01,
+        "library_training_seed": 2029,
+        "mastery_threshold": 0.99,
+        "max_library_concepts": 250,
+        "min_steps_before_mastery": 20,
+        "num_hidden_layers": 2,
+        "representation": "local_role",
+        "rollout_length": 5,
+        "rollout_max_states": 3000,
+        "steps": 140,
+        "stop_on_mastery": false
+      },
+      "planner_config": {
+        "compare_modes": [
+          "greedy",
+          "beam",
+          "bounded_graph",
+          "learned_sequential",
+          "retrieval_planning",
+          "goal_conditioned_greedy",
+          "goal_conditioned_beam",
+          "hybrid_retrieval_planning"
+        ],
+        "depths": [
+          1,
+          3,
+          5,
+          10,
+          15,
+          20
+        ],
+        "distractor_pool_size": 30,
+        "primary": {
+          "action_k": 8,
+          "beam_width": 24,
+          "expansion_budget": 900
+        },
+        "primary_mode": "bounded_graph",
+        "primary_noise_diagnostic_prob": 0.05,
+        "tasks_per_depth": {
+          "1": 100,
+          "10": 100,
+          "15": 50,
+          "20": 50,
+          "3": 100,
+          "5": 100
+        }
+      },
+      "router_config": {
+        "classifier": {
+          "batch_size": 512,
+          "hidden": 64,
+          "learning_rate": 0.003,
+          "steps": 260
+        },
+        "compatibility": {
+          "batch_size": 512,
+          "hidden": 40,
+          "learning_rate": 0.002,
+          "steps": 260
+        },
+        "embedding": {
+          "batch_size": 512,
+          "embedding_dim": 32,
+          "hidden": 64,
+          "learning_rate": 0.003,
+          "steps": 300
+        },
+        "evaluation_tasks": {
+          "identifiable_min": 120,
+          "single_count": 400
+        },
+        "gap": {
+          "detector_threshold": 0.5,
+          "library_size": 10,
+          "planner": {
+            "action_k": 4,
+            "beam_width": 8,
+            "expansion_budget": 300,
+            "mode": "bounded_graph",
+            "retrieval_k": 10
+          },
+          "support_distance_threshold": 0.3
+        },
+        "hierarchical": {
+          "top_k": 1,
+          "use_role_retrieval": true
+        },
+        "hybrid": {
+          "retrieval_k": 5
+        },
+        "knn": {
+          "k": 7,
+          "metric": "cosine"
+        },
+        "primary_router": "hierarchical_compatibility_retrieval",
+        "role": {
+          "conditions": [
+            "D1_declared_roles",
+            "D2_source_hidden",
+            "D3_fully_hidden"
+          ],
+          "library_size": 10,
+          "task_count": 120
+        },
+        "training_tasks": {
+          "train_count": 1200,
+          "validation_count": 320
+        }
+      },
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    }
+  },
+  "library_config": {
+    "activation": "relu",
+    "batch_size": 1024,
+    "composition_training": "rollout",
+    "coverage": "boundary_mixture",
+    "eval_every": 20,
+    "hidden_dim": 32,
+    "incremental_concept_counts": [
+      10,
+      25,
+      50,
+      100,
+      250
+    ],
+    "learning_rate": 0.01,
+    "library_training_seed": 2029,
+    "mastery_threshold": 0.99,
+    "max_library_concepts": 250,
+    "min_steps_before_mastery": 20,
+    "num_hidden_layers": 2,
+    "representation": "local_role",
+    "rollout_length": 5,
+    "rollout_max_states": 3000,
+    "steps": 140,
+    "stop_on_mastery": false
+  },
+  "planner_config": {
+    "compare_modes": [
+      "greedy",
+      "beam",
+      "bounded_graph",
+      "learned_sequential",
+      "retrieval_planning",
+      "goal_conditioned_greedy",
+      "goal_conditioned_beam",
+      "hybrid_retrieval_planning"
+    ],
+    "depths": [
+      1,
+      3,
+      5,
+      10,
+      15,
+      20
+    ],
+    "distractor_pool_size": 30,
+    "primary": {
+      "action_k": 8,
+      "beam_width": 24,
+      "expansion_budget": 900
+    },
+    "primary_mode": "bounded_graph",
+    "primary_noise_diagnostic_prob": 0.05,
+    "tasks_per_depth": {
+      "1": 100,
+      "10": 100,
+      "15": 50,
+      "20": 50,
+      "3": 100,
+      "5": 100
+    }
+  },
+  "protocol_id": "meshconcept-m3-v1",
+  "protocol_sha256": "b9253035cb8378fba9cb8011cf4b761f7e5861119312abb76b56aa63ff3fed05",
+  "resource_budget": {
+    "max_gpu_memory_mb": null,
+    "max_hours": 8.0,
+    "max_parameters_per_model": 100000,
+    "max_stage_seconds": null,
+    "tracked_separately_from_m2": true
+  },
+  "router_config": {
+    "classifier": {
+      "batch_size": 512,
+      "hidden": 64,
+      "learning_rate": 0.003,
+      "steps": 260
+    },
+    "compatibility": {
+      "batch_size": 512,
+      "hidden": 40,
+      "learning_rate": 0.002,
+      "steps": 260
+    },
+    "embedding": {
+      "batch_size": 512,
+      "embedding_dim": 32,
+      "hidden": 64,
+      "learning_rate": 0.003,
+      "steps": 300
+    },
+    "evaluation_tasks": {
+      "identifiable_min": 120,
+      "single_count": 400
+    },
+    "gap": {
+      "detector_threshold": 0.5,
+      "library_size": 10,
+      "planner": {
+        "action_k": 4,
+        "beam_width": 8,
+        "expansion_budget": 300,
+        "mode": "bounded_graph",
+        "retrieval_k": 10
+      },
+      "support_distance_threshold": 0.3
+    },
+    "hierarchical": {
+      "top_k": 1,
+      "use_role_retrieval": true
+    },
+    "hybrid": {
+      "retrieval_k": 5
+    },
+    "knn": {
+      "k": 7,
+      "metric": "cosine"
+    },
+    "primary_router": "hierarchical_compatibility_retrieval",
+    "role": {
+      "conditions": [
+        "D1_declared_roles",
+        "D2_source_hidden",
+        "D3_fully_hidden"
+      ],
+      "library_size": 10,
+      "task_count": 120
+    },
+    "training_tasks": {
+      "train_count": 1200,
+      "validation_count": 320
+    }
+  },
+  "schema_version": "meshconcept-m3-protocol-v1",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "thresholds": {
+    "decision_rule": {
+      "BLOCKED": "Environmental or resource constraints prevent credible evaluation.",
+      "PIVOT": "Evidence favors a substantially different routing or knowledge architecture; explain which MeshConcept properties remain valuable.",
+      "PROCEED": "Gates A-G are satisfied (D3 fully hidden roles is exploratory and not a formal gate); recommend separately reviewed M4 Knowledge Gap Detection and Discovery, never started automatically.",
+      "REVISE": "Meaningful progress exists but essential gates remain insufficient; identify the smallest scientifically justified follow-up.",
+      "STOP": "No meaningful advantage survives fair comparison."
+    },
+    "gate_a_reference": {
+      "checkpoint_integrity_required": true,
+      "continual_mixed_sequence_min": 0.9,
+      "continual_new_accuracy_min": 0.95,
+      "continual_old_degradation_max": 0.02,
+      "m23_reference_accuracy_tolerance": 0.05,
+      "mesh_heldout_composition_min": 0.9,
+      "mesh_individual_id_min": 0.98,
+      "mesh_ood_initial_state_min": 0.9,
+      "no_evaluation_leakage_required": true,
+      "scaling_100_composition_accuracy_min": 0.9,
+      "scaling_100_individual_accuracy_min": 0.9,
+      "sparse_active_parameter_ratio_max": 1.01
+    },
+    "gate_b_learned_routing": {
+      "identifiable_selection_accuracy_min": 0.95,
+      "max_gap_below_oracle": 0.05,
+      "no_concept_identity_leakage_required": true,
+      "require_independent_dataset_consistency": true,
+      "single_concept_task_success_min": 0.95
+    },
+    "gate_c_compositional_routing": {
+      "alternative_valid_solutions_goal_verified": true,
+      "min_alternative_solution_fraction_among_successes": 0.05,
+      "no_oracle_identities_during_inference": true,
+      "seq10_success_min": 0.85,
+      "seq15_reported_separately": true,
+      "seq20_reported_separately": true,
+      "seq5_success_min": 0.9
+    },
+    "gate_d_sparse_computation": {
+      "mean_candidate_retrieval_fraction_max": 0.35,
+      "min_inference_cost_reduction_vs_exhaustive": 2.0,
+      "min_registered_concepts": 100,
+      "p95_concept_model_executions_max": 5.0,
+      "require_no_exhaustive_model_execution_for_routine_queries": true
+    },
+    "gate_e_incremental_registration": {
+      "cumulative_registration_cost_ratio_max": 0.99,
+      "max_existing_routing_degradation": 0.02,
+      "min_registered_concepts": 100,
+      "new_concept_routing_accuracy_min": 0.9,
+      "require_checkpoints_unchanged": true
+    },
+    "gate_f_knowledge_gap": {
+      "false_positive_rate_solvable_known_max": 0.05,
+      "fpr_unfamiliar_known_inputs_max": 0.1,
+      "missing_concept_precision_min": 0.9,
+      "missing_concept_recall_min": 0.8,
+      "require_ambiguous_and_inconclusive_reported_separately": true
+    },
+    "gate_g_role_identification": {
+      "declared_roles_task_success_min": 0.9,
+      "fully_hidden_roles_formal_gate": false,
+      "no_hidden_role_labels_during_inference": true,
+      "partial_hidden_roles_task_success_min": 0.85,
+      "report_role_binding_vs_causal_discovery": true
+    }
+  },
+  "version": "0.1.0"
+}
