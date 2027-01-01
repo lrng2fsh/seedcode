@@ -1,0 +1,1126 @@
+{
+  "dataset_fingerprints": {
+    "abs": "07297802c072bba48965d7ca211b8a940205290ea3aca1209c6999cc423bd549",
+    "add": "da285246f3302ac6a159d92eadfb49c747b98377c33f7a94d89f2420d22b23bd",
+    "div": "428eb31dd3606d349e8f528c469f7b7aa2630beb7b302686e3aa4768bcadfb67",
+    "gt": "ee1bf4d46bad4f092e902dc57ae820f0ec02b1d391996e7d0c30f0cdc0a44e92",
+    "lt": "9cac9fda05a1e24c872044ee23a5f6d570aa38330b12841dae8b941ba52d2c5b",
+    "max": "41211ed3789a823c4aaa0a33e0ee97188bd78cae56cda5ff2ae7ada208faf9da",
+    "min": "c5b364812d62958bfc9aef4924800240e0ba12a454970f56b7608e770bc935d7",
+    "mul": "97ba70941e335548483cbfd01eb6445d52ebec6581067af1d863b5898029990f",
+    "neg": "eccd9fcb5fbc68d3e4caeba0f62ee7085896b9d1f8e026671547213e1125211d",
+    "sub": "b9e547aa44c690c12817b7e08c0292b99c4bdb0f630351ce21afcc6e2765d3b6"
+  },
+  "dataset_seed": 20261231,
+  "domain": {
+    "division_primitive_min_abs_denominator": 1.0,
+    "extrapolation_max": 20,
+    "extrapolation_min": -20,
+    "min_abs_denominator": 0.5,
+    "rounding": "round_half_away_from_zero",
+    "train_max": 10,
+    "train_min": -10
+  },
+  "primitives": {
+    "abs": {
+      "fingerprint": "07297802c072bba48965d7ca211b8a940205290ea3aca1209c6999cc423bd549",
+      "splits": {
+        "extrapolation": {
+          "fingerprint": "c026b69506e2f4381f892391bb68dda77246990df90c69a5e6b8b7b6880ddc13",
+          "size": 500
+        },
+        "test": {
+          "fingerprint": "d176ec8ccbf5c37293c3650c7fc0f9952ce918873e7480b5c59408bc8da43b72",
+          "size": 105
+        },
+        "train": {
+          "fingerprint": "3559582903c3dad5efeb8c13b3d03ae40b43e7eb9679afb8b2f9fca11b1abbdc",
+          "size": 273
+        },
+        "val": {
+          "fingerprint": "23c01b1851601f09829c9bccf44a413e46bfadd5444ff59969044293d9e4cb65",
+          "size": 63
+        }
+      },
+      "targets_verified_by_symbolic": {
+        "extrapolation": true,
+        "test": true,
+        "train": true,
+        "val": true
+      }
+    },
+    "add": {
+      "fingerprint": "da285246f3302ac6a159d92eadfb49c747b98377c33f7a94d89f2420d22b23bd",
+      "splits": {
+        "extrapolation": {
+          "fingerprint": "f6753bcb35a7147185962ae36cc143b349822ffd51f0e0c6000b7be9a1023df5",
+          "size": 500
+        },
+        "test": {
+          "fingerprint": "fbcd5449795514ed6f13aa8f280b9597fc2a8c57ed585fff3fe2073c65e7d7cd",
+          "size": 111
+        },
+        "train": {
+          "fingerprint": "623a0fedd7476edd0f7438a7616056569c66832dca3cba4a094b0b4b2daff50a",
+          "size": 264
+        },
+        "val": {
+          "fingerprint": "f8ffc134b6215f96c2d53c94f772c3be9f044feb636fce29eb2c7e94c52c9594",
+          "size": 66
+        }
+      },
+      "targets_verified_by_symbolic": {
+        "extrapolation": true,
+        "test": true,
+        "train": true,
+        "val": true
+      }
+    },
+    "div": {
+      "fingerprint": "428eb31dd3606d349e8f528c469f7b7aa2630beb7b302686e3aa4768bcadfb67",
+      "splits": {
+        "extrapolation": {
+          "fingerprint": "1be11e3989fda8ebe7207f76328ed641677f13eda0c804f3fa806138455f7eaa",
+          "size": 500
+        },
+        "test": {
+          "fingerprint": "33e2606408ff139b25cf04b342aa89e34fd41fd551f8b3123aeeada180abd87e",
+          "size": 105
+        },
+        "train": {
+          "fingerprint": "c21d94eeca06aea408c02857a3e3f6468f23b937841cb94e90ff9b549ed1ead0",
+          "size": 252
+        },
+        "val": {
+          "fingerprint": "703409c2243fff67ba86ba87e42e12e548adbdda5f255836c4a5e8041ad925f4",
+          "size": 63
+        }
+      },
+      "targets_verified_by_symbolic": {
+        "extrapolation": true,
+        "test": true,
+        "train": true,
+        "val": true
+      }
+    },
+    "gt": {
+      "fingerprint": "ee1bf4d46bad4f092e902dc57ae820f0ec02b1d391996e7d0c30f0cdc0a44e92",
+      "splits": {
+        "extrapolation": {
+          "fingerprint": "436aaa65ab82a5ef9d95f50649e0d9eaba94659ffcb4186838d20fba413968d0",
+          "size": 500
+        },
+        "test": {
+          "fingerprint": "ed1105b8320cc398a332e9c4d7bc0b0e6465a1bb1fed8890f7ea0e17a1d12972",
+          "size": 111
+        },
+        "train": {
+          "fingerprint": "07dcb6372693de5cab5e5bd6fe537d6733b988c8bd77628be39c40c7892070e1",
+          "size": 264
+        },
+        "val": {
+          "fingerprint": "1eeb306d48b1279e3af324d940d0e2074aa3b336f5ff489ed20dec80c31c0d9e",
+          "size": 66
+        }
+      },
+      "targets_verified_by_symbolic": {
+        "extrapolation": true,
+        "test": true,
+        "train": true,
+        "val": true
+      }
+    },
+    "lt": {
+      "fingerprint": "9cac9fda05a1e24c872044ee23a5f6d570aa38330b12841dae8b941ba52d2c5b",
+      "splits": {
+        "extrapolation": {
+          "fingerprint": "31b48c859d5eebae4dbb0f686585b416cdae4fa5d700f0ab90bcc75f452de992",
+          "size": 500
+        },
+        "test": {
+          "fingerprint": "b8283df2aed84d746b4bc677cf3919be915924b82d7f6f6de5f8fa24024b6a55",
+          "size": 111
+        },
+        "train": {
+          "fingerprint": "be07c823b33bf44ee3595de0317711f0d4463c7dec2110caff202935e0400835",
+          "size": 264
+        },
+        "val": {
+          "fingerprint": "1191e5db01e2695ea4f97a2ad0183e17a4b0f56c01fb47d1e9c55a6138af552f",
+          "size": 66
+        }
+      },
+      "targets_verified_by_symbolic": {
+        "extrapolation": true,
+        "test": true,
+        "train": true,
+        "val": true
+      }
+    },
+    "max": {
+      "fingerprint": "41211ed3789a823c4aaa0a33e0ee97188bd78cae56cda5ff2ae7ada208faf9da",
+      "splits": {
+        "extrapolation": {
+          "fingerprint": "01052bb8daff501cc99a9d56fbd1e8d02b1c5b874cc11a82596a7e114f07810d",
+          "size": 500
+        },
+        "test": {
+          "fingerprint": "1b9805f864668e62b0a39ca0157d31662bf0203db558f0abd35089df3d2c43ed",
+          "size": 111
+        },
+        "train": {
+          "fingerprint": "334b09236c38066b8a42c93ab7b20a1dd432d97cf99149deda5a5060b8a914b2",
+          "size": 264
+        },
+        "val": {
+          "fingerprint": "2cf282e1cbe7901aba86d2c419a3f588249f8cff6f66bbcad5979d2ecf551378",
+          "size": 66
+        }
+      },
+      "targets_verified_by_symbolic": {
+        "extrapolation": true,
+        "test": true,
+        "train": true,
+        "val": true
+      }
+    },
+    "min": {
+      "fingerprint": "c5b364812d62958bfc9aef4924800240e0ba12a454970f56b7608e770bc935d7",
+      "splits": {
+        "extrapolation": {
+          "fingerprint": "45fbd23aadf181bc21521861d604502246b67a86e0e2321fb117bc4db64dad30",
+          "size": 500
+        },
+        "test": {
+          "fingerprint": "e4f767bd2858bf09e70da9ca7dfd7932859f466caad4475bd99812069b2a17b5",
+          "size": 111
+        },
+        "train": {
+          "fingerprint": "13ced617b0cbe7bda329afcbfbad7a21e8202fe2a55b3b3c00c02fd59ddf6919",
+          "size": 264
+        },
+        "val": {
+          "fingerprint": "b13d23b746ce8227944e55cb9a412182f5ca7c9880872f764a1aad0570389bb8",
+          "size": 66
+        }
+      },
+      "targets_verified_by_symbolic": {
+        "extrapolation": true,
+        "test": true,
+        "train": true,
+        "val": true
+      }
+    },
+    "mul": {
+      "fingerprint": "97ba70941e335548483cbfd01eb6445d52ebec6581067af1d863b5898029990f",
+      "splits": {
+        "extrapolation": {
+          "fingerprint": "bee59eb59798be05639a20fdb7d414443e07e55053f44ff62f70d75adc4de322",
+          "size": 500
+        },
+        "test": {
+          "fingerprint": "8078695496d325e442a1bf6d96943e89e66669645d263ce9c9604dccef973365",
+          "size": 111
+        },
+        "train": {
+          "fingerprint": "77695fc7e37eb8fda7f693b09736b0c8ed85ca0dfa43ec92a19010b99e08cea7",
+          "size": 264
+        },
+        "val": {
+          "fingerprint": "910b8984369c0383e0a088aedc644cc1ab7f504780cbf0ec9e7673dd71344aa7",
+          "size": 66
+        }
+      },
+      "targets_verified_by_symbolic": {
+        "extrapolation": true,
+        "test": true,
+        "train": true,
+        "val": true
+      }
+    },
+    "neg": {
+      "fingerprint": "eccd9fcb5fbc68d3e4caeba0f62ee7085896b9d1f8e026671547213e1125211d",
+      "splits": {
+        "extrapolation": {
+          "fingerprint": "a0337064768ff1a39fe400c19305e4874a7cb645aa904428976dc43632310eb1",
+          "size": 500
+        },
+        "test": {
+          "fingerprint": "ecd23050adeb7b24de01f4f895c750c128c6aa184389014fed0888d3e83b055f",
+          "size": 105
+        },
+        "train": {
+          "fingerprint": "f3d654464a72f9202302a635c50c59b86806b681963eaf2d4dbf0d87475591f1",
+          "size": 273
+        },
+        "val": {
+          "fingerprint": "c630ff83a0ae5fde3827be04f0409a2fa214876bd89ed9d08cf4ecf32ed8b80a",
+          "size": 63
+        }
+      },
+      "targets_verified_by_symbolic": {
+        "extrapolation": true,
+        "test": true,
+        "train": true,
+        "val": true
+      }
+    },
+    "sub": {
+      "fingerprint": "b9e547aa44c690c12817b7e08c0292b99c4bdb0f630351ce21afcc6e2765d3b6",
+      "splits": {
+        "extrapolation": {
+          "fingerprint": "4f2aeb76fc5b8321e487c84fe39d35d2b0da4b7ab754580bdff78623dcbc189b",
+          "size": 500
+        },
+        "test": {
+          "fingerprint": "fc7472c6ae41e8a690623746211fa6a6de96298184632c98fa05b7d1cad2a9c8",
+          "size": 111
+        },
+        "train": {
+          "fingerprint": "df78dfd4dd9873380ed51a73fc9a933846c888c63bd354f3cd460e4f5aaa66d2",
+          "size": 264
+        },
+        "val": {
+          "fingerprint": "1ac213a0df2e4a9f56beb7ff253bacdc0d7a12bc4de007b88922ef1c5978a0b8",
+          "size": 66
+        }
+      },
+      "targets_verified_by_symbolic": {
+        "extrapolation": true,
+        "test": true,
+        "train": true,
+        "val": true
+      }
+    }
+  },
+  "protocol_id": "meshconcept-phase1-v1",
+  "protocol_sha256": "e17b629b34f998a676db0dbce7b4c6ce80611b4404e148733d81043a326977c2",
+  "schema_version": "meshconcept-dataset-manifest-v1",
+  "suite_fingerprints": {
+    "comp_extrapolation": "a351e51f260d3fd0b731240904cfa273b05abc671e73e69850f893805246e8ba",
+    "comp_observed_combos": "62c1951830af9f17b018de13947c41dc347c8c290365d84fcee48d136a188362",
+    "comp_unseen_combos": "5b8c56918b1fdea2c143ea1c78c28ded1e778b982209095948bca2b53ea46f28",
+    "comp_unseen_structures": "a4665bdbf82a4a343f200b4cfe177ec7a3b257979cbe5e5a9a3178e85b687dc0",
+    "depth_2": "ba719a90b2597cce106ed0a7ec7209d6f069ece29db37f8a3e6b7a68b1c4bc4e",
+    "depth_3": "0d58703fa7975b48d3f8fb62ec4113b34c00b54bd586da62b441f10c2d02b0cb",
+    "depth_4": "761656cfd312b06fa74178fe5bff53c583b3d9764df4eb5f1a4f83cde1707d6a",
+    "m1_add_mul": "db378236712a02b60ba8d90c272d92e66e38ab59e64b619b996819ccd62f08a0",
+    "m1_full_diamond": "1104f2a873831be042b90db63830e92ce35e71a4517453d490a7408e560e5dec",
+    "m1_mul_gt": "e62a87eb6f89823bb414810ca17a955521584fd7a7bc6c21f6d266ab837017e0",
+    "m1_sub_abs": "b36ee1dd78c8e623838b607b4540e37fb6a6a47924e2c1ad938f75b8f6161bfe",
+    "retention_combined": "5da8f4c5dcca36f61513de53316166e33832fb2351413fa225b5811db52096bd"
+  },
+  "suite_seed": 20261232,
+  "suites": {
+    "comp_extrapolation": {
+      "activated_model_range": [
+        3,
+        3
+      ],
+      "category": "extrapolation",
+      "count": 300,
+      "depths": [
+        2,
+        3
+      ],
+      "description": "Compositions evaluated with leaf operands in a wider numerical range; at least one leaf operand lies outside the training range.",
+      "fingerprint": "a351e51f260d3fd0b731240904cfa273b05abc671e73e69850f893805246e8ba",
+      "min_abs_denominator": 0.5,
+      "name": "comp_extrapolation",
+      "range": "extrapolation",
+      "range_bounds": [
+        -20,
+        20
+      ],
+      "suite_seed": 20261232,
+      "templates": [
+        {
+          "count": 75,
+          "depth": 2,
+          "expression": "mul(add(a,b),sub(c,d))",
+          "node_count": 3,
+          "ops": [
+            "add",
+            "mul",
+            "sub"
+          ],
+          "unique_models": 3
+        },
+        {
+          "count": 75,
+          "depth": 2,
+          "expression": "min(add(a,b),mul(c,d))",
+          "node_count": 3,
+          "ops": [
+            "add",
+            "min",
+            "mul"
+          ],
+          "unique_models": 3
+        },
+        {
+          "count": 75,
+          "depth": 2,
+          "expression": "mul(min(a,b),max(c,d))",
+          "node_count": 3,
+          "ops": [
+            "max",
+            "min",
+            "mul"
+          ],
+          "unique_models": 3
+        },
+        {
+          "count": 75,
+          "depth": 3,
+          "expression": "add(mul(sub(a,b),c),d)",
+          "node_count": 3,
+          "ops": [
+            "add",
+            "mul",
+            "sub"
+          ],
+          "unique_models": 3
+        }
+      ],
+      "train_range": [
+        -10,
+        10
+      ]
+    },
+    "comp_observed_combos": {
+      "activated_model_range": [
+        3,
+        3
+      ],
+      "category": "observed_combos",
+      "count": 300,
+      "depths": [
+        2
+      ],
+      "description": "Depth-2 merge expressions using the four op combinations and structures used for dense-baseline composition training, with fresh held-out operands. MeshConcept primitives never receive composition training.",
+      "fingerprint": "62c1951830af9f17b018de13947c41dc347c8c290365d84fcee48d136a188362",
+      "min_abs_denominator": 0.5,
+      "name": "comp_observed_combos",
+      "range": "in_domain",
+      "range_bounds": [
+        -10,
+        10
+      ],
+      "suite_seed": 20261232,
+      "templates": [
+        {
+          "count": 75,
+          "depth": 2,
+          "expression": "mul(add(a,b),sub(c,d))",
+          "node_count": 3,
+          "ops": [
+            "add",
+            "mul",
+            "sub"
+          ],
+          "unique_models": 3
+        },
+        {
+          "count": 75,
+          "depth": 2,
+          "expression": "min(add(a,b),mul(c,d))",
+          "node_count": 3,
+          "ops": [
+            "add",
+            "min",
+            "mul"
+          ],
+          "unique_models": 3
+        },
+        {
+          "count": 75,
+          "depth": 2,
+          "expression": "sub(abs(a),neg(b))",
+          "node_count": 3,
+          "ops": [
+            "abs",
+            "neg",
+            "sub"
+          ],
+          "unique_models": 3
+        },
+        {
+          "count": 75,
+          "depth": 2,
+          "expression": "add(div(a,b),max(c,d))",
+          "node_count": 3,
+          "ops": [
+            "add",
+            "div",
+            "max"
+          ],
+          "unique_models": 3
+        }
+      ],
+      "train_range": [
+        -10,
+        10
+      ]
+    },
+    "comp_unseen_combos": {
+      "activated_model_range": [
+        3,
+        3
+      ],
+      "category": "unseen_combos",
+      "count": 300,
+      "depths": [
+        2
+      ],
+      "description": "Depth-2 merge expressions using op combinations absent from composition training.",
+      "fingerprint": "5b8c56918b1fdea2c143ea1c78c28ded1e778b982209095948bca2b53ea46f28",
+      "min_abs_denominator": 0.5,
+      "name": "comp_unseen_combos",
+      "range": "in_domain",
+      "range_bounds": [
+        -10,
+        10
+      ],
+      "suite_seed": 20261232,
+      "templates": [
+        {
+          "count": 50,
+          "depth": 2,
+          "expression": "gt(add(a,b),sub(c,d))",
+          "node_count": 3,
+          "ops": [
+            "add",
+            "gt",
+            "sub"
+          ],
+          "unique_models": 3
+        },
+        {
+          "count": 50,
+          "depth": 2,
+          "expression": "mul(min(a,b),max(c,d))",
+          "node_count": 3,
+          "ops": [
+            "max",
+            "min",
+            "mul"
+          ],
+          "unique_models": 3
+        },
+        {
+          "count": 50,
+          "depth": 2,
+          "expression": "lt(abs(a),neg(b))",
+          "node_count": 3,
+          "ops": [
+            "abs",
+            "lt",
+            "neg"
+          ],
+          "unique_models": 3
+        },
+        {
+          "count": 50,
+          "depth": 2,
+          "expression": "sub(div(a,b),abs(c))",
+          "node_count": 3,
+          "ops": [
+            "abs",
+            "div",
+            "sub"
+          ],
+          "unique_models": 3
+        },
+        {
+          "count": 50,
+          "depth": 2,
+          "expression": "max(add(a,b),neg(c))",
+          "node_count": 3,
+          "ops": [
+            "add",
+            "max",
+            "neg"
+          ],
+          "unique_models": 3
+        },
+        {
+          "count": 50,
+          "depth": 2,
+          "expression": "min(mul(a,b),sub(c,d))",
+          "node_count": 3,
+          "ops": [
+            "min",
+            "mul",
+            "sub"
+          ],
+          "unique_models": 3
+        }
+      ],
+      "train_range": [
+        -10,
+        10
+      ]
+    },
+    "comp_unseen_structures": {
+      "activated_model_range": [
+        3,
+        4
+      ],
+      "category": "unseen_structures",
+      "count": 300,
+      "depths": [
+        3
+      ],
+      "description": "Depth-3 chain/unary-over-merge expression structures absent from composition training.",
+      "fingerprint": "a4665bdbf82a4a343f200b4cfe177ec7a3b257979cbe5e5a9a3178e85b687dc0",
+      "min_abs_denominator": 0.5,
+      "name": "comp_unseen_structures",
+      "range": "in_domain",
+      "range_bounds": [
+        -10,
+        10
+      ],
+      "suite_seed": 20261232,
+      "templates": [
+        {
+          "count": 75,
+          "depth": 3,
+          "expression": "add(mul(sub(a,b),c),d)",
+          "node_count": 3,
+          "ops": [
+            "add",
+            "mul",
+            "sub"
+          ],
+          "unique_models": 3
+        },
+        {
+          "count": 75,
+          "depth": 3,
+          "expression": "abs(sub(mul(a,b),c))",
+          "node_count": 3,
+          "ops": [
+            "abs",
+            "mul",
+            "sub"
+          ],
+          "unique_models": 3
+        },
+        {
+          "count": 75,
+          "depth": 3,
+          "expression": "neg(add(mul(a,b),sub(c,d)))",
+          "node_count": 4,
+          "ops": [
+            "add",
+            "mul",
+            "neg",
+            "sub"
+          ],
+          "unique_models": 4
+        },
+        {
+          "count": 75,
+          "depth": 3,
+          "expression": "lt(mul(add(a,b),c),d)",
+          "node_count": 3,
+          "ops": [
+            "add",
+            "lt",
+            "mul"
+          ],
+          "unique_models": 3
+        }
+      ],
+      "train_range": [
+        -10,
+        10
+      ]
+    },
+    "depth_2": {
+      "activated_model_range": [
+        2,
+        2
+      ],
+      "category": "depth",
+      "count": 300,
+      "depths": [
+        2
+      ],
+      "description": "Composition suite at expression depth 2 with in-domain operands.",
+      "fingerprint": "ba719a90b2597cce106ed0a7ec7209d6f069ece29db37f8a3e6b7a68b1c4bc4e",
+      "min_abs_denominator": 0.5,
+      "name": "depth_2",
+      "range": "in_domain",
+      "range_bounds": [
+        -10,
+        10
+      ],
+      "suite_seed": 20261232,
+      "templates": [
+        {
+          "count": 75,
+          "depth": 2,
+          "expression": "add(mul(a,b),c)",
+          "node_count": 2,
+          "ops": [
+            "add",
+            "mul"
+          ],
+          "unique_models": 2
+        },
+        {
+          "count": 75,
+          "depth": 2,
+          "expression": "sub(add(a,b),c)",
+          "node_count": 2,
+          "ops": [
+            "add",
+            "sub"
+          ],
+          "unique_models": 2
+        },
+        {
+          "count": 75,
+          "depth": 2,
+          "expression": "abs(sub(a,b))",
+          "node_count": 2,
+          "ops": [
+            "abs",
+            "sub"
+          ],
+          "unique_models": 2
+        },
+        {
+          "count": 75,
+          "depth": 2,
+          "expression": "max(mul(a,b),c)",
+          "node_count": 2,
+          "ops": [
+            "max",
+            "mul"
+          ],
+          "unique_models": 2
+        }
+      ],
+      "train_range": [
+        -10,
+        10
+      ]
+    },
+    "depth_3": {
+      "activated_model_range": [
+        3,
+        3
+      ],
+      "category": "depth",
+      "count": 300,
+      "depths": [
+        3
+      ],
+      "description": "Composition suite at expression depth 3 with in-domain operands.",
+      "fingerprint": "0d58703fa7975b48d3f8fb62ec4113b34c00b54bd586da62b441f10c2d02b0cb",
+      "min_abs_denominator": 0.5,
+      "name": "depth_3",
+      "range": "in_domain",
+      "range_bounds": [
+        -10,
+        10
+      ],
+      "suite_seed": 20261232,
+      "templates": [
+        {
+          "count": 75,
+          "depth": 3,
+          "expression": "add(mul(sub(a,b),c),d)",
+          "node_count": 3,
+          "ops": [
+            "add",
+            "mul",
+            "sub"
+          ],
+          "unique_models": 3
+        },
+        {
+          "count": 75,
+          "depth": 3,
+          "expression": "abs(sub(mul(a,b),c))",
+          "node_count": 3,
+          "ops": [
+            "abs",
+            "mul",
+            "sub"
+          ],
+          "unique_models": 3
+        },
+        {
+          "count": 75,
+          "depth": 3,
+          "expression": "lt(mul(add(a,b),c),d)",
+          "node_count": 3,
+          "ops": [
+            "add",
+            "lt",
+            "mul"
+          ],
+          "unique_models": 3
+        },
+        {
+          "count": 75,
+          "depth": 3,
+          "expression": "div(abs(sub(a,b)),c)",
+          "node_count": 3,
+          "ops": [
+            "abs",
+            "div",
+            "sub"
+          ],
+          "unique_models": 3
+        }
+      ],
+      "train_range": [
+        -10,
+        10
+      ]
+    },
+    "depth_4": {
+      "activated_model_range": [
+        3,
+        4
+      ],
+      "category": "depth",
+      "count": 300,
+      "depths": [
+        4
+      ],
+      "description": "Composition suite at expression depth 4 with in-domain operands.",
+      "fingerprint": "761656cfd312b06fa74178fe5bff53c583b3d9764df4eb5f1a4f83cde1707d6a",
+      "min_abs_denominator": 0.5,
+      "name": "depth_4",
+      "range": "in_domain",
+      "range_bounds": [
+        -10,
+        10
+      ],
+      "suite_seed": 20261232,
+      "templates": [
+        {
+          "count": 75,
+          "depth": 4,
+          "expression": "sub(add(mul(sub(a,b),c),d),a)",
+          "node_count": 4,
+          "ops": [
+            "add",
+            "mul",
+            "sub"
+          ],
+          "unique_models": 3
+        },
+        {
+          "count": 75,
+          "depth": 4,
+          "expression": "abs(add(mul(sub(a,b),c),d))",
+          "node_count": 4,
+          "ops": [
+            "abs",
+            "add",
+            "mul",
+            "sub"
+          ],
+          "unique_models": 4
+        },
+        {
+          "count": 75,
+          "depth": 4,
+          "expression": "neg(mul(add(sub(a,b),c),d))",
+          "node_count": 4,
+          "ops": [
+            "add",
+            "mul",
+            "neg",
+            "sub"
+          ],
+          "unique_models": 4
+        },
+        {
+          "count": 75,
+          "depth": 4,
+          "expression": "lt(add(mul(sub(a,b),c),d),a)",
+          "node_count": 4,
+          "ops": [
+            "add",
+            "lt",
+            "mul",
+            "sub"
+          ],
+          "unique_models": 4
+        }
+      ],
+      "train_range": [
+        -10,
+        10
+      ]
+    },
+    "m1_add_mul": {
+      "activated_model_range": [
+        2,
+        2
+      ],
+      "category": "m1",
+      "count": 200,
+      "depths": [
+        2
+      ],
+      "description": "M1 communication graph: Addition -> Multiplication.",
+      "fingerprint": "db378236712a02b60ba8d90c272d92e66e38ab59e64b619b996819ccd62f08a0",
+      "graph": "mul(add(a,b),c)",
+      "min_abs_denominator": 0.5,
+      "name": "m1_add_mul",
+      "range": "in_domain",
+      "range_bounds": [
+        -10,
+        10
+      ],
+      "suite_seed": 20261232,
+      "templates": [
+        {
+          "count": 200,
+          "depth": 2,
+          "expression": "mul(add(a,b),c)",
+          "node_count": 2,
+          "ops": [
+            "add",
+            "mul"
+          ],
+          "unique_models": 2
+        }
+      ],
+      "train_range": [
+        -10,
+        10
+      ]
+    },
+    "m1_full_diamond": {
+      "activated_model_range": [
+        3,
+        3
+      ],
+      "category": "m1",
+      "count": 300,
+      "depths": [
+        2
+      ],
+      "description": "M1 full diamond: (Add(a,b), Sub(c,d)) -> Multiply.",
+      "fingerprint": "1104f2a873831be042b90db63830e92ce35e71a4517453d490a7408e560e5dec",
+      "graph": "mul(add(a,b),sub(c,d))",
+      "min_abs_denominator": 0.5,
+      "name": "m1_full_diamond",
+      "range": "in_domain",
+      "range_bounds": [
+        -10,
+        10
+      ],
+      "suite_seed": 20261232,
+      "templates": [
+        {
+          "count": 300,
+          "depth": 2,
+          "expression": "mul(add(a,b),sub(c,d))",
+          "node_count": 3,
+          "ops": [
+            "add",
+            "mul",
+            "sub"
+          ],
+          "unique_models": 3
+        }
+      ],
+      "train_range": [
+        -10,
+        10
+      ]
+    },
+    "m1_mul_gt": {
+      "activated_model_range": [
+        2,
+        2
+      ],
+      "category": "m1",
+      "count": 200,
+      "depths": [
+        2
+      ],
+      "description": "M1 communication graph: Multiply -> Greater-than compare.",
+      "fingerprint": "e62a87eb6f89823bb414810ca17a955521584fd7a7bc6c21f6d266ab837017e0",
+      "graph": "gt(mul(a,b),c)",
+      "min_abs_denominator": 0.5,
+      "name": "m1_mul_gt",
+      "range": "in_domain",
+      "range_bounds": [
+        -10,
+        10
+      ],
+      "suite_seed": 20261232,
+      "templates": [
+        {
+          "count": 200,
+          "depth": 2,
+          "expression": "gt(mul(a,b),c)",
+          "node_count": 2,
+          "ops": [
+            "gt",
+            "mul"
+          ],
+          "unique_models": 2
+        }
+      ],
+      "train_range": [
+        -10,
+        10
+      ]
+    },
+    "m1_sub_abs": {
+      "activated_model_range": [
+        2,
+        2
+      ],
+      "category": "m1",
+      "count": 200,
+      "depths": [
+        2
+      ],
+      "description": "M1 communication graph: Subtract -> Absolute.",
+      "fingerprint": "b36ee1dd78c8e623838b607b4540e37fb6a6a47924e2c1ad938f75b8f6161bfe",
+      "graph": "abs(sub(a,b))",
+      "min_abs_denominator": 0.5,
+      "name": "m1_sub_abs",
+      "range": "in_domain",
+      "range_bounds": [
+        -10,
+        10
+      ],
+      "suite_seed": 20261232,
+      "templates": [
+        {
+          "count": 200,
+          "depth": 2,
+          "expression": "abs(sub(a,b))",
+          "node_count": 2,
+          "ops": [
+            "abs",
+            "sub"
+          ],
+          "unique_models": 2
+        }
+      ],
+      "train_range": [
+        -10,
+        10
+      ]
+    },
+    "retention_combined": {
+      "activated_model_range": [
+        3,
+        4
+      ],
+      "category": "retention",
+      "count": 300,
+      "depths": [
+        2,
+        3
+      ],
+      "description": "Expressions that each require at least one original (old) and at least one newly introduced (new) capability.",
+      "fingerprint": "5da8f4c5dcca36f61513de53316166e33832fb2351413fa225b5811db52096bd",
+      "min_abs_denominator": 0.5,
+      "name": "retention_combined",
+      "range": "in_domain",
+      "range_bounds": [
+        -10,
+        10
+      ],
+      "suite_seed": 20261232,
+      "templates": [
+        {
+          "count": 75,
+          "depth": 2,
+          "expression": "mul(add(a,b),max(c,d))",
+          "node_count": 3,
+          "ops": [
+            "add",
+            "max",
+            "mul"
+          ],
+          "unique_models": 3
+        },
+        {
+          "count": 75,
+          "depth": 3,
+          "expression": "add(abs(sub(a,b)),min(c,d))",
+          "node_count": 4,
+          "ops": [
+            "abs",
+            "add",
+            "min",
+            "sub"
+          ],
+          "unique_models": 4
+        },
+        {
+          "count": 75,
+          "depth": 2,
+          "expression": "gt(neg(a),min(b,c))",
+          "node_count": 3,
+          "ops": [
+            "gt",
+            "min",
+            "neg"
+          ],
+          "unique_models": 3
+        },
+        {
+          "count": 75,
+          "depth": 3,
+          "expression": "div(mul(a,b),max(c,abs(d)))",
+          "node_count": 4,
+          "ops": [
+            "abs",
+            "div",
+            "max",
+            "mul"
+          ],
+          "unique_models": 4
+        }
+      ],
+      "train_range": [
+        -10,
+        10
+      ]
+    }
+  },
+  "symbolic_verification": {
+    "min_suite_match_fraction": 1.0,
+    "primitive_targets_all_verified": true,
+    "suite_match_fractions": {
+      "comp_extrapolation": 1.0,
+      "comp_observed_combos": 1.0,
+      "comp_unseen_combos": 1.0,
+      "comp_unseen_structures": 1.0,
+      "depth_2": 1.0,
+      "depth_3": 1.0,
+      "depth_4": 1.0,
+      "m1_add_mul": 1.0,
+      "m1_full_diamond": 1.0,
+      "m1_mul_gt": 1.0,
+      "m1_sub_abs": 1.0,
+      "retention_combined": 1.0
+    }
+  },
+  "trace_files": [
+    "execution_traces/seed42_m1.json",
+    "execution_traces/seed43_m1.json",
+    "execution_traces/seed44_m1.json",
+    "execution_traces/seed45_m1.json",
+    "execution_traces/seed46_m1.json"
+  ]
+}

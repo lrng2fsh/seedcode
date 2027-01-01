@@ -1,0 +1,177 @@
+{
+  "architecture": {
+    "activation": "relu",
+    "hidden_dim": 16,
+    "input_dim": 8,
+    "num_hidden_layers": 2,
+    "output_dim": 8
+  },
+  "baselines": {
+    "modular": {
+      "activation": "relu",
+      "head_hidden": 20,
+      "input_dim": 8,
+      "kind": "modular_moe",
+      "op_names": [
+        "add",
+        "sub",
+        "mul",
+        "div",
+        "min",
+        "max",
+        "gt",
+        "lt",
+        "abs",
+        "neg"
+      ],
+      "output_dim": 8,
+      "trunk_hidden": 16,
+      "trunk_layers": 2
+    },
+    "monolithic": {
+      "activation": "relu",
+      "hidden_dim": 62,
+      "input_dim": 8,
+      "kind": "monolithic",
+      "num_hidden_layers": 2,
+      "op_names": [
+        "add",
+        "sub",
+        "mul",
+        "div",
+        "min",
+        "max",
+        "gt",
+        "lt",
+        "abs",
+        "neg"
+      ],
+      "output_dim": 8
+    }
+  },
+  "batch_size": 256,
+  "composition_steps": 250,
+  "created_before_formal_run": true,
+  "dataset_fingerprints": {
+    "abs": "07297802c072bba48965d7ca211b8a940205290ea3aca1209c6999cc423bd549",
+    "add": "da285246f3302ac6a159d92eadfb49c747b98377c33f7a94d89f2420d22b23bd",
+    "div": "428eb31dd3606d349e8f528c469f7b7aa2630beb7b302686e3aa4768bcadfb67",
+    "gt": "ee1bf4d46bad4f092e902dc57ae820f0ec02b1d391996e7d0c30f0cdc0a44e92",
+    "lt": "9cac9fda05a1e24c872044ee23a5f6d570aa38330b12841dae8b941ba52d2c5b",
+    "max": "41211ed3789a823c4aaa0a33e0ee97188bd78cae56cda5ff2ae7ada208faf9da",
+    "min": "c5b364812d62958bfc9aef4924800240e0ba12a454970f56b7608e770bc935d7",
+    "mul": "97ba70941e335548483cbfd01eb6445d52ebec6581067af1d863b5898029990f",
+    "neg": "eccd9fcb5fbc68d3e4caeba0f62ee7085896b9d1f8e026671547213e1125211d",
+    "sub": "b9e547aa44c690c12817b7e08c0292b99c4bdb0f630351ce21afcc6e2765d3b6"
+  },
+  "dataset_seed": 20261231,
+  "definitions": {
+    "active_parameters_per_call": "Trainable parameters whose weights participate in one model invocation. MeshConcept: 552 (one micro-model). Monolithic: all parameters. Modular: shared trunk + one selected head.",
+    "add_sub_in_domain_exact_match": "Mean exact-match accuracy (after round-half-away-from-zero) on the held-out in-domain test split of the add and sub primitives.",
+    "depth_curve": "Per-depth exact-match accuracy over depth_2, depth_3, depth_4 suites.",
+    "extrapolation_exact_match": "Exact-match accuracy on held-out operands outside the training range (primitive extrapolation and comp_extrapolation suites).",
+    "generalization_gap_composition": "comp_observed_combos exact-match - comp_unseen_structures exact-match.",
+    "generalization_gap_primitive": "Mean over primitives of (in-domain test exact-match - extrapolation exact-match).",
+    "heldout_composition_exact_match": "Unweighted mean exact-match accuracy over suites comp_observed_combos, comp_unseen_combos and comp_unseen_structures (in-domain, held-out operands).",
+    "heldout_unseen_combination_and_structure_exact_match": "Unweighted mean exact-match accuracy over comp_unseen_combos and comp_unseen_structures.",
+    "old_capability_retention": "For each old primitive: held-out in-domain exact-match after new-capability learning divided by exact-match before (undefined if before == 0); system retention is the unweighted mean over the five old primitives.",
+    "primary_advantage_active_parameters": "Mesh active parameters per call divided by Baseline A active parameters per call, with total parameter budgets within the pre-registered tolerance.",
+    "primary_advantage_composition": "Mesh heldout_composition_exact_match minus the strongest non-mesh neural baseline mean on the same suite, paired by seed.",
+    "primary_advantage_retention": "Mesh old_capability_retention minus the strongest sequential monolithic baseline retention, paired by seed.",
+    "retention_combined_exact_match": "Exact-match on suite retention_combined, whose expressions mix old and new capabilities (system-level composition after adding the new capabilities)."
+  },
+  "domain": {
+    "division_primitive_min_abs_denominator": 1.0,
+    "extrapolation_max": 20,
+    "extrapolation_min": -20,
+    "min_abs_denominator": 0.5,
+    "rounding": "round_half_away_from_zero",
+    "train_max": 10,
+    "train_min": -10
+  },
+  "eval_every": 100,
+  "learning_rate": 0.001,
+  "matched_examples_multiplier": 10,
+  "optimizer": "adamw",
+  "protocol_id": "meshconcept-phase1-v1",
+  "protocol_sha256": "e17b629b34f998a676db0dbce7b4c6ce80611b4404e148733d81043a326977c2",
+  "retention_new_ops": [
+    "div",
+    "min",
+    "max",
+    "gt",
+    "lt"
+  ],
+  "retention_old_ops": [
+    "add",
+    "sub",
+    "mul",
+    "abs",
+    "neg"
+  ],
+  "scheduler": "cosine",
+  "schema_version": "meshconcept-protocol-v1",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "steps": 1000,
+  "suite_counts": {
+    "comp_suite_count": 300,
+    "depth_suite_count": 300,
+    "extrapolation_count_per_op": 500,
+    "m1_diamond_count": 300,
+    "m1_suite_count": 200,
+    "primitive_train_fraction": 0.6,
+    "primitive_val_fraction": 0.15,
+    "retention_suite_count": 300
+  },
+  "suite_fingerprints": {
+    "comp_extrapolation": "a351e51f260d3fd0b731240904cfa273b05abc671e73e69850f893805246e8ba",
+    "comp_observed_combos": "62c1951830af9f17b018de13947c41dc347c8c290365d84fcee48d136a188362",
+    "comp_unseen_combos": "5b8c56918b1fdea2c143ea1c78c28ded1e778b982209095948bca2b53ea46f28",
+    "comp_unseen_structures": "a4665bdbf82a4a343f200b4cfe177ec7a3b257979cbe5e5a9a3178e85b687dc0",
+    "depth_2": "ba719a90b2597cce106ed0a7ec7209d6f069ece29db37f8a3e6b7a68b1c4bc4e",
+    "depth_3": "0d58703fa7975b48d3f8fb62ec4113b34c00b54bd586da62b441f10c2d02b0cb",
+    "depth_4": "761656cfd312b06fa74178fe5bff53c583b3d9764df4eb5f1a4f83cde1707d6a",
+    "m1_add_mul": "db378236712a02b60ba8d90c272d92e66e38ab59e64b619b996819ccd62f08a0",
+    "m1_full_diamond": "1104f2a873831be042b90db63830e92ce35e71a4517453d490a7408e560e5dec",
+    "m1_mul_gt": "e62a87eb6f89823bb414810ca17a955521584fd7a7bc6c21f6d266ab837017e0",
+    "m1_sub_abs": "b36ee1dd78c8e623838b607b4540e37fb6a6a47924e2c1ad938f75b8f6161bfe",
+    "retention_combined": "5da8f4c5dcca36f61513de53316166e33832fb2351413fa225b5811db52096bd"
+  },
+  "suite_seed": 20261232,
+  "thresholds": {
+    "add_sub_in_domain_exact_match_min": 0.99,
+    "advantage": {
+      "active_parameters": {
+        "comparator": "monolithic",
+        "max_fraction_of_baseline_a_active_params": 0.25,
+        "max_total_parameter_budget_difference_fraction": 0.1
+      },
+      "composition": {
+        "comparator": "strongest_non_mesh_neural_baseline_mean",
+        "min_absolute_improvement": 0.05,
+        "min_positive_seed_fraction": 0.8
+      },
+      "retention": {
+        "comparator": "strongest_sequential_monolithic_mean",
+        "min_absolute_improvement": 0.05,
+        "min_positive_seed_fraction": 0.8
+      },
+      "rule": "at_least_one_primary_metric"
+    },
+    "frozen_checkpoint_unchanged": true,
+    "heldout_composition_exact_match_min": 0.95,
+    "max_isolated_frozen_degradation": 0.0,
+    "reproducibility": {
+      "require_all_seeds_meet_accuracy_thresholds": true,
+      "require_seed42_retrain_hash_match": true
+    }
+  },
+  "version": "0.1.0",
+  "weight_decay": 0.0001
+}

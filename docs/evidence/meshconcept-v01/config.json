@@ -1,0 +1,49 @@
+{
+  "config": {
+    "architecture": {
+      "activation": "relu",
+      "hidden_dim": 16,
+      "input_dim": 8,
+      "num_hidden_layers": 2,
+      "output_dim": 8
+    },
+    "batch_size": 256,
+    "composition_steps": 250,
+    "dataset_seed": 20261231,
+    "device": "cuda",
+    "eval_every": 100,
+    "learning_rate": 0.001,
+    "matched_examples_multiplier": 10,
+    "name": "meshconcept-phase1-v1",
+    "optimizer": "adamw",
+    "protocol_id": "meshconcept-phase1-v1",
+    "retention_new_ops": [
+      "div",
+      "min",
+      "max",
+      "gt",
+      "lt"
+    ],
+    "retention_old_ops": [
+      "add",
+      "sub",
+      "mul",
+      "abs",
+      "neg"
+    ],
+    "scheduler": "cosine",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "steps": 1000,
+    "suite_seed": 20261232,
+    "weight_decay": 0.0001
+  },
+  "formal_protocol_run": true,
+  "protocol_mismatches": [],
+  "resolved_device": "cuda"
+}

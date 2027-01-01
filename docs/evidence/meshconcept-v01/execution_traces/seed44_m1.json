@@ -1,0 +1,854 @@
+{
+  "schema_version": "meshconcept-execution-traces-v1",
+  "seed": 44,
+  "kind": "m1_communication_traces",
+  "description": "Single-sample M1 executions with intermediate values, ConceptMessage payloads, activated models and latency.",
+  "traces": [
+    {
+      "suite": "m1_add_mul",
+      "row": 0,
+      "expression": "mul(add(a,b),c)",
+      "inputs": {
+        "a": -4.0,
+        "b": -2.0,
+        "c": 1.0
+      },
+      "target": -6.0,
+      "prediction": -10.5358304977417,
+      "trace": {
+        "trace_id": "seed44:m1_add_mul:row0",
+        "graph_id": "m1_add_mul:trace",
+        "node_order": [
+          "n0_add",
+          "n1_mul"
+        ],
+        "activated_model_ids": [
+          "primitive.add",
+          "primitive.mul"
+        ],
+        "newly_loaded_model_ids": [],
+        "activated_model_counts": {
+          "primitive.add": 1,
+          "primitive.mul": 1
+        },
+        "intermediate_values": {
+          "n0_add": [
+            -6.372251987457275
+          ],
+          "n1_mul": [
+            -10.5358304977417
+          ]
+        },
+        "outputs": {
+          "result": [
+            -10.5358304977417
+          ]
+        },
+        "messages": [
+          {
+            "node_id": "n0_add",
+            "source_model_id": "primitive.add",
+            "target_model_id": null,
+            "message_id": "b1ed5ae644124b7a9fea45cfe03ba8fc",
+            "payload": [
+              -6.372251987457275,
+              -0.008667409420013428,
+              -0.020002808421850204,
+              0.026279963552951813,
+              0.014764681458473206,
+              -0.03468068689107895,
+              -0.00011572660878300667,
+              -0.013057172298431396
+            ],
+            "schema_id": "mesh.vector8.scalar.v1",
+            "confidence": null,
+            "trace_id": "seed44:m1_add_mul:row0"
+          },
+          {
+            "node_id": "n1_mul",
+            "source_model_id": "primitive.mul",
+            "target_model_id": null,
+            "message_id": "034318d482734171940cc4a06f774e74",
+            "payload": [
+              -10.5358304977417,
+              -0.03772903233766556,
+              -0.03619479760527611,
+              -0.0584486722946167,
+              -0.08926893025636673,
+              0.01419834140688181,
+              -0.05799310654401779,
+              0.02402929961681366
+            ],
+            "schema_id": "mesh.vector8.scalar.v1",
+            "confidence": null,
+            "trace_id": "seed44:m1_add_mul:row0"
+          }
+        ],
+        "latency_ms": 2.0684998016804457,
+        "node_latency_ms": {
+          "n0_add": 0.3971999976783991,
+          "n1_mul": 0.3378000110387802
+        },
+        "model_latency_ms": {
+          "primitive.add": 0.3971999976783991,
+          "primitive.mul": 0.3378000110387802
+        },
+        "batch_size": 1,
+        "device": "cuda",
+        "graph_depth": 2,
+        "active_parameter_count": 1104,
+        "activated_parameter_work": 1104,
+        "node_count": 2,
+        "unique_activated_models": 2,
+        "record_intermediates": true
+      }
+    },
+    {
+      "suite": "m1_add_mul",
+      "row": 1,
+      "expression": "mul(add(a,b),c)",
+      "inputs": {
+        "a": -8.0,
+        "b": 5.0,
+        "c": 4.0
+      },
+      "target": -12.0,
+      "prediction": -23.460542678833008,
+      "trace": {
+        "trace_id": "seed44:m1_add_mul:row1",
+        "graph_id": "m1_add_mul:trace",
+        "node_order": [
+          "n0_add",
+          "n1_mul"
+        ],
+        "activated_model_ids": [
+          "primitive.add",
+          "primitive.mul"
+        ],
+        "newly_loaded_model_ids": [],
+        "activated_model_counts": {
+          "primitive.add": 1,
+          "primitive.mul": 1
+        },
+        "intermediate_values": {
+          "n0_add": [
+            -2.9452455043792725
+          ],
+          "n1_mul": [
+            -23.460542678833008
+          ]
+        },
+        "outputs": {
+          "result": [
+            -23.460542678833008
+          ]
+        },
+        "messages": [
+          {
+            "node_id": "n0_add",
+            "source_model_id": "primitive.add",
+            "target_model_id": null,
+            "message_id": "768aa85e054e4382b73f648717fc273f",
+            "payload": [
+              -2.9452455043792725,
+              -0.05222582072019577,
+              0.06633248925209045,
+              0.0726907029747963,
+              -0.0077165402472019196,
+              0.06692381948232651,
+              0.011188831180334091,
+              0.024539008736610413
+            ],
+            "schema_id": "mesh.vector8.scalar.v1",
+            "confidence": null,
+            "trace_id": "seed44:m1_add_mul:row1"
+          },
+          {
+            "node_id": "n1_mul",
+            "source_model_id": "primitive.mul",
+            "target_model_id": null,
+            "message_id": "a442471c9de64195b0e13ed1ddc48bd2",
+            "payload": [
+              -23.460542678833008,
+              -0.08894103765487671,
+              0.02510249987244606,
+              0.048474133014678955,
+              0.09236659854650497,
+              0.024218879640102386,
+              -0.015582671388983727,
+              0.01579420268535614
+            ],
+            "schema_id": "mesh.vector8.scalar.v1",
+            "confidence": null,
+            "trace_id": "seed44:m1_add_mul:row1"
+          }
+        ],
+        "latency_ms": 2.072300063446164,
+        "node_latency_ms": {
+          "n0_add": 0.3549999091774225,
+          "n1_mul": 0.32219989225268364
+        },
+        "model_latency_ms": {
+          "primitive.add": 0.3549999091774225,
+          "primitive.mul": 0.32219989225268364
+        },
+        "batch_size": 1,
+        "device": "cuda",
+        "graph_depth": 2,
+        "active_parameter_count": 1104,
+        "activated_parameter_work": 1104,
+        "node_count": 2,
+        "unique_activated_models": 2,
+        "record_intermediates": true
+      }
+    },
+    {
+      "suite": "m1_sub_abs",
+      "row": 0,
+      "expression": "abs(sub(a,b))",
+      "inputs": {
+        "a": -5.0,
+        "b": 8.0
+      },
+      "target": 13.0,
+      "prediction": 11.945801734924316,
+      "trace": {
+        "trace_id": "seed44:m1_sub_abs:row0",
+        "graph_id": "m1_sub_abs:trace",
+        "node_order": [
+          "n0_sub",
+          "n1_abs"
+        ],
+        "activated_model_ids": [
+          "primitive.sub",
+          "primitive.abs"
+        ],
+        "newly_loaded_model_ids": [],
+        "activated_model_counts": {
+          "primitive.sub": 1,
+          "primitive.abs": 1
+        },
+        "intermediate_values": {
+          "n0_sub": [
+            -12.745759010314941
+          ],
+          "n1_abs": [
+            11.945801734924316
+          ]
+        },
+        "outputs": {
+          "result": [
+            11.945801734924316
+          ]
+        },
+        "messages": [
+          {
+            "node_id": "n0_sub",
+            "source_model_id": "primitive.sub",
+            "target_model_id": null,
+            "message_id": "5c37e2cd847246c4a13ae2082165259a",
+            "payload": [
+              -12.745759010314941,
+              0.01362534612417221,
+              0.012323071248829365,
+              0.011923793703317642,
+              0.04465538263320923,
+              -0.0015198960900306702,
+              -0.024854544550180435,
+              -0.00582987442612648
+            ],
+            "schema_id": "mesh.vector8.scalar.v1",
+            "confidence": null,
+            "trace_id": "seed44:m1_sub_abs:row0"
+          },
+          {
+            "node_id": "n1_abs",
+            "source_model_id": "primitive.abs",
+            "target_model_id": null,
+            "message_id": "11e5caa5837040289fb39cadc23a8975",
+            "payload": [
+              11.945801734924316,
+              0.011025208979845047,
+              -0.004816632717847824,
+              -0.0214633047580719,
+              0.00010091066360473633,
+              -0.007907278835773468,
+              0.005906607955694199,
+              -0.039597321301698685
+            ],
+            "schema_id": "mesh.vector8.scalar.v1",
+            "confidence": null,
+            "trace_id": "seed44:m1_sub_abs:row0"
+          }
+        ],
+        "latency_ms": 2.3642999585717916,
+        "node_latency_ms": {
+          "n0_sub": 0.4059998318552971,
+          "n1_abs": 0.3504999913275242
+        },
+        "model_latency_ms": {
+          "primitive.sub": 0.4059998318552971,
+          "primitive.abs": 0.3504999913275242
+        },
+        "batch_size": 1,
+        "device": "cuda",
+        "graph_depth": 2,
+        "active_parameter_count": 1104,
+        "activated_parameter_work": 1104,
+        "node_count": 2,
+        "unique_activated_models": 2,
+        "record_intermediates": true
+      }
+    },
+    {
+      "suite": "m1_sub_abs",
+      "row": 1,
+      "expression": "abs(sub(a,b))",
+      "inputs": {
+        "a": 1.0,
+        "b": 10.0
+      },
+      "target": 9.0,
+      "prediction": 8.788891792297363,
+      "trace": {
+        "trace_id": "seed44:m1_sub_abs:row1",
+        "graph_id": "m1_sub_abs:trace",
+        "node_order": [
+          "n0_sub",
+          "n1_abs"
+        ],
+        "activated_model_ids": [
+          "primitive.sub",
+          "primitive.abs"
+        ],
+        "newly_loaded_model_ids": [],
+        "activated_model_counts": {
+          "primitive.sub": 1,
+          "primitive.abs": 1
+        },
+        "intermediate_values": {
+          "n0_sub": [
+            -9.014214515686035
+          ],
+          "n1_abs": [
+            8.788891792297363
+          ]
+        },
+        "outputs": {
+          "result": [
+            8.788891792297363
+          ]
+        },
+        "messages": [
+          {
+            "node_id": "n0_sub",
+            "source_model_id": "primitive.sub",
+            "target_model_id": null,
+            "message_id": "ddaf4ad7f65c495ca1c317986214ef25",
+            "payload": [
+              -9.014214515686035,
+              0.0007573328912258148,
+              -0.063134104013443,
+              -0.05396809056401253,
+              -0.029227428138256073,
+              -0.0137961246073246,
+              0.049939196556806564,
+              0.002369426190853119
+            ],
+            "schema_id": "mesh.vector8.scalar.v1",
+            "confidence": null,
+            "trace_id": "seed44:m1_sub_abs:row1"
+          },
+          {
+            "node_id": "n1_abs",
+            "source_model_id": "primitive.abs",
+            "target_model_id": null,
+            "message_id": "f69c265d8fce424b871ada1b5f9a376d",
+            "payload": [
+              8.788891792297363,
+              0.0029871053993701935,
+              -0.0021982304751873016,
+              -0.00605282187461853,
+              6.55055046081543e-05,
+              -0.0021823719143867493,
+              0.001654054969549179,
+              -0.011490929871797562
+            ],
+            "schema_id": "mesh.vector8.scalar.v1",
+            "confidence": null,
+            "trace_id": "seed44:m1_sub_abs:row1"
+          }
+        ],
+        "latency_ms": 2.0267998334020376,
+        "node_latency_ms": {
+          "n0_sub": 0.3510999958962202,
+          "n1_abs": 0.36559998989105225
+        },
+        "model_latency_ms": {
+          "primitive.sub": 0.3510999958962202,
+          "primitive.abs": 0.36559998989105225
+        },
+        "batch_size": 1,
+        "device": "cuda",
+        "graph_depth": 2,
+        "active_parameter_count": 1104,
+        "activated_parameter_work": 1104,
+        "node_count": 2,
+        "unique_activated_models": 2,
+        "record_intermediates": true
+      }
+    },
+    {
+      "suite": "m1_mul_gt",
+      "row": 0,
+      "expression": "gt(mul(a,b),c)",
+      "inputs": {
+        "a": -8.0,
+        "b": 10.0,
+        "c": -5.0
+      },
+      "target": 0.0,
+      "prediction": -1.6676700115203857,
+      "trace": {
+        "trace_id": "seed44:m1_mul_gt:row0",
+        "graph_id": "m1_mul_gt:trace",
+        "node_order": [
+          "n0_mul",
+          "n1_gt"
+        ],
+        "activated_model_ids": [
+          "primitive.mul",
+          "primitive.gt"
+        ],
+        "newly_loaded_model_ids": [],
+        "activated_model_counts": {
+          "primitive.mul": 1,
+          "primitive.gt": 1
+        },
+        "intermediate_values": {
+          "n0_mul": [
+            -64.14969635009766
+          ],
+          "n1_gt": [
+            -1.6676700115203857
+          ]
+        },
+        "outputs": {
+          "result": [
+            -1.6676700115203857
+          ]
+        },
+        "messages": [
+          {
+            "node_id": "n0_mul",
+            "source_model_id": "primitive.mul",
+            "target_model_id": null,
+            "message_id": "ab970019a6e84eababcceb6da42a48cf",
+            "payload": [
+              -64.14969635009766,
+              -0.05207744240760803,
+              0.0040838755667209625,
+              -0.0255901962518692,
+              0.13342568278312683,
+              0.00864549819380045,
+              -0.012738218531012535,
+              0.010924383997917175
+            ],
+            "schema_id": "mesh.vector8.scalar.v1",
+            "confidence": null,
+            "trace_id": "seed44:m1_mul_gt:row0"
+          },
+          {
+            "node_id": "n1_gt",
+            "source_model_id": "primitive.gt",
+            "target_model_id": null,
+            "message_id": "ba19b0417e8b4e40ac21525fa91a4fcf",
+            "payload": [
+              -1.6676700115203857,
+              0.15928882360458374,
+              -0.4624311029911041,
+              0.3609640598297119,
+              0.4192344546318054,
+              -0.36011046171188354,
+              0.11871472746133804,
+              -0.441145658493042
+            ],
+            "schema_id": "mesh.vector8.scalar.v1",
+            "confidence": null,
+            "trace_id": "seed44:m1_mul_gt:row0"
+          }
+        ],
+        "latency_ms": 2.2683001589030027,
+        "node_latency_ms": {
+          "n0_mul": 0.4026000387966633,
+          "n1_gt": 0.3814001102000475
+        },
+        "model_latency_ms": {
+          "primitive.mul": 0.4026000387966633,
+          "primitive.gt": 0.3814001102000475
+        },
+        "batch_size": 1,
+        "device": "cuda",
+        "graph_depth": 2,
+        "active_parameter_count": 1104,
+        "activated_parameter_work": 1104,
+        "node_count": 2,
+        "unique_activated_models": 2,
+        "record_intermediates": true
+      }
+    },
+    {
+      "suite": "m1_mul_gt",
+      "row": 1,
+      "expression": "gt(mul(a,b),c)",
+      "inputs": {
+        "a": -3.0,
+        "b": -6.0,
+        "c": 10.0
+      },
+      "target": 1.0,
+      "prediction": 1.7121367454528809,
+      "trace": {
+        "trace_id": "seed44:m1_mul_gt:row1",
+        "graph_id": "m1_mul_gt:trace",
+        "node_order": [
+          "n0_mul",
+          "n1_gt"
+        ],
+        "activated_model_ids": [
+          "primitive.mul",
+          "primitive.gt"
+        ],
+        "newly_loaded_model_ids": [],
+        "activated_model_counts": {
+          "primitive.mul": 1,
+          "primitive.gt": 1
+        },
+        "intermediate_values": {
+          "n0_mul": [
+            26.398683547973633
+          ],
+          "n1_gt": [
+            1.7121367454528809
+          ]
+        },
+        "outputs": {
+          "result": [
+            1.7121367454528809
+          ]
+        },
+        "messages": [
+          {
+            "node_id": "n0_mul",
+            "source_model_id": "primitive.mul",
+            "target_model_id": null,
+            "message_id": "16be3087e7ce45ecbb57305b09000096",
+            "payload": [
+              26.398683547973633,
+              0.03031393140554428,
+              -0.0031045638024806976,
+              0.11516034603118896,
+              0.0030790194869041443,
+              0.024121813476085663,
+              0.014398107305169106,
+              -0.09484635293483734
+            ],
+            "schema_id": "mesh.vector8.scalar.v1",
+            "confidence": null,
+            "trace_id": "seed44:m1_mul_gt:row1"
+          },
+          {
+            "node_id": "n1_gt",
+            "source_model_id": "primitive.gt",
+            "target_model_id": null,
+            "message_id": "af9499ce38ff48ab853737b432373db9",
+            "payload": [
+              1.7121367454528809,
+              -0.06815652549266815,
+              0.06558261811733246,
+              -0.05259162560105324,
+              0.0024055391550064087,
+              -0.05862009525299072,
+              -0.13762730360031128,
+              0.09005145728588104
+            ],
+            "schema_id": "mesh.vector8.scalar.v1",
+            "confidence": null,
+            "trace_id": "seed44:m1_mul_gt:row1"
+          }
+        ],
+        "latency_ms": 2.4822999257594347,
+        "node_latency_ms": {
+          "n0_mul": 0.4686000756919384,
+          "n1_gt": 0.42429985478520393
+        },
+        "model_latency_ms": {
+          "primitive.mul": 0.4686000756919384,
+          "primitive.gt": 0.42429985478520393
+        },
+        "batch_size": 1,
+        "device": "cuda",
+        "graph_depth": 2,
+        "active_parameter_count": 1104,
+        "activated_parameter_work": 1104,
+        "node_count": 2,
+        "unique_activated_models": 2,
+        "record_intermediates": true
+      }
+    },
+    {
+      "suite": "m1_full_diamond",
+      "row": 0,
+      "expression": "mul(add(a,b),sub(c,d))",
+      "inputs": {
+        "a": 9.0,
+        "b": -4.0,
+        "c": -6.0,
+        "d": -3.0
+      },
+      "target": -15.0,
+      "prediction": -25.209190368652344,
+      "trace": {
+        "trace_id": "seed44:m1_full_diamond:row0",
+        "graph_id": "m1_full_diamond:trace",
+        "node_order": [
+          "n0_add",
+          "n1_sub",
+          "n2_mul"
+        ],
+        "activated_model_ids": [
+          "primitive.add",
+          "primitive.sub",
+          "primitive.mul"
+        ],
+        "newly_loaded_model_ids": [],
+        "activated_model_counts": {
+          "primitive.add": 1,
+          "primitive.sub": 1,
+          "primitive.mul": 1
+        },
+        "intermediate_values": {
+          "n0_add": [
+            4.813233852386475
+          ],
+          "n1_sub": [
+            -3.252962589263916
+          ],
+          "n2_mul": [
+            -25.209190368652344
+          ]
+        },
+        "outputs": {
+          "result": [
+            -25.209190368652344
+          ]
+        },
+        "messages": [
+          {
+            "node_id": "n0_add",
+            "source_model_id": "primitive.add",
+            "target_model_id": null,
+            "message_id": "3c2c4259b33a49b48a62b8ceb850edc2",
+            "payload": [
+              4.813233852386475,
+              -0.03071238100528717,
+              0.008724246174097061,
+              0.02973192185163498,
+              0.0016318224370479584,
+              -0.01371685415506363,
+              0.024419564753770828,
+              -0.008764013648033142
+            ],
+            "schema_id": "mesh.vector8.scalar.v1",
+            "confidence": null,
+            "trace_id": "seed44:m1_full_diamond:row0"
+          },
+          {
+            "node_id": "n1_sub",
+            "source_model_id": "primitive.sub",
+            "target_model_id": null,
+            "message_id": "636aaea27ada463ebb5b33b18bfc8bcb",
+            "payload": [
+              -3.252962589263916,
+              -0.003949832171201706,
+              0.01623309776186943,
+              -0.0019130632281303406,
+              -0.0216066911816597,
+              0.047987185418605804,
+              0.009655263274908066,
+              0.02975582517683506
+            ],
+            "schema_id": "mesh.vector8.scalar.v1",
+            "confidence": null,
+            "trace_id": "seed44:m1_full_diamond:row0"
+          },
+          {
+            "node_id": "n2_mul",
+            "source_model_id": "primitive.mul",
+            "target_model_id": null,
+            "message_id": "1ab038f39c4c473e92979afa00bfbf04",
+            "payload": [
+              -25.209190368652344,
+              -0.03174617514014244,
+              -0.038271721452474594,
+              -0.005880415439605713,
+              0.056878767907619476,
+              0.033543072640895844,
+              0.02178097702562809,
+              0.028330132365226746
+            ],
+            "schema_id": "mesh.vector8.scalar.v1",
+            "confidence": null,
+            "trace_id": "seed44:m1_full_diamond:row0"
+          }
+        ],
+        "latency_ms": 3.088400000706315,
+        "node_latency_ms": {
+          "n0_add": 0.3660998772829771,
+          "n1_sub": 0.3466999623924494,
+          "n2_mul": 0.34300005063414574
+        },
+        "model_latency_ms": {
+          "primitive.add": 0.3660998772829771,
+          "primitive.sub": 0.3466999623924494,
+          "primitive.mul": 0.34300005063414574
+        },
+        "batch_size": 1,
+        "device": "cuda",
+        "graph_depth": 2,
+        "active_parameter_count": 1656,
+        "activated_parameter_work": 1656,
+        "node_count": 3,
+        "unique_activated_models": 3,
+        "record_intermediates": true
+      }
+    },
+    {
+      "suite": "m1_full_diamond",
+      "row": 1,
+      "expression": "mul(add(a,b),sub(c,d))",
+      "inputs": {
+        "a": -7.0,
+        "b": 8.0,
+        "c": 10.0,
+        "d": 0.0
+      },
+      "target": 10.0,
+      "prediction": 8.41969108581543,
+      "trace": {
+        "trace_id": "seed44:m1_full_diamond:row1",
+        "graph_id": "m1_full_diamond:trace",
+        "node_order": [
+          "n0_add",
+          "n1_sub",
+          "n2_mul"
+        ],
+        "activated_model_ids": [
+          "primitive.add",
+          "primitive.sub",
+          "primitive.mul"
+        ],
+        "newly_loaded_model_ids": [],
+        "activated_model_counts": {
+          "primitive.add": 1,
+          "primitive.sub": 1,
+          "primitive.mul": 1
+        },
+        "intermediate_values": {
+          "n0_add": [
+            0.8954924941062927
+          ],
+          "n1_sub": [
+            9.884029388427734
+          ],
+          "n2_mul": [
+            8.41969108581543
+          ]
+        },
+        "outputs": {
+          "result": [
+            8.41969108581543
+          ]
+        },
+        "messages": [
+          {
+            "node_id": "n0_add",
+            "source_model_id": "primitive.add",
+            "target_model_id": null,
+            "message_id": "035f35cdaae241c6ae0f4a72d2f12add",
+            "payload": [
+              0.8954924941062927,
+              0.009745702147483826,
+              -0.012327771633863449,
+              -0.05977349728345871,
+              -0.026523686945438385,
+              0.006306685507297516,
+              -0.01059756800532341,
+              -0.025650694966316223
+            ],
+            "schema_id": "mesh.vector8.scalar.v1",
+            "confidence": null,
+            "trace_id": "seed44:m1_full_diamond:row1"
+          },
+          {
+            "node_id": "n1_sub",
+            "source_model_id": "primitive.sub",
+            "target_model_id": null,
+            "message_id": "546af991e6de4f3482f4680d618e63a9",
+            "payload": [
+              9.884029388427734,
+              -0.056614186614751816,
+              -0.02581283077597618,
+              -0.018442440778017044,
+              0.0551491305232048,
+              -0.03260157257318497,
+              -0.0023664645850658417,
+              -0.006748102605342865
+            ],
+            "schema_id": "mesh.vector8.scalar.v1",
+            "confidence": null,
+            "trace_id": "seed44:m1_full_diamond:row1"
+          },
+          {
+            "node_id": "n2_mul",
+            "source_model_id": "primitive.mul",
+            "target_model_id": null,
+            "message_id": "27715fb3a2c843afac8ffb9430db0402",
+            "payload": [
+              8.41969108581543,
+              0.02905219793319702,
+              0.004485640674829483,
+              0.039003342390060425,
+              -0.029046691954135895,
+              0.01503595057874918,
+              0.04895330220460892,
+              0.09763233363628387
+            ],
+            "schema_id": "mesh.vector8.scalar.v1",
+            "confidence": null,
+            "trace_id": "seed44:m1_full_diamond:row1"
+          }
+        ],
+        "latency_ms": 3.074800129979849,
+        "node_latency_ms": {
+          "n0_add": 0.3299000672996044,
+          "n1_sub": 0.3303999546915293,
+          "n2_mul": 0.34650019370019436
+        },
+        "model_latency_ms": {
+          "primitive.add": 0.3299000672996044,
+          "primitive.sub": 0.3303999546915293,
+          "primitive.mul": 0.34650019370019436
+        },
+        "batch_size": 1,
+        "device": "cuda",
+        "graph_depth": 2,
+        "active_parameter_count": 1656,
+        "activated_parameter_work": 1656,
+        "node_count": 3,
+        "unique_activated_models": 3,
+        "record_intermediates": true
+      }
+    }
+  ]
+}
