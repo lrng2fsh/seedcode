@@ -1,0 +1,41 @@
+{
+  "confirmation_decision": "BLOCKED",
+  "confirmation_gate_status": {
+    "gate_a": false,
+    "gate_b": false,
+    "gate_c": false,
+    "gate_d": false,
+    "gate_e": false,
+    "gate_f": false,
+    "gate_g": false,
+    "gate_h": false,
+    "gate_i": false,
+    "gate_j": false,
+    "gate_k": false
+  },
+  "decision": "BLOCKED",
+  "decision_reasons": [
+    "Gate A evaluator integrity/mutation coverage not satisfied",
+    "Gate B verified permission isolation not established"
+  ],
+  "decision_source": "post_freeze_confirmation",
+  "development_decision": "BLOCKED",
+  "development_decision_reasons": [
+    "Gate A evaluator integrity/mutation coverage not satisfied",
+    "Gate B verified permission isolation not established"
+  ],
+  "development_gate_status": {
+    "gate_a": false,
+    "gate_b": false,
+    "gate_c": false,
+    "gate_d": false,
+    "gate_e": false,
+    "gate_f": false,
+    "gate_g": false,
+    "gate_h": false,
+    "gate_i": false,
+    "gate_j": false,
+    "gate_k": false
+  },
+  "schema_version": "meshconcept-m52-final-decision-v1"
+}

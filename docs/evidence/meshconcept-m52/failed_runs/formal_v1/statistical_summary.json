@@ -1,0 +1,20 @@
+{
+  "gate_d_details": {},
+  "gate_e_paired_aggregation_present": false,
+  "gate_h_details": {},
+  "gate_j_false_promotion_interval": null,
+  "gate_status": {
+    "gate_a": false,
+    "gate_b": false,
+    "gate_c": false,
+    "gate_d": false,
+    "gate_e": false,
+    "gate_f": false,
+    "gate_g": false,
+    "gate_h": false,
+    "gate_i": false,
+    "gate_j": false,
+    "gate_k": false
+  },
+  "method_note": "Wilson 95% and exact binomial 95% intervals for binary rates; paired bootstrap for paired accuracy/example differences; family/scenario/seed paired aggregation"
+}

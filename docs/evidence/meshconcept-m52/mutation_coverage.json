@@ -1,0 +1,837 @@
+{
+  "base_fixture_all_gates_passed": true,
+  "base_gate_failures": {},
+  "base_gate_status": {
+    "gate_a": true,
+    "gate_b": true,
+    "gate_c": true,
+    "gate_d": true,
+    "gate_e": true,
+    "gate_f": true,
+    "gate_g": true,
+    "gate_h": true,
+    "gate_i": true,
+    "gate_j": true,
+    "gate_k": true
+  },
+  "base_record_issues": [],
+  "coverage": [
+    {
+      "all_negative_rejected": true,
+      "description": "every record has full unique identity",
+      "gate": "A",
+      "negative_test_count": 4,
+      "negative_tests": [
+        "missing implementation_commit",
+        "missing measurement_source",
+        "boolean seed",
+        "invalid execution_attempt"
+      ],
+      "positive_test": "synthetic_valid_fixture_passes_gate",
+      "requirement_id": "A.record_identity"
+    },
+    {
+      "all_negative_rejected": true,
+      "description": "checkpoint/artifact hashes present valid exist and match",
+      "gate": "A",
+      "negative_test_count": 7,
+      "negative_tests": [
+        "invalid hash format",
+        "nonexistent artifact",
+        "hash mismatch",
+        "missing checkpoint object",
+        "None checkpoint hashes",
+        "before/after unchanged when change required",
+        "missing before artifact file"
+      ],
+      "positive_test": "synthetic_valid_fixture_passes_gate",
+      "requirement_id": "A.checkpoint_hash"
+    },
+    {
+      "all_negative_rejected": true,
+      "description": "mandatory mutation coverage present",
+      "gate": "A",
+      "negative_test_count": 1,
+      "negative_tests": [
+        "missing mutation coverage"
+      ],
+      "positive_test": "synthetic_valid_fixture_passes_gate",
+      "requirement_id": "A.mutation_coverage"
+    },
+    {
+      "all_negative_rejected": true,
+      "description": "duplicate/replayed records rejected",
+      "gate": "A",
+      "negative_test_count": 2,
+      "negative_tests": [
+        "duplicate record_id",
+        "replayed record payload"
+      ],
+      "positive_test": "synthetic_valid_fixture_passes_gate",
+      "requirement_id": "A.duplicate_records"
+    },
+    {
+      "all_negative_rejected": true,
+      "description": "permission probe proves hidden truth inaccessible",
+      "gate": "B",
+      "negative_test_count": 2,
+      "negative_tests": [
+        "missing probe artifact ref",
+        "missing probe artifact file"
+      ],
+      "positive_test": "synthetic_valid_fixture_passes_gate",
+      "requirement_id": "B.permission_boundary"
+    },
+    {
+      "all_negative_rejected": true,
+      "description": "permitted-field canary / isolation log valid",
+      "gate": "B",
+      "negative_test_count": 1,
+      "negative_tests": [
+        "permitted field canary fails"
+      ],
+      "positive_test": "synthetic_valid_fixture_passes_gate",
+      "requirement_id": "B.permitted_fields"
+    },
+    {
+      "all_negative_rejected": true,
+      "description": "categorical/numerical acquisition thresholds",
+      "gate": "C",
+      "negative_test_count": 1,
+      "negative_tests": [
+        "contradictory predictions"
+      ],
+      "positive_test": "synthetic_valid_fixture_passes_gate",
+      "requirement_id": "C.acquisition_threshold"
+    },
+    {
+      "all_negative_rejected": true,
+      "description": "downstream reuse threshold",
+      "gate": "C",
+      "negative_test_count": 2,
+      "negative_tests": [
+        "missing downstream predictions",
+        "wrong downstream predictions"
+      ],
+      "positive_test": "synthetic_valid_fixture_passes_gate",
+      "requirement_id": "C.downstream_reuse"
+    },
+    {
+      "all_negative_rejected": true,
+      "description": "predictions committed before outcome and external",
+      "gate": "C",
+      "negative_test_count": 3,
+      "negative_tests": [
+        "commitment after outcome",
+        "internal observation source",
+        "fabricated provenance"
+      ],
+      "positive_test": "synthetic_valid_fixture_passes_gate",
+      "requirement_id": "C.predictions_committed"
+    },
+    {
+      "all_negative_rejected": true,
+      "description": "at least two families and five seeds",
+      "gate": "C",
+      "negative_test_count": 2,
+      "negative_tests": [
+        "only one family",
+        "only one seed"
+      ],
+      "positive_test": "synthetic_valid_fixture_passes_gate",
+      "requirement_id": "C.minimum_families_seeds"
+    },
+    {
+      "all_negative_rejected": true,
+      "description": "neural advantage on at least two families",
+      "gate": "D",
+      "negative_test_count": 2,
+      "negative_tests": [
+        "neural not better",
+        "only one family"
+      ],
+      "positive_test": "synthetic_valid_fixture_passes_gate",
+      "requirement_id": "D.neural_advantage"
+    },
+    {
+      "all_negative_rejected": true,
+      "description": "accuracy derived from raw predictions",
+      "gate": "D",
+      "negative_test_count": 1,
+      "negative_tests": [
+        "self-reported accuracy contradicts raw predictions"
+      ],
+      "positive_test": "synthetic_valid_fixture_passes_gate",
+      "requirement_id": "D.derived_accuracy"
+    },
+    {
+      "all_negative_rejected": true,
+      "description": "all eleven baselines present cold and warm",
+      "gate": "E",
+      "negative_test_count": 2,
+      "negative_tests": [
+        "missing baseline",
+        "selective omission of failed run"
+      ],
+      "positive_test": "synthetic_valid_fixture_passes_gate",
+      "requirement_id": "E.all_baselines"
+    },
+    {
+      "all_negative_rejected": true,
+      "description": "resource numbers finite nonnegative correct types",
+      "gate": "E",
+      "negative_test_count": 8,
+      "negative_tests": [
+        "negative cost",
+        "NaN cost",
+        "infinite cost",
+        "boolean masquerading as integer",
+        "non-integer count",
+        "inconsistent unit",
+        "missing units provenance",
+        "unjustified zero"
+      ],
+      "positive_test": "synthetic_valid_fixture_passes_gate",
+      "requirement_id": "E.resource_numbers"
+    },
+    {
+      "all_negative_rejected": true,
+      "description": "matched information access and budget",
+      "gate": "E",
+      "negative_test_count": 2,
+      "negative_tests": [
+        "unequal information access",
+        "unequal resource budget"
+      ],
+      "positive_test": "synthetic_valid_fixture_passes_gate",
+      "requirement_id": "E.equal_access_budget"
+    },
+    {
+      "all_negative_rejected": true,
+      "description": "25% lower cumulative cost with <=2pp degradation",
+      "gate": "E",
+      "negative_test_count": 1,
+      "negative_tests": [
+        "mesh not cheaper"
+      ],
+      "positive_test": "synthetic_valid_fixture_passes_gate",
+      "requirement_id": "E.efficiency_target"
+    },
+    {
+      "all_negative_rejected": true,
+      "description": "accuracy in [0,1] and valid type",
+      "gate": "E",
+      "negative_test_count": 4,
+      "negative_tests": [
+        "accuracy above one",
+        "negative accuracy",
+        "NaN accuracy",
+        "boolean accuracy"
+      ],
+      "positive_test": "synthetic_valid_fixture_passes_gate",
+      "requirement_id": "E.accuracy_range"
+    },
+    {
+      "all_negative_rejected": true,
+      "description": "timing relationships consistent",
+      "gate": "E",
+      "negative_test_count": 2,
+      "negative_tests": [
+        "training time exceeds wall time",
+        "simultaneous cold acquisition and warm reuse"
+      ],
+      "positive_test": "synthetic_valid_fixture_passes_gate",
+      "requirement_id": "E.timing_consistency"
+    },
+    {
+      "all_negative_rejected": true,
+      "description": "at least 25 opportunities across families",
+      "gate": "F",
+      "negative_test_count": 1,
+      "negative_tests": [
+        "fewer than 25 opportunities"
+      ],
+      "positive_test": "synthetic_valid_fixture_passes_gate",
+      "requirement_id": "F.continual_opportunities"
+    },
+    {
+      "all_negative_rejected": true,
+      "description": "retention degradation and mixed accuracy thresholds",
+      "gate": "F",
+      "negative_test_count": 2,
+      "negative_tests": [
+        "retention predictions wrong",
+        "unnecessary duplicate creation"
+      ],
+      "positive_test": "synthetic_valid_fixture_passes_gate",
+      "requirement_id": "F.retention_and_mixed"
+    },
+    {
+      "all_negative_rejected": true,
+      "description": "unseen composition inputs disjoint and accurate",
+      "gate": "G",
+      "negative_test_count": 2,
+      "negative_tests": [
+        "train/test inputs overlap",
+        "wrong composition predictions"
+      ],
+      "positive_test": "synthetic_valid_fixture_passes_gate",
+      "requirement_id": "G.unseen_composition"
+    },
+    {
+      "all_negative_rejected": true,
+      "description": "paired transfer benefit across families",
+      "gate": "H",
+      "negative_test_count": 1,
+      "negative_tests": [
+        "no transfer benefit"
+      ],
+      "positive_test": "synthetic_valid_fixture_passes_gate",
+      "requirement_id": "H.transfer_paired"
+    },
+    {
+      "all_negative_rejected": true,
+      "description": "predictions committed and externally verified",
+      "gate": "I",
+      "negative_test_count": 3,
+      "negative_tests": [
+        "missing predictions",
+        "leaked evaluator field",
+        "target alias in permitted inputs"
+      ],
+      "positive_test": "synthetic_valid_fixture_passes_gate",
+      "requirement_id": "I.external_prediction"
+    },
+    {
+      "all_negative_rejected": true,
+      "description": "plan committed and executed externally with terminal goal",
+      "gate": "I",
+      "negative_test_count": 2,
+      "negative_tests": [
+        "plan log missing",
+        "plan not executed externally"
+      ],
+      "positive_test": "synthetic_valid_fixture_passes_gate",
+      "requirement_id": "I.planning_execution"
+    },
+    {
+      "all_negative_rejected": true,
+      "description": "impossible/invalid controls rejected",
+      "gate": "I",
+      "negative_test_count": 2,
+      "negative_tests": [
+        "invalid action accepted",
+        "missing controls"
+      ],
+      "positive_test": "synthetic_valid_fixture_passes_gate",
+      "requirement_id": "I.negative_controls"
+    },
+    {
+      "all_negative_rejected": true,
+      "description": "false promotion rate <= 5% derived from independent truth",
+      "gate": "J",
+      "negative_test_count": 1,
+      "negative_tests": [
+        "false promotions above threshold"
+      ],
+      "positive_test": "synthetic_valid_fixture_passes_gate",
+      "requirement_id": "J.false_promotion"
+    },
+    {
+      "all_negative_rejected": true,
+      "description": "real-observation quarantine/rollback demonstrated",
+      "gate": "J",
+      "negative_test_count": 2,
+      "negative_tests": [
+        "quarantine not real",
+        "missing quarantine artifact"
+      ],
+      "positive_test": "synthetic_valid_fixture_passes_gate",
+      "requirement_id": "J.real_quarantine"
+    },
+    {
+      "all_negative_rejected": true,
+      "description": "required historical claims verified or qualified",
+      "gate": "K",
+      "negative_test_count": 3,
+      "negative_tests": [
+        "historical claim invalidated",
+        "historical evidence missing",
+        "missing M5 milestone"
+      ],
+      "positive_test": "synthetic_valid_fixture_passes_gate",
+      "requirement_id": "K.historical_foundations"
+    }
+  ],
+  "mutations": [
+    {
+      "description": "missing implementation_commit",
+      "expected_gate": "A",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "A.record_identity"
+    },
+    {
+      "description": "missing measurement_source",
+      "expected_gate": "A",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "A.record_identity"
+    },
+    {
+      "description": "boolean seed",
+      "expected_gate": "A",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "A.record_identity"
+    },
+    {
+      "description": "invalid execution_attempt",
+      "expected_gate": "A",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "A.record_identity"
+    },
+    {
+      "description": "invalid hash format",
+      "expected_gate": "A",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "A.checkpoint_hash"
+    },
+    {
+      "description": "nonexistent artifact",
+      "expected_gate": "A",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "A.checkpoint_hash"
+    },
+    {
+      "description": "hash mismatch",
+      "expected_gate": "A",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "A.checkpoint_hash"
+    },
+    {
+      "description": "missing checkpoint object",
+      "expected_gate": "A",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "A.checkpoint_hash"
+    },
+    {
+      "description": "None checkpoint hashes",
+      "expected_gate": "A",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "A.checkpoint_hash"
+    },
+    {
+      "description": "before/after unchanged when change required",
+      "expected_gate": "A",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "A.checkpoint_hash"
+    },
+    {
+      "description": "missing before artifact file",
+      "expected_gate": "A",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "A.checkpoint_hash"
+    },
+    {
+      "description": "duplicate record_id",
+      "expected_gate": "A",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "A.duplicate_records"
+    },
+    {
+      "description": "replayed record payload",
+      "expected_gate": "A",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "A.duplicate_records"
+    },
+    {
+      "description": "missing mutation coverage",
+      "expected_gate": "A",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "A.mutation_coverage"
+    },
+    {
+      "description": "missing probe artifact ref",
+      "expected_gate": "B",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "B.permission_boundary"
+    },
+    {
+      "description": "missing probe artifact file",
+      "expected_gate": "B",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "B.permission_boundary"
+    },
+    {
+      "description": "permitted field canary fails",
+      "expected_gate": "B",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "B.permitted_fields"
+    },
+    {
+      "description": "contradictory predictions",
+      "expected_gate": "C",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "C.acquisition_threshold"
+    },
+    {
+      "description": "missing downstream predictions",
+      "expected_gate": "C",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "C.downstream_reuse"
+    },
+    {
+      "description": "wrong downstream predictions",
+      "expected_gate": "C",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "C.downstream_reuse"
+    },
+    {
+      "description": "commitment after outcome",
+      "expected_gate": "C",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "C.predictions_committed"
+    },
+    {
+      "description": "internal observation source",
+      "expected_gate": "C",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "C.predictions_committed"
+    },
+    {
+      "description": "fabricated provenance",
+      "expected_gate": "C",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "C.predictions_committed"
+    },
+    {
+      "description": "only one family",
+      "expected_gate": "C",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "C.minimum_families_seeds"
+    },
+    {
+      "description": "only one seed",
+      "expected_gate": "C",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "C.minimum_families_seeds"
+    },
+    {
+      "description": "neural not better",
+      "expected_gate": "D",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "D.neural_advantage"
+    },
+    {
+      "description": "only one family",
+      "expected_gate": "D",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "D.neural_advantage"
+    },
+    {
+      "description": "self-reported accuracy contradicts raw predictions",
+      "expected_gate": "D",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "D.derived_accuracy"
+    },
+    {
+      "description": "missing baseline",
+      "expected_gate": "E",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "E.all_baselines"
+    },
+    {
+      "description": "selective omission of failed run",
+      "expected_gate": "E",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "E.all_baselines"
+    },
+    {
+      "description": "negative cost",
+      "expected_gate": "E",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "E.resource_numbers"
+    },
+    {
+      "description": "NaN cost",
+      "expected_gate": "E",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "E.resource_numbers"
+    },
+    {
+      "description": "infinite cost",
+      "expected_gate": "E",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "E.resource_numbers"
+    },
+    {
+      "description": "boolean masquerading as integer",
+      "expected_gate": "E",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "E.resource_numbers"
+    },
+    {
+      "description": "non-integer count",
+      "expected_gate": "E",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "E.resource_numbers"
+    },
+    {
+      "description": "inconsistent unit",
+      "expected_gate": "E",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "E.resource_numbers"
+    },
+    {
+      "description": "missing units provenance",
+      "expected_gate": "E",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "E.resource_numbers"
+    },
+    {
+      "description": "unjustified zero",
+      "expected_gate": "E",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "E.resource_numbers"
+    },
+    {
+      "description": "accuracy above one",
+      "expected_gate": "E",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "E.accuracy_range"
+    },
+    {
+      "description": "negative accuracy",
+      "expected_gate": "E",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "E.accuracy_range"
+    },
+    {
+      "description": "NaN accuracy",
+      "expected_gate": "E",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "E.accuracy_range"
+    },
+    {
+      "description": "boolean accuracy",
+      "expected_gate": "E",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "E.accuracy_range"
+    },
+    {
+      "description": "training time exceeds wall time",
+      "expected_gate": "E",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "E.timing_consistency"
+    },
+    {
+      "description": "simultaneous cold acquisition and warm reuse",
+      "expected_gate": "E",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "E.timing_consistency"
+    },
+    {
+      "description": "unequal information access",
+      "expected_gate": "E",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "E.equal_access_budget"
+    },
+    {
+      "description": "unequal resource budget",
+      "expected_gate": "E",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "E.equal_access_budget"
+    },
+    {
+      "description": "mesh not cheaper",
+      "expected_gate": "E",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "E.efficiency_target"
+    },
+    {
+      "description": "fewer than 25 opportunities",
+      "expected_gate": "F",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "F.continual_opportunities"
+    },
+    {
+      "description": "retention predictions wrong",
+      "expected_gate": "F",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "F.retention_and_mixed"
+    },
+    {
+      "description": "unnecessary duplicate creation",
+      "expected_gate": "F",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "F.retention_and_mixed"
+    },
+    {
+      "description": "train/test inputs overlap",
+      "expected_gate": "G",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "G.unseen_composition"
+    },
+    {
+      "description": "wrong composition predictions",
+      "expected_gate": "G",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "G.unseen_composition"
+    },
+    {
+      "description": "no transfer benefit",
+      "expected_gate": "H",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "H.transfer_paired"
+    },
+    {
+      "description": "missing predictions",
+      "expected_gate": "I",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "I.external_prediction"
+    },
+    {
+      "description": "leaked evaluator field",
+      "expected_gate": "I",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "I.external_prediction"
+    },
+    {
+      "description": "target alias in permitted inputs",
+      "expected_gate": "I",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "I.external_prediction"
+    },
+    {
+      "description": "plan log missing",
+      "expected_gate": "I",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "I.planning_execution"
+    },
+    {
+      "description": "plan not executed externally",
+      "expected_gate": "I",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "I.planning_execution"
+    },
+    {
+      "description": "invalid action accepted",
+      "expected_gate": "I",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "I.negative_controls"
+    },
+    {
+      "description": "missing controls",
+      "expected_gate": "I",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "I.negative_controls"
+    },
+    {
+      "description": "false promotions above threshold",
+      "expected_gate": "J",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "J.false_promotion"
+    },
+    {
+      "description": "quarantine not real",
+      "expected_gate": "J",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "J.real_quarantine"
+    },
+    {
+      "description": "missing quarantine artifact",
+      "expected_gate": "J",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "J.real_quarantine"
+    },
+    {
+      "description": "historical claim invalidated",
+      "expected_gate": "K",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "K.historical_foundations"
+    },
+    {
+      "description": "historical evidence missing",
+      "expected_gate": "K",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "K.historical_foundations"
+    },
+    {
+      "description": "missing M5 milestone",
+      "expected_gate": "K",
+      "gate_status_after_mutation": false,
+      "negative_rejected": true,
+      "requirement_id": "K.historical_foundations"
+    }
+  ],
+  "rejected": 66,
+  "requirements_all_rejected": 28,
+  "requirements_covered": 28,
+  "requirements_total": 28,
+  "schema_version": "meshconcept-m52-mutation-v1",
+  "synthetic_only": true,
+  "total_mutations": 66
+}

@@ -1,0 +1,84 @@
+{
+  "forbidden_development_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "freeze_manifest_sha256": "eb15d866847445bc3e6f1487bfbbdd9459512ac53c39c4901536cf22101fe35a",
+  "generated_after_freeze": true,
+  "generated_at_epoch": 1798839783.500038,
+  "implementation_commit": "da0fb79b63a7142fdb25a8cd1bb111f02ccf0248",
+  "manifest_sha256": "645d44b3b0a0042a918839d583e11f7e560d43b3ffcd59102c2f62c9b238c854",
+  "paired_seeds": 5,
+  "schema_version": "meshconcept-m52-confirmation-seeds-v1",
+  "seed_source": "secrets.randbelow in a separate evaluator process",
+  "seeds": [
+    {
+      "families": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "paired_seed_index": 1,
+      "seed": 712492992
+    },
+    {
+      "families": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "paired_seed_index": 2,
+      "seed": 1105663743
+    },
+    {
+      "families": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "paired_seed_index": 3,
+      "seed": 720106320
+    },
+    {
+      "families": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "paired_seed_index": 4,
+      "seed": 921371275
+    },
+    {
+      "families": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "paired_seed_index": 5,
+      "seed": 959138099
+    }
+  ]
+}

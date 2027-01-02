@@ -1,0 +1,42 @@
+{
+  "all_outside": true,
+  "categorical_templates": [
+    "atomic",
+    "conjunction_gated",
+    "switch"
+  ],
+  "empirical_grammar_check": {
+    "C_periodic": {
+      "candidate_expression": "if x0>=-1.5 then -0.072976+0.135818*x1 else 0.591991+-0.076248*x1",
+      "dev_accuracy_best_in_language_candidate": 0.225,
+      "outside_within_budget": true
+    },
+    "C_quartic": {
+      "candidate_expression": "-0.802641 + -0.0270169*x0 + 2.6186*x0^2",
+      "dev_accuracy_best_in_language_candidate": 0.225,
+      "outside_within_budget": true
+    },
+    "C_radial": {
+      "candidate_expression": "if x0>=-1.5 then 1.48797+0.181324*x1 else 2.41731+0.0348715*x1",
+      "dev_accuracy_best_in_language_candidate": 0.4,
+      "outside_within_budget": true
+    },
+    "C_ternary_parity": {
+      "candidate_expression": "constant_fallback",
+      "dev_accuracy_best_in_language_candidate": -1.0,
+      "outside_within_budget": true
+    }
+  },
+  "numeric_templates": [
+    "conditional_linear",
+    "constant",
+    "interaction",
+    "linear",
+    "physics_friction",
+    "quadratic",
+    "saturation",
+    "threshold_relu"
+  ],
+  "threshold": "best in-language candidate dev accuracy < 0.90 on each Family C task",
+  "verified_by": "static M4 grammar inspection plus empirical bounded symbolic search"
+}

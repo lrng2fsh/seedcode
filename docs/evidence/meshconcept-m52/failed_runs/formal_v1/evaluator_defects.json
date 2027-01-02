@@ -1,0 +1,19 @@
+{
+  "corrected_by": "seedcode/meshconcept/m52/independent_evaluator.py",
+  "m51_defects_list": [
+    "None == None accepted for checkpoint hashes",
+    "negative/NaN/boolean resource values not validated",
+    "self-reported boolean assertions accepted as evidence",
+    "duplicate/replayed records not rejected",
+    "warm runs collapsed into one record per baseline",
+    "accuracy not range-checked",
+    "internal goal-state comparison mislabeled external planning verification",
+    "arbitrary cost proxy compared with experiment count"
+  ],
+  "old_m51_results": {
+    "checkpoint_none_equals_none_accepted_by_m51_gate_a": true,
+    "empty_gate_i_or_j_accepted": false,
+    "self_reported_booleans_accepted_by_m51_gate_b": true
+  },
+  "schema_version": "meshconcept-m52-evaluator-defects-v1"
+}

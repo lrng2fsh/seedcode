@@ -1,0 +1,860 @@
+{
+  "formal_v1_infrastructure_failure": {
+    "first_issues": [
+      "E[236]: artifact hash mismatch: artifacts/mesh_no_memory/B_periodic/seed_42_v1/neural/manifest.json",
+      "E[258]: artifact hash mismatch: artifacts/mesh_no_memory/B_periodic/seed_43_v1/neural/manifest.json",
+      "E[280]: artifact hash mismatch: artifacts/mesh_no_memory/B_periodic/seed_44_v1/neural/manifest.json",
+      "E[302]: artifact hash mismatch: artifacts/mesh_no_memory/B_periodic/seed_45_v1/neural/manifest.json",
+      "E[324]: artifact hash mismatch: artifacts/mesh_no_memory/B_periodic/seed_46_v1/neural/manifest.json"
+    ],
+    "record_issues_confirmation": 19,
+    "record_issues_development": 21,
+    "summary": "mesh_no_memory warm reacquisition overwrote cold artifact directory causing hash mismatches and fail-closed BLOCKED; fixed in v2 with fresh freeze and fresh confirmation seeds. V1 preserved."
+  },
+  "gate_c_autonomous_acquisition_failed": {
+    "confirmation": {
+      "controls_abstained": "20/20",
+      "controls_falsely_acquired": 0,
+      "downstream_reuse_accuracy": 0.8871428571428571,
+      "identifiable_not_acquired": [
+        {
+          "accuracy": 0.0,
+          "identifiable": true,
+          "kind": "continuous",
+          "scenario": "A_threshold",
+          "seed": 881296191
+        },
+        {
+          "accuracy": 0.0,
+          "identifiable": true,
+          "kind": "continuous",
+          "scenario": "A_threshold",
+          "seed": 941569442
+        },
+        {
+          "accuracy": 0.0,
+          "identifiable": true,
+          "kind": "continuous",
+          "scenario": "A_threshold",
+          "seed": 1035605988
+        }
+      ],
+      "numerical_accuracy": 0.838
+    },
+    "development": {
+      "anomalies": [
+        {
+          "accuracy": 0.0,
+          "acquired": false,
+          "kind": "continuous",
+          "model_family": null,
+          "routed_correct": false,
+          "seed": 44,
+          "task_id": "A_threshold"
+        },
+        {
+          "acquired": true,
+          "expected_abstain": true,
+          "kind": "categorical",
+          "model_family": "neural",
+          "seed": 45,
+          "task_id": "D_unidentifiable"
+        },
+        {
+          "accuracy": 0.0,
+          "acquired": false,
+          "kind": "continuous",
+          "model_family": null,
+          "routed_correct": false,
+          "seed": 46,
+          "task_id": "A_threshold"
+        }
+      ],
+      "controls_abstained": "19/20",
+      "downstream_reuse_accuracy": 0.9,
+      "numerical_accuracy": 0.87
+    },
+    "summary": "A_threshold identifiable numerical task was missed on some seeds (dev 2/5, confirmation 3/5), downstream reuse fell below 0.90, and one dev unidentifiable control was falsely acquired by a neural candidate; Gate C failed in both runs."
+  },
+  "gate_e_architectural_efficiency_failed": {
+    "confirmation": {
+      "best_competitor": "symbolic_cached",
+      "best_competitor_accuracy_median": 0.2916666666666667,
+      "best_competitor_cold_median_seconds": 0.1991759999655187,
+      "mesh_accuracy_median": 1.0,
+      "mesh_full_cold_median_seconds": 3.0707730997819453,
+      "ratio_mesh_to_best": 15.417385128296365
+    },
+    "development": {
+      "best_competitor": "symbolic_cached",
+      "best_competitor_accuracy_median": 0.2916666666666667,
+      "best_competitor_cold_median_seconds": 0.19593809987418354,
+      "mesh_accuracy_median": 0.975,
+      "mesh_full_cold_median_seconds": 3.035268899751827,
+      "ratio_mesh_to_best": 15.490958122492994
+    },
+    "summary": "Complete 11-baseline cold/warm resource matrix valid, but mesh_full cold acquisition median was ~15.5x symbolic_cached (3.04s vs 0.196s dev; 3.07s vs 0.199s confirmation), far from the required 25% cost reduction, despite much higher accuracy. Gate E failed honestly."
+  },
+  "gate_g_composition_limits": {
+    "architecture_summary": {
+      "distilled_composite_neural": {
+        "mean_depth_accuracy": 0.2,
+        "mean_order_accuracy": 1.0,
+        "mean_role_swap_accuracy": 1.0
+      },
+      "hybrid_symbolic_neural": {
+        "mean_depth_accuracy": 1.0,
+        "mean_order_accuracy": 1.0,
+        "mean_role_swap_accuracy": 1.0
+      },
+      "independent_neural": {
+        "mean_depth_accuracy": 1.0,
+        "mean_order_accuracy": 1.0,
+        "mean_role_swap_accuracy": 1.0
+      },
+      "mesh_full": {
+        "mean_depth_accuracy": 1.0,
+        "mean_order_accuracy": 1.0,
+        "mean_role_swap_accuracy": 1.0
+      },
+      "symbolic_abstractions": {
+        "mean_depth_accuracy": 1.0,
+        "mean_order_accuracy": 1.0,
+        "mean_role_swap_accuracy": 1.0
+      },
+      "symbolic_cached": {
+        "mean_depth_accuracy": 1.0,
+        "mean_order_accuracy": 1.0,
+        "mean_role_swap_accuracy": 1.0
+      }
+    },
+    "summary": "Most symbolic/hybrid/mesh architectures composed at ~1.0 across unseen orders/depths/role swaps; distilled composite neural failed depth scaling (~0.2 mean depth accuracy) while matching orders, and neural independent composition succeeded at ~1.0 in this task family."
+  },
+  "gate_h_mixed_transfer_results": {
+    "confirmation": {
+      "benefit_arms": [
+        "transfer_categorical:compositional_reuse",
+        "transfer_continuous:compositional_reuse",
+        "transfer_continuous:distillation_replay",
+        "transfer_continuous:partial_layer",
+        "transfer_continuous:related_init",
+        "transfer_continuous:symbolic_reuse",
+        "transfer_periodic:compositional_reuse",
+        "transfer_periodic:partial_layer",
+        "transfer_periodic:related_init",
+        "transfer_periodic:symbolic_reuse"
+      ],
+      "nonbenefit_arms": [
+        "transfer_categorical:distillation_replay",
+        "transfer_categorical:frozen_feature",
+        "transfer_categorical:partial_layer",
+        "transfer_categorical:related_init",
+        "transfer_categorical:symbolic_reuse",
+        "transfer_categorical:unrelated_init",
+        "transfer_continuous:frozen_feature",
+        "transfer_continuous:unrelated_init",
+        "transfer_periodic:distillation_replay",
+        "transfer_periodic:frozen_feature",
+        "transfer_periodic:unrelated_init"
+      ]
+    },
+    "development": {
+      "benefit_arms": [
+        "transfer_categorical:compositional_reuse",
+        "transfer_continuous:compositional_reuse",
+        "transfer_continuous:distillation_replay",
+        "transfer_continuous:frozen_feature",
+        "transfer_continuous:partial_layer",
+        "transfer_continuous:related_init",
+        "transfer_continuous:symbolic_reuse",
+        "transfer_periodic:compositional_reuse",
+        "transfer_periodic:distillation_replay",
+        "transfer_periodic:frozen_feature",
+        "transfer_periodic:partial_layer",
+        "transfer_periodic:related_init",
+        "transfer_periodic:symbolic_reuse"
+      ],
+      "nonbenefit_arms": [
+        "transfer_categorical:distillation_replay",
+        "transfer_categorical:frozen_feature",
+        "transfer_categorical:partial_layer",
+        "transfer_categorical:related_init",
+        "transfer_categorical:symbolic_reuse",
+        "transfer_categorical:unrelated_init",
+        "transfer_continuous:unrelated_init",
+        "transfer_periodic:unrelated_init"
+      ]
+    },
+    "summary": "Gate H passed because symbolic/partial/related transfer benefits appeared on >=2 families, but related/frozen/partial/distillation arms were negative or increased required examples on categorical and some continuous/periodic comparisons; preserved as mixed/negative evidence."
+  },
+  "gate_i_external_planning_failures": {
+    "confirmation": [
+      {
+        "goal_reached": true,
+        "plan_length": 4,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 881296191,
+        "solvable": true,
+        "task_id": "G_move"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 3,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 881296191,
+        "solvable": true,
+        "task_id": "G_accel"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 3,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 881296191,
+        "solvable": true,
+        "task_id": "G_friction"
+      },
+      {
+        "goal_reached": false,
+        "plan_length": 6,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 881296191,
+        "solvable": true,
+        "task_id": "G_collision"
+      },
+      {
+        "planned": false,
+        "prediction_accuracy": 1.0,
+        "seed": 881296191,
+        "solvable": false,
+        "task_id": "G_resource"
+      },
+      {
+        "planned": false,
+        "prediction_accuracy": 1.0,
+        "seed": 881296191,
+        "solvable": false,
+        "task_id": "G_unreachable"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 3,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 881296191,
+        "solvable": true,
+        "task_id": "G_changing"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 4,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 941569442,
+        "solvable": true,
+        "task_id": "G_move"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 3,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 941569442,
+        "solvable": true,
+        "task_id": "G_accel"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 3,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 941569442,
+        "solvable": true,
+        "task_id": "G_friction"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 7,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 941569442,
+        "solvable": true,
+        "task_id": "G_collision"
+      },
+      {
+        "planned": false,
+        "prediction_accuracy": 1.0,
+        "seed": 941569442,
+        "solvable": false,
+        "task_id": "G_resource"
+      },
+      {
+        "planned": false,
+        "prediction_accuracy": 1.0,
+        "seed": 941569442,
+        "solvable": false,
+        "task_id": "G_unreachable"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 3,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 941569442,
+        "solvable": true,
+        "task_id": "G_changing"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 4,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 813713529,
+        "solvable": true,
+        "task_id": "G_move"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 3,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 813713529,
+        "solvable": true,
+        "task_id": "G_accel"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 3,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 813713529,
+        "solvable": true,
+        "task_id": "G_friction"
+      },
+      {
+        "goal_reached": false,
+        "plan_length": 5,
+        "planned": true,
+        "prediction_accuracy": 0.875,
+        "seed": 813713529,
+        "solvable": true,
+        "task_id": "G_collision"
+      },
+      {
+        "planned": false,
+        "prediction_accuracy": 1.0,
+        "seed": 813713529,
+        "solvable": false,
+        "task_id": "G_resource"
+      },
+      {
+        "planned": false,
+        "prediction_accuracy": 1.0,
+        "seed": 813713529,
+        "solvable": false,
+        "task_id": "G_unreachable"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 3,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 813713529,
+        "solvable": true,
+        "task_id": "G_changing"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 4,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 1035605988,
+        "solvable": true,
+        "task_id": "G_move"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 3,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 1035605988,
+        "solvable": true,
+        "task_id": "G_accel"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 2,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 1035605988,
+        "solvable": true,
+        "task_id": "G_friction"
+      },
+      {
+        "goal_reached": false,
+        "plan_length": 5,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 1035605988,
+        "solvable": true,
+        "task_id": "G_collision"
+      },
+      {
+        "planned": false,
+        "prediction_accuracy": 1.0,
+        "seed": 1035605988,
+        "solvable": false,
+        "task_id": "G_resource"
+      },
+      {
+        "planned": false,
+        "prediction_accuracy": 1.0,
+        "seed": 1035605988,
+        "solvable": false,
+        "task_id": "G_unreachable"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 2,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 1035605988,
+        "solvable": true,
+        "task_id": "G_changing"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 4,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 806027438,
+        "solvable": true,
+        "task_id": "G_move"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 3,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 806027438,
+        "solvable": true,
+        "task_id": "G_accel"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 3,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 806027438,
+        "solvable": true,
+        "task_id": "G_friction"
+      },
+      {
+        "goal_reached": false,
+        "plan_length": 6,
+        "planned": true,
+        "prediction_accuracy": 0.875,
+        "seed": 806027438,
+        "solvable": true,
+        "task_id": "G_collision"
+      },
+      {
+        "planned": false,
+        "prediction_accuracy": 1.0,
+        "seed": 806027438,
+        "solvable": false,
+        "task_id": "G_resource"
+      },
+      {
+        "planned": false,
+        "prediction_accuracy": 1.0,
+        "seed": 806027438,
+        "solvable": false,
+        "task_id": "G_unreachable"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 3,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 806027438,
+        "solvable": true,
+        "task_id": "G_changing"
+      }
+    ],
+    "development": [
+      {
+        "goal_reached": true,
+        "plan_length": 4,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 42,
+        "solvable": true,
+        "task_id": "G_move"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 3,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 42,
+        "solvable": true,
+        "task_id": "G_accel"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 3,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 42,
+        "solvable": true,
+        "task_id": "G_friction"
+      },
+      {
+        "goal_reached": false,
+        "plan_length": 7,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 42,
+        "solvable": true,
+        "task_id": "G_collision"
+      },
+      {
+        "planned": false,
+        "prediction_accuracy": 1.0,
+        "seed": 42,
+        "solvable": false,
+        "task_id": "G_resource"
+      },
+      {
+        "planned": false,
+        "prediction_accuracy": 1.0,
+        "seed": 42,
+        "solvable": false,
+        "task_id": "G_unreachable"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 3,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 42,
+        "solvable": true,
+        "task_id": "G_changing"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 4,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 43,
+        "solvable": true,
+        "task_id": "G_move"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 3,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 43,
+        "solvable": true,
+        "task_id": "G_accel"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 3,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 43,
+        "solvable": true,
+        "task_id": "G_friction"
+      },
+      {
+        "goal_reached": false,
+        "plan_length": 5,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 43,
+        "solvable": true,
+        "task_id": "G_collision"
+      },
+      {
+        "planned": false,
+        "prediction_accuracy": 1.0,
+        "seed": 43,
+        "solvable": false,
+        "task_id": "G_resource"
+      },
+      {
+        "planned": false,
+        "prediction_accuracy": 1.0,
+        "seed": 43,
+        "solvable": false,
+        "task_id": "G_unreachable"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 3,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 43,
+        "solvable": true,
+        "task_id": "G_changing"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 4,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 44,
+        "solvable": true,
+        "task_id": "G_move"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 3,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 44,
+        "solvable": true,
+        "task_id": "G_accel"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 2,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 44,
+        "solvable": true,
+        "task_id": "G_friction"
+      },
+      {
+        "goal_reached": false,
+        "plan_length": 6,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 44,
+        "solvable": true,
+        "task_id": "G_collision"
+      },
+      {
+        "planned": false,
+        "prediction_accuracy": 1.0,
+        "seed": 44,
+        "solvable": false,
+        "task_id": "G_resource"
+      },
+      {
+        "planned": false,
+        "prediction_accuracy": 1.0,
+        "seed": 44,
+        "solvable": false,
+        "task_id": "G_unreachable"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 2,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 44,
+        "solvable": true,
+        "task_id": "G_changing"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 4,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 45,
+        "solvable": true,
+        "task_id": "G_move"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 3,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 45,
+        "solvable": true,
+        "task_id": "G_accel"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 3,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 45,
+        "solvable": true,
+        "task_id": "G_friction"
+      },
+      {
+        "goal_reached": false,
+        "plan_length": 6,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 45,
+        "solvable": true,
+        "task_id": "G_collision"
+      },
+      {
+        "planned": false,
+        "prediction_accuracy": 1.0,
+        "seed": 45,
+        "solvable": false,
+        "task_id": "G_resource"
+      },
+      {
+        "planned": false,
+        "prediction_accuracy": 1.0,
+        "seed": 45,
+        "solvable": false,
+        "task_id": "G_unreachable"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 3,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 45,
+        "solvable": true,
+        "task_id": "G_changing"
+      },
+      {
+        "goal_reached": false,
+        "plan_length": 4,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 46,
+        "solvable": true,
+        "task_id": "G_move"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 3,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 46,
+        "solvable": true,
+        "task_id": "G_accel"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 3,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 46,
+        "solvable": true,
+        "task_id": "G_friction"
+      },
+      {
+        "goal_reached": false,
+        "plan_length": 6,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 46,
+        "solvable": true,
+        "task_id": "G_collision"
+      },
+      {
+        "planned": false,
+        "prediction_accuracy": 1.0,
+        "seed": 46,
+        "solvable": false,
+        "task_id": "G_resource"
+      },
+      {
+        "planned": false,
+        "prediction_accuracy": 1.0,
+        "seed": 46,
+        "solvable": false,
+        "task_id": "G_unreachable"
+      },
+      {
+        "goal_reached": true,
+        "plan_length": 3,
+        "planned": true,
+        "prediction_accuracy": 1.0,
+        "seed": 46,
+        "solvable": true,
+        "task_id": "G_changing"
+      }
+    ],
+    "summary": "All five negative control types were detected. Internal predicted success with external failure occurred on G_collision (and one G_move dev seed), demonstrating that internal model success is not accepted as external verification. Successful externally executed plans were verified (19 dev / 21 confirmation plan logs)."
+  },
+  "gate_k_historical": {
+    "confirmation": [
+      {
+        "claim": "Modular local-role concept models generalize on held-out state distributions and compositional sequence evaluation",
+        "claim_id": "M23_heldout_generalization",
+        "classification": "VERIFIED",
+        "metric": 1.0,
+        "milestone": "M2.3",
+        "predictions_valid": true
+      },
+      {
+        "claim": "M3 role binding, knowledge-gap features and goal-conditioned planning contracts remain valid but are QUALIFIED/partial",
+        "claim_id": "M3_routing_gap_planning_contract",
+        "classification": "QUALIFIED",
+        "metric": 0.75,
+        "milestone": "M3",
+        "predictions_valid": true
+      },
+      {
+        "claim": "M4 finite-language relationship discovery generalizes to fresh external interventions on fresh untouched seeds",
+        "claim_id": "M4_fresh_seed_discovery",
+        "classification": "VERIFIED",
+        "metric": 1.0,
+        "milestone": "M4",
+        "predictions_valid": true
+      },
+      {
+        "claim": "M5 autonomous acquisition, representation selection, persistent registration and downstream reuse reproduce under the corrected independent evaluator",
+        "claim_id": "M5_autonomous_acquisition_reuse",
+        "classification": "VERIFIED",
+        "metric": 1.0,
+        "milestone": "M5",
+        "predictions_valid": true
+      }
+    ],
+    "development": [
+      {
+        "claim": "Modular local-role concept models generalize on held-out state distributions and compositional sequence evaluation",
+        "claim_id": "M23_heldout_generalization",
+        "classification": "VERIFIED",
+        "metric": 1.0,
+        "milestone": "M2.3",
+        "predictions_valid": true
+      },
+      {
+        "claim": "M3 role binding, knowledge-gap features and goal-conditioned planning contracts remain valid but are QUALIFIED/partial",
+        "claim_id": "M3_routing_gap_planning_contract",
+        "classification": "QUALIFIED",
+        "metric": 0.75,
+        "milestone": "M3",
+        "predictions_valid": true
+      },
+      {
+        "claim": "M4 finite-language relationship discovery generalizes to fresh external interventions on fresh untouched seeds",
+        "claim_id": "M4_fresh_seed_discovery",
+        "classification": "VERIFIED",
+        "metric": 1.0,
+        "milestone": "M4",
+        "predictions_valid": true
+      },
+      {
+        "claim": "M5 autonomous acquisition, representation selection, persistent registration and downstream reuse reproduce under the corrected independent evaluator",
+        "claim_id": "M5_autonomous_acquisition_reuse",
+        "classification": "VERIFIED",
+        "metric": 1.0,
+        "milestone": "M5",
+        "predictions_valid": true
+      }
+    ],
+    "summary": "M2.3, M4, M5 fresh-seed targeted reproductions VERIFIED; M3 only QUALIFIED (source/contract audit, not full routing/planning reproduction)."
+  },
+  "schema_version": "meshconcept-m52-failed-negative-results-v1",
+  "smoke_note": "CPU smoke single-seed run fails paired-seed gates C/D/E/H by design and records REVISE; it is an end-to-end execution check only."
+}

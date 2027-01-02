@@ -1,0 +1,125 @@
+﻿{
+  "schema_version": "meshconcept-m52-reviewer-score-v1",
+  "gate_status": {
+    "gate_a": true,
+    "gate_b": true,
+    "gate_c": false,
+    "gate_d": true,
+    "gate_e": false,
+    "gate_f": true,
+    "gate_g": true,
+    "gate_h": true,
+    "gate_i": true,
+    "gate_j": true,
+    "gate_k": true
+  },
+  "gate_checks": {
+    "A": {
+      "satisfied": true,
+      "requirements": 28
+    },
+    "B": {
+      "satisfied": true
+    },
+    "C": {
+      "satisfied": false,
+      "categorical_accuracy": 1.0,
+      "numerical_accuracy": 0.838,
+      "downstream_reuse_accuracy": 0.8871428571428571
+    },
+    "D": {
+      "satisfied": true,
+      "families": 2,
+      "details": {
+        "A": [],
+        "B": [
+          "independent_neural",
+          "hybrid_symbolic_neural"
+        ],
+        "C": [
+          "independent_neural",
+          "hybrid_symbolic_neural"
+        ],
+        "D": []
+      }
+    },
+    "E": {
+      "satisfied": false,
+      "complete": true,
+      "issues": [],
+      "best_competitor": "symbolic_cached",
+      "mesh_cold": 3.0707730997819453,
+      "best_cold": 0.1991759999655187,
+      "mesh_acc": 1.0,
+      "best_acc": 0.2916666666666667
+    },
+    "F": {
+      "satisfied": true,
+      "n": 125,
+      "acq": 1.0,
+      "retention": 1.0,
+      "mixed": 1.0
+    },
+    "G": {
+      "satisfied": true,
+      "accuracy": 0.9259259259259259,
+      "n": 270
+    },
+    "H": {
+      "satisfied": true,
+      "benefit_families": [
+        "transfer_categorical",
+        "transfer_continuous",
+        "transfer_periodic"
+      ]
+    },
+    "I": {
+      "satisfied": true,
+      "prediction_accuracy": 0.9928571428571429,
+      "plans": 21,
+      "controls": [
+        "internal_success_external_failure",
+        "invalid_action",
+        "unexpected_change",
+        "unreachable_goal",
+        "wrong_prediction"
+      ]
+    },
+    "J": {
+      "satisfied": true,
+      "promoted": 19,
+      "fpr": 0.0,
+      "quarantine": true
+    },
+    "K": {
+      "satisfied": true,
+      "status": "PASSED",
+      "records": [
+        {
+          "milestone": "M2.3",
+          "classification": "VERIFIED",
+          "metric": 1.0
+        },
+        {
+          "milestone": "M3",
+          "classification": "QUALIFIED",
+          "metric": 0.75
+        },
+        {
+          "milestone": "M4",
+          "classification": "VERIFIED",
+          "metric": 1.0
+        },
+        {
+          "milestone": "M5",
+          "classification": "VERIFIED",
+          "metric": 1.0
+        }
+      ]
+    }
+  },
+  "record_issues": [],
+  "integrity_ok": true,
+  "all_passed": false,
+  "decision": "REVISE"
+}

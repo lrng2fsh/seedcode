@@ -1,0 +1,41 @@
+{
+  "confirmation_decision": "REVISE",
+  "confirmation_gate_status": {
+    "gate_a": true,
+    "gate_b": true,
+    "gate_c": false,
+    "gate_d": true,
+    "gate_e": false,
+    "gate_f": true,
+    "gate_g": true,
+    "gate_h": true,
+    "gate_i": true,
+    "gate_j": true,
+    "gate_k": true
+  },
+  "decision": "REVISE",
+  "decision_reasons": [
+    "GATE_C not satisfied",
+    "GATE_E not satisfied"
+  ],
+  "decision_source": "post_freeze_confirmation",
+  "development_decision": "REVISE",
+  "development_decision_reasons": [
+    "GATE_C not satisfied",
+    "GATE_E not satisfied"
+  ],
+  "development_gate_status": {
+    "gate_a": true,
+    "gate_b": true,
+    "gate_c": false,
+    "gate_d": true,
+    "gate_e": false,
+    "gate_f": true,
+    "gate_g": true,
+    "gate_h": true,
+    "gate_i": true,
+    "gate_j": true,
+    "gate_k": true
+  },
+  "schema_version": "meshconcept-m52-final-decision-v1"
+}

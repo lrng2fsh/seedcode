@@ -64,9 +64,36 @@
   benchmarks, learner algorithms and evaluator criteria were not changed. V1 confirmation
   seeds are forbidden for v2.
 
-## Pending
+## Formal v2 run and final decision
 
-- Commit the defect fix, build freeze v2, generate fresh v2 confirmation seeds after
-  freeze, rerun the formal CUDA confirmation, and archive evidence/reviewer package. Final
-  decision will be derived by the independent evaluator and reported in
-  `m52_independent_validation.md`; negative gate results will be preserved.
+- Committed defect fix (`bc43e04`), froze v2 (`freeze_manifest_v2.json`, SHA-256
+  `c95bc9f7…`), generated fresh v2 confirmation seeds (`confirmation_seed_manifest_v2.json`,
+  SHA-256 `c2df5985…`) in a separate process excluding dev and v1 seeds.
+- Formal CUDA run completed all stages A–J plus post-freeze confirmation: exit 0, zero
+  record integrity issues, ledgers valid (2254 dev / 2252 confirmation entries), integrity
+  manifests valid, freeze verification valid. Wall/CUDA-synchronised elapsed ~1.36 h for
+  v2 (~2.72 h total including preserved v1, within 8 GPU-hours / 24 wall hours).
+- Strict evaluator gates in **both** development and untouched confirmation:
+  A/B/D/F/G/H/I/J/K PASS; **C FAIL**; **E FAIL**. Final decision: **REVISE**.
+- Gate C failure: `A_threshold` missed on 2/5 dev and 3/5 confirmation seeds, downstream
+  reuse 0.90/0.887, and one dev `D_unidentifiable` control falsely acquired by a neural
+  candidate. Gate E failure: complete valid 11-baseline matrix, but `mesh_full` cold
+  median ~3.04s vs ~0.196s for `symbolic_cached` (~15.5× slower) despite 0.975–1.0 vs
+  0.292 accuracy. Both failures are preserved as scientific negative results.
+- Standalone reviewer scorer (`scripts/m52_independent_score.py`) recomputed all gate
+  statuses identically and returned REVISE for both dev and confirmation raw evidence.
+- Archived complete evidence, reviewer package, mutation coverage matrix, isolation
+  logs/probe artifact, raw evidence, resource matrix, per-seed/family statistics,
+  historical reproduction, failed/negative results and v1 failure under
+  `docs/evidence/meshconcept-m52/`.
+
+## Outstanding (reasons for REVISE)
+
+- Fix threshold acquisition/abstention reliability and eliminate false acquisition on
+  unidentifiable controls.
+- Address cold-acquisition efficiency: neural search candidates dominate cost relative to
+  symbolic caching; warm reuse and memory ablations do not offset ~15.5× cold cost.
+- Broaden transfer/composition generality and eliminate collision-task internal/external
+  planning mismatch; M3 remains only QUALIFIED.
+- M6 is not justified under the pre-registered decision rule; a new frozen protocol and
+  independent confirmation would be required after targeted revisions.
