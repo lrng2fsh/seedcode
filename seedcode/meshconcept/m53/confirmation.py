@@ -223,6 +223,7 @@ def run_confirmation(freeze_path: str | Path, manifest_path: str | Path,
         "historical_errors": historical.get("errors"),
         "ledger_verification": ledger_check,
         "budget_summary": budget_summary,
+        "stage_outcomes": outcomes,
         "wall_seconds": float(time.perf_counter() - started),
         "note": ("fresh post-freeze confirmation seeds with structural holdout scenarios; "
                  "development seeds and v1 seeds forbidden"),

@@ -13,8 +13,18 @@ def build_markdown_report(summary: Mapping[str, Any],
     lines = ["# MeshConcept M5.3 adaptive acquisition — independent report", ""]
     lines.append(f"## Decision: {summary.get('decision', 'UNKNOWN')}")
     lines.append("")
+    lines.append(f"- Decision source: {summary.get('decision_source', 'UNKNOWN')}")
+    lines.append(f"- Decision rule: {summary.get('decision_rule', 'UNKNOWN')}")
+    development_decision = summary.get("development_decision")
+    if development_decision:
+        lines.append(f"- Development decision: {development_decision}")
+    lines.append("")
     for reason in summary.get("decision_reasons") or []:
         lines.append(f"- {reason}")
+    lines.append("")
+    lines.append("Gate table scope: **post-freeze confirmation**"
+                 if summary.get("decision_source") == "post_freeze_confirmation"
+                 else "Gate table scope: **development evidence**")
     lines.append("")
     lines.append("| Gate | Result | Key metrics |")
     lines.append("|---|---|---|")

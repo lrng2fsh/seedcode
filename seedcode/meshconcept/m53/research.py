@@ -503,6 +503,7 @@ def run(output: str | Path, *, stage: str = "all", device: str = "cpu",
     else:
         outcomes["G"] = {"status": "NOT_EXECUTED"}
     # Stage H: post-freeze confirmation
+    confirmation: dict[str, Any] | None = None
     if "H" in selected:
         if freeze_manifest and confirmation_manifest:
             from .confirmation import run_confirmation
@@ -514,6 +515,7 @@ def run(output: str | Path, *, stage: str = "all", device: str = "cpu",
             outcomes["H"] = {
                 "status": "COMPLETE", "decision": confirmation["decision"],
                 "decision_reasons": confirmation["decision_reasons"],
+                "decision_rule": confirmation.get("decision_rule"),
                 "gate_status": confirmation["gate_status"],
                 "seeds": confirmation["seeds"],
                 "freeze_manifest_sha256": confirmation["freeze_manifest_sha256"],
@@ -531,23 +533,43 @@ def run(output: str | Path, *, stage: str = "all", device: str = "cpu",
     _write(output / "raw_evidence.json", raw)
     evaluation = evaluate_m53(raw, protocol, root=root)
     _write(output / "independent_gate_results.json", evaluation)
-    statistical_summary = _statistical_summary(evaluation)
-    _write(output / "statistical_summary.json", statistical_summary)
+    development_statistical_summary = _statistical_summary(evaluation)
+    _write(output / "development_statistical_summary.json",
+           development_statistical_summary)
+    statistical_summary = development_statistical_summary
     development_decision, development_reasons, development_rule = decide_m53(
         evaluation["gate_status"], evaluation["gate_checks"])
     decision = development_decision
     reasons = development_reasons
     decision_rule = development_rule
     decision_source = "development_evidence"
-    if outcomes.get("H", {}).get("status") == "COMPLETE":
+    final_gate_status = evaluation["gate_status"]
+    final_gate_checks = evaluation["gate_checks"]
+    final_record_issues = evaluation.get("record_issues") or []
+    if outcomes.get("H", {}).get("status") == "COMPLETE" and confirmation is not None:
         decision = str(outcomes["H"].get("decision") or development_decision)
         reasons = list(outcomes["H"].get("decision_reasons") or development_reasons)
+        decision_rule = str(outcomes["H"].get("decision_rule") or development_rule)
         decision_source = "post_freeze_confirmation"
+        final_gate_status = confirmation["gate_status"]
+        final_gate_checks = confirmation["gate_checks"]
+        final_record_issues = confirmation.get("record_issues") or []
+        statistical_summary = (confirmation.get("statistical_summary") or
+                               development_statistical_summary)
+    _write(output / "statistical_summary.json", statistical_summary)
+    final_evaluation = {
+        "gate_checks": final_gate_checks,
+        "gate_status": final_gate_status,
+        "record_issues": final_record_issues,
+        "all_passed": all(bool(v) for v in final_gate_status.values()),
+        "decision": decision,
+    }
     ledger_check = AppendOnlyLedger(root / "evidence_ledger.jsonl").verify()
     _write(output / "evidence_ledger_verification.json", ledger_check)
     outcomes["I"] = {"status": "COMPLETE", "decision": decision,
                      "rule": decision_rule,
-                     "all_gates_passed": evaluation["all_passed"],
+                     "gate_scope": decision_source,
+                     "all_gates_passed": bool(final_evaluation["all_passed"]),
                      "ledger_valid": ledger_check["valid"]}
     environment["elapsed_wall_seconds"] = float(time.perf_counter() - started)
     _write(output / "environment.json", environment)
@@ -557,12 +579,15 @@ def run(output: str | Path, *, stage: str = "all", device: str = "cpu",
         "schema_version": "meshconcept-m53-audit-v1",
         "fingerprint": fingerprint, "selected_stages": selected,
         "stage_outcomes": outcomes,
-        "gate_status": evaluation["gate_status"],
+        "gate_status": final_gate_status,
+        "development_gate_status": evaluation["gate_status"],
+        "confirmation_gate_status": outcomes.get("H", {}).get("gate_status"),
         "decision": decision, "decision_reasons": reasons,
         "decision_rule": decision_rule,
         "decision_source": decision_source,
         "development_decision": development_decision,
         "development_decision_reasons": development_reasons,
+        "development_decision_rule": development_rule,
         "decision_preliminary": not (freeze_manifest and confirmation_manifest and
                                      outcomes.get("H", {}).get("status") == "COMPLETE"),
         "statistical_summary": statistical_summary,
@@ -577,11 +602,14 @@ def run(output: str | Path, *, stage: str = "all", device: str = "cpu",
         "decision": decision, "decision_reasons": reasons, "rule": decision_rule,
         "decision_source": decision_source,
         "development_decision": development_decision,
+        "development_decision_rule": development_rule,
         "development_gate_status": evaluation["gate_status"],
         "confirmation_decision": outcomes.get("H", {}).get("decision"),
+        "confirmation_decision_rule": outcomes.get("H", {}).get("decision_rule"),
         "confirmation_gate_status": outcomes.get("H", {}).get("gate_status"),
     })
-    write_report(output, result, evaluation, resource_summary, statistical_summary)
+    write_report(output, result, final_evaluation, resource_summary,
+                 statistical_summary)
     write_integrity_manifest(
         output, output / "evidence_integrity_manifest.json",
         exclude=(output / "evidence_integrity_manifest.json",))
