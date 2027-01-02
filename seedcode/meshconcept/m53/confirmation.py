@@ -211,6 +211,7 @@ def run_confirmation(freeze_path: str | Path, manifest_path: str | Path,
         "gate_checks": evaluation["gate_checks"],
         "record_issues": evaluation["record_issues"],
         "decision": decision, "decision_reasons": reasons, "decision_rule": rule,
+        "decision_source": "post_freeze_confirmation",
         "statistical_summary": _statistical_summary(evaluation),
         "resource_summary": {k: v for k, v in (resource_summary or {}).items()
                              if k != "rows"},
@@ -226,7 +227,7 @@ def run_confirmation(freeze_path: str | Path, manifest_path: str | Path,
         "stage_outcomes": outcomes,
         "wall_seconds": float(time.perf_counter() - started),
         "note": ("fresh post-freeze confirmation seeds with structural holdout scenarios; "
-                 "development seeds and v1 seeds forbidden"),
+                 "development seeds and all prior confirmation seeds forbidden"),
     }
     (output / "confirmation_results.json").write_text(
         json.dumps(results, indent=2, sort_keys=True, default=str) + "\n",
