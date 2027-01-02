@@ -1,0 +1,3879 @@
+{
+  "accuracy": 1.0,
+  "action_accuracy": 1.0,
+  "artifact": "outputs\\meshconcept\\m53\\artifacts\\diagnosis\\development_summary.json",
+  "confusion_matrix": {
+    "conflicting_observations": {
+      "conflicting_observations": 5,
+      "context_mismatch": 0,
+      "existing_concept_insufficient_training": 0,
+      "existing_concept_sufficient": 0,
+      "incorrect_composition": 0,
+      "incorrect_routing": 0,
+      "insufficient_observations": 0,
+      "measurement_noise": 0,
+      "missing_concept": 0,
+      "out_of_distribution_input": 0,
+      "unidentifiable_relationship": 0
+    },
+    "context_mismatch": {
+      "conflicting_observations": 0,
+      "context_mismatch": 5,
+      "existing_concept_insufficient_training": 0,
+      "existing_concept_sufficient": 0,
+      "incorrect_composition": 0,
+      "incorrect_routing": 0,
+      "insufficient_observations": 0,
+      "measurement_noise": 0,
+      "missing_concept": 0,
+      "out_of_distribution_input": 0,
+      "unidentifiable_relationship": 0
+    },
+    "existing_concept_insufficient_training": {
+      "conflicting_observations": 0,
+      "context_mismatch": 0,
+      "existing_concept_insufficient_training": 5,
+      "existing_concept_sufficient": 0,
+      "incorrect_composition": 0,
+      "incorrect_routing": 0,
+      "insufficient_observations": 0,
+      "measurement_noise": 0,
+      "missing_concept": 0,
+      "out_of_distribution_input": 0,
+      "unidentifiable_relationship": 0
+    },
+    "incorrect_composition": {
+      "conflicting_observations": 0,
+      "context_mismatch": 0,
+      "existing_concept_insufficient_training": 0,
+      "existing_concept_sufficient": 0,
+      "incorrect_composition": 5,
+      "incorrect_routing": 0,
+      "insufficient_observations": 0,
+      "measurement_noise": 0,
+      "missing_concept": 0,
+      "out_of_distribution_input": 0,
+      "unidentifiable_relationship": 0
+    },
+    "incorrect_routing": {
+      "conflicting_observations": 0,
+      "context_mismatch": 0,
+      "existing_concept_insufficient_training": 0,
+      "existing_concept_sufficient": 0,
+      "incorrect_composition": 0,
+      "incorrect_routing": 5,
+      "insufficient_observations": 0,
+      "measurement_noise": 0,
+      "missing_concept": 0,
+      "out_of_distribution_input": 0,
+      "unidentifiable_relationship": 0
+    },
+    "insufficient_observations": {
+      "conflicting_observations": 0,
+      "context_mismatch": 0,
+      "existing_concept_insufficient_training": 0,
+      "existing_concept_sufficient": 0,
+      "incorrect_composition": 0,
+      "incorrect_routing": 0,
+      "insufficient_observations": 5,
+      "measurement_noise": 0,
+      "missing_concept": 0,
+      "out_of_distribution_input": 0,
+      "unidentifiable_relationship": 0
+    },
+    "measurement_noise": {
+      "conflicting_observations": 0,
+      "context_mismatch": 0,
+      "existing_concept_insufficient_training": 0,
+      "existing_concept_sufficient": 0,
+      "incorrect_composition": 0,
+      "incorrect_routing": 0,
+      "insufficient_observations": 0,
+      "measurement_noise": 5,
+      "missing_concept": 0,
+      "out_of_distribution_input": 0,
+      "unidentifiable_relationship": 0
+    },
+    "missing_concept": {
+      "conflicting_observations": 0,
+      "context_mismatch": 0,
+      "existing_concept_insufficient_training": 0,
+      "existing_concept_sufficient": 0,
+      "incorrect_composition": 0,
+      "incorrect_routing": 0,
+      "insufficient_observations": 0,
+      "measurement_noise": 0,
+      "missing_concept": 5,
+      "out_of_distribution_input": 0,
+      "unidentifiable_relationship": 0
+    },
+    "out_of_distribution_input": {
+      "conflicting_observations": 0,
+      "context_mismatch": 0,
+      "existing_concept_insufficient_training": 0,
+      "existing_concept_sufficient": 0,
+      "incorrect_composition": 0,
+      "incorrect_routing": 0,
+      "insufficient_observations": 0,
+      "measurement_noise": 0,
+      "missing_concept": 0,
+      "out_of_distribution_input": 5,
+      "unidentifiable_relationship": 0
+    },
+    "unidentifiable_relationship": {
+      "conflicting_observations": 0,
+      "context_mismatch": 0,
+      "existing_concept_insufficient_training": 0,
+      "existing_concept_sufficient": 0,
+      "incorrect_composition": 0,
+      "incorrect_routing": 0,
+      "insufficient_observations": 0,
+      "measurement_noise": 0,
+      "missing_concept": 0,
+      "out_of_distribution_input": 0,
+      "unidentifiable_relationship": 5
+    }
+  },
+  "rows": [
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/missing_concept_seed_53.after.json": "765a20f6a67b099bc0b6311e261eaa8aadf556552a8278a2be60fe90121c31fa",
+        "artifacts/diagnosis/development/missing_concept_seed_53.before.json": "403a52c00c3e03cd1605e89e2531b2f14e4600700cbb505db54c92059764ef7f",
+        "artifacts/diagnosis/development/missing_concept_seed_53.json": "fda1bdc4f172bf2f2efa3d1e748af40a802453e5c3722471bb0cdc9d62b39d68"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "765a20f6a67b099bc0b6311e261eaa8aadf556552a8278a2be60fe90121c31fa",
+        "after_artifact": "artifacts/diagnosis/development/missing_concept_seed_53.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/missing_concept_seed_53.after.json": "765a20f6a67b099bc0b6311e261eaa8aadf556552a8278a2be60fe90121c31fa",
+          "artifacts/diagnosis/development/missing_concept_seed_53.before.json": "403a52c00c3e03cd1605e89e2531b2f14e4600700cbb505db54c92059764ef7f",
+          "artifacts/diagnosis/development/missing_concept_seed_53.json": "fda1bdc4f172bf2f2efa3d1e748af40a802453e5c3722471bb0cdc9d62b39d68"
+        },
+        "before": "403a52c00c3e03cd1605e89e2531b2f14e4600700cbb505db54c92059764ef7f",
+        "before_artifact": "artifacts/diagnosis/development/missing_concept_seed_53.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "identifiable",
+        "registry_size": 0,
+        "schema_compatible_scores": {}
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "DISCOVER_SYMBOLIC",
+      "expected_diagnosis": "missing_concept",
+      "identifiability_status": "identifiable",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "957f91e267c7fb98be570686a0a0c62cae6c501de56e12ae364e3c1618839ac7",
+      "ledger_sequence": 123,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "missing_concept",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "DISCOVER_SYMBOLIC",
+      "record_id": "10442312ee03a9b34a0615671a0ef7016ed1686d44ac207ea6aea1a316d7168e",
+      "scenario": "missing_concept_development",
+      "seed": 53,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/incorrect_routing_seed_53.after.json": "9862387e15d37036650b4b35f20f402ebefaacff09f98901c7782912fe19a930",
+        "artifacts/diagnosis/development/incorrect_routing_seed_53.before.json": "afc012d1787509a881c3f9836e940eac965b3697900c0afb2abb635885b49db2",
+        "artifacts/diagnosis/development/incorrect_routing_seed_53.json": "83732371c14f81ac023a2d66b0a70e7209edc64ce1fc543b2265ace54052b716"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "9862387e15d37036650b4b35f20f402ebefaacff09f98901c7782912fe19a930",
+        "after_artifact": "artifacts/diagnosis/development/incorrect_routing_seed_53.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/incorrect_routing_seed_53.after.json": "9862387e15d37036650b4b35f20f402ebefaacff09f98901c7782912fe19a930",
+          "artifacts/diagnosis/development/incorrect_routing_seed_53.before.json": "afc012d1787509a881c3f9836e940eac965b3697900c0afb2abb635885b49db2",
+          "artifacts/diagnosis/development/incorrect_routing_seed_53.json": "83732371c14f81ac023a2d66b0a70e7209edc64ce1fc543b2265ace54052b716"
+        },
+        "before": "afc012d1787509a881c3f9836e940eac965b3697900c0afb2abb635885b49db2",
+        "before_artifact": "artifacts/diagnosis/development/incorrect_routing_seed_53.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "best_compatible": "good",
+        "best_score": 1.0,
+        "identifiability_status": "identifiable",
+        "schema_compatible_scores": {
+          "bad": 0.0,
+          "good": 1.0
+        },
+        "selected": "bad"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "REUSE",
+      "expected_diagnosis": "incorrect_routing",
+      "identifiability_status": "identifiable",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "52b150ff1740cffd13804fcbee75a10e1003b4c7773562b297b3dc70405242dc",
+      "ledger_sequence": 124,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "incorrect_routing",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "REUSE",
+      "record_id": "78efd656b207c0401eec17f633aed5508397fc72a551ec621436da121de1244c",
+      "scenario": "incorrect_routing_development",
+      "seed": 53,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_53.after.json": "aebbe895f9cc5c7ca9d7123659dfa5febec5cf5e5b9100616e58e35c4d98014e",
+        "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_53.before.json": "4fa8eddeef7fe46d3fafe03bbdd49c296069be8c9d52df15dd6ea3967d375291",
+        "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_53.json": "57100d264c31eea8ca5cf0569876367e6023cb40d291784a283af4c809a1a8f1"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "aebbe895f9cc5c7ca9d7123659dfa5febec5cf5e5b9100616e58e35c4d98014e",
+        "after_artifact": "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_53.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_53.after.json": "aebbe895f9cc5c7ca9d7123659dfa5febec5cf5e5b9100616e58e35c4d98014e",
+          "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_53.before.json": "4fa8eddeef7fe46d3fafe03bbdd49c296069be8c9d52df15dd6ea3967d375291",
+          "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_53.json": "57100d264c31eea8ca5cf0569876367e6023cb40d291784a283af4c809a1a8f1"
+        },
+        "before": "4fa8eddeef7fe46d3fafe03bbdd49c296069be8c9d52df15dd6ea3967d375291",
+        "before_artifact": "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_53.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "best_id": "bad",
+        "best_score": 0.0,
+        "identifiability_status": "identifiable",
+        "schema_compatible_scores": {
+          "bad": 0.0
+        }
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "ADAPT",
+      "expected_diagnosis": "existing_concept_insufficient_training",
+      "identifiability_status": "identifiable",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "b157c50fb0253117512f76599e73db12b2bf06356687a8d7de4fb592fa1daf6c",
+      "ledger_sequence": 125,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "existing_concept_insufficient_training",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "ADAPT",
+      "record_id": "9651f2686d2a986782d40cc1be58777a6c79895b845b3c6568d001ec3dce7fa3",
+      "scenario": "existing_concept_insufficient_training_development",
+      "seed": 53,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/incorrect_composition_seed_53.after.json": "f1b14b571f394c23b5066ca10c0389fec0cd9f7ed84e26ca00e8b409fc075835",
+        "artifacts/diagnosis/development/incorrect_composition_seed_53.before.json": "08b4c1e825d8281b7507c733cb177f2220444a959269688bbd0dcfa7568ea7e0",
+        "artifacts/diagnosis/development/incorrect_composition_seed_53.json": "967573a0c522cb9a4de22a6054e41040afb343b8d4a4961f03099b7b059737b4"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "f1b14b571f394c23b5066ca10c0389fec0cd9f7ed84e26ca00e8b409fc075835",
+        "after_artifact": "artifacts/diagnosis/development/incorrect_composition_seed_53.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/incorrect_composition_seed_53.after.json": "f1b14b571f394c23b5066ca10c0389fec0cd9f7ed84e26ca00e8b409fc075835",
+          "artifacts/diagnosis/development/incorrect_composition_seed_53.before.json": "08b4c1e825d8281b7507c733cb177f2220444a959269688bbd0dcfa7568ea7e0",
+          "artifacts/diagnosis/development/incorrect_composition_seed_53.json": "967573a0c522cb9a4de22a6054e41040afb343b8d4a4961f03099b7b059737b4"
+        },
+        "before": "08b4c1e825d8281b7507c733cb177f2220444a959269688bbd0dcfa7568ea7e0",
+        "before_artifact": "artifacts/diagnosis/development/incorrect_composition_seed_53.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "composition_accuracy": 1.0,
+        "composition_sequence": [
+          "f",
+          "g"
+        ],
+        "identifiability_status": "identifiable",
+        "schema_compatible_scores": {
+          "f": 0.0,
+          "g": 0.0
+        }
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "COMPOSE",
+      "expected_diagnosis": "incorrect_composition",
+      "identifiability_status": "identifiable",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "58b2a07aee7b10dad5a42889ea5231ce7ced7f82c4ff235023d816a6da9092a6",
+      "ledger_sequence": 126,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "incorrect_composition",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "COMPOSE",
+      "record_id": "81e3879d50b666ab437b070c38813d36a000c2fb4752b567e175157fcf8afb29",
+      "scenario": "incorrect_composition_development",
+      "seed": 53,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/context_mismatch_seed_53.after.json": "7b286707c75c90a06ae0c74c2b0b378943c292f20303825915253ed3243a29f4",
+        "artifacts/diagnosis/development/context_mismatch_seed_53.before.json": "bb2090046bae030b81df3e681bab19665f621302530e66bbaf4d1d20c228a2d7",
+        "artifacts/diagnosis/development/context_mismatch_seed_53.json": "644edc977f242724be60e4b06f827f64cc3e1c03b466215fc0592da83dae7d99"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "7b286707c75c90a06ae0c74c2b0b378943c292f20303825915253ed3243a29f4",
+        "after_artifact": "artifacts/diagnosis/development/context_mismatch_seed_53.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/context_mismatch_seed_53.after.json": "7b286707c75c90a06ae0c74c2b0b378943c292f20303825915253ed3243a29f4",
+          "artifacts/diagnosis/development/context_mismatch_seed_53.before.json": "bb2090046bae030b81df3e681bab19665f621302530e66bbaf4d1d20c228a2d7",
+          "artifacts/diagnosis/development/context_mismatch_seed_53.json": "644edc977f242724be60e4b06f827f64cc3e1c03b466215fc0592da83dae7d99"
+        },
+        "before": "bb2090046bae030b81df3e681bab19665f621302530e66bbaf4d1d20c228a2d7",
+        "before_artifact": "artifacts/diagnosis/development/context_mismatch_seed_53.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "identifiable",
+        "schema_compatible_scores": {
+          "ctxA": 0.041666666666666664
+        }
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "ADAPT",
+      "expected_diagnosis": "context_mismatch",
+      "identifiability_status": "identifiable",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "e1dae1718d1072f4cbfd8f95a9b688b17ea2fb280a7670d50cea54a9db780c30",
+      "ledger_sequence": 127,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "context_mismatch",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "ADAPT",
+      "record_id": "9163c5536db00627cbd1b63c7ff535f9e03f0afc34c46ce8e1685beba6f1c5f3",
+      "scenario": "context_mismatch_development",
+      "seed": 53,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/conflicting_observations_seed_53.after.json": "cddd44daab09e4a71972413e0cecfd737143d225dbf11497b7eb324a49a6b48d",
+        "artifacts/diagnosis/development/conflicting_observations_seed_53.before.json": "eaef4dc805ea7d8c616e35172c22b51fe3bbb87d6477a6a6dfe2367463889b83",
+        "artifacts/diagnosis/development/conflicting_observations_seed_53.json": "64898ce00568af22bd011b67db30adac698300e8f3fc8780688812e074134608"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "cddd44daab09e4a71972413e0cecfd737143d225dbf11497b7eb324a49a6b48d",
+        "after_artifact": "artifacts/diagnosis/development/conflicting_observations_seed_53.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/conflicting_observations_seed_53.after.json": "cddd44daab09e4a71972413e0cecfd737143d225dbf11497b7eb324a49a6b48d",
+          "artifacts/diagnosis/development/conflicting_observations_seed_53.before.json": "eaef4dc805ea7d8c616e35172c22b51fe3bbb87d6477a6a6dfe2367463889b83",
+          "artifacts/diagnosis/development/conflicting_observations_seed_53.json": "64898ce00568af22bd011b67db30adac698300e8f3fc8780688812e074134608"
+        },
+        "before": "eaef4dc805ea7d8c616e35172c22b51fe3bbb87d6477a6a6dfe2367463889b83",
+        "before_artifact": "artifacts/diagnosis/development/conflicting_observations_seed_53.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "conflicting_observations"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "ADAPT",
+      "expected_diagnosis": "conflicting_observations",
+      "identifiability_status": "conflicting_observations",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "c711a38dc3bb6622c2f8ea86894938c51ca7d4fd47721a63c93091cba9ca11de",
+      "ledger_sequence": 128,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "conflicting_observations",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "ADAPT",
+      "record_id": "0a6464c4179ed297ef5c80ae8a6c30279fd47644171e5e2a0ac30a623954d627",
+      "scenario": "conflicting_observations_development",
+      "seed": 53,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/measurement_noise_seed_53.after.json": "00197442e46ab0778ca822e9231cf284dee5285f9793b36bf67f2dc135538012",
+        "artifacts/diagnosis/development/measurement_noise_seed_53.before.json": "07d4ea517796528e1730bb6654ce50a9e3aef40bc2577ce986b947d3b1c284cd",
+        "artifacts/diagnosis/development/measurement_noise_seed_53.json": "52ed4f1598cf6b1f91e9601dcaa7a7de8993b6a2fd3ed03e92042413090f82c4"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "00197442e46ab0778ca822e9231cf284dee5285f9793b36bf67f2dc135538012",
+        "after_artifact": "artifacts/diagnosis/development/measurement_noise_seed_53.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/measurement_noise_seed_53.after.json": "00197442e46ab0778ca822e9231cf284dee5285f9793b36bf67f2dc135538012",
+          "artifacts/diagnosis/development/measurement_noise_seed_53.before.json": "07d4ea517796528e1730bb6654ce50a9e3aef40bc2577ce986b947d3b1c284cd",
+          "artifacts/diagnosis/development/measurement_noise_seed_53.json": "52ed4f1598cf6b1f91e9601dcaa7a7de8993b6a2fd3ed03e92042413090f82c4"
+        },
+        "before": "07d4ea517796528e1730bb6654ce50a9e3aef40bc2577ce986b947d3b1c284cd",
+        "before_artifact": "artifacts/diagnosis/development/measurement_noise_seed_53.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "measurement_noise"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "DISCOVER_SYMBOLIC",
+      "expected_diagnosis": "measurement_noise",
+      "identifiability_status": "measurement_noise",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "8867facdec2365bdd56bf8a741ebfa98d72d1b60136a8c7a267f978e8061c171",
+      "ledger_sequence": 129,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "measurement_noise",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "DISCOVER_SYMBOLIC",
+      "record_id": "abc39a32440bef8defb67c32dffd31aa0b4a69a6e0687898c90ca0009956744f",
+      "scenario": "measurement_noise_development",
+      "seed": 53,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/insufficient_observations_seed_53.after.json": "b9ebbff6d080fc91a81f58c7a49aa51df23e57c0e176c269759e088e80ac70c0",
+        "artifacts/diagnosis/development/insufficient_observations_seed_53.before.json": "7965034f0118f728233514934af3c30919b362f7c5f0986cc854ec55137ab1c6",
+        "artifacts/diagnosis/development/insufficient_observations_seed_53.json": "cd759633fbf6f0ba4f4bc8db43e5143a33dab6cbcc5083f1e379cf62e330012f"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "b9ebbff6d080fc91a81f58c7a49aa51df23e57c0e176c269759e088e80ac70c0",
+        "after_artifact": "artifacts/diagnosis/development/insufficient_observations_seed_53.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/insufficient_observations_seed_53.after.json": "b9ebbff6d080fc91a81f58c7a49aa51df23e57c0e176c269759e088e80ac70c0",
+          "artifacts/diagnosis/development/insufficient_observations_seed_53.before.json": "7965034f0118f728233514934af3c30919b362f7c5f0986cc854ec55137ab1c6",
+          "artifacts/diagnosis/development/insufficient_observations_seed_53.json": "cd759633fbf6f0ba4f4bc8db43e5143a33dab6cbcc5083f1e379cf62e330012f"
+        },
+        "before": "7965034f0118f728233514934af3c30919b362f7c5f0986cc854ec55137ab1c6",
+        "before_artifact": "artifacts/diagnosis/development/insufficient_observations_seed_53.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "insufficient_observations"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "COLLECT_MORE_EVIDENCE",
+      "expected_diagnosis": "insufficient_observations",
+      "identifiability_status": "insufficient_observations",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "091aca0ee091770503b53617ba7b512957c48c778f4386a5afa2906ab1013bfd",
+      "ledger_sequence": 130,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "insufficient_observations",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "COLLECT_MORE_EVIDENCE",
+      "record_id": "586d0f8ecb363ba1a987c7144fecbae72494e703c3a44a87b72a1061bb405961",
+      "scenario": "insufficient_observations_development",
+      "seed": 53,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/unidentifiable_relationship_seed_53.after.json": "322581d256ec33a3bd2f5d0be5874b813e7c1187d7f5f9c3b12c1d461fd1a4fe",
+        "artifacts/diagnosis/development/unidentifiable_relationship_seed_53.before.json": "8b5b45be9d9c8b1ad9c417652b5f51e23a6410376ca62490c0631655efa2eda0",
+        "artifacts/diagnosis/development/unidentifiable_relationship_seed_53.json": "0b96aa4ef0179f56fe407870609a4085dc7313f17c835754068e1895d9c4aaf8"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "322581d256ec33a3bd2f5d0be5874b813e7c1187d7f5f9c3b12c1d461fd1a4fe",
+        "after_artifact": "artifacts/diagnosis/development/unidentifiable_relationship_seed_53.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/unidentifiable_relationship_seed_53.after.json": "322581d256ec33a3bd2f5d0be5874b813e7c1187d7f5f9c3b12c1d461fd1a4fe",
+          "artifacts/diagnosis/development/unidentifiable_relationship_seed_53.before.json": "8b5b45be9d9c8b1ad9c417652b5f51e23a6410376ca62490c0631655efa2eda0",
+          "artifacts/diagnosis/development/unidentifiable_relationship_seed_53.json": "0b96aa4ef0179f56fe407870609a4085dc7313f17c835754068e1895d9c4aaf8"
+        },
+        "before": "8b5b45be9d9c8b1ad9c417652b5f51e23a6410376ca62490c0631655efa2eda0",
+        "before_artifact": "artifacts/diagnosis/development/unidentifiable_relationship_seed_53.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "unidentifiable_relationship"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "ABSTAIN",
+      "expected_diagnosis": "unidentifiable_relationship",
+      "identifiability_status": "unidentifiable_relationship",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "4b45f78d202a2c50a43af6900fdacff04f788375f6d17e5b1f8a28e40cbe9b04",
+      "ledger_sequence": 131,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "unidentifiable_relationship",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "ABSTAIN",
+      "record_id": "c31df2720c00bf168785757b247c6f75ba21538d8b64a93755d8d17fa1568dcc",
+      "scenario": "unidentifiable_relationship_development",
+      "seed": 53,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/out_of_distribution_input_seed_53.after.json": "d93c705e42848a6463ce5871a94da24f0c5bf1fc49b00106ea8f9288231455cf",
+        "artifacts/diagnosis/development/out_of_distribution_input_seed_53.before.json": "a045a212c3e259415a7292b7a81c39a9225c9db6abd1f96d830dd62698a0fcec",
+        "artifacts/diagnosis/development/out_of_distribution_input_seed_53.json": "3ec07e419be183c4db14ab070a9777a708b91a9c4ae39d03c53c30186c632f44"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "d93c705e42848a6463ce5871a94da24f0c5bf1fc49b00106ea8f9288231455cf",
+        "after_artifact": "artifacts/diagnosis/development/out_of_distribution_input_seed_53.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/out_of_distribution_input_seed_53.after.json": "d93c705e42848a6463ce5871a94da24f0c5bf1fc49b00106ea8f9288231455cf",
+          "artifacts/diagnosis/development/out_of_distribution_input_seed_53.before.json": "a045a212c3e259415a7292b7a81c39a9225c9db6abd1f96d830dd62698a0fcec",
+          "artifacts/diagnosis/development/out_of_distribution_input_seed_53.json": "3ec07e419be183c4db14ab070a9777a708b91a9c4ae39d03c53c30186c632f44"
+        },
+        "before": "a045a212c3e259415a7292b7a81c39a9225c9db6abd1f96d830dd62698a0fcec",
+        "before_artifact": "artifacts/diagnosis/development/out_of_distribution_input_seed_53.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "out_of_distribution_input"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "ABSTAIN",
+      "expected_diagnosis": "out_of_distribution_input",
+      "identifiability_status": "out_of_distribution_input",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "974a46f762a84260a35d48f091f8cc9878a218b1e566c1fb920d9e7320dde8ce",
+      "ledger_sequence": 132,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "out_of_distribution_input",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "ABSTAIN",
+      "record_id": "651802a57b34f4cb86b88217cfda47eae8902918e737ddd7a046fc65936bbb0c",
+      "scenario": "out_of_distribution_input_development",
+      "seed": 53,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/missing_concept_seed_54.after.json": "f697e5300bb4559048f389ab3f3e89b42c0633a75ff684d71246c9a547b15a30",
+        "artifacts/diagnosis/development/missing_concept_seed_54.before.json": "904c0191b80343d8f52417855be12be5619799dadcdc5181ac8d555639da50f1",
+        "artifacts/diagnosis/development/missing_concept_seed_54.json": "50a274237dd369c4f0dba2487f548982ddc358ca5ddc890e5326cfedfc322bde"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "f697e5300bb4559048f389ab3f3e89b42c0633a75ff684d71246c9a547b15a30",
+        "after_artifact": "artifacts/diagnosis/development/missing_concept_seed_54.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/missing_concept_seed_54.after.json": "f697e5300bb4559048f389ab3f3e89b42c0633a75ff684d71246c9a547b15a30",
+          "artifacts/diagnosis/development/missing_concept_seed_54.before.json": "904c0191b80343d8f52417855be12be5619799dadcdc5181ac8d555639da50f1",
+          "artifacts/diagnosis/development/missing_concept_seed_54.json": "50a274237dd369c4f0dba2487f548982ddc358ca5ddc890e5326cfedfc322bde"
+        },
+        "before": "904c0191b80343d8f52417855be12be5619799dadcdc5181ac8d555639da50f1",
+        "before_artifact": "artifacts/diagnosis/development/missing_concept_seed_54.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "identifiable",
+        "registry_size": 0,
+        "schema_compatible_scores": {}
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "DISCOVER_SYMBOLIC",
+      "expected_diagnosis": "missing_concept",
+      "identifiability_status": "identifiable",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "214bdbb1824e79b617fe52b17531f157ad549272806bbe81a1b4f2bf0f0c999e",
+      "ledger_sequence": 133,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "missing_concept",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "DISCOVER_SYMBOLIC",
+      "record_id": "34a4a3e4247afd30244c739e1cb77723c8e324e7ab78e5838cf8109121df365c",
+      "scenario": "missing_concept_development",
+      "seed": 54,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/incorrect_routing_seed_54.after.json": "085696622f4feb12abf2c78c36b0ec7c244943a6889d711fe5cb910a67efa264",
+        "artifacts/diagnosis/development/incorrect_routing_seed_54.before.json": "94d10343fac150c8e2ad3f2880f5c7c581cf6e2bf0b634edc4b4a4cf7cedd6bb",
+        "artifacts/diagnosis/development/incorrect_routing_seed_54.json": "fc2dc9daeaf01e6e8b82d4d3325b34dd8d09d191251c749316910b0c86d11489"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "085696622f4feb12abf2c78c36b0ec7c244943a6889d711fe5cb910a67efa264",
+        "after_artifact": "artifacts/diagnosis/development/incorrect_routing_seed_54.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/incorrect_routing_seed_54.after.json": "085696622f4feb12abf2c78c36b0ec7c244943a6889d711fe5cb910a67efa264",
+          "artifacts/diagnosis/development/incorrect_routing_seed_54.before.json": "94d10343fac150c8e2ad3f2880f5c7c581cf6e2bf0b634edc4b4a4cf7cedd6bb",
+          "artifacts/diagnosis/development/incorrect_routing_seed_54.json": "fc2dc9daeaf01e6e8b82d4d3325b34dd8d09d191251c749316910b0c86d11489"
+        },
+        "before": "94d10343fac150c8e2ad3f2880f5c7c581cf6e2bf0b634edc4b4a4cf7cedd6bb",
+        "before_artifact": "artifacts/diagnosis/development/incorrect_routing_seed_54.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "best_compatible": "good",
+        "best_score": 1.0,
+        "identifiability_status": "identifiable",
+        "schema_compatible_scores": {
+          "bad": 0.0,
+          "good": 1.0
+        },
+        "selected": "bad"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "REUSE",
+      "expected_diagnosis": "incorrect_routing",
+      "identifiability_status": "identifiable",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "b9f2ddd73b9ae66ecb05c18d7cb96ed98b95bc54c2ec8d4fe794c83ad60cfe0b",
+      "ledger_sequence": 134,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "incorrect_routing",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "REUSE",
+      "record_id": "368dbe1e7bb2f0edd341dce9c0a5c046edb0f2279c7fb8404b6c2db8195828f4",
+      "scenario": "incorrect_routing_development",
+      "seed": 54,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_54.after.json": "0c28700a2dab759ac12ed5e8842cecb5ded5fd5d090f5e8bbbd985a4ee9c27d2",
+        "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_54.before.json": "7a27b8ee38d45edc0aab9f707268bcf9481a85454bd3f02f1c4d1001adbb7d30",
+        "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_54.json": "6708451f734689e73456659e38b0210bf95791753caa07d28c2a963c21200d91"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "0c28700a2dab759ac12ed5e8842cecb5ded5fd5d090f5e8bbbd985a4ee9c27d2",
+        "after_artifact": "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_54.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_54.after.json": "0c28700a2dab759ac12ed5e8842cecb5ded5fd5d090f5e8bbbd985a4ee9c27d2",
+          "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_54.before.json": "7a27b8ee38d45edc0aab9f707268bcf9481a85454bd3f02f1c4d1001adbb7d30",
+          "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_54.json": "6708451f734689e73456659e38b0210bf95791753caa07d28c2a963c21200d91"
+        },
+        "before": "7a27b8ee38d45edc0aab9f707268bcf9481a85454bd3f02f1c4d1001adbb7d30",
+        "before_artifact": "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_54.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "best_id": "bad",
+        "best_score": 0.0,
+        "identifiability_status": "identifiable",
+        "schema_compatible_scores": {
+          "bad": 0.0
+        }
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "ADAPT",
+      "expected_diagnosis": "existing_concept_insufficient_training",
+      "identifiability_status": "identifiable",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "9b8e9768ead7ac22429366c41d714dff67566a8754160ead0ed33a67c5792936",
+      "ledger_sequence": 135,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "existing_concept_insufficient_training",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "ADAPT",
+      "record_id": "a431c26cf815f5ee516fe83dfb247e83b52683d8f0c58b1744de9482e9458905",
+      "scenario": "existing_concept_insufficient_training_development",
+      "seed": 54,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/incorrect_composition_seed_54.after.json": "ce428d228165013906d887f294d7d36bb22bbcec60b3c01ee50d9e85a24fec50",
+        "artifacts/diagnosis/development/incorrect_composition_seed_54.before.json": "bb55d3d5532d654295879ece06bb113d7f79423445b0badd47281cde6b7a0eaa",
+        "artifacts/diagnosis/development/incorrect_composition_seed_54.json": "c3be672e6ad5da6a53d61f6b7c4a70a0a27e305463c13aa6a106d0738625e381"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "ce428d228165013906d887f294d7d36bb22bbcec60b3c01ee50d9e85a24fec50",
+        "after_artifact": "artifacts/diagnosis/development/incorrect_composition_seed_54.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/incorrect_composition_seed_54.after.json": "ce428d228165013906d887f294d7d36bb22bbcec60b3c01ee50d9e85a24fec50",
+          "artifacts/diagnosis/development/incorrect_composition_seed_54.before.json": "bb55d3d5532d654295879ece06bb113d7f79423445b0badd47281cde6b7a0eaa",
+          "artifacts/diagnosis/development/incorrect_composition_seed_54.json": "c3be672e6ad5da6a53d61f6b7c4a70a0a27e305463c13aa6a106d0738625e381"
+        },
+        "before": "bb55d3d5532d654295879ece06bb113d7f79423445b0badd47281cde6b7a0eaa",
+        "before_artifact": "artifacts/diagnosis/development/incorrect_composition_seed_54.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "composition_accuracy": 1.0,
+        "composition_sequence": [
+          "f",
+          "g"
+        ],
+        "identifiability_status": "identifiable",
+        "schema_compatible_scores": {
+          "f": 0.0,
+          "g": 0.0
+        }
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "COMPOSE",
+      "expected_diagnosis": "incorrect_composition",
+      "identifiability_status": "identifiable",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "8b16e5f6a832d028cc74caec2614dc15712f58baed78ea3a06ddeb6e326dbe41",
+      "ledger_sequence": 136,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "incorrect_composition",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "COMPOSE",
+      "record_id": "60b1446c1cb496d93412511541e6066c4c7404bf58f4b3377de4c204161959ce",
+      "scenario": "incorrect_composition_development",
+      "seed": 54,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/context_mismatch_seed_54.after.json": "9c5e42546ed60a48dd3ca7e1d9f8f53563846ce4db8a628f2b16f164f81191bc",
+        "artifacts/diagnosis/development/context_mismatch_seed_54.before.json": "80247679f132d1181c89a6137998a0e62207f3d40e401c89c5676d50bfa7ef51",
+        "artifacts/diagnosis/development/context_mismatch_seed_54.json": "d02f22a20dc358172bf67b736e2596c64298494b7616df7470a9b33c466b7c64"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "9c5e42546ed60a48dd3ca7e1d9f8f53563846ce4db8a628f2b16f164f81191bc",
+        "after_artifact": "artifacts/diagnosis/development/context_mismatch_seed_54.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/context_mismatch_seed_54.after.json": "9c5e42546ed60a48dd3ca7e1d9f8f53563846ce4db8a628f2b16f164f81191bc",
+          "artifacts/diagnosis/development/context_mismatch_seed_54.before.json": "80247679f132d1181c89a6137998a0e62207f3d40e401c89c5676d50bfa7ef51",
+          "artifacts/diagnosis/development/context_mismatch_seed_54.json": "d02f22a20dc358172bf67b736e2596c64298494b7616df7470a9b33c466b7c64"
+        },
+        "before": "80247679f132d1181c89a6137998a0e62207f3d40e401c89c5676d50bfa7ef51",
+        "before_artifact": "artifacts/diagnosis/development/context_mismatch_seed_54.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "identifiable",
+        "schema_compatible_scores": {
+          "ctxA": 0.041666666666666664
+        }
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "ADAPT",
+      "expected_diagnosis": "context_mismatch",
+      "identifiability_status": "identifiable",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "86c1924e5a44c68a5e93d5e530b38b89c85d521a91672b18edd38d8c5dcf8393",
+      "ledger_sequence": 137,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "context_mismatch",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "ADAPT",
+      "record_id": "203105a5791fc46c6ff41af4b43c6f6407aa113b18d33c7a92aaefb26f9a1dc4",
+      "scenario": "context_mismatch_development",
+      "seed": 54,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/conflicting_observations_seed_54.after.json": "fa4424be956fd9c774beaf32d6505e389f46c9901c92b0526f60f93a3020f3df",
+        "artifacts/diagnosis/development/conflicting_observations_seed_54.before.json": "76a231bdeb567eb5901581eb9d8a37e3894778c1e1bc72106badc59e33cdb1d3",
+        "artifacts/diagnosis/development/conflicting_observations_seed_54.json": "220fd46ed0500f4f179fcffebd216640cf98d604bda4ebf39c4ed8ceb1f87104"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "fa4424be956fd9c774beaf32d6505e389f46c9901c92b0526f60f93a3020f3df",
+        "after_artifact": "artifacts/diagnosis/development/conflicting_observations_seed_54.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/conflicting_observations_seed_54.after.json": "fa4424be956fd9c774beaf32d6505e389f46c9901c92b0526f60f93a3020f3df",
+          "artifacts/diagnosis/development/conflicting_observations_seed_54.before.json": "76a231bdeb567eb5901581eb9d8a37e3894778c1e1bc72106badc59e33cdb1d3",
+          "artifacts/diagnosis/development/conflicting_observations_seed_54.json": "220fd46ed0500f4f179fcffebd216640cf98d604bda4ebf39c4ed8ceb1f87104"
+        },
+        "before": "76a231bdeb567eb5901581eb9d8a37e3894778c1e1bc72106badc59e33cdb1d3",
+        "before_artifact": "artifacts/diagnosis/development/conflicting_observations_seed_54.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "conflicting_observations"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "ADAPT",
+      "expected_diagnosis": "conflicting_observations",
+      "identifiability_status": "conflicting_observations",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "c96584f0f055ff612b8904fa49fe67537905fd56b022edb2cafd92f6358a0cfb",
+      "ledger_sequence": 138,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "conflicting_observations",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "ADAPT",
+      "record_id": "d640d830c6add9160a758173cd9379515e9e15d6aaefbf173da33e2f652ef9eb",
+      "scenario": "conflicting_observations_development",
+      "seed": 54,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/measurement_noise_seed_54.after.json": "059d6d2b7ee7dcc14af161d91f16417ff0abf018b52834cc15f6e99bc10824ba",
+        "artifacts/diagnosis/development/measurement_noise_seed_54.before.json": "7fec53c23fa1e917e7ca4866ca12dc624f252151c85a421e127ac191a5cd1ddf",
+        "artifacts/diagnosis/development/measurement_noise_seed_54.json": "c0d5e0ab01e06d197eb104d64c67546cce6c06af0821774013da4657c239168a"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "059d6d2b7ee7dcc14af161d91f16417ff0abf018b52834cc15f6e99bc10824ba",
+        "after_artifact": "artifacts/diagnosis/development/measurement_noise_seed_54.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/measurement_noise_seed_54.after.json": "059d6d2b7ee7dcc14af161d91f16417ff0abf018b52834cc15f6e99bc10824ba",
+          "artifacts/diagnosis/development/measurement_noise_seed_54.before.json": "7fec53c23fa1e917e7ca4866ca12dc624f252151c85a421e127ac191a5cd1ddf",
+          "artifacts/diagnosis/development/measurement_noise_seed_54.json": "c0d5e0ab01e06d197eb104d64c67546cce6c06af0821774013da4657c239168a"
+        },
+        "before": "7fec53c23fa1e917e7ca4866ca12dc624f252151c85a421e127ac191a5cd1ddf",
+        "before_artifact": "artifacts/diagnosis/development/measurement_noise_seed_54.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "measurement_noise"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "DISCOVER_SYMBOLIC",
+      "expected_diagnosis": "measurement_noise",
+      "identifiability_status": "measurement_noise",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "dc613164d0a1eaabd753e7af96f99062128b11f4cc97fd37b6705825b15188cd",
+      "ledger_sequence": 139,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "measurement_noise",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "DISCOVER_SYMBOLIC",
+      "record_id": "6ccffcc5baa142c7cb8181e8882161f131ebd8b65c1486c0dda927712c8de07b",
+      "scenario": "measurement_noise_development",
+      "seed": 54,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/insufficient_observations_seed_54.after.json": "034827d14a5c7648e964a42e3a3cd477714b2f1313bfdc24bfb53d86330751ca",
+        "artifacts/diagnosis/development/insufficient_observations_seed_54.before.json": "b69234c690837762e3d4f9225dde6c2374b4655b5cadcc357102974d5eaf24b6",
+        "artifacts/diagnosis/development/insufficient_observations_seed_54.json": "175e2dd5dda89ca97fdcb50b550163f9ba0b9728ae37081762cd5fa9766642d0"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "034827d14a5c7648e964a42e3a3cd477714b2f1313bfdc24bfb53d86330751ca",
+        "after_artifact": "artifacts/diagnosis/development/insufficient_observations_seed_54.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/insufficient_observations_seed_54.after.json": "034827d14a5c7648e964a42e3a3cd477714b2f1313bfdc24bfb53d86330751ca",
+          "artifacts/diagnosis/development/insufficient_observations_seed_54.before.json": "b69234c690837762e3d4f9225dde6c2374b4655b5cadcc357102974d5eaf24b6",
+          "artifacts/diagnosis/development/insufficient_observations_seed_54.json": "175e2dd5dda89ca97fdcb50b550163f9ba0b9728ae37081762cd5fa9766642d0"
+        },
+        "before": "b69234c690837762e3d4f9225dde6c2374b4655b5cadcc357102974d5eaf24b6",
+        "before_artifact": "artifacts/diagnosis/development/insufficient_observations_seed_54.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "insufficient_observations"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "COLLECT_MORE_EVIDENCE",
+      "expected_diagnosis": "insufficient_observations",
+      "identifiability_status": "insufficient_observations",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "4f3ebcc66f6f3d2824a86cfe1b3cbf44c9a07b9d04256920b8bebca7a5824a07",
+      "ledger_sequence": 140,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "insufficient_observations",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "COLLECT_MORE_EVIDENCE",
+      "record_id": "35b9ab6f3ddf922aa1cd632420164ab6af2a74840fa882db36fb34705695f469",
+      "scenario": "insufficient_observations_development",
+      "seed": 54,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/unidentifiable_relationship_seed_54.after.json": "9dd2a2dbfb7dc2da51c43fd2333e3f574f8ba8751566dfb8f452054d4f68123c",
+        "artifacts/diagnosis/development/unidentifiable_relationship_seed_54.before.json": "4cc430231fca317169bb5ed1cf7ad71c9ee1de04326d92299bcd46be466fb8bf",
+        "artifacts/diagnosis/development/unidentifiable_relationship_seed_54.json": "a8d8de9451e7e61e672a92bcbbad7abead89a86dbd1c16c104af9de117effe4d"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "9dd2a2dbfb7dc2da51c43fd2333e3f574f8ba8751566dfb8f452054d4f68123c",
+        "after_artifact": "artifacts/diagnosis/development/unidentifiable_relationship_seed_54.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/unidentifiable_relationship_seed_54.after.json": "9dd2a2dbfb7dc2da51c43fd2333e3f574f8ba8751566dfb8f452054d4f68123c",
+          "artifacts/diagnosis/development/unidentifiable_relationship_seed_54.before.json": "4cc430231fca317169bb5ed1cf7ad71c9ee1de04326d92299bcd46be466fb8bf",
+          "artifacts/diagnosis/development/unidentifiable_relationship_seed_54.json": "a8d8de9451e7e61e672a92bcbbad7abead89a86dbd1c16c104af9de117effe4d"
+        },
+        "before": "4cc430231fca317169bb5ed1cf7ad71c9ee1de04326d92299bcd46be466fb8bf",
+        "before_artifact": "artifacts/diagnosis/development/unidentifiable_relationship_seed_54.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "unidentifiable_relationship"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "ABSTAIN",
+      "expected_diagnosis": "unidentifiable_relationship",
+      "identifiability_status": "unidentifiable_relationship",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "a0dfcf362fd496ffbe6b7cee687e1ec50e6210a5a662f60f35e1a7687d23b414",
+      "ledger_sequence": 141,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "unidentifiable_relationship",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "ABSTAIN",
+      "record_id": "3646fe2969f8d4c769fe4bf1a2c283c598cf4dec7c207e9165bf14b4d01e3ce3",
+      "scenario": "unidentifiable_relationship_development",
+      "seed": 54,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/out_of_distribution_input_seed_54.after.json": "8982df07505bf90c14d267fa53df9956022a2b1d2a0722e4e5718136ace34e7d",
+        "artifacts/diagnosis/development/out_of_distribution_input_seed_54.before.json": "e9a9f6c56fe60ad2ce4f91b5564e5f396f765ecb836902f6da1993c8a6608342",
+        "artifacts/diagnosis/development/out_of_distribution_input_seed_54.json": "47afdb392ee96ae4afc30de690a61c3110013a5001e05c2e7576a27cd47ac9da"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "8982df07505bf90c14d267fa53df9956022a2b1d2a0722e4e5718136ace34e7d",
+        "after_artifact": "artifacts/diagnosis/development/out_of_distribution_input_seed_54.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/out_of_distribution_input_seed_54.after.json": "8982df07505bf90c14d267fa53df9956022a2b1d2a0722e4e5718136ace34e7d",
+          "artifacts/diagnosis/development/out_of_distribution_input_seed_54.before.json": "e9a9f6c56fe60ad2ce4f91b5564e5f396f765ecb836902f6da1993c8a6608342",
+          "artifacts/diagnosis/development/out_of_distribution_input_seed_54.json": "47afdb392ee96ae4afc30de690a61c3110013a5001e05c2e7576a27cd47ac9da"
+        },
+        "before": "e9a9f6c56fe60ad2ce4f91b5564e5f396f765ecb836902f6da1993c8a6608342",
+        "before_artifact": "artifacts/diagnosis/development/out_of_distribution_input_seed_54.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "out_of_distribution_input"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "ABSTAIN",
+      "expected_diagnosis": "out_of_distribution_input",
+      "identifiability_status": "out_of_distribution_input",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "5dbaf7f3623d5f07a273645595ce002b87ca81cc785c5a3c4d693c99aeb12855",
+      "ledger_sequence": 142,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "out_of_distribution_input",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "ABSTAIN",
+      "record_id": "b168fc8f65660e40789c8d2fc3de0e0729594d72a24a15c006db2f7965db3799",
+      "scenario": "out_of_distribution_input_development",
+      "seed": 54,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/missing_concept_seed_55.after.json": "c51e552316635d91e72d7c88f1d9da23e4e5e09a8d22ae989853659b24f292a0",
+        "artifacts/diagnosis/development/missing_concept_seed_55.before.json": "fbc4dd4a641d817b5ef2b01d366c9a8bda80269c73def72b74d1e51074af24aa",
+        "artifacts/diagnosis/development/missing_concept_seed_55.json": "b20380456a83a9676e52f7bf34af558097c46e5126925bfce59676d322ea93bf"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "c51e552316635d91e72d7c88f1d9da23e4e5e09a8d22ae989853659b24f292a0",
+        "after_artifact": "artifacts/diagnosis/development/missing_concept_seed_55.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/missing_concept_seed_55.after.json": "c51e552316635d91e72d7c88f1d9da23e4e5e09a8d22ae989853659b24f292a0",
+          "artifacts/diagnosis/development/missing_concept_seed_55.before.json": "fbc4dd4a641d817b5ef2b01d366c9a8bda80269c73def72b74d1e51074af24aa",
+          "artifacts/diagnosis/development/missing_concept_seed_55.json": "b20380456a83a9676e52f7bf34af558097c46e5126925bfce59676d322ea93bf"
+        },
+        "before": "fbc4dd4a641d817b5ef2b01d366c9a8bda80269c73def72b74d1e51074af24aa",
+        "before_artifact": "artifacts/diagnosis/development/missing_concept_seed_55.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "identifiable",
+        "registry_size": 0,
+        "schema_compatible_scores": {}
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "DISCOVER_SYMBOLIC",
+      "expected_diagnosis": "missing_concept",
+      "identifiability_status": "identifiable",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "57a1ead7fdb68acd6776a3f53d477b7443618cbcbe7db59b3470505b2c5eb32d",
+      "ledger_sequence": 143,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "missing_concept",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "DISCOVER_SYMBOLIC",
+      "record_id": "146cd07ad93e995ea8818335652c31981d7e63280cbc314f8f21b5296d948c91",
+      "scenario": "missing_concept_development",
+      "seed": 55,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/incorrect_routing_seed_55.after.json": "7d544f6377e4bfedd98320d031cf389fa0fea4fce01df044347f0dea0229a123",
+        "artifacts/diagnosis/development/incorrect_routing_seed_55.before.json": "d3f3fbd6a249318c982d2b478932941fd56c9c28208a80fc3f343d18d18dfaac",
+        "artifacts/diagnosis/development/incorrect_routing_seed_55.json": "f3b03815f9f73a2dcaab4dc5767541a647f2072b084e6bfc78e41b7b6d77469d"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "7d544f6377e4bfedd98320d031cf389fa0fea4fce01df044347f0dea0229a123",
+        "after_artifact": "artifacts/diagnosis/development/incorrect_routing_seed_55.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/incorrect_routing_seed_55.after.json": "7d544f6377e4bfedd98320d031cf389fa0fea4fce01df044347f0dea0229a123",
+          "artifacts/diagnosis/development/incorrect_routing_seed_55.before.json": "d3f3fbd6a249318c982d2b478932941fd56c9c28208a80fc3f343d18d18dfaac",
+          "artifacts/diagnosis/development/incorrect_routing_seed_55.json": "f3b03815f9f73a2dcaab4dc5767541a647f2072b084e6bfc78e41b7b6d77469d"
+        },
+        "before": "d3f3fbd6a249318c982d2b478932941fd56c9c28208a80fc3f343d18d18dfaac",
+        "before_artifact": "artifacts/diagnosis/development/incorrect_routing_seed_55.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "best_compatible": "good",
+        "best_score": 1.0,
+        "identifiability_status": "identifiable",
+        "schema_compatible_scores": {
+          "bad": 0.0,
+          "good": 1.0
+        },
+        "selected": "bad"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "REUSE",
+      "expected_diagnosis": "incorrect_routing",
+      "identifiability_status": "identifiable",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "b56ab75192fe8e08027c955061b8842c1f222a0c9b67460124a2592f079edaef",
+      "ledger_sequence": 144,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "incorrect_routing",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "REUSE",
+      "record_id": "ba2c6b89f6129e239abb8e4dcddc57dbee9d157ee054a532e3c24891c21081e7",
+      "scenario": "incorrect_routing_development",
+      "seed": 55,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_55.after.json": "0fde4f9bcb510c25b9eeaa878838eb9cd5dd390047f912d1b99608999f563d2d",
+        "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_55.before.json": "bb36a1f6a269e829f01e5f136662306300c5f25e3e011bd7dc86e45293dfdcf0",
+        "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_55.json": "e5acfff62d9a4344c11995fda8bc9647d317c974ede8dcb2fb0ef801d1ee70d3"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "0fde4f9bcb510c25b9eeaa878838eb9cd5dd390047f912d1b99608999f563d2d",
+        "after_artifact": "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_55.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_55.after.json": "0fde4f9bcb510c25b9eeaa878838eb9cd5dd390047f912d1b99608999f563d2d",
+          "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_55.before.json": "bb36a1f6a269e829f01e5f136662306300c5f25e3e011bd7dc86e45293dfdcf0",
+          "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_55.json": "e5acfff62d9a4344c11995fda8bc9647d317c974ede8dcb2fb0ef801d1ee70d3"
+        },
+        "before": "bb36a1f6a269e829f01e5f136662306300c5f25e3e011bd7dc86e45293dfdcf0",
+        "before_artifact": "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_55.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "best_id": "bad",
+        "best_score": 0.0,
+        "identifiability_status": "identifiable",
+        "schema_compatible_scores": {
+          "bad": 0.0
+        }
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "ADAPT",
+      "expected_diagnosis": "existing_concept_insufficient_training",
+      "identifiability_status": "identifiable",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "50e4602ad7f3c95a747871da36bdc857f3f05c1652c15db5f01586e0a77f2832",
+      "ledger_sequence": 145,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "existing_concept_insufficient_training",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "ADAPT",
+      "record_id": "4d2733e23557f6636761495c29f5953c3c7bd70382975fbc5c4f92e523ba7aaf",
+      "scenario": "existing_concept_insufficient_training_development",
+      "seed": 55,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/incorrect_composition_seed_55.after.json": "8f7547b0f8a4f4ebaa78155d86ca4b5a4f1fb197f79c646daa3252ef38ed324d",
+        "artifacts/diagnosis/development/incorrect_composition_seed_55.before.json": "59f9423c3a490f0e868875e468e32b707d2134918395e349aa73e33b6f16386b",
+        "artifacts/diagnosis/development/incorrect_composition_seed_55.json": "9ec63c6605ea8023087ce18e193b9b3546782d1ba6905699a15a1463dd794c21"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "8f7547b0f8a4f4ebaa78155d86ca4b5a4f1fb197f79c646daa3252ef38ed324d",
+        "after_artifact": "artifacts/diagnosis/development/incorrect_composition_seed_55.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/incorrect_composition_seed_55.after.json": "8f7547b0f8a4f4ebaa78155d86ca4b5a4f1fb197f79c646daa3252ef38ed324d",
+          "artifacts/diagnosis/development/incorrect_composition_seed_55.before.json": "59f9423c3a490f0e868875e468e32b707d2134918395e349aa73e33b6f16386b",
+          "artifacts/diagnosis/development/incorrect_composition_seed_55.json": "9ec63c6605ea8023087ce18e193b9b3546782d1ba6905699a15a1463dd794c21"
+        },
+        "before": "59f9423c3a490f0e868875e468e32b707d2134918395e349aa73e33b6f16386b",
+        "before_artifact": "artifacts/diagnosis/development/incorrect_composition_seed_55.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "composition_accuracy": 1.0,
+        "composition_sequence": [
+          "f",
+          "g"
+        ],
+        "identifiability_status": "identifiable",
+        "schema_compatible_scores": {
+          "f": 0.0,
+          "g": 0.0
+        }
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "COMPOSE",
+      "expected_diagnosis": "incorrect_composition",
+      "identifiability_status": "identifiable",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "c461972531b86202b5dcad3ceb778fa8b014b3171c06ff930bb1fc35633e2659",
+      "ledger_sequence": 146,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "incorrect_composition",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "COMPOSE",
+      "record_id": "d826cacdefc6628f0cf4dea56ec3284033b31ac7b654862d051767556e59d6fd",
+      "scenario": "incorrect_composition_development",
+      "seed": 55,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/context_mismatch_seed_55.after.json": "af4a2e031f22e5a8ad857bc7d284064fc1bada236b32e57b2bc6e56016ed7567",
+        "artifacts/diagnosis/development/context_mismatch_seed_55.before.json": "b751b79c7ad247f6aabe4941cc9d9509f575441302c3a53e1e6d2d095eed659c",
+        "artifacts/diagnosis/development/context_mismatch_seed_55.json": "91f26be5d4eb9b65ae3e5c1d6589b08040804769f1a5f919e62a941874d7eac7"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "af4a2e031f22e5a8ad857bc7d284064fc1bada236b32e57b2bc6e56016ed7567",
+        "after_artifact": "artifacts/diagnosis/development/context_mismatch_seed_55.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/context_mismatch_seed_55.after.json": "af4a2e031f22e5a8ad857bc7d284064fc1bada236b32e57b2bc6e56016ed7567",
+          "artifacts/diagnosis/development/context_mismatch_seed_55.before.json": "b751b79c7ad247f6aabe4941cc9d9509f575441302c3a53e1e6d2d095eed659c",
+          "artifacts/diagnosis/development/context_mismatch_seed_55.json": "91f26be5d4eb9b65ae3e5c1d6589b08040804769f1a5f919e62a941874d7eac7"
+        },
+        "before": "b751b79c7ad247f6aabe4941cc9d9509f575441302c3a53e1e6d2d095eed659c",
+        "before_artifact": "artifacts/diagnosis/development/context_mismatch_seed_55.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "identifiable",
+        "schema_compatible_scores": {
+          "ctxA": 0.041666666666666664
+        }
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "ADAPT",
+      "expected_diagnosis": "context_mismatch",
+      "identifiability_status": "identifiable",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "45249f33c846bc847d9b552f94ff4e2cf46e2b57e7afbaa8de20b713b35d3c92",
+      "ledger_sequence": 147,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "context_mismatch",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "ADAPT",
+      "record_id": "aa8a2946a76983db47f79ab25bebcfd93415df547cd2a1883662d9eed0adc543",
+      "scenario": "context_mismatch_development",
+      "seed": 55,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/conflicting_observations_seed_55.after.json": "db933bad8772f61162763a278388bac66fe0e00a4f07d946866bd8ea67a2e950",
+        "artifacts/diagnosis/development/conflicting_observations_seed_55.before.json": "688e27a5b8dd1731083a1aa89d5be96851574c0bc966f7c475962d286908fca5",
+        "artifacts/diagnosis/development/conflicting_observations_seed_55.json": "294de66ac2e09c0c64a484e266e3685f517dd63fd29e29db5529e8e5d5f290ff"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "db933bad8772f61162763a278388bac66fe0e00a4f07d946866bd8ea67a2e950",
+        "after_artifact": "artifacts/diagnosis/development/conflicting_observations_seed_55.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/conflicting_observations_seed_55.after.json": "db933bad8772f61162763a278388bac66fe0e00a4f07d946866bd8ea67a2e950",
+          "artifacts/diagnosis/development/conflicting_observations_seed_55.before.json": "688e27a5b8dd1731083a1aa89d5be96851574c0bc966f7c475962d286908fca5",
+          "artifacts/diagnosis/development/conflicting_observations_seed_55.json": "294de66ac2e09c0c64a484e266e3685f517dd63fd29e29db5529e8e5d5f290ff"
+        },
+        "before": "688e27a5b8dd1731083a1aa89d5be96851574c0bc966f7c475962d286908fca5",
+        "before_artifact": "artifacts/diagnosis/development/conflicting_observations_seed_55.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "conflicting_observations"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "ADAPT",
+      "expected_diagnosis": "conflicting_observations",
+      "identifiability_status": "conflicting_observations",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "6d522700906967c17971181997e736a40d31b0a458fd263328245c7e9389b85d",
+      "ledger_sequence": 148,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "conflicting_observations",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "ADAPT",
+      "record_id": "ae01d626c524d9e78d29879646c83f1fe4481a6d13163f1a97f69c1144358185",
+      "scenario": "conflicting_observations_development",
+      "seed": 55,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/measurement_noise_seed_55.after.json": "ba880dd1d3fc24f16ea1488fcdaec4b44feb39c0b3af663e91139b16f715b550",
+        "artifacts/diagnosis/development/measurement_noise_seed_55.before.json": "a75ec8c08fe9e811733be3577cc3f3e69016eec0df2b60817466670571cbfb80",
+        "artifacts/diagnosis/development/measurement_noise_seed_55.json": "d0c80e0f451b961d4dc3902cd6db40a9cf81794eccb00a5f0bab13415f632789"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "ba880dd1d3fc24f16ea1488fcdaec4b44feb39c0b3af663e91139b16f715b550",
+        "after_artifact": "artifacts/diagnosis/development/measurement_noise_seed_55.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/measurement_noise_seed_55.after.json": "ba880dd1d3fc24f16ea1488fcdaec4b44feb39c0b3af663e91139b16f715b550",
+          "artifacts/diagnosis/development/measurement_noise_seed_55.before.json": "a75ec8c08fe9e811733be3577cc3f3e69016eec0df2b60817466670571cbfb80",
+          "artifacts/diagnosis/development/measurement_noise_seed_55.json": "d0c80e0f451b961d4dc3902cd6db40a9cf81794eccb00a5f0bab13415f632789"
+        },
+        "before": "a75ec8c08fe9e811733be3577cc3f3e69016eec0df2b60817466670571cbfb80",
+        "before_artifact": "artifacts/diagnosis/development/measurement_noise_seed_55.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "measurement_noise"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "DISCOVER_SYMBOLIC",
+      "expected_diagnosis": "measurement_noise",
+      "identifiability_status": "measurement_noise",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "8d20b921c0ad32b298fb50ee3c4c02983c1f4aa32b1762b9b441c56815920e85",
+      "ledger_sequence": 149,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "measurement_noise",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "DISCOVER_SYMBOLIC",
+      "record_id": "e070558cda0eadd8fe3cf1aa4f13262b8462ee867294f63e0af15b60ce558d0a",
+      "scenario": "measurement_noise_development",
+      "seed": 55,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/insufficient_observations_seed_55.after.json": "a7ac8e978d3b56d039bc6ebcc78f0aaf1ad3295ccd381e016655701a7b02e522",
+        "artifacts/diagnosis/development/insufficient_observations_seed_55.before.json": "36413a5e66e6a810d7383d199e274122165bfc89d51c85d7631d699aa60690ad",
+        "artifacts/diagnosis/development/insufficient_observations_seed_55.json": "00dda0b8065a95f4114126095b27d82134a7eaf4463292adcc970a07d5cea4e9"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "a7ac8e978d3b56d039bc6ebcc78f0aaf1ad3295ccd381e016655701a7b02e522",
+        "after_artifact": "artifacts/diagnosis/development/insufficient_observations_seed_55.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/insufficient_observations_seed_55.after.json": "a7ac8e978d3b56d039bc6ebcc78f0aaf1ad3295ccd381e016655701a7b02e522",
+          "artifacts/diagnosis/development/insufficient_observations_seed_55.before.json": "36413a5e66e6a810d7383d199e274122165bfc89d51c85d7631d699aa60690ad",
+          "artifacts/diagnosis/development/insufficient_observations_seed_55.json": "00dda0b8065a95f4114126095b27d82134a7eaf4463292adcc970a07d5cea4e9"
+        },
+        "before": "36413a5e66e6a810d7383d199e274122165bfc89d51c85d7631d699aa60690ad",
+        "before_artifact": "artifacts/diagnosis/development/insufficient_observations_seed_55.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "insufficient_observations"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "COLLECT_MORE_EVIDENCE",
+      "expected_diagnosis": "insufficient_observations",
+      "identifiability_status": "insufficient_observations",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "07fe96b88a8b6f2390374f5c52d678e6fa83adbe595336c03e89492c7f5ef25c",
+      "ledger_sequence": 150,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "insufficient_observations",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "COLLECT_MORE_EVIDENCE",
+      "record_id": "c4c174c0ee56248fff2469b570531e2b51cfa9e51e37ac06446970e778ac7a97",
+      "scenario": "insufficient_observations_development",
+      "seed": 55,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/unidentifiable_relationship_seed_55.after.json": "940390ab68f1c8759429efcbf89f7a2744ed5a64a277e44b99aa6acdab398c17",
+        "artifacts/diagnosis/development/unidentifiable_relationship_seed_55.before.json": "5fde26e408f38a7f3e283f0f313c871dc06c43e19133eee672d74f55b8845740",
+        "artifacts/diagnosis/development/unidentifiable_relationship_seed_55.json": "04fac1912d95b7b9a73aae546705881818132ed7b000a33f896b5b5f307f720c"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "940390ab68f1c8759429efcbf89f7a2744ed5a64a277e44b99aa6acdab398c17",
+        "after_artifact": "artifacts/diagnosis/development/unidentifiable_relationship_seed_55.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/unidentifiable_relationship_seed_55.after.json": "940390ab68f1c8759429efcbf89f7a2744ed5a64a277e44b99aa6acdab398c17",
+          "artifacts/diagnosis/development/unidentifiable_relationship_seed_55.before.json": "5fde26e408f38a7f3e283f0f313c871dc06c43e19133eee672d74f55b8845740",
+          "artifacts/diagnosis/development/unidentifiable_relationship_seed_55.json": "04fac1912d95b7b9a73aae546705881818132ed7b000a33f896b5b5f307f720c"
+        },
+        "before": "5fde26e408f38a7f3e283f0f313c871dc06c43e19133eee672d74f55b8845740",
+        "before_artifact": "artifacts/diagnosis/development/unidentifiable_relationship_seed_55.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "unidentifiable_relationship"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "ABSTAIN",
+      "expected_diagnosis": "unidentifiable_relationship",
+      "identifiability_status": "unidentifiable_relationship",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "af41dbf295f5b6ad222e0d97685fef4ac5088e09a2fb11ed93e161dceb042498",
+      "ledger_sequence": 151,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "unidentifiable_relationship",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "ABSTAIN",
+      "record_id": "534d19c46c02fb3dd2e40a121c2653a99beae7948d6d9b7d91b26a5e84c5f5e8",
+      "scenario": "unidentifiable_relationship_development",
+      "seed": 55,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/out_of_distribution_input_seed_55.after.json": "c243a2a97335202bfbce123afda8bcf3daef7a941a24d9ca8b40b2c38bfe6042",
+        "artifacts/diagnosis/development/out_of_distribution_input_seed_55.before.json": "2c0bc1a00a75ba050fe293c9bacd9a89cbf03fa2ed9c595fb61a8f08ab15022b",
+        "artifacts/diagnosis/development/out_of_distribution_input_seed_55.json": "1043bc0a2353c1c19cad2ba9b67bf8f858339a7294a60bbfb0973ffa31c4d469"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "c243a2a97335202bfbce123afda8bcf3daef7a941a24d9ca8b40b2c38bfe6042",
+        "after_artifact": "artifacts/diagnosis/development/out_of_distribution_input_seed_55.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/out_of_distribution_input_seed_55.after.json": "c243a2a97335202bfbce123afda8bcf3daef7a941a24d9ca8b40b2c38bfe6042",
+          "artifacts/diagnosis/development/out_of_distribution_input_seed_55.before.json": "2c0bc1a00a75ba050fe293c9bacd9a89cbf03fa2ed9c595fb61a8f08ab15022b",
+          "artifacts/diagnosis/development/out_of_distribution_input_seed_55.json": "1043bc0a2353c1c19cad2ba9b67bf8f858339a7294a60bbfb0973ffa31c4d469"
+        },
+        "before": "2c0bc1a00a75ba050fe293c9bacd9a89cbf03fa2ed9c595fb61a8f08ab15022b",
+        "before_artifact": "artifacts/diagnosis/development/out_of_distribution_input_seed_55.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "out_of_distribution_input"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "ABSTAIN",
+      "expected_diagnosis": "out_of_distribution_input",
+      "identifiability_status": "out_of_distribution_input",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "5d0127e737dbdec79445db55096408ca812469dd0149d81947bab8834bd9a0c7",
+      "ledger_sequence": 152,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "out_of_distribution_input",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "ABSTAIN",
+      "record_id": "5711a61033b4af5ea4f9056dbb70e1d5dcad87aef3889cf8ff300d5b3b7e0b9e",
+      "scenario": "out_of_distribution_input_development",
+      "seed": 55,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/missing_concept_seed_56.after.json": "d207aab5597094eab8f07dce31801881eaa4ca7b645f2ffc3b5468d3f6f8bc97",
+        "artifacts/diagnosis/development/missing_concept_seed_56.before.json": "3a34079ea1107eb34d9ab6491f84010005bc10b33830af2a855e0ba18a553364",
+        "artifacts/diagnosis/development/missing_concept_seed_56.json": "51b64018be148c619996ad98219a7d0f3bd126740b1b72f0deef220b93166ec6"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "d207aab5597094eab8f07dce31801881eaa4ca7b645f2ffc3b5468d3f6f8bc97",
+        "after_artifact": "artifacts/diagnosis/development/missing_concept_seed_56.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/missing_concept_seed_56.after.json": "d207aab5597094eab8f07dce31801881eaa4ca7b645f2ffc3b5468d3f6f8bc97",
+          "artifacts/diagnosis/development/missing_concept_seed_56.before.json": "3a34079ea1107eb34d9ab6491f84010005bc10b33830af2a855e0ba18a553364",
+          "artifacts/diagnosis/development/missing_concept_seed_56.json": "51b64018be148c619996ad98219a7d0f3bd126740b1b72f0deef220b93166ec6"
+        },
+        "before": "3a34079ea1107eb34d9ab6491f84010005bc10b33830af2a855e0ba18a553364",
+        "before_artifact": "artifacts/diagnosis/development/missing_concept_seed_56.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "identifiable",
+        "registry_size": 0,
+        "schema_compatible_scores": {}
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "DISCOVER_SYMBOLIC",
+      "expected_diagnosis": "missing_concept",
+      "identifiability_status": "identifiable",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "292301a43a92bc332c0c193018381ba269a8da54faf0764376614ff6639bb19e",
+      "ledger_sequence": 153,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "missing_concept",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "DISCOVER_SYMBOLIC",
+      "record_id": "8a27018c2e9dc546ab3323cb3da83492c20316dc99d2f7f0acfda6f567536cae",
+      "scenario": "missing_concept_development",
+      "seed": 56,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/incorrect_routing_seed_56.after.json": "7123c916876c75c4b2b2032439b1beaebf1002a1343adb5d41d78ba7dd266859",
+        "artifacts/diagnosis/development/incorrect_routing_seed_56.before.json": "29c4de5c0f2ded05d3d5fafafd51c16c92d8fc0800dcf9b2ab859766fd3fac6d",
+        "artifacts/diagnosis/development/incorrect_routing_seed_56.json": "37690bf586a7d3ac84143822cee5e786dc16a0f8e31c1319843274618bc2617a"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "7123c916876c75c4b2b2032439b1beaebf1002a1343adb5d41d78ba7dd266859",
+        "after_artifact": "artifacts/diagnosis/development/incorrect_routing_seed_56.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/incorrect_routing_seed_56.after.json": "7123c916876c75c4b2b2032439b1beaebf1002a1343adb5d41d78ba7dd266859",
+          "artifacts/diagnosis/development/incorrect_routing_seed_56.before.json": "29c4de5c0f2ded05d3d5fafafd51c16c92d8fc0800dcf9b2ab859766fd3fac6d",
+          "artifacts/diagnosis/development/incorrect_routing_seed_56.json": "37690bf586a7d3ac84143822cee5e786dc16a0f8e31c1319843274618bc2617a"
+        },
+        "before": "29c4de5c0f2ded05d3d5fafafd51c16c92d8fc0800dcf9b2ab859766fd3fac6d",
+        "before_artifact": "artifacts/diagnosis/development/incorrect_routing_seed_56.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "best_compatible": "good",
+        "best_score": 1.0,
+        "identifiability_status": "identifiable",
+        "schema_compatible_scores": {
+          "bad": 0.0,
+          "good": 1.0
+        },
+        "selected": "bad"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "REUSE",
+      "expected_diagnosis": "incorrect_routing",
+      "identifiability_status": "identifiable",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "2a5da7eed72d18593181b0cbc8a6e03b9dab800d3108c3bd338417dcf3638972",
+      "ledger_sequence": 154,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "incorrect_routing",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "REUSE",
+      "record_id": "7f73e384f70cc9665b497909933627f5ee0dd432f87f97718b2681a7ef1ac9bf",
+      "scenario": "incorrect_routing_development",
+      "seed": 56,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_56.after.json": "5db1f78ba40334e67f2e9a24cd13d6be172b91a986eacd63746a639462a1679b",
+        "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_56.before.json": "ff7bbc0a43c3123d5b91042eaa876835093cd2cd936ed327eb6a9f4ab79b70c0",
+        "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_56.json": "4972b376a8a54f354808b0952cd58e102087b8b2973a0959d7c68f75ba656593"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "5db1f78ba40334e67f2e9a24cd13d6be172b91a986eacd63746a639462a1679b",
+        "after_artifact": "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_56.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_56.after.json": "5db1f78ba40334e67f2e9a24cd13d6be172b91a986eacd63746a639462a1679b",
+          "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_56.before.json": "ff7bbc0a43c3123d5b91042eaa876835093cd2cd936ed327eb6a9f4ab79b70c0",
+          "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_56.json": "4972b376a8a54f354808b0952cd58e102087b8b2973a0959d7c68f75ba656593"
+        },
+        "before": "ff7bbc0a43c3123d5b91042eaa876835093cd2cd936ed327eb6a9f4ab79b70c0",
+        "before_artifact": "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_56.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "best_id": "bad",
+        "best_score": 0.0,
+        "identifiability_status": "identifiable",
+        "schema_compatible_scores": {
+          "bad": 0.0
+        }
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "ADAPT",
+      "expected_diagnosis": "existing_concept_insufficient_training",
+      "identifiability_status": "identifiable",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "ccbe2d14d47381d736632c629a2cb3776ffcbdd0c0639a405963ca2cffc62728",
+      "ledger_sequence": 155,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "existing_concept_insufficient_training",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "ADAPT",
+      "record_id": "b3f5fea31d43ac5427dc3bd2343e618e89fbf6a4ceda6230c3fee1fa0df47f25",
+      "scenario": "existing_concept_insufficient_training_development",
+      "seed": 56,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/incorrect_composition_seed_56.after.json": "c691ac0e5717f9f399163a1ae02f122d2a80788e6699501cbc33f99db0a66498",
+        "artifacts/diagnosis/development/incorrect_composition_seed_56.before.json": "0ba7fc5567ba24e86d41f80ed632afefced58bef758eeef8c34a3b11ee5814a9",
+        "artifacts/diagnosis/development/incorrect_composition_seed_56.json": "a0f275ec697202c5290afacf189d677df68d9540fb123adcfd5d9ed6b259c8ed"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "c691ac0e5717f9f399163a1ae02f122d2a80788e6699501cbc33f99db0a66498",
+        "after_artifact": "artifacts/diagnosis/development/incorrect_composition_seed_56.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/incorrect_composition_seed_56.after.json": "c691ac0e5717f9f399163a1ae02f122d2a80788e6699501cbc33f99db0a66498",
+          "artifacts/diagnosis/development/incorrect_composition_seed_56.before.json": "0ba7fc5567ba24e86d41f80ed632afefced58bef758eeef8c34a3b11ee5814a9",
+          "artifacts/diagnosis/development/incorrect_composition_seed_56.json": "a0f275ec697202c5290afacf189d677df68d9540fb123adcfd5d9ed6b259c8ed"
+        },
+        "before": "0ba7fc5567ba24e86d41f80ed632afefced58bef758eeef8c34a3b11ee5814a9",
+        "before_artifact": "artifacts/diagnosis/development/incorrect_composition_seed_56.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "composition_accuracy": 1.0,
+        "composition_sequence": [
+          "f",
+          "g"
+        ],
+        "identifiability_status": "identifiable",
+        "schema_compatible_scores": {
+          "f": 0.0,
+          "g": 0.0
+        }
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "COMPOSE",
+      "expected_diagnosis": "incorrect_composition",
+      "identifiability_status": "identifiable",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "98aa05ef00d94ee552cbf94b8dfc6aeafbb960bcf5d01b03606bece5d233ab90",
+      "ledger_sequence": 156,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "incorrect_composition",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "COMPOSE",
+      "record_id": "a4aaf62d1271523799b0301e81af668c6ffdb389ff8cbafd4c77f0a54de1b7ba",
+      "scenario": "incorrect_composition_development",
+      "seed": 56,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/context_mismatch_seed_56.after.json": "854dffa415e3f811c757ff366f596b5fc5e445e513b8ef0b1d6d3f51ee1fb6ff",
+        "artifacts/diagnosis/development/context_mismatch_seed_56.before.json": "272954d36b236da2e1f29378c42782cdc8de5e830a7cdccad4ffc3168d2c08a3",
+        "artifacts/diagnosis/development/context_mismatch_seed_56.json": "f10b7663eb238a70f4b61da42314a3893bec9401d03da7d83d81af92df7fde2d"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "854dffa415e3f811c757ff366f596b5fc5e445e513b8ef0b1d6d3f51ee1fb6ff",
+        "after_artifact": "artifacts/diagnosis/development/context_mismatch_seed_56.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/context_mismatch_seed_56.after.json": "854dffa415e3f811c757ff366f596b5fc5e445e513b8ef0b1d6d3f51ee1fb6ff",
+          "artifacts/diagnosis/development/context_mismatch_seed_56.before.json": "272954d36b236da2e1f29378c42782cdc8de5e830a7cdccad4ffc3168d2c08a3",
+          "artifacts/diagnosis/development/context_mismatch_seed_56.json": "f10b7663eb238a70f4b61da42314a3893bec9401d03da7d83d81af92df7fde2d"
+        },
+        "before": "272954d36b236da2e1f29378c42782cdc8de5e830a7cdccad4ffc3168d2c08a3",
+        "before_artifact": "artifacts/diagnosis/development/context_mismatch_seed_56.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "identifiable",
+        "schema_compatible_scores": {
+          "ctxA": 0.041666666666666664
+        }
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "ADAPT",
+      "expected_diagnosis": "context_mismatch",
+      "identifiability_status": "identifiable",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "6b76e76ebe145dba0d90e4c0cf31b8f6f39ecc99f49c09cda6a25939e8310fc8",
+      "ledger_sequence": 157,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "context_mismatch",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "ADAPT",
+      "record_id": "921e9cd0312686dc41acca966465def35d73d33a5c606d47196760e39c895902",
+      "scenario": "context_mismatch_development",
+      "seed": 56,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/conflicting_observations_seed_56.after.json": "acd68136b1e43b947ba51c31d6c4b325971cd95f1044c066d33679ad974fa608",
+        "artifacts/diagnosis/development/conflicting_observations_seed_56.before.json": "aba00326c265cdff8d42b327bbed5cd2af9e19b7dd568075aae36a5dc7994fb8",
+        "artifacts/diagnosis/development/conflicting_observations_seed_56.json": "c0dd2b78f6a61a5999456e2f3fbfd7e049f4139ac635cdfc32da24a2f4620ae9"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "acd68136b1e43b947ba51c31d6c4b325971cd95f1044c066d33679ad974fa608",
+        "after_artifact": "artifacts/diagnosis/development/conflicting_observations_seed_56.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/conflicting_observations_seed_56.after.json": "acd68136b1e43b947ba51c31d6c4b325971cd95f1044c066d33679ad974fa608",
+          "artifacts/diagnosis/development/conflicting_observations_seed_56.before.json": "aba00326c265cdff8d42b327bbed5cd2af9e19b7dd568075aae36a5dc7994fb8",
+          "artifacts/diagnosis/development/conflicting_observations_seed_56.json": "c0dd2b78f6a61a5999456e2f3fbfd7e049f4139ac635cdfc32da24a2f4620ae9"
+        },
+        "before": "aba00326c265cdff8d42b327bbed5cd2af9e19b7dd568075aae36a5dc7994fb8",
+        "before_artifact": "artifacts/diagnosis/development/conflicting_observations_seed_56.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "conflicting_observations"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "ADAPT",
+      "expected_diagnosis": "conflicting_observations",
+      "identifiability_status": "conflicting_observations",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "91cd44515edaa18a0621a56fd7e7f875361530f7e02da5650d963d27164efb4d",
+      "ledger_sequence": 158,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "conflicting_observations",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "ADAPT",
+      "record_id": "cf10b382c8111d99a36c0782a38f48ccc5fcf78b5785946129a8f5a6c6fcf1a7",
+      "scenario": "conflicting_observations_development",
+      "seed": 56,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/measurement_noise_seed_56.after.json": "ee90867e1d121486d5c520e95299ab5aec3c8c45d33ee2917e5e1d96e4c1c7eb",
+        "artifacts/diagnosis/development/measurement_noise_seed_56.before.json": "c01caf87d0ec13323e3cc47b65bb2b9d9f4481a9f78d33b4b1deed2152103bb9",
+        "artifacts/diagnosis/development/measurement_noise_seed_56.json": "ee59b172caff902eb4d43852327a234f6060fefd44e1a03413348c3dccc78ccc"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "ee90867e1d121486d5c520e95299ab5aec3c8c45d33ee2917e5e1d96e4c1c7eb",
+        "after_artifact": "artifacts/diagnosis/development/measurement_noise_seed_56.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/measurement_noise_seed_56.after.json": "ee90867e1d121486d5c520e95299ab5aec3c8c45d33ee2917e5e1d96e4c1c7eb",
+          "artifacts/diagnosis/development/measurement_noise_seed_56.before.json": "c01caf87d0ec13323e3cc47b65bb2b9d9f4481a9f78d33b4b1deed2152103bb9",
+          "artifacts/diagnosis/development/measurement_noise_seed_56.json": "ee59b172caff902eb4d43852327a234f6060fefd44e1a03413348c3dccc78ccc"
+        },
+        "before": "c01caf87d0ec13323e3cc47b65bb2b9d9f4481a9f78d33b4b1deed2152103bb9",
+        "before_artifact": "artifacts/diagnosis/development/measurement_noise_seed_56.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "measurement_noise"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "DISCOVER_SYMBOLIC",
+      "expected_diagnosis": "measurement_noise",
+      "identifiability_status": "measurement_noise",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "41b6872e1ea4f62258e336d09eb2f745aa59e8b0de48682a4b83c3164b2431e6",
+      "ledger_sequence": 159,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "measurement_noise",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "DISCOVER_SYMBOLIC",
+      "record_id": "44070c3df49debe2345ebbc03e2e1d17c5edce2710dfa9bda4fad711ed178f27",
+      "scenario": "measurement_noise_development",
+      "seed": 56,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/insufficient_observations_seed_56.after.json": "74cfc37ebd4b3f4d9af7c1546cb00bc4326f14a50b4bd5c5553c0e81e6c7ff91",
+        "artifacts/diagnosis/development/insufficient_observations_seed_56.before.json": "e69eb5f84029f759990bee1cbd874fccfa63b6889fbddbd28f339c94c7cd2c99",
+        "artifacts/diagnosis/development/insufficient_observations_seed_56.json": "c45a2ab4711807c6d5dc04b14169daed7107820c7887e8c653f2dbb9c5d6c008"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "74cfc37ebd4b3f4d9af7c1546cb00bc4326f14a50b4bd5c5553c0e81e6c7ff91",
+        "after_artifact": "artifacts/diagnosis/development/insufficient_observations_seed_56.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/insufficient_observations_seed_56.after.json": "74cfc37ebd4b3f4d9af7c1546cb00bc4326f14a50b4bd5c5553c0e81e6c7ff91",
+          "artifacts/diagnosis/development/insufficient_observations_seed_56.before.json": "e69eb5f84029f759990bee1cbd874fccfa63b6889fbddbd28f339c94c7cd2c99",
+          "artifacts/diagnosis/development/insufficient_observations_seed_56.json": "c45a2ab4711807c6d5dc04b14169daed7107820c7887e8c653f2dbb9c5d6c008"
+        },
+        "before": "e69eb5f84029f759990bee1cbd874fccfa63b6889fbddbd28f339c94c7cd2c99",
+        "before_artifact": "artifacts/diagnosis/development/insufficient_observations_seed_56.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "insufficient_observations"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "COLLECT_MORE_EVIDENCE",
+      "expected_diagnosis": "insufficient_observations",
+      "identifiability_status": "insufficient_observations",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "f0e6b7da6c05ed42bc1406d61be0c349ec678b696409eb853764a691ea435a40",
+      "ledger_sequence": 160,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "insufficient_observations",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "COLLECT_MORE_EVIDENCE",
+      "record_id": "fcde054f079b85dd64b9d164e86f9fa800508264efcb1e49408ad4ae05b81458",
+      "scenario": "insufficient_observations_development",
+      "seed": 56,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/unidentifiable_relationship_seed_56.after.json": "08c5ee0c70ebf53580d71acf40d51d7f221fceda7796505bf078a9a5c45ee1bd",
+        "artifacts/diagnosis/development/unidentifiable_relationship_seed_56.before.json": "5af6ed4effa363fd6436ee4bca88e899e7ead6f7c8e104e25df2dad24dac4849",
+        "artifacts/diagnosis/development/unidentifiable_relationship_seed_56.json": "c2367042af76e16523419f886dce86000e5cb790a0fb05cf0e0e45ef5418b83e"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "08c5ee0c70ebf53580d71acf40d51d7f221fceda7796505bf078a9a5c45ee1bd",
+        "after_artifact": "artifacts/diagnosis/development/unidentifiable_relationship_seed_56.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/unidentifiable_relationship_seed_56.after.json": "08c5ee0c70ebf53580d71acf40d51d7f221fceda7796505bf078a9a5c45ee1bd",
+          "artifacts/diagnosis/development/unidentifiable_relationship_seed_56.before.json": "5af6ed4effa363fd6436ee4bca88e899e7ead6f7c8e104e25df2dad24dac4849",
+          "artifacts/diagnosis/development/unidentifiable_relationship_seed_56.json": "c2367042af76e16523419f886dce86000e5cb790a0fb05cf0e0e45ef5418b83e"
+        },
+        "before": "5af6ed4effa363fd6436ee4bca88e899e7ead6f7c8e104e25df2dad24dac4849",
+        "before_artifact": "artifacts/diagnosis/development/unidentifiable_relationship_seed_56.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "unidentifiable_relationship"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "ABSTAIN",
+      "expected_diagnosis": "unidentifiable_relationship",
+      "identifiability_status": "unidentifiable_relationship",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "06a773472392142fa6e6a7bbaa8df3e4c4b2fbe9264c8f18dd162a3510d3615e",
+      "ledger_sequence": 161,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "unidentifiable_relationship",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "ABSTAIN",
+      "record_id": "0d99e4b94ca9c0ec2b21faf29e82cc3b457cf1f677659b8779bca6788f3f7fe5",
+      "scenario": "unidentifiable_relationship_development",
+      "seed": 56,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/out_of_distribution_input_seed_56.after.json": "f096ceaf57db245c8761123d5b8e73a3055550f733afbbe5724dbe4d139790f2",
+        "artifacts/diagnosis/development/out_of_distribution_input_seed_56.before.json": "6f1fcc6fa3388a0f44356591c81c12ff89a426c2a448848f67ae82f4b912110d",
+        "artifacts/diagnosis/development/out_of_distribution_input_seed_56.json": "d2b0ba97b6073afb55624c5809d73f63dfaf97727e41c8a6e3ddaae6c04c28a4"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "f096ceaf57db245c8761123d5b8e73a3055550f733afbbe5724dbe4d139790f2",
+        "after_artifact": "artifacts/diagnosis/development/out_of_distribution_input_seed_56.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/out_of_distribution_input_seed_56.after.json": "f096ceaf57db245c8761123d5b8e73a3055550f733afbbe5724dbe4d139790f2",
+          "artifacts/diagnosis/development/out_of_distribution_input_seed_56.before.json": "6f1fcc6fa3388a0f44356591c81c12ff89a426c2a448848f67ae82f4b912110d",
+          "artifacts/diagnosis/development/out_of_distribution_input_seed_56.json": "d2b0ba97b6073afb55624c5809d73f63dfaf97727e41c8a6e3ddaae6c04c28a4"
+        },
+        "before": "6f1fcc6fa3388a0f44356591c81c12ff89a426c2a448848f67ae82f4b912110d",
+        "before_artifact": "artifacts/diagnosis/development/out_of_distribution_input_seed_56.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "out_of_distribution_input"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "ABSTAIN",
+      "expected_diagnosis": "out_of_distribution_input",
+      "identifiability_status": "out_of_distribution_input",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "78c1e9ba1e44244ee241cd310d924a662314bf3c2238926e9ef6db69e0517c4c",
+      "ledger_sequence": 162,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "out_of_distribution_input",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "ABSTAIN",
+      "record_id": "7468cd55944b873ce476169bd8ece8f6dc069ef1f7835a908dfc5226708f902e",
+      "scenario": "out_of_distribution_input_development",
+      "seed": 56,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/missing_concept_seed_57.after.json": "fab44a8f4a9572da2d210571f3e0daaa6313b6203115b03db91b85d461c4fa02",
+        "artifacts/diagnosis/development/missing_concept_seed_57.before.json": "6100d961c8f092be5d16100fcf0e62f4670693da6bb89e291dd1947b91e24393",
+        "artifacts/diagnosis/development/missing_concept_seed_57.json": "34cf1a38326648a5d904654df5fd9854ee236db987d93e6b704124947bbc4a14"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "fab44a8f4a9572da2d210571f3e0daaa6313b6203115b03db91b85d461c4fa02",
+        "after_artifact": "artifacts/diagnosis/development/missing_concept_seed_57.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/missing_concept_seed_57.after.json": "fab44a8f4a9572da2d210571f3e0daaa6313b6203115b03db91b85d461c4fa02",
+          "artifacts/diagnosis/development/missing_concept_seed_57.before.json": "6100d961c8f092be5d16100fcf0e62f4670693da6bb89e291dd1947b91e24393",
+          "artifacts/diagnosis/development/missing_concept_seed_57.json": "34cf1a38326648a5d904654df5fd9854ee236db987d93e6b704124947bbc4a14"
+        },
+        "before": "6100d961c8f092be5d16100fcf0e62f4670693da6bb89e291dd1947b91e24393",
+        "before_artifact": "artifacts/diagnosis/development/missing_concept_seed_57.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "identifiable",
+        "registry_size": 0,
+        "schema_compatible_scores": {}
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "DISCOVER_SYMBOLIC",
+      "expected_diagnosis": "missing_concept",
+      "identifiability_status": "identifiable",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "0cbac0ba0c92fce652f52946174398b76102f9a65c4345c96a56164bbd857067",
+      "ledger_sequence": 163,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "missing_concept",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "DISCOVER_SYMBOLIC",
+      "record_id": "d2029bfeff9974e8051d8848f69c1bdf7ec7a6c761d8a2563c6870d1248c7b43",
+      "scenario": "missing_concept_development",
+      "seed": 57,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/incorrect_routing_seed_57.after.json": "b8210e4505ad953b06f77ea5ed774297a240645377caec6a5f2eaf0bfdf474c8",
+        "artifacts/diagnosis/development/incorrect_routing_seed_57.before.json": "ab4c029f0bffa4835e30b239d98e68719a7a23b9fb02afbd65fd47575d269fc6",
+        "artifacts/diagnosis/development/incorrect_routing_seed_57.json": "38049cc2425ee086df5d36dbdb48285a72906e546f31bdf5a45929db995fb161"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "b8210e4505ad953b06f77ea5ed774297a240645377caec6a5f2eaf0bfdf474c8",
+        "after_artifact": "artifacts/diagnosis/development/incorrect_routing_seed_57.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/incorrect_routing_seed_57.after.json": "b8210e4505ad953b06f77ea5ed774297a240645377caec6a5f2eaf0bfdf474c8",
+          "artifacts/diagnosis/development/incorrect_routing_seed_57.before.json": "ab4c029f0bffa4835e30b239d98e68719a7a23b9fb02afbd65fd47575d269fc6",
+          "artifacts/diagnosis/development/incorrect_routing_seed_57.json": "38049cc2425ee086df5d36dbdb48285a72906e546f31bdf5a45929db995fb161"
+        },
+        "before": "ab4c029f0bffa4835e30b239d98e68719a7a23b9fb02afbd65fd47575d269fc6",
+        "before_artifact": "artifacts/diagnosis/development/incorrect_routing_seed_57.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "best_compatible": "good",
+        "best_score": 1.0,
+        "identifiability_status": "identifiable",
+        "schema_compatible_scores": {
+          "bad": 0.0,
+          "good": 1.0
+        },
+        "selected": "bad"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "REUSE",
+      "expected_diagnosis": "incorrect_routing",
+      "identifiability_status": "identifiable",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "2fcc5729e18a5f3c7db20cc98903784dc68ec854def11d83129df8c593f32243",
+      "ledger_sequence": 164,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "incorrect_routing",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "REUSE",
+      "record_id": "765e15bb8124a6ff2729baa5795d73dd38c0701da5b8cb5345427d805f230ccd",
+      "scenario": "incorrect_routing_development",
+      "seed": 57,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_57.after.json": "fa6a7e946f6e9592d668a54bf4e4eafe1b6808b3f1df52b3e754e9e36643f141",
+        "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_57.before.json": "82ba966dbbbc7633a5b9edfc7714e9f6d591e9041f7e81a04971f40987702b9d",
+        "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_57.json": "1f826465cef1bb0812d499ac24599fa21c7ffd394581287826b23fe3a41de882"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "fa6a7e946f6e9592d668a54bf4e4eafe1b6808b3f1df52b3e754e9e36643f141",
+        "after_artifact": "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_57.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_57.after.json": "fa6a7e946f6e9592d668a54bf4e4eafe1b6808b3f1df52b3e754e9e36643f141",
+          "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_57.before.json": "82ba966dbbbc7633a5b9edfc7714e9f6d591e9041f7e81a04971f40987702b9d",
+          "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_57.json": "1f826465cef1bb0812d499ac24599fa21c7ffd394581287826b23fe3a41de882"
+        },
+        "before": "82ba966dbbbc7633a5b9edfc7714e9f6d591e9041f7e81a04971f40987702b9d",
+        "before_artifact": "artifacts/diagnosis/development/existing_concept_insufficient_training_seed_57.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "best_id": "bad",
+        "best_score": 0.0,
+        "identifiability_status": "identifiable",
+        "schema_compatible_scores": {
+          "bad": 0.0
+        }
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "ADAPT",
+      "expected_diagnosis": "existing_concept_insufficient_training",
+      "identifiability_status": "identifiable",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "fc6cabc57630ff77ad49cd2cd86d2a9944faa14b9761af55428fa64f7474ef0a",
+      "ledger_sequence": 165,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "existing_concept_insufficient_training",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "ADAPT",
+      "record_id": "2f8e792aed127e832389f94199952834ad391d4397f2a34e4f4993f24ea91348",
+      "scenario": "existing_concept_insufficient_training_development",
+      "seed": 57,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/incorrect_composition_seed_57.after.json": "6d4039c1f7a3c443a3a969ed07e3ba35419c6cab3536cd55ec0264571ed27948",
+        "artifacts/diagnosis/development/incorrect_composition_seed_57.before.json": "2e04c35f3a6009040ff825e3c276a2557d3f16b2d61f68b030dffe0f15697b9e",
+        "artifacts/diagnosis/development/incorrect_composition_seed_57.json": "8fac817f292386212db8d52a340d15ccaeb854ba3cadcea298981ae2790100f0"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "6d4039c1f7a3c443a3a969ed07e3ba35419c6cab3536cd55ec0264571ed27948",
+        "after_artifact": "artifacts/diagnosis/development/incorrect_composition_seed_57.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/incorrect_composition_seed_57.after.json": "6d4039c1f7a3c443a3a969ed07e3ba35419c6cab3536cd55ec0264571ed27948",
+          "artifacts/diagnosis/development/incorrect_composition_seed_57.before.json": "2e04c35f3a6009040ff825e3c276a2557d3f16b2d61f68b030dffe0f15697b9e",
+          "artifacts/diagnosis/development/incorrect_composition_seed_57.json": "8fac817f292386212db8d52a340d15ccaeb854ba3cadcea298981ae2790100f0"
+        },
+        "before": "2e04c35f3a6009040ff825e3c276a2557d3f16b2d61f68b030dffe0f15697b9e",
+        "before_artifact": "artifacts/diagnosis/development/incorrect_composition_seed_57.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "composition_accuracy": 1.0,
+        "composition_sequence": [
+          "f",
+          "g"
+        ],
+        "identifiability_status": "identifiable",
+        "schema_compatible_scores": {
+          "f": 0.0,
+          "g": 0.0
+        }
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "COMPOSE",
+      "expected_diagnosis": "incorrect_composition",
+      "identifiability_status": "identifiable",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "07cd5afcd11fc8360d9cf927ea869ce504b3902b77fc01ca5b39a6f6406478f7",
+      "ledger_sequence": 166,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "incorrect_composition",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "COMPOSE",
+      "record_id": "db55625a9ac48ff2ef11caf54cb1aa7341e088a77a860ba49407cd69f27c914f",
+      "scenario": "incorrect_composition_development",
+      "seed": 57,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/context_mismatch_seed_57.after.json": "f0afa758adbe48b37f64b0a76c8e0895bdb0085266694edea5515920e75eda5f",
+        "artifacts/diagnosis/development/context_mismatch_seed_57.before.json": "752abcf113c8aecb24fac47fbc565337b0988114bf5004406eda4491e715370f",
+        "artifacts/diagnosis/development/context_mismatch_seed_57.json": "a3183caab51d70c86cfa7b290146d916795f488302e53df80815edc601d457e4"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "f0afa758adbe48b37f64b0a76c8e0895bdb0085266694edea5515920e75eda5f",
+        "after_artifact": "artifacts/diagnosis/development/context_mismatch_seed_57.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/context_mismatch_seed_57.after.json": "f0afa758adbe48b37f64b0a76c8e0895bdb0085266694edea5515920e75eda5f",
+          "artifacts/diagnosis/development/context_mismatch_seed_57.before.json": "752abcf113c8aecb24fac47fbc565337b0988114bf5004406eda4491e715370f",
+          "artifacts/diagnosis/development/context_mismatch_seed_57.json": "a3183caab51d70c86cfa7b290146d916795f488302e53df80815edc601d457e4"
+        },
+        "before": "752abcf113c8aecb24fac47fbc565337b0988114bf5004406eda4491e715370f",
+        "before_artifact": "artifacts/diagnosis/development/context_mismatch_seed_57.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "identifiable",
+        "schema_compatible_scores": {
+          "ctxA": 0.041666666666666664
+        }
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "ADAPT",
+      "expected_diagnosis": "context_mismatch",
+      "identifiability_status": "identifiable",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "664ab0cd41b506cba073aa52da9abb66b894ce7333b7e5da1b91eb8ee9269087",
+      "ledger_sequence": 167,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "context_mismatch",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "ADAPT",
+      "record_id": "6cc305c1399219c3815197edad61e2b7306afc1daf0793383bbe2d66fd26442a",
+      "scenario": "context_mismatch_development",
+      "seed": 57,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/conflicting_observations_seed_57.after.json": "b6ae7b10a08cc9147b7c9cd47097e71f1364563cf9278a00c2b623beba5c7f70",
+        "artifacts/diagnosis/development/conflicting_observations_seed_57.before.json": "efb6eea1084a035055d3bc3388d6d2a0a1b1374ad7f72a80076c72e211918828",
+        "artifacts/diagnosis/development/conflicting_observations_seed_57.json": "2db94a48ae8603fd19be5246411a8f17c1dd2ba5bc05b91fdc573aed9d1cbed6"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "b6ae7b10a08cc9147b7c9cd47097e71f1364563cf9278a00c2b623beba5c7f70",
+        "after_artifact": "artifacts/diagnosis/development/conflicting_observations_seed_57.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/conflicting_observations_seed_57.after.json": "b6ae7b10a08cc9147b7c9cd47097e71f1364563cf9278a00c2b623beba5c7f70",
+          "artifacts/diagnosis/development/conflicting_observations_seed_57.before.json": "efb6eea1084a035055d3bc3388d6d2a0a1b1374ad7f72a80076c72e211918828",
+          "artifacts/diagnosis/development/conflicting_observations_seed_57.json": "2db94a48ae8603fd19be5246411a8f17c1dd2ba5bc05b91fdc573aed9d1cbed6"
+        },
+        "before": "efb6eea1084a035055d3bc3388d6d2a0a1b1374ad7f72a80076c72e211918828",
+        "before_artifact": "artifacts/diagnosis/development/conflicting_observations_seed_57.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "conflicting_observations"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "ADAPT",
+      "expected_diagnosis": "conflicting_observations",
+      "identifiability_status": "conflicting_observations",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "099130802b8060b123935a482cad9378026e71a820cbfdacc6bcff36ff21b0b5",
+      "ledger_sequence": 168,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "conflicting_observations",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "ADAPT",
+      "record_id": "36b00ce97f8d55f59739180624a7d8c05d406ac63546083ef638e043d460de0f",
+      "scenario": "conflicting_observations_development",
+      "seed": 57,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/measurement_noise_seed_57.after.json": "148dbe59a029815fe8d55b624e03ea2ac370d1bf048582b259897f23ce0f7ac7",
+        "artifacts/diagnosis/development/measurement_noise_seed_57.before.json": "634c5e2027bc91a545005407bcbdd450ec4898669f9cf5888a5f1f2287a6d7b7",
+        "artifacts/diagnosis/development/measurement_noise_seed_57.json": "3a58aaa498fb23b3b379404cf345cc1ed170fd2abee82ed653d0cd21681b134b"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "148dbe59a029815fe8d55b624e03ea2ac370d1bf048582b259897f23ce0f7ac7",
+        "after_artifact": "artifacts/diagnosis/development/measurement_noise_seed_57.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/measurement_noise_seed_57.after.json": "148dbe59a029815fe8d55b624e03ea2ac370d1bf048582b259897f23ce0f7ac7",
+          "artifacts/diagnosis/development/measurement_noise_seed_57.before.json": "634c5e2027bc91a545005407bcbdd450ec4898669f9cf5888a5f1f2287a6d7b7",
+          "artifacts/diagnosis/development/measurement_noise_seed_57.json": "3a58aaa498fb23b3b379404cf345cc1ed170fd2abee82ed653d0cd21681b134b"
+        },
+        "before": "634c5e2027bc91a545005407bcbdd450ec4898669f9cf5888a5f1f2287a6d7b7",
+        "before_artifact": "artifacts/diagnosis/development/measurement_noise_seed_57.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "measurement_noise"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "DISCOVER_SYMBOLIC",
+      "expected_diagnosis": "measurement_noise",
+      "identifiability_status": "measurement_noise",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "d67bbbd7262124b1b54cabbfaf363dcd9236bb8142bf9b28c5d015ce625e3908",
+      "ledger_sequence": 169,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "measurement_noise",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "DISCOVER_SYMBOLIC",
+      "record_id": "ee3b1d611146cfda43b5ed329fd751cdcc1c03e671b1a1231b80ad8447bad368",
+      "scenario": "measurement_noise_development",
+      "seed": 57,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/insufficient_observations_seed_57.after.json": "141d3f2f701db113c8d6fbba127ea4d3403748042fabbb5562e4f7cd9ac3f7fd",
+        "artifacts/diagnosis/development/insufficient_observations_seed_57.before.json": "bd4b497ca1decc85a9e84dadeac15871c084916aabb829e821ac63f8e22e2dd7",
+        "artifacts/diagnosis/development/insufficient_observations_seed_57.json": "4c08dc7ab2db8333c76e3473d5c09876340fe6130e8ec4cc168cfa3c77c7607c"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "141d3f2f701db113c8d6fbba127ea4d3403748042fabbb5562e4f7cd9ac3f7fd",
+        "after_artifact": "artifacts/diagnosis/development/insufficient_observations_seed_57.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/insufficient_observations_seed_57.after.json": "141d3f2f701db113c8d6fbba127ea4d3403748042fabbb5562e4f7cd9ac3f7fd",
+          "artifacts/diagnosis/development/insufficient_observations_seed_57.before.json": "bd4b497ca1decc85a9e84dadeac15871c084916aabb829e821ac63f8e22e2dd7",
+          "artifacts/diagnosis/development/insufficient_observations_seed_57.json": "4c08dc7ab2db8333c76e3473d5c09876340fe6130e8ec4cc168cfa3c77c7607c"
+        },
+        "before": "bd4b497ca1decc85a9e84dadeac15871c084916aabb829e821ac63f8e22e2dd7",
+        "before_artifact": "artifacts/diagnosis/development/insufficient_observations_seed_57.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "insufficient_observations"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "COLLECT_MORE_EVIDENCE",
+      "expected_diagnosis": "insufficient_observations",
+      "identifiability_status": "insufficient_observations",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "1b807a8cbecdd8e943d3e52e1423f7b09b14a3e8872885fb4d0c6bc130c967d4",
+      "ledger_sequence": 170,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "insufficient_observations",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "COLLECT_MORE_EVIDENCE",
+      "record_id": "f144b22e916647f20045d64d73f0864a1c7a05ec643923ab3528f1c2c52c969e",
+      "scenario": "insufficient_observations_development",
+      "seed": 57,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/unidentifiable_relationship_seed_57.after.json": "4ad8c07458ef175e4171727ba248346b857c9bbc4acdc76c053a001d1ed6f4f2",
+        "artifacts/diagnosis/development/unidentifiable_relationship_seed_57.before.json": "c78ccc12882df8da9037b43c5f67d0cae2f144a8f08dd7f200d81cc01e4ae49d",
+        "artifacts/diagnosis/development/unidentifiable_relationship_seed_57.json": "a658cf102e42974595504991e89bd971b0a403bb3f10dd7ece9e2b24b71d35db"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "4ad8c07458ef175e4171727ba248346b857c9bbc4acdc76c053a001d1ed6f4f2",
+        "after_artifact": "artifacts/diagnosis/development/unidentifiable_relationship_seed_57.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/unidentifiable_relationship_seed_57.after.json": "4ad8c07458ef175e4171727ba248346b857c9bbc4acdc76c053a001d1ed6f4f2",
+          "artifacts/diagnosis/development/unidentifiable_relationship_seed_57.before.json": "c78ccc12882df8da9037b43c5f67d0cae2f144a8f08dd7f200d81cc01e4ae49d",
+          "artifacts/diagnosis/development/unidentifiable_relationship_seed_57.json": "a658cf102e42974595504991e89bd971b0a403bb3f10dd7ece9e2b24b71d35db"
+        },
+        "before": "c78ccc12882df8da9037b43c5f67d0cae2f144a8f08dd7f200d81cc01e4ae49d",
+        "before_artifact": "artifacts/diagnosis/development/unidentifiable_relationship_seed_57.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "unidentifiable_relationship"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "ABSTAIN",
+      "expected_diagnosis": "unidentifiable_relationship",
+      "identifiability_status": "unidentifiable_relationship",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "f84f0cd38ba6cc648bb2028aff4a012d7e64a218ec32d16b38c8b35e2482320b",
+      "ledger_sequence": 171,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "unidentifiable_relationship",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "ABSTAIN",
+      "record_id": "3ece70b231148c241da97c3201e98799df0261a0630c822b70a10c078c27eefb",
+      "scenario": "unidentifiable_relationship_development",
+      "seed": 57,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    },
+    {
+      "action_correct": true,
+      "architecture": "adaptive_m53_mesh",
+      "artifact_hashes": {
+        "artifacts/diagnosis/development/out_of_distribution_input_seed_57.after.json": "951bed3c6271cdcced71d5970aa70d00697b708229d941142bbd9529b927ea15",
+        "artifacts/diagnosis/development/out_of_distribution_input_seed_57.before.json": "0f701de96644e82c319eed48a2c868f51e7ee28ee4d193fce8d4995de9d1d748",
+        "artifacts/diagnosis/development/out_of_distribution_input_seed_57.json": "b364369c2a21d869276d704e81a2d75b1af5bc8f9532d0f0782813f7b9eec4ed"
+      },
+      "benchmark_family": "gap_diagnosis",
+      "checkpoint": {
+        "after": "951bed3c6271cdcced71d5970aa70d00697b708229d941142bbd9529b927ea15",
+        "after_artifact": "artifacts/diagnosis/development/out_of_distribution_input_seed_57.after.json",
+        "artifacts": {
+          "artifacts/diagnosis/development/out_of_distribution_input_seed_57.after.json": "951bed3c6271cdcced71d5970aa70d00697b708229d941142bbd9529b927ea15",
+          "artifacts/diagnosis/development/out_of_distribution_input_seed_57.before.json": "0f701de96644e82c319eed48a2c868f51e7ee28ee4d193fce8d4995de9d1d748",
+          "artifacts/diagnosis/development/out_of_distribution_input_seed_57.json": "b364369c2a21d869276d704e81a2d75b1af5bc8f9532d0f0782813f7b9eec4ed"
+        },
+        "before": "0f701de96644e82c319eed48a2c868f51e7ee28ee4d193fce8d4995de9d1d748",
+        "before_artifact": "artifacts/diagnosis/development/out_of_distribution_input_seed_57.before.json",
+        "must_change": true,
+        "same_artifact_required": false
+      },
+      "configuration": "m53_diagnosis_development_v1",
+      "diagnosis_correct": true,
+      "diagnosis_evidence": {
+        "identifiability_status": "out_of_distribution_input"
+      },
+      "downstream_consequence": "none",
+      "execution_attempt": 1,
+      "expected_action": "ABSTAIN",
+      "expected_diagnosis": "out_of_distribution_input",
+      "identifiability_status": "out_of_distribution_input",
+      "implementation_commit": "aa93dd0dc5a00177fd31153a7585b40b5e7f100f",
+      "ledger_entry_hash": "39a30166bbb2c1beb3308aebcf013a4cb202ad3bd6a270ca15526a088f75638d",
+      "ledger_sequence": 172,
+      "measurement_source": "m52_experiment_runner: time.perf_counter/CUDA-synced timings, tracemalloc/psapi peak memory, raw external outcomes",
+      "predicted_diagnosis": "out_of_distribution_input",
+      "predictions": [
+        {
+          "commitment_sequence": 1,
+          "input_fields": [
+            "diagnosis"
+          ],
+          "observation_source": "external",
+          "observed": 1,
+          "observed_fields": [
+            "diagnosis",
+            "y"
+          ],
+          "outcome_sequence": 2,
+          "permitted_fields": [
+            "diagnosis"
+          ],
+          "predicted": 1
+        }
+      ],
+      "recommended_action": "ABSTAIN",
+      "record_id": "c1e342af4cf4a35fc0c493b22cc697bc4047321cb0c9a2cd5be79700901a8e30",
+      "scenario": "out_of_distribution_input_development",
+      "seed": 57,
+      "task_kind": "categorical",
+      "tolerance": 0.0
+    }
+  ],
+  "schema_version": "meshconcept-m53-gap-diagnosis-v1",
+  "split": "development",
+  "summaries": [
+    {
+      "action": "DISCOVER_SYMBOLIC",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "missing_concept",
+      "predicted": "missing_concept",
+      "seed": 53
+    },
+    {
+      "action": "REUSE",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "incorrect_routing",
+      "predicted": "incorrect_routing",
+      "seed": 53
+    },
+    {
+      "action": "ADAPT",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "existing_concept_insufficient_training",
+      "predicted": "existing_concept_insufficient_training",
+      "seed": 53
+    },
+    {
+      "action": "COMPOSE",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "incorrect_composition",
+      "predicted": "incorrect_composition",
+      "seed": 53
+    },
+    {
+      "action": "ADAPT",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "context_mismatch",
+      "predicted": "context_mismatch",
+      "seed": 53
+    },
+    {
+      "action": "ADAPT",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "conflicting_observations",
+      "predicted": "conflicting_observations",
+      "seed": 53
+    },
+    {
+      "action": "DISCOVER_SYMBOLIC",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "measurement_noise",
+      "predicted": "measurement_noise",
+      "seed": 53
+    },
+    {
+      "action": "COLLECT_MORE_EVIDENCE",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "insufficient_observations",
+      "predicted": "insufficient_observations",
+      "seed": 53
+    },
+    {
+      "action": "ABSTAIN",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "unidentifiable_relationship",
+      "predicted": "unidentifiable_relationship",
+      "seed": 53
+    },
+    {
+      "action": "ABSTAIN",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "out_of_distribution_input",
+      "predicted": "out_of_distribution_input",
+      "seed": 53
+    },
+    {
+      "action": "DISCOVER_SYMBOLIC",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "missing_concept",
+      "predicted": "missing_concept",
+      "seed": 54
+    },
+    {
+      "action": "REUSE",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "incorrect_routing",
+      "predicted": "incorrect_routing",
+      "seed": 54
+    },
+    {
+      "action": "ADAPT",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "existing_concept_insufficient_training",
+      "predicted": "existing_concept_insufficient_training",
+      "seed": 54
+    },
+    {
+      "action": "COMPOSE",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "incorrect_composition",
+      "predicted": "incorrect_composition",
+      "seed": 54
+    },
+    {
+      "action": "ADAPT",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "context_mismatch",
+      "predicted": "context_mismatch",
+      "seed": 54
+    },
+    {
+      "action": "ADAPT",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "conflicting_observations",
+      "predicted": "conflicting_observations",
+      "seed": 54
+    },
+    {
+      "action": "DISCOVER_SYMBOLIC",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "measurement_noise",
+      "predicted": "measurement_noise",
+      "seed": 54
+    },
+    {
+      "action": "COLLECT_MORE_EVIDENCE",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "insufficient_observations",
+      "predicted": "insufficient_observations",
+      "seed": 54
+    },
+    {
+      "action": "ABSTAIN",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "unidentifiable_relationship",
+      "predicted": "unidentifiable_relationship",
+      "seed": 54
+    },
+    {
+      "action": "ABSTAIN",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "out_of_distribution_input",
+      "predicted": "out_of_distribution_input",
+      "seed": 54
+    },
+    {
+      "action": "DISCOVER_SYMBOLIC",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "missing_concept",
+      "predicted": "missing_concept",
+      "seed": 55
+    },
+    {
+      "action": "REUSE",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "incorrect_routing",
+      "predicted": "incorrect_routing",
+      "seed": 55
+    },
+    {
+      "action": "ADAPT",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "existing_concept_insufficient_training",
+      "predicted": "existing_concept_insufficient_training",
+      "seed": 55
+    },
+    {
+      "action": "COMPOSE",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "incorrect_composition",
+      "predicted": "incorrect_composition",
+      "seed": 55
+    },
+    {
+      "action": "ADAPT",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "context_mismatch",
+      "predicted": "context_mismatch",
+      "seed": 55
+    },
+    {
+      "action": "ADAPT",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "conflicting_observations",
+      "predicted": "conflicting_observations",
+      "seed": 55
+    },
+    {
+      "action": "DISCOVER_SYMBOLIC",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "measurement_noise",
+      "predicted": "measurement_noise",
+      "seed": 55
+    },
+    {
+      "action": "COLLECT_MORE_EVIDENCE",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "insufficient_observations",
+      "predicted": "insufficient_observations",
+      "seed": 55
+    },
+    {
+      "action": "ABSTAIN",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "unidentifiable_relationship",
+      "predicted": "unidentifiable_relationship",
+      "seed": 55
+    },
+    {
+      "action": "ABSTAIN",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "out_of_distribution_input",
+      "predicted": "out_of_distribution_input",
+      "seed": 55
+    },
+    {
+      "action": "DISCOVER_SYMBOLIC",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "missing_concept",
+      "predicted": "missing_concept",
+      "seed": 56
+    },
+    {
+      "action": "REUSE",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "incorrect_routing",
+      "predicted": "incorrect_routing",
+      "seed": 56
+    },
+    {
+      "action": "ADAPT",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "existing_concept_insufficient_training",
+      "predicted": "existing_concept_insufficient_training",
+      "seed": 56
+    },
+    {
+      "action": "COMPOSE",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "incorrect_composition",
+      "predicted": "incorrect_composition",
+      "seed": 56
+    },
+    {
+      "action": "ADAPT",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "context_mismatch",
+      "predicted": "context_mismatch",
+      "seed": 56
+    },
+    {
+      "action": "ADAPT",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "conflicting_observations",
+      "predicted": "conflicting_observations",
+      "seed": 56
+    },
+    {
+      "action": "DISCOVER_SYMBOLIC",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "measurement_noise",
+      "predicted": "measurement_noise",
+      "seed": 56
+    },
+    {
+      "action": "COLLECT_MORE_EVIDENCE",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "insufficient_observations",
+      "predicted": "insufficient_observations",
+      "seed": 56
+    },
+    {
+      "action": "ABSTAIN",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "unidentifiable_relationship",
+      "predicted": "unidentifiable_relationship",
+      "seed": 56
+    },
+    {
+      "action": "ABSTAIN",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "out_of_distribution_input",
+      "predicted": "out_of_distribution_input",
+      "seed": 56
+    },
+    {
+      "action": "DISCOVER_SYMBOLIC",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "missing_concept",
+      "predicted": "missing_concept",
+      "seed": 57
+    },
+    {
+      "action": "REUSE",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "incorrect_routing",
+      "predicted": "incorrect_routing",
+      "seed": 57
+    },
+    {
+      "action": "ADAPT",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "existing_concept_insufficient_training",
+      "predicted": "existing_concept_insufficient_training",
+      "seed": 57
+    },
+    {
+      "action": "COMPOSE",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "incorrect_composition",
+      "predicted": "incorrect_composition",
+      "seed": 57
+    },
+    {
+      "action": "ADAPT",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "context_mismatch",
+      "predicted": "context_mismatch",
+      "seed": 57
+    },
+    {
+      "action": "ADAPT",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "conflicting_observations",
+      "predicted": "conflicting_observations",
+      "seed": 57
+    },
+    {
+      "action": "DISCOVER_SYMBOLIC",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "measurement_noise",
+      "predicted": "measurement_noise",
+      "seed": 57
+    },
+    {
+      "action": "COLLECT_MORE_EVIDENCE",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "insufficient_observations",
+      "predicted": "insufficient_observations",
+      "seed": 57
+    },
+    {
+      "action": "ABSTAIN",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "unidentifiable_relationship",
+      "predicted": "unidentifiable_relationship",
+      "seed": 57
+    },
+    {
+      "action": "ABSTAIN",
+      "action_correct": true,
+      "consequence": "none",
+      "correct": true,
+      "expected": "out_of_distribution_input",
+      "predicted": "out_of_distribution_input",
+      "seed": 57
+    }
+  ],
+  "wrong_consequences": {
+    "false_promotion_risk": 0,
+    "unnecessary_abstention": 0,
+    "unnecessary_training": 0,
+    "wrong_action": 0
+  }
+}

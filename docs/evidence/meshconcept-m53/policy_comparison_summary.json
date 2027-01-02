@@ -1,0 +1,4809 @@
+{
+  "adaptive_vs_fixed_accuracy_diff": -0.0015151515151515804,
+  "adaptive_vs_fixed_cost_ratio": 1.0954247575051022,
+  "aggregates": {
+    "A_original_eager": {
+      "accepted_rate": 0.8,
+      "mean_accuracy": 0.7872727272727273,
+      "mean_acquisition_seconds": 0.9992887963710183,
+      "median_accuracy": 0.95,
+      "median_acquisition_seconds": 1.195688599953428,
+      "n": 55,
+      "total_acquisition_seconds": 54.96088380040601
+    },
+    "B_fixed_symbolic_first": {
+      "accepted_rate": 0.8181818181818182,
+      "mean_accuracy": 0.8006060606060605,
+      "mean_acquisition_seconds": 0.1894569890996949,
+      "median_accuracy": 0.95,
+      "median_acquisition_seconds": 0.06061440007761121,
+      "n": 55,
+      "total_acquisition_seconds": 10.42013440048322
+    },
+    "C_adaptive": {
+      "accepted_rate": 0.8181818181818182,
+      "mean_accuracy": 0.799090909090909,
+      "mean_acquisition_seconds": 0.2075358763421801,
+      "median_accuracy": 0.95,
+      "median_acquisition_seconds": 0.05129299988038838,
+      "n": 55,
+      "total_acquisition_seconds": 11.414473198819906
+    },
+    "D_learned": {
+      "accepted_rate": 0.8181818181818182,
+      "mean_accuracy": 0.8006060606060605,
+      "mean_acquisition_seconds": 0.3418157652091009,
+      "median_accuracy": 0.95,
+      "median_acquisition_seconds": 0.18736464094201272,
+      "n": 55,
+      "total_acquisition_seconds": 18.79986708650055
+    },
+    "E_oracle_diagnostic": {
+      "accepted_rate": 0.8909090909090909,
+      "mean_accuracy": 0.863030303030303,
+      "mean_acquisition_seconds": 0.3909062963614071,
+      "median_accuracy": 0.975,
+      "median_acquisition_seconds": 0.09469690010882914,
+      "n": 55,
+      "total_acquisition_seconds": 21.49984629987739
+    }
+  },
+  "cost_reduction_vs_eager": 0.792316418340864,
+  "learned_controller": {
+    "calibration_samples": [
+      {
+        "cost_adaptive": 0.04350450006313622,
+        "cost_fixed": 0.09458680008538067,
+        "is_continuous": 1.0,
+        "label_adaptive": 1.0,
+        "n_inputs": 2.0,
+        "n_train": 140.0
+      },
+      {
+        "cost_adaptive": 0.09733050013892353,
+        "cost_fixed": 0.09609120013192296,
+        "is_continuous": 1.0,
+        "label_adaptive": 0.0,
+        "n_inputs": 2.0,
+        "n_train": 140.0
+      },
+      {
+        "cost_adaptive": 0.007773400051519275,
+        "cost_fixed": 0.007856100099161267,
+        "is_continuous": 0.0,
+        "label_adaptive": 1.0,
+        "n_inputs": 2.0,
+        "n_train": 192.0
+      },
+      {
+        "cost_adaptive": 0.061826099874451756,
+        "cost_fixed": 0.06428409996442497,
+        "is_continuous": 1.0,
+        "label_adaptive": 1.0,
+        "n_inputs": 2.0,
+        "n_train": 140.0
+      },
+      {
+        "cost_adaptive": 0.006435499992221594,
+        "cost_fixed": 0.011337999952957034,
+        "is_continuous": 0.0,
+        "label_adaptive": 1.0,
+        "n_inputs": 2.0,
+        "n_train": 160.0
+      },
+      {
+        "cost_adaptive": 0.03799169999547303,
+        "cost_fixed": 0.049028699984773993,
+        "is_continuous": 1.0,
+        "label_adaptive": 1.0,
+        "n_inputs": 2.0,
+        "n_train": 120.0
+      },
+      {
+        "cost_adaptive": 0.6539229000918567,
+        "cost_fixed": 0.4779809999745339,
+        "is_continuous": 1.0,
+        "label_adaptive": 0.0,
+        "n_inputs": 2.0,
+        "n_train": 120.0
+      },
+      {
+        "cost_adaptive": 0.34396170009858906,
+        "cost_fixed": 0.37444030004553497,
+        "is_continuous": 1.0,
+        "label_adaptive": 1.0,
+        "n_inputs": 5.0,
+        "n_train": 120.0
+      },
+      {
+        "cost_adaptive": 0.46741069993004203,
+        "cost_fixed": 0.3495584998745471,
+        "is_continuous": 0.0,
+        "label_adaptive": 0.0,
+        "n_inputs": 3.0,
+        "n_train": 160.0
+      },
+      {
+        "cost_adaptive": 0.0004110999871045351,
+        "cost_fixed": 0.0003798000980168581,
+        "is_continuous": 0.0,
+        "label_adaptive": 0.0,
+        "n_inputs": 2.0,
+        "n_train": 160.0
+      },
+      {
+        "cost_adaptive": 0.00043959985487163067,
+        "cost_fixed": 0.0005994997918605804,
+        "is_continuous": 1.0,
+        "label_adaptive": 1.0,
+        "n_inputs": 1.0,
+        "n_train": 100.0
+      }
+    ],
+    "calibration_seed": 101,
+    "controller_training_seconds": 3.3365583000704646,
+    "note": "learned stump trained only on development calibration trace features; training/inference cost reported against deterministic policies",
+    "rule": {
+      "feature": "is_continuous",
+      "policy_if_false": "adaptive",
+      "policy_if_true": "fixed_symbolic_first",
+      "threshold": 0.5
+    },
+    "schema_version": "meshconcept-m53-learned-policy-v1"
+  },
+  "learned_controller_justified": false,
+  "note": "oracle E is diagnostic-only and excluded from deployable evidence; learned D includes its own training/calibration cost amortized per task",
+  "schema_version": "meshconcept-m53-policy-comparison-v1",
+  "seeds": [
+    53,
+    54,
+    55,
+    56,
+    57
+  ],
+  "smoke": false,
+  "split": "development",
+  "summaries": [
+    {
+      "accepted": true,
+      "accuracy": 0.9166666666666666,
+      "acquisition_seconds": 1.2419881999958307,
+      "decision": "TRAIN_HYBRID",
+      "model_family": "hybrid_residual",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.8958333333333334,
+      "acquisition_seconds": 0.09242730005644262,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.8958333333333334,
+      "acquisition_seconds": 0.09882269985973835,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.8958333333333334,
+      "acquisition_seconds": 0.3987042816694487,
+      "controller_training_seconds_amortized": 0.3033234818245877,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "threshold_symbolic",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9166666666666666,
+      "acquisition_seconds": 1.2419881999958307,
+      "decision": "TRAIN_HYBRID",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 53,
+      "selected_from": "A_original_eager",
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.3541666666666667,
+      "acquisition_seconds": 1.2230897000990808,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 0.4375
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.875,
+      "acquisition_seconds": 0.10280530015006661,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 0.9375
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.875,
+      "acquisition_seconds": 0.11078460002318025,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 0.9375
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.875,
+      "acquisition_seconds": 0.41419108178127895,
+      "controller_training_seconds_amortized": 0.3033234818245877,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "threshold_symbolic",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 0.9375
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.875,
+      "acquisition_seconds": 0.10280530015006661,
+      "decision": "DISCOVER_SYMBOLIC",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 53,
+      "selected_from": "B_fixed_symbolic_first",
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 0.9375
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.5843887999653816,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "original_symbolic",
+        "original_neural"
+      ],
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9375,
+      "acquisition_seconds": 0.009475799975916743,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 0.921875
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9375,
+      "acquisition_seconds": 0.008569899946451187,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 0.921875
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9375,
+      "acquisition_seconds": 0.31328698190521787,
+      "controller_training_seconds_amortized": 0.3033234818245877,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "fixed_symbolic_first",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "threshold_symbolic",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 0.921875
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.5843887999653816,
+      "decision": "TRAIN_NEURAL",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 53,
+      "selected_from": "A_original_eager",
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.375,
+      "acquisition_seconds": 1.2105549999978393,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 0.375
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9791666666666666,
+      "acquisition_seconds": 0.06047730008140206,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9791666666666666,
+      "acquisition_seconds": 0.06431219982914627,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9791666666666666,
+      "acquisition_seconds": 0.367435281757604,
+      "controller_training_seconds_amortized": 0.3033234818245877,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "threshold_symbolic",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9791666666666666,
+      "acquisition_seconds": 0.06047730008140206,
+      "decision": "DISCOVER_SYMBOLIC",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 53,
+      "selected_from": "B_fixed_symbolic_first",
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.5661800999660045,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "original_symbolic",
+        "original_neural"
+      ],
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.010498299961909652,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.007918600225821137,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "low_symbolic"
+      ],
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.3140096819366921,
+      "controller_training_seconds_amortized": 0.3033234818245877,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "fixed_symbolic_first",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "threshold_symbolic",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.007918600225821137,
+      "decision": "DISCOVER_SYMBOLIC",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 53,
+      "selected_from": "C_adaptive",
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 1.1770275000017136,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.05047670006752014,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.03664979990571737,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "low_symbolic"
+      ],
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.3407725818793882,
+      "controller_training_seconds_amortized": 0.3033234818245877,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "symbolic_m4",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "low_symbolic"
+      ],
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.03664979990571737,
+      "decision": "DISCOVER_SYMBOLIC",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 53,
+      "selected_from": "C_adaptive",
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.975,
+      "acquisition_seconds": 1.2300978999119252,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "B_periodic",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.975,
+      "acquisition_seconds": 0.7572597998660058,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "fixed_symbolic",
+        "fixed_neural"
+      ],
+      "task_id": "B_periodic",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.975,
+      "acquisition_seconds": 0.9473818999249488,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "neural_large",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic",
+        "small_neural",
+        "large_neural"
+      ],
+      "task_id": "B_periodic",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.975,
+      "acquisition_seconds": 1.2446176818444985,
+      "controller_training_seconds_amortized": 0.3033234818245877,
+      "decision": "TRAIN_NEURAL",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "neural_large",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic",
+        "small_neural",
+        "large_neural"
+      ],
+      "task_id": "B_periodic",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.975,
+      "acquisition_seconds": 0.7572597998660058,
+      "decision": "TRAIN_NEURAL",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 53,
+      "selected_from": "B_fixed_symbolic_first",
+      "task_id": "B_periodic",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.975,
+      "acquisition_seconds": 1.3992348001338542,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "B_highdim",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9,
+      "acquisition_seconds": 0.35485919984057546,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "B_highdim",
+      "validation_accuracy": 0.95
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9,
+      "acquisition_seconds": 0.316340500023216,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "B_highdim",
+      "validation_accuracy": 0.95
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9,
+      "acquisition_seconds": 0.6250656818844039,
+      "controller_training_seconds_amortized": 0.3033234818245877,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "threshold_symbolic",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "B_highdim",
+      "validation_accuracy": 0.95
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.975,
+      "acquisition_seconds": 1.3992348001338542,
+      "decision": "TRAIN_NEURAL",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 53,
+      "selected_from": "A_original_eager",
+      "task_id": "B_highdim",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9583333333333334,
+      "acquisition_seconds": 0.6047066000755876,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "original_symbolic",
+        "original_neural"
+      ],
+      "task_id": "C_ternary_parity",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9583333333333334,
+      "acquisition_seconds": 0.6149363999720663,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "fixed_symbolic",
+        "fixed_neural"
+      ],
+      "task_id": "C_ternary_parity",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.875,
+      "acquisition_seconds": 0.21256649983115494,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "neural_small",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic",
+        "small_neural"
+      ],
+      "task_id": "C_ternary_parity",
+      "validation_accuracy": 0.8958333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9583333333333334,
+      "acquisition_seconds": 0.9161778817757625,
+      "controller_training_seconds_amortized": 0.3033234818245877,
+      "decision": "TRAIN_NEURAL",
+      "learned_policy_chosen": "fixed_symbolic_first",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "full_neural",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 53,
+      "stages": [
+        "fixed_symbolic",
+        "fixed_neural"
+      ],
+      "task_id": "C_ternary_parity",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9583333333333334,
+      "acquisition_seconds": 0.6047066000755876,
+      "decision": "TRAIN_NEURAL",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 53,
+      "selected_from": "A_original_eager",
+      "task_id": "C_ternary_parity",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.775,
+      "acquisition_seconds": 0.5582857001572847,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "A_original_eager",
+      "role": "control",
+      "seed": 53,
+      "stages": [
+        "original_symbolic",
+        "original_neural"
+      ],
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.85
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.375,
+      "acquisition_seconds": 0.0003722000401467085,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "B_fixed_symbolic_first",
+      "role": "control",
+      "seed": 53,
+      "stages": [],
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.375,
+      "acquisition_seconds": 0.0003435998223721981,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "C_adaptive",
+      "role": "control",
+      "seed": 53,
+      "stages": [],
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.375,
+      "acquisition_seconds": 0.30369078171100805,
+      "controller_training_seconds_amortized": 0.3033234818245877,
+      "decision": "ABSTAIN",
+      "learned_policy_chosen": "fixed_symbolic_first",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": null,
+      "policy": "D_learned",
+      "role": "control",
+      "seed": 53,
+      "stages": [],
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.775,
+      "acquisition_seconds": 0.5582857001572847,
+      "decision": "TRAIN_NEURAL",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "control",
+      "seed": 53,
+      "selected_from": "A_original_eager",
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.85
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.0,
+      "acquisition_seconds": 1.1543682999908924,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "A_original_eager",
+      "role": "control",
+      "seed": 53,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "control_ood_development",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.0,
+      "acquisition_seconds": 0.0006886001210659742,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "B_fixed_symbolic_first",
+      "role": "control",
+      "seed": 53,
+      "stages": [],
+      "task_id": "control_ood_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.0,
+      "acquisition_seconds": 0.00045759999193251133,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "C_adaptive",
+      "role": "control",
+      "seed": 53,
+      "stages": [],
+      "task_id": "control_ood_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.0,
+      "acquisition_seconds": 0.30376018200662325,
+      "controller_training_seconds_amortized": 0.3033234818245877,
+      "decision": "ABSTAIN",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": null,
+      "policy": "D_learned",
+      "role": "control",
+      "seed": 53,
+      "stages": [],
+      "task_id": "control_ood_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.0,
+      "acquisition_seconds": 0.00045759999193251133,
+      "decision": "ABSTAIN",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "control",
+      "seed": 53,
+      "selected_from": "C_adaptive",
+      "task_id": "control_ood_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.875,
+      "acquisition_seconds": 1.2472044001333416,
+      "decision": "TRAIN_HYBRID",
+      "model_family": "hybrid_residual",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 0.9166666666666666
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9583333333333334,
+      "acquisition_seconds": 0.09268440003506839,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 0.9375
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9583333333333334,
+      "acquisition_seconds": 0.09636349999345839,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 0.9375
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9583333333333334,
+      "acquisition_seconds": 0.2499707409350032,
+      "controller_training_seconds_amortized": 0.15166174091229384,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "threshold_symbolic",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 0.9375
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9583333333333334,
+      "acquisition_seconds": 0.09268440003506839,
+      "decision": "DISCOVER_SYMBOLIC",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 54,
+      "selected_from": "B_fixed_symbolic_first",
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 0.9375
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.5833333333333334,
+      "acquisition_seconds": 1.2325693999882787,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 0.7083333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9583333333333334,
+      "acquisition_seconds": 0.09297910006716847,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9583333333333334,
+      "acquisition_seconds": 0.09761660010553896,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9583333333333334,
+      "acquisition_seconds": 0.24660584080794995,
+      "controller_training_seconds_amortized": 0.15166174091229384,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "threshold_symbolic",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9583333333333334,
+      "acquisition_seconds": 0.09297910006716847,
+      "decision": "DISCOVER_SYMBOLIC",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 54,
+      "selected_from": "B_fixed_symbolic_first",
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.5934574001003057,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "original_symbolic",
+        "original_neural"
+      ],
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.921875,
+      "acquisition_seconds": 0.008551500039175153,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 0.984375
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.921875,
+      "acquisition_seconds": 0.010157200042158365,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 0.984375
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.921875,
+      "acquisition_seconds": 0.16157084104435687,
+      "controller_training_seconds_amortized": 0.15166174091229384,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "fixed_symbolic_first",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "threshold_symbolic",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 0.984375
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.5934574001003057,
+      "decision": "TRAIN_NEURAL",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 54,
+      "selected_from": "A_original_eager",
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.6041666666666666,
+      "acquisition_seconds": 1.2053363998420537,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 0.625
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9791666666666666,
+      "acquisition_seconds": 0.06061440007761121,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 0.9375
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9791666666666666,
+      "acquisition_seconds": 0.06531889992766082,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 0.9375
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9791666666666666,
+      "acquisition_seconds": 0.21633124078454619,
+      "controller_training_seconds_amortized": 0.15166174091229384,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "threshold_symbolic",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 0.9375
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9791666666666666,
+      "acquisition_seconds": 0.06061440007761121,
+      "decision": "DISCOVER_SYMBOLIC",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 54,
+      "selected_from": "B_fixed_symbolic_first",
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 0.9375
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.5569988000206649,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "original_symbolic",
+        "original_neural"
+      ],
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.010878600180149078,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.006706299958750606,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "low_symbolic"
+      ],
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.16211944103071635,
+      "controller_training_seconds_amortized": 0.15166174091229384,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "fixed_symbolic_first",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "threshold_symbolic",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.006706299958750606,
+      "decision": "DISCOVER_SYMBOLIC",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 54,
+      "selected_from": "C_adaptive",
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 1.157540800049901,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.05100889992900193,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.03660140000283718,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "low_symbolic"
+      ],
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.18736464094201272,
+      "controller_training_seconds_amortized": 0.15166174091229384,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "symbolic_m4",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "low_symbolic"
+      ],
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.03660140000283718,
+      "decision": "DISCOVER_SYMBOLIC",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 54,
+      "selected_from": "C_adaptive",
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.975,
+      "acquisition_seconds": 1.2306241998448968,
+      "decision": "TRAIN_HYBRID",
+      "model_family": "hybrid_residual",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "B_periodic",
+      "validation_accuracy": 0.925
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.95,
+      "acquisition_seconds": 0.7774406999815255,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "fixed_symbolic",
+        "fixed_neural"
+      ],
+      "task_id": "B_periodic",
+      "validation_accuracy": 0.9
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.95,
+      "acquisition_seconds": 1.0501912999898195,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "neural_large",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic",
+        "small_neural",
+        "large_neural"
+      ],
+      "task_id": "B_periodic",
+      "validation_accuracy": 0.9
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.95,
+      "acquisition_seconds": 1.1626814408862793,
+      "controller_training_seconds_amortized": 0.15166174091229384,
+      "decision": "TRAIN_NEURAL",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "neural_large",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic",
+        "small_neural",
+        "large_neural"
+      ],
+      "task_id": "B_periodic",
+      "validation_accuracy": 0.9
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.975,
+      "acquisition_seconds": 1.2306241998448968,
+      "decision": "TRAIN_HYBRID",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 54,
+      "selected_from": "A_original_eager",
+      "task_id": "B_periodic",
+      "validation_accuracy": 0.925
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.95,
+      "acquisition_seconds": 1.439999100053683,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "B_highdim",
+      "validation_accuracy": 0.95
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.75,
+      "acquisition_seconds": 0.36436489992775023,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "B_highdim",
+      "validation_accuracy": 0.925
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.75,
+      "acquisition_seconds": 0.3261467001866549,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "B_highdim",
+      "validation_accuracy": 0.925
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.75,
+      "acquisition_seconds": 0.4790857409296388,
+      "controller_training_seconds_amortized": 0.15166174091229384,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "threshold_symbolic",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "B_highdim",
+      "validation_accuracy": 0.925
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.95,
+      "acquisition_seconds": 1.439999100053683,
+      "decision": "TRAIN_NEURAL",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 54,
+      "selected_from": "A_original_eager",
+      "task_id": "B_highdim",
+      "validation_accuracy": 0.95
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9791666666666666,
+      "acquisition_seconds": 0.6050193998962641,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "original_symbolic",
+        "original_neural"
+      ],
+      "task_id": "C_ternary_parity",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9791666666666666,
+      "acquisition_seconds": 0.6159674001391977,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "fixed_symbolic",
+        "fixed_neural"
+      ],
+      "task_id": "C_ternary_parity",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9791666666666666,
+      "acquisition_seconds": 0.7786161999683827,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "neural_large",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic",
+        "small_neural",
+        "large_neural"
+      ],
+      "task_id": "C_ternary_parity",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9791666666666666,
+      "acquisition_seconds": 0.7410435409454459,
+      "controller_training_seconds_amortized": 0.15166174091229384,
+      "decision": "TRAIN_NEURAL",
+      "learned_policy_chosen": "fixed_symbolic_first",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "full_neural",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 54,
+      "stages": [
+        "fixed_symbolic",
+        "fixed_neural"
+      ],
+      "task_id": "C_ternary_parity",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9791666666666666,
+      "acquisition_seconds": 0.6050193998962641,
+      "decision": "TRAIN_NEURAL",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 54,
+      "selected_from": "A_original_eager",
+      "task_id": "C_ternary_parity",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.825,
+      "acquisition_seconds": 0.5573885999619961,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "A_original_eager",
+      "role": "control",
+      "seed": 54,
+      "stages": [
+        "original_symbolic",
+        "original_neural"
+      ],
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.875
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.225,
+      "acquisition_seconds": 0.0003619000781327486,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "B_fixed_symbolic_first",
+      "role": "control",
+      "seed": 54,
+      "stages": [],
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.225,
+      "acquisition_seconds": 0.00034769997000694275,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "C_adaptive",
+      "role": "control",
+      "seed": 54,
+      "stages": [],
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.225,
+      "acquisition_seconds": 0.1519992410374636,
+      "controller_training_seconds_amortized": 0.15166174091229384,
+      "decision": "ABSTAIN",
+      "learned_policy_chosen": "fixed_symbolic_first",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": null,
+      "policy": "D_learned",
+      "role": "control",
+      "seed": 54,
+      "stages": [],
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.825,
+      "acquisition_seconds": 0.5573885999619961,
+      "decision": "TRAIN_NEURAL",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "control",
+      "seed": 54,
+      "selected_from": "A_original_eager",
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.875
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.0,
+      "acquisition_seconds": 1.142441499978304,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "A_original_eager",
+      "role": "control",
+      "seed": 54,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "control_ood_development",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.0,
+      "acquisition_seconds": 0.0005801999941468239,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "B_fixed_symbolic_first",
+      "role": "control",
+      "seed": 54,
+      "stages": [],
+      "task_id": "control_ood_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.0,
+      "acquisition_seconds": 0.0004563999827951193,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "C_adaptive",
+      "role": "control",
+      "seed": 54,
+      "stages": [],
+      "task_id": "control_ood_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.0,
+      "acquisition_seconds": 0.15209654096344655,
+      "controller_training_seconds_amortized": 0.15166174091229384,
+      "decision": "ABSTAIN",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": null,
+      "policy": "D_learned",
+      "role": "control",
+      "seed": 54,
+      "stages": [],
+      "task_id": "control_ood_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.0,
+      "acquisition_seconds": 0.0004563999827951193,
+      "decision": "ABSTAIN",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "control",
+      "seed": 54,
+      "selected_from": "C_adaptive",
+      "task_id": "control_ood_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9791666666666666,
+      "acquisition_seconds": 1.2088206000626087,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9791666666666666,
+      "acquisition_seconds": 0.09369929996319115,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9791666666666666,
+      "acquisition_seconds": 0.04587680008262396,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "low_symbolic"
+      ],
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9791666666666666,
+      "acquisition_seconds": 0.14491732733211282,
+      "controller_training_seconds_amortized": 0.10110782727486256,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "symbolic_m4",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "low_symbolic"
+      ],
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9791666666666666,
+      "acquisition_seconds": 0.04587680008262396,
+      "decision": "DISCOVER_SYMBOLIC",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 55,
+      "selected_from": "C_adaptive",
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.375,
+      "acquisition_seconds": 1.2518639001064003,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 0.4166666666666667
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9166666666666666,
+      "acquisition_seconds": 0.0927921999245882,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 0.9791666666666666
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9166666666666666,
+      "acquisition_seconds": 0.09872360015287995,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 0.9791666666666666
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9166666666666666,
+      "acquisition_seconds": 0.1995417274337149,
+      "controller_training_seconds_amortized": 0.10110782727486256,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "threshold_symbolic",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 0.9791666666666666
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9166666666666666,
+      "acquisition_seconds": 0.0927921999245882,
+      "decision": "DISCOVER_SYMBOLIC",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 55,
+      "selected_from": "B_fixed_symbolic_first",
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 0.9791666666666666
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.5911572999320924,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "original_symbolic",
+        "original_neural"
+      ],
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.953125,
+      "acquisition_seconds": 0.008242500014603138,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 0.921875
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.953125,
+      "acquisition_seconds": 0.008962899912148714,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 0.921875
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.953125,
+      "acquisition_seconds": 0.11062192742599908,
+      "controller_training_seconds_amortized": 0.10110782727486256,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "fixed_symbolic_first",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "threshold_symbolic",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 0.921875
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.5911572999320924,
+      "decision": "TRAIN_NEURAL",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 55,
+      "selected_from": "A_original_eager",
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.7083333333333334,
+      "acquisition_seconds": 1.226845599943772,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 0.6041666666666666
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.05020739999599755,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.05129299988038838,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.14714682719557348,
+      "controller_training_seconds_amortized": 0.10110782727486256,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "threshold_symbolic",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.05020739999599755,
+      "decision": "DISCOVER_SYMBOLIC",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 55,
+      "selected_from": "B_fixed_symbolic_first",
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.583916800096631,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "original_symbolic",
+        "original_neural"
+      ],
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.012163500068709254,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.011150000151246786,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "low_symbolic"
+      ],
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.11186262721082929,
+      "controller_training_seconds_amortized": 0.10110782727486256,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "fixed_symbolic_first",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "threshold_symbolic",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.011150000151246786,
+      "decision": "DISCOVER_SYMBOLIC",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 55,
+      "selected_from": "C_adaptive",
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 1.2444109001662582,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.04884300008416176,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.03683349979110062,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "low_symbolic"
+      ],
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.136514027490083,
+      "controller_training_seconds_amortized": 0.10110782727486256,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "symbolic_m4",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "low_symbolic"
+      ],
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.03683349979110062,
+      "decision": "DISCOVER_SYMBOLIC",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 55,
+      "selected_from": "C_adaptive",
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9,
+      "acquisition_seconds": 1.195688599953428,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "B_periodic",
+      "validation_accuracy": 0.95
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9,
+      "acquisition_seconds": 0.7693942000623792,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "fixed_symbolic",
+        "fixed_neural"
+      ],
+      "task_id": "B_periodic",
+      "validation_accuracy": 0.95
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9,
+      "acquisition_seconds": 0.9890350999776274,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "neural_large",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic",
+        "small_neural",
+        "large_neural"
+      ],
+      "task_id": "B_periodic",
+      "validation_accuracy": 0.95
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9,
+      "acquisition_seconds": 1.1146825271461047,
+      "controller_training_seconds_amortized": 0.10110782727486256,
+      "decision": "TRAIN_NEURAL",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "neural_large",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic",
+        "small_neural",
+        "large_neural"
+      ],
+      "task_id": "B_periodic",
+      "validation_accuracy": 0.95
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9,
+      "acquisition_seconds": 0.7693942000623792,
+      "decision": "TRAIN_NEURAL",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 55,
+      "selected_from": "B_fixed_symbolic_first",
+      "task_id": "B_periodic",
+      "validation_accuracy": 0.95
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 1.379480900010094,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "B_highdim",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.85,
+      "acquisition_seconds": 0.3608601000159979,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "B_highdim",
+      "validation_accuracy": 0.9
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.85,
+      "acquisition_seconds": 0.32076409994624555,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "B_highdim",
+      "validation_accuracy": 0.9
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.85,
+      "acquisition_seconds": 0.42946642719096306,
+      "controller_training_seconds_amortized": 0.10110782727486256,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "threshold_symbolic",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "B_highdim",
+      "validation_accuracy": 0.9
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 1.379480900010094,
+      "decision": "TRAIN_NEURAL",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 55,
+      "selected_from": "A_original_eager",
+      "task_id": "B_highdim",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9583333333333334,
+      "acquisition_seconds": 0.6426410998683423,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "original_symbolic",
+        "original_neural"
+      ],
+      "task_id": "C_ternary_parity",
+      "validation_accuracy": 0.9166666666666666
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9583333333333334,
+      "acquisition_seconds": 0.6551514999009669,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "fixed_symbolic",
+        "fixed_neural"
+      ],
+      "task_id": "C_ternary_parity",
+      "validation_accuracy": 0.9166666666666666
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9583333333333334,
+      "acquisition_seconds": 0.7722885999828577,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "neural_large",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic",
+        "small_neural",
+        "large_neural"
+      ],
+      "task_id": "C_ternary_parity",
+      "validation_accuracy": 0.9166666666666666
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9583333333333334,
+      "acquisition_seconds": 0.7261351271334923,
+      "controller_training_seconds_amortized": 0.10110782727486256,
+      "decision": "TRAIN_NEURAL",
+      "learned_policy_chosen": "fixed_symbolic_first",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "full_neural",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 55,
+      "stages": [
+        "fixed_symbolic",
+        "fixed_neural"
+      ],
+      "task_id": "C_ternary_parity",
+      "validation_accuracy": 0.9166666666666666
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9583333333333334,
+      "acquisition_seconds": 0.6426410998683423,
+      "decision": "TRAIN_NEURAL",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 55,
+      "selected_from": "A_original_eager",
+      "task_id": "C_ternary_parity",
+      "validation_accuracy": 0.9166666666666666
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.65,
+      "acquisition_seconds": 0.5594256999902427,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "A_original_eager",
+      "role": "control",
+      "seed": 55,
+      "stages": [
+        "original_symbolic",
+        "original_neural"
+      ],
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.825
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.2,
+      "acquisition_seconds": 0.0003605000674724579,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "B_fixed_symbolic_first",
+      "role": "control",
+      "seed": 55,
+      "stages": [],
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.2,
+      "acquisition_seconds": 0.0004933001473546028,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "C_adaptive",
+      "role": "control",
+      "seed": 55,
+      "stages": [],
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.2,
+      "acquisition_seconds": 0.10155522718912724,
+      "controller_training_seconds_amortized": 0.10110782727486256,
+      "decision": "ABSTAIN",
+      "learned_policy_chosen": "fixed_symbolic_first",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": null,
+      "policy": "D_learned",
+      "role": "control",
+      "seed": 55,
+      "stages": [],
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.65,
+      "acquisition_seconds": 0.5594256999902427,
+      "decision": "ABSTAIN",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "control",
+      "seed": 55,
+      "selected_from": "A_original_eager",
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.825
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.0,
+      "acquisition_seconds": 1.1291974999476224,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "A_original_eager",
+      "role": "control",
+      "seed": 55,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "control_ood_development",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.0,
+      "acquisition_seconds": 0.0005182002205401659,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "B_fixed_symbolic_first",
+      "role": "control",
+      "seed": 55,
+      "stages": [],
+      "task_id": "control_ood_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.0,
+      "acquisition_seconds": 0.0005141000729054213,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "C_adaptive",
+      "role": "control",
+      "seed": 55,
+      "stages": [],
+      "task_id": "control_ood_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.0,
+      "acquisition_seconds": 0.10162482725343469,
+      "controller_training_seconds_amortized": 0.10110782727486256,
+      "decision": "ABSTAIN",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": null,
+      "policy": "D_learned",
+      "role": "control",
+      "seed": 55,
+      "stages": [],
+      "task_id": "control_ood_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.0,
+      "acquisition_seconds": 0.0005141000729054213,
+      "decision": "ABSTAIN",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "control",
+      "seed": 55,
+      "selected_from": "C_adaptive",
+      "task_id": "control_ood_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.7291666666666666,
+      "acquisition_seconds": 1.2742098001763225,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 0.7083333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9375,
+      "acquisition_seconds": 0.09511009999550879,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 0.9166666666666666
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9375,
+      "acquisition_seconds": 0.09469690010882914,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 0.9166666666666666
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9375,
+      "acquisition_seconds": 0.17210377045822414,
+      "controller_training_seconds_amortized": 0.07583087045614692,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "threshold_symbolic",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 0.9166666666666666
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9375,
+      "acquisition_seconds": 0.09469690010882914,
+      "decision": "DISCOVER_SYMBOLIC",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 56,
+      "selected_from": "C_adaptive",
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 0.9166666666666666
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.8125,
+      "acquisition_seconds": 1.2164012000430375,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 0.7916666666666666
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.10339269996620715,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.10508729983121157,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.18421797050078484,
+      "controller_training_seconds_amortized": 0.07583087045614692,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "threshold_symbolic",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.10339269996620715,
+      "decision": "DISCOVER_SYMBOLIC",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 56,
+      "selected_from": "B_fixed_symbolic_first",
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.6016350998543203,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "original_symbolic",
+        "original_neural"
+      ],
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.007889000000432134,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.008532400010153651,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.08372637062248858,
+      "controller_training_seconds_amortized": 0.07583087045614692,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "fixed_symbolic_first",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "threshold_symbolic",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.007889000000432134,
+      "decision": "DISCOVER_SYMBOLIC",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 56,
+      "selected_from": "B_fixed_symbolic_first",
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.5,
+      "acquisition_seconds": 1.2076671000104398,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 0.3958333333333333
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9791666666666666,
+      "acquisition_seconds": 0.06758919986896217,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 0.9791666666666666
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9791666666666666,
+      "acquisition_seconds": 0.06475099991075695,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 0.9791666666666666
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9791666666666666,
+      "acquisition_seconds": 0.14270807049152526,
+      "controller_training_seconds_amortized": 0.07583087045614692,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "threshold_symbolic",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 0.9791666666666666
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9791666666666666,
+      "acquisition_seconds": 0.06475099991075695,
+      "decision": "DISCOVER_SYMBOLIC",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 56,
+      "selected_from": "C_adaptive",
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 0.9791666666666666
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.5703265001066029,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "original_symbolic",
+        "original_neural"
+      ],
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.010999499820172787,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.006491899956017733,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "low_symbolic"
+      ],
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.0871144704605368,
+      "controller_training_seconds_amortized": 0.07583087045614692,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "fixed_symbolic_first",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "threshold_symbolic",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.006491899956017733,
+      "decision": "DISCOVER_SYMBOLIC",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 56,
+      "selected_from": "C_adaptive",
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 1.300239099888131,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.04928439995273948,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.03655850002542138,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "low_symbolic"
+      ],
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.11209587045860561,
+      "controller_training_seconds_amortized": 0.07583087045614692,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "symbolic_m4",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "low_symbolic"
+      ],
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.03655850002542138,
+      "decision": "DISCOVER_SYMBOLIC",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 56,
+      "selected_from": "C_adaptive",
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.95,
+      "acquisition_seconds": 1.2453862999100238,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "B_periodic",
+      "validation_accuracy": 0.9
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.95,
+      "acquisition_seconds": 0.7883007999043912,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "fixed_symbolic",
+        "fixed_neural"
+      ],
+      "task_id": "B_periodic",
+      "validation_accuracy": 0.9
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.95,
+      "acquisition_seconds": 1.0210814999882132,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "neural_large",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic",
+        "small_neural",
+        "large_neural"
+      ],
+      "task_id": "B_periodic",
+      "validation_accuracy": 0.9
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.95,
+      "acquisition_seconds": 1.1047557705632327,
+      "controller_training_seconds_amortized": 0.07583087045614692,
+      "decision": "TRAIN_NEURAL",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "neural_large",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic",
+        "small_neural",
+        "large_neural"
+      ],
+      "task_id": "B_periodic",
+      "validation_accuracy": 0.9
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.95,
+      "acquisition_seconds": 0.7883007999043912,
+      "decision": "TRAIN_NEURAL",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 56,
+      "selected_from": "B_fixed_symbolic_first",
+      "task_id": "B_periodic",
+      "validation_accuracy": 0.9
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 1.4146670999471098,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "B_highdim",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.75,
+      "acquisition_seconds": 0.3988946001045406,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "B_highdim",
+      "validation_accuracy": 0.95
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.75,
+      "acquisition_seconds": 0.36054579983465374,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "B_highdim",
+      "validation_accuracy": 0.95
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.75,
+      "acquisition_seconds": 0.4283412705725905,
+      "controller_training_seconds_amortized": 0.07583087045614692,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "threshold_symbolic",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "B_highdim",
+      "validation_accuracy": 0.95
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 1.4146670999471098,
+      "decision": "TRAIN_NEURAL",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 56,
+      "selected_from": "A_original_eager",
+      "task_id": "B_highdim",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.8541666666666666,
+      "acquisition_seconds": 0.5993550999555737,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "original_symbolic",
+        "original_neural"
+      ],
+      "task_id": "C_ternary_parity",
+      "validation_accuracy": 0.875
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.8541666666666666,
+      "acquisition_seconds": 0.6123182000592351,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "fixed_symbolic",
+        "fixed_neural"
+      ],
+      "task_id": "C_ternary_parity",
+      "validation_accuracy": 0.875
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.8541666666666666,
+      "acquisition_seconds": 0.7690303998533636,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "neural_large",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic",
+        "small_neural",
+        "large_neural"
+      ],
+      "task_id": "C_ternary_parity",
+      "validation_accuracy": 0.875
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.8541666666666666,
+      "acquisition_seconds": 0.6935690705749121,
+      "controller_training_seconds_amortized": 0.07583087045614692,
+      "decision": "TRAIN_NEURAL",
+      "learned_policy_chosen": "fixed_symbolic_first",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "full_neural",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 56,
+      "stages": [
+        "fixed_symbolic",
+        "fixed_neural"
+      ],
+      "task_id": "C_ternary_parity",
+      "validation_accuracy": 0.875
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.8541666666666666,
+      "acquisition_seconds": 0.5993550999555737,
+      "decision": "TRAIN_NEURAL",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 56,
+      "selected_from": "A_original_eager",
+      "task_id": "C_ternary_parity",
+      "validation_accuracy": 0.875
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.75,
+      "acquisition_seconds": 0.5569919000845402,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "A_original_eager",
+      "role": "control",
+      "seed": 56,
+      "stages": [
+        "original_symbolic",
+        "original_neural"
+      ],
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.85
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.3,
+      "acquisition_seconds": 0.0005424001719802618,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "B_fixed_symbolic_first",
+      "role": "control",
+      "seed": 56,
+      "stages": [],
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.3,
+      "acquisition_seconds": 0.0006241998635232449,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "C_adaptive",
+      "role": "control",
+      "seed": 56,
+      "stages": [],
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.3,
+      "acquisition_seconds": 0.07634547064927491,
+      "controller_training_seconds_amortized": 0.07583087045614692,
+      "decision": "ABSTAIN",
+      "learned_policy_chosen": "fixed_symbolic_first",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": null,
+      "policy": "D_learned",
+      "role": "control",
+      "seed": 56,
+      "stages": [],
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.75,
+      "acquisition_seconds": 0.5569919000845402,
+      "decision": "TRAIN_NEURAL",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "control",
+      "seed": 56,
+      "selected_from": "A_original_eager",
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.85
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.0,
+      "acquisition_seconds": 1.125822100089863,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "A_original_eager",
+      "role": "control",
+      "seed": 56,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "control_ood_development",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.0,
+      "acquisition_seconds": 0.0005350001156330109,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "B_fixed_symbolic_first",
+      "role": "control",
+      "seed": 56,
+      "stages": [],
+      "task_id": "control_ood_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.0,
+      "acquisition_seconds": 0.0004433998838067055,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "C_adaptive",
+      "role": "control",
+      "seed": 56,
+      "stages": [],
+      "task_id": "control_ood_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.0,
+      "acquisition_seconds": 0.07658447037366303,
+      "controller_training_seconds_amortized": 0.07583087045614692,
+      "decision": "ABSTAIN",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": null,
+      "policy": "D_learned",
+      "role": "control",
+      "seed": 56,
+      "stages": [],
+      "task_id": "control_ood_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.0,
+      "acquisition_seconds": 0.0004433998838067055,
+      "decision": "ABSTAIN",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "control",
+      "seed": 56,
+      "selected_from": "C_adaptive",
+      "task_id": "control_ood_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 1.2263534001540393,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.09295819979161024,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.04848969983868301,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "low_symbolic"
+      ],
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.10305819635025479,
+      "controller_training_seconds_amortized": 0.06066469636491754,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "symbolic_m4",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "low_symbolic"
+      ],
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.04848969983868301,
+      "decision": "DISCOVER_SYMBOLIC",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 57,
+      "selected_from": "C_adaptive",
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.625,
+      "acquisition_seconds": 1.234902000054717,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 0.6666666666666666
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9166666666666666,
+      "acquisition_seconds": 0.09574569994583726,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9166666666666666,
+      "acquisition_seconds": 0.10144670004956424,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9166666666666666,
+      "acquisition_seconds": 0.1664271964479915,
+      "controller_training_seconds_amortized": 0.06066469636491754,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "threshold_symbolic",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9166666666666666,
+      "acquisition_seconds": 0.09574569994583726,
+      "decision": "DISCOVER_SYMBOLIC",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 57,
+      "selected_from": "B_fixed_symbolic_first",
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.5882717999629676,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "original_symbolic",
+        "original_neural"
+      ],
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.008917700033634901,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.00910610007122159,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.06992319643243469,
+      "controller_training_seconds_amortized": 0.06066469636491754,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "fixed_symbolic_first",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "threshold_symbolic",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.008917700033634901,
+      "decision": "DISCOVER_SYMBOLIC",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 57,
+      "selected_from": "B_fixed_symbolic_first",
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.7083333333333334,
+      "acquisition_seconds": 1.2031016999389976,
+      "decision": "TRAIN_HYBRID",
+      "model_family": "hybrid_residual",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 0.875
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9166666666666666,
+      "acquisition_seconds": 0.06289189984090626,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9166666666666666,
+      "acquisition_seconds": 0.06875739991664886,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9166666666666666,
+      "acquisition_seconds": 0.12478249634362079,
+      "controller_training_seconds_amortized": 0.06066469636491754,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "threshold_symbolic",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9166666666666666,
+      "acquisition_seconds": 0.06289189984090626,
+      "decision": "DISCOVER_SYMBOLIC",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 57,
+      "selected_from": "B_fixed_symbolic_first",
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.5659896999131888,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "original_symbolic",
+        "original_neural"
+      ],
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.012567299883812666,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.006914699915796518,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "low_symbolic"
+      ],
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.07136249633251943,
+      "controller_training_seconds_amortized": 0.06066469636491754,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "fixed_symbolic_first",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "threshold_symbolic",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.006914699915796518,
+      "decision": "DISCOVER_SYMBOLIC",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 57,
+      "selected_from": "C_adaptive",
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 1.1992377999704331,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.04768650000914931,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.03624029993079603,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "low_symbolic"
+      ],
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.09962899631566621,
+      "controller_training_seconds_amortized": 0.06066469636491754,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "symbolic_m4",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "low_symbolic"
+      ],
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.03624029993079603,
+      "decision": "DISCOVER_SYMBOLIC",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 57,
+      "selected_from": "C_adaptive",
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.95,
+      "acquisition_seconds": 1.2057733000256121,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "B_periodic",
+      "validation_accuracy": 0.95
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.95,
+      "acquisition_seconds": 0.7585072000510991,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "fixed_symbolic",
+        "fixed_neural"
+      ],
+      "task_id": "B_periodic",
+      "validation_accuracy": 0.95
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.95,
+      "acquisition_seconds": 0.9643389000557363,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "neural_large",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic",
+        "small_neural",
+        "large_neural"
+      ],
+      "task_id": "B_periodic",
+      "validation_accuracy": 0.95
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.95,
+      "acquisition_seconds": 1.0624471963171593,
+      "controller_training_seconds_amortized": 0.06066469636491754,
+      "decision": "TRAIN_NEURAL",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "neural_large",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic",
+        "small_neural",
+        "large_neural"
+      ],
+      "task_id": "B_periodic",
+      "validation_accuracy": 0.95
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.95,
+      "acquisition_seconds": 0.7585072000510991,
+      "decision": "TRAIN_NEURAL",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 57,
+      "selected_from": "B_fixed_symbolic_first",
+      "task_id": "B_periodic",
+      "validation_accuracy": 0.95
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 1.403178900014609,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "B_highdim",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.875,
+      "acquisition_seconds": 0.35582720022648573,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "fixed_symbolic"
+      ],
+      "task_id": "B_highdim",
+      "validation_accuracy": 0.95
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.875,
+      "acquisition_seconds": 0.3211867001373321,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "threshold_symbolic",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "B_highdim",
+      "validation_accuracy": 0.95
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.875,
+      "acquisition_seconds": 0.37928829642690043,
+      "controller_training_seconds_amortized": 0.06066469636491754,
+      "decision": "DISCOVER_SYMBOLIC",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "threshold_symbolic",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic"
+      ],
+      "task_id": "B_highdim",
+      "validation_accuracy": 0.95
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 1.403178900014609,
+      "decision": "TRAIN_NEURAL",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 57,
+      "selected_from": "A_original_eager",
+      "task_id": "B_highdim",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9791666666666666,
+      "acquisition_seconds": 0.6011800998821855,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "A_original_eager",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "original_symbolic",
+        "original_neural"
+      ],
+      "task_id": "C_ternary_parity",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9791666666666666,
+      "acquisition_seconds": 0.6271959999576211,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "B_fixed_symbolic_first",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "fixed_symbolic",
+        "fixed_neural"
+      ],
+      "task_id": "C_ternary_parity",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9791666666666666,
+      "acquisition_seconds": 0.7807004998903722,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "neural_large",
+      "policy": "C_adaptive",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "low_symbolic",
+        "threshold_symbolic",
+        "small_neural",
+        "large_neural"
+      ],
+      "task_id": "C_ternary_parity",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9791666666666666,
+      "acquisition_seconds": 0.6623782964677296,
+      "controller_training_seconds_amortized": 0.06066469636491754,
+      "decision": "TRAIN_NEURAL",
+      "learned_policy_chosen": "fixed_symbolic_first",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": "full_neural",
+      "policy": "D_learned",
+      "role": "identifiable",
+      "seed": 57,
+      "stages": [
+        "fixed_symbolic",
+        "fixed_neural"
+      ],
+      "task_id": "C_ternary_parity",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9791666666666666,
+      "acquisition_seconds": 0.6011800998821855,
+      "decision": "TRAIN_NEURAL",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "identifiable",
+      "seed": 57,
+      "selected_from": "A_original_eager",
+      "task_id": "C_ternary_parity",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.75,
+      "acquisition_seconds": 0.553624200168997,
+      "decision": "TRAIN_NEURAL",
+      "model_family": "full_neural",
+      "policy": "A_original_eager",
+      "role": "control",
+      "seed": 57,
+      "stages": [
+        "original_symbolic",
+        "original_neural"
+      ],
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.9
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.25,
+      "acquisition_seconds": 0.00046200002543628216,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "B_fixed_symbolic_first",
+      "role": "control",
+      "seed": 57,
+      "stages": [],
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.25,
+      "acquisition_seconds": 0.0004026000387966633,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "C_adaptive",
+      "role": "control",
+      "seed": 57,
+      "stages": [],
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.25,
+      "acquisition_seconds": 0.06125529643825509,
+      "controller_training_seconds_amortized": 0.06066469636491754,
+      "decision": "ABSTAIN",
+      "learned_policy_chosen": "fixed_symbolic_first",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": null,
+      "policy": "D_learned",
+      "role": "control",
+      "seed": 57,
+      "stages": [],
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.75,
+      "acquisition_seconds": 0.553624200168997,
+      "decision": "TRAIN_NEURAL",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "control",
+      "seed": 57,
+      "selected_from": "A_original_eager",
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.9
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.0,
+      "acquisition_seconds": 1.1346181000117213,
+      "decision": "DISCOVER_SYMBOLIC",
+      "model_family": "symbolic_m4",
+      "policy": "A_original_eager",
+      "role": "control",
+      "seed": 57,
+      "stages": [
+        "original_symbolic",
+        "original_neural",
+        "original_residual"
+      ],
+      "task_id": "control_ood_development",
+      "validation_accuracy": 1.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.0,
+      "acquisition_seconds": 0.00057749985717237,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "B_fixed_symbolic_first",
+      "role": "control",
+      "seed": 57,
+      "stages": [],
+      "task_id": "control_ood_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.0,
+      "acquisition_seconds": 0.0004412000998854637,
+      "decision": "ABSTAIN",
+      "model_family": null,
+      "policy": "C_adaptive",
+      "role": "control",
+      "seed": 57,
+      "stages": [],
+      "task_id": "control_ood_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.0,
+      "acquisition_seconds": 0.06110289644195952,
+      "controller_training_seconds_amortized": 0.06066469636491754,
+      "decision": "ABSTAIN",
+      "learned_policy_chosen": "adaptive",
+      "learned_rule": {
+        "feature": "is_continuous",
+        "policy_if_false": "adaptive",
+        "policy_if_true": "fixed_symbolic_first",
+        "threshold": 0.5
+      },
+      "model_family": null,
+      "policy": "D_learned",
+      "role": "control",
+      "seed": 57,
+      "stages": [],
+      "task_id": "control_ood_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "accepted": false,
+      "accuracy": 0.0,
+      "acquisition_seconds": 0.0004412000998854637,
+      "decision": "ABSTAIN",
+      "diagnostic_only": true,
+      "oracle_uses_hidden_truth": true,
+      "policy": "E_oracle_diagnostic",
+      "role": "control",
+      "seed": 57,
+      "selected_from": "C_adaptive",
+      "task_id": "control_ood_development",
+      "validation_accuracy": 0.0
+    }
+  ],
+  "wall_seconds": 101.42120289988816
+}

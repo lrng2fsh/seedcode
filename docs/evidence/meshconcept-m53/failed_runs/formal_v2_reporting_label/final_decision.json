@@ -1,0 +1,41 @@
+{
+  "confirmation_decision": "PIVOT",
+  "confirmation_decision_rule": "conventional_baseline_symbolic_first_fallback_equivalent_or_better",
+  "confirmation_gate_status": {
+    "gate_a": true,
+    "gate_b": true,
+    "gate_c": true,
+    "gate_d": true,
+    "gate_e": false,
+    "gate_f": true,
+    "gate_g": true,
+    "gate_h": true,
+    "gate_i": true,
+    "gate_j": false,
+    "gate_k": true
+  },
+  "decision": "PIVOT",
+  "decision_reasons": [
+    "GATE_E not satisfied",
+    "GATE_J not satisfied",
+    "accuracy-qualified conventional baseline symbolic_first_fallback matches or beats adaptive MeshConcept total acquisition cost"
+  ],
+  "decision_source": "post_freeze_confirmation",
+  "development_decision": "PIVOT",
+  "development_decision_rule": "conventional_baseline_symbolic_first_fallback_equivalent_or_better",
+  "development_gate_status": {
+    "gate_a": true,
+    "gate_b": true,
+    "gate_c": true,
+    "gate_d": true,
+    "gate_e": false,
+    "gate_f": true,
+    "gate_g": true,
+    "gate_h": false,
+    "gate_i": true,
+    "gate_j": true,
+    "gate_k": true
+  },
+  "rule": "conventional_baseline_symbolic_first_fallback_equivalent_or_better",
+  "schema_version": "meshconcept-m53-final-decision-v1"
+}

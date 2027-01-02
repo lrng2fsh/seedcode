@@ -1,0 +1,95 @@
+{
+  "forbidden_development_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    53,
+    54,
+    55,
+    56,
+    57,
+    806027438,
+    813713529,
+    881296191,
+    941569442,
+    1035605988
+  ],
+  "freeze_manifest_sha256": "7a5fab6f47bec6df8306517e14ad724756616e3404a194b7ad2cb599c387c20e",
+  "generated_after_freeze": true,
+  "generated_at_epoch": 1798865843.1768608,
+  "implementation_commit": "7073d0cfa177b8cef8f1461c5e406c2b03006f63",
+  "manifest_sha256": "f09059d270ba336cad1e9493653cc7a12917ca73c2196b8a6e318a55891f61c2",
+  "paired_seeds": 5,
+  "schema_version": "meshconcept-m53-confirmation-seeds-v1",
+  "seed_source": "secrets.randbelow in a separate evaluator process",
+  "seeds": [
+    {
+      "families": [
+        "threshold",
+        "control",
+        "baseline",
+        "continual",
+        "composition",
+        "external"
+      ],
+      "paired_seed_index": 1,
+      "scenario_split": "confirmation_structural_holdout",
+      "seed": 781007228
+    },
+    {
+      "families": [
+        "threshold",
+        "control",
+        "baseline",
+        "continual",
+        "composition",
+        "external"
+      ],
+      "paired_seed_index": 2,
+      "scenario_split": "confirmation_structural_holdout",
+      "seed": 748252041
+    },
+    {
+      "families": [
+        "threshold",
+        "control",
+        "baseline",
+        "continual",
+        "composition",
+        "external"
+      ],
+      "paired_seed_index": 3,
+      "scenario_split": "confirmation_structural_holdout",
+      "seed": 1042132616
+    },
+    {
+      "families": [
+        "threshold",
+        "control",
+        "baseline",
+        "continual",
+        "composition",
+        "external"
+      ],
+      "paired_seed_index": 4,
+      "scenario_split": "confirmation_structural_holdout",
+      "seed": 1035101434
+    },
+    {
+      "families": [
+        "threshold",
+        "control",
+        "baseline",
+        "continual",
+        "composition",
+        "external"
+      ],
+      "paired_seed_index": 5,
+      "scenario_split": "confirmation_structural_holdout",
+      "seed": 1095030742
+    }
+  ],
+  "structural_holdout_scenarios": true
+}

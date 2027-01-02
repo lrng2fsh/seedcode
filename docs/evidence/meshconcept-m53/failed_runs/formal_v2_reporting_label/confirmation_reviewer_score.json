@@ -1,0 +1,162 @@
+﻿{
+  "schema_version": "meshconcept-m53-reviewer-score-v1",
+  "gate_status": {
+    "gate_a": true,
+    "gate_b": true,
+    "gate_c": true,
+    "gate_d": true,
+    "gate_e": false,
+    "gate_f": true,
+    "gate_g": true,
+    "gate_h": true,
+    "gate_i": true,
+    "gate_j": false,
+    "gate_k": true
+  },
+  "gate_checks": {
+    "A": {
+      "satisfied": true
+    },
+    "B": {
+      "satisfied": true
+    },
+    "C": {
+      "satisfied": true,
+      "threshold_rate": 1.0,
+      "cat": 0.978125,
+      "num": 0.9588461538461539,
+      "reuse": 0.9629656862745098
+    },
+    "D": {
+      "satisfied": true,
+      "cost_reduction": 0.7488567161244395,
+      "acc_diff": 0.1550625
+    },
+    "E": {
+      "satisfied": false,
+      "qualified": [
+        "symbolic_first_fallback"
+      ],
+      "best": "symbolic_first_fallback",
+      "cost_reduction": -0.29192259552427546,
+      "frontier": [
+        "symbolic_cached",
+        "symbolic_abstractions",
+        "symbolic_first_fallback"
+      ],
+      "arch_metrics": {
+        "symbolic_cached": {
+          "cost": 2.2762837992049754,
+          "mean_accuracy": 0.47391666666666665,
+          "mean_diff": 0.4768958333333333
+        },
+        "symbolic_abstractions": {
+          "cost": 4.690533298999071,
+          "mean_accuracy": 0.8660625000000001,
+          "mean_diff": 0.08474999999999999
+        },
+        "symbolic_first_fallback": {
+          "cost": 11.536845900584012,
+          "mean_accuracy": 0.9508125,
+          "mean_diff": 0.0
+        },
+        "shared_monolithic_conditioned": {
+          "cost": 33.43851739936508,
+          "mean_accuracy": 0.7765833333333333,
+          "mean_diff": 0.17422916666666666
+        },
+        "monolithic_replay": {
+          "cost": 33.44632050045766,
+          "mean_accuracy": 0.77225,
+          "mean_diff": 0.17856249999999999
+        },
+        "conventional_modular": {
+          "cost": 39.466154599096626,
+          "mean_accuracy": 0.8449791666666667,
+          "mean_diff": 0.10583333333333332
+        },
+        "independent_neural_matched": {
+          "cost": 42.01789859961718,
+          "mean_accuracy": 0.6857500000000001,
+          "mean_diff": 0.2650625
+        },
+        "conventional_hybrid": {
+          "cost": 57.5826241991017,
+          "mean_accuracy": 0.7957500000000001,
+          "mean_diff": 0.1550625
+        },
+        "original_m52_mesh": {
+          "cost": 59.34744369843975,
+          "mean_accuracy": 0.7957500000000001,
+          "mean_diff": 0.1550625
+        },
+        "adaptive_m53_mesh": {
+          "cost": 14.904711900046095,
+          "mean_accuracy": 0.9508125,
+          "mean_diff": 0.0
+        }
+      }
+    },
+    "F": {
+      "satisfied": true,
+      "acq": 0.9950416666666666,
+      "ret": 1.0,
+      "mix": 0.9976
+    },
+    "G": {
+      "satisfied": true,
+      "reuse_benefit": 3,
+      "neural_gain": 0.7550000000000001,
+      "full_ctrl": 0,
+      "noabs_ctrl": 10
+    },
+    "H": {
+      "satisfied": true,
+      "promoted": 80,
+      "false": 0,
+      "upper": 0.0450640350676923,
+      "abstention": 1.0,
+      "quarantine": true
+    },
+    "I": {
+      "satisfied": true,
+      "adaptive_accuracy": 0.9939814814814815,
+      "per_arch": {
+        "adaptive_m53_mesh": 0.9939814814814815,
+        "symbolic_cached": 0.8516666666666667,
+        "symbolic_first_fallback": 0.9858333333333333,
+        "independent_neural_matched": 1.0,
+        "original_m52_mesh": 1.0
+      }
+    },
+    "J": {
+      "satisfied": false,
+      "pred_acc": 1.0,
+      "rate": 0.68,
+      "counts": {
+        "success": 17,
+        "failed": 8,
+        "invalid": 0,
+        "no_plan": 0,
+        "abstention": 10,
+        "internal_fail": 8
+      },
+      "controls": [
+        "invalid_action",
+        "unexpected_change",
+        "unreachable_goal",
+        "wrong_prediction"
+      ]
+    },
+    "K": {
+      "satisfied": true,
+      "status": "PASSED",
+      "historical": true,
+      "neural": true
+    }
+  },
+  "record_issues": [],
+  "integrity_ok": true,
+  "all_passed": false,
+  "decision": "PIVOT"
+}

@@ -1,0 +1,96 @@
+{
+  "archived_m52_evidence": {
+    "decision": "REVISE",
+    "gate_c": {
+      "categorical_accuracy": 1.0,
+      "control_rows_abstained": 19,
+      "control_rows_total": 20,
+      "distinct_seeds_by_family": {
+        "categorical": 5,
+        "categorical_negative_control": 5,
+        "numerical": 5
+      },
+      "downstream_reuse_accuracy": 0.9,
+      "identifiable_rows": 35,
+      "n_by_family": {
+        "categorical": 10,
+        "categorical_negative_control": 20,
+        "numerical": 25
+      },
+      "numerical_accuracy": 0.87,
+      "record_issues": [],
+      "satisfied": false
+    },
+    "gate_e_failure": "efficiency target failed in preserved evidence",
+    "gate_status": {
+      "gate_a": true,
+      "gate_b": true,
+      "gate_c": false,
+      "gate_d": true,
+      "gate_e": false,
+      "gate_f": true,
+      "gate_g": true,
+      "gate_h": true,
+      "gate_i": true,
+      "gate_j": true,
+      "gate_k": true
+    },
+    "path": "docs/evidence/meshconcept-m52/formal_summary.json"
+  },
+  "note": "original M5.2 eager policy rerun on preserved failing threshold seeds and unidentifiable dev control; archived M5.2 report is referenced, not trusted blindly",
+  "rerun_original_eager": [
+    {
+      "accepted": true,
+      "decision": "TRAIN_HYBRID",
+      "seed": 44,
+      "task": "M5.2_A_threshold",
+      "test_accuracy": 0.925,
+      "validation_accuracy": 0.925
+    },
+    {
+      "accepted": true,
+      "decision": "TRAIN_HYBRID",
+      "seed": 46,
+      "task": "M5.2_A_threshold",
+      "test_accuracy": 0.9,
+      "validation_accuracy": 0.825
+    },
+    {
+      "accepted": true,
+      "decision": "TRAIN_HYBRID",
+      "seed": 881296191,
+      "task": "M5.2_A_threshold",
+      "test_accuracy": 0.925,
+      "validation_accuracy": 0.9
+    },
+    {
+      "accepted": true,
+      "decision": "TRAIN_HYBRID",
+      "seed": 941569442,
+      "task": "M5.2_A_threshold",
+      "test_accuracy": 0.975,
+      "validation_accuracy": 0.875
+    },
+    {
+      "accepted": false,
+      "decision": "ABSTAIN",
+      "seed": 1035605988,
+      "task": "M5.2_A_threshold",
+      "test_accuracy": 0.725,
+      "validation_accuracy": 0.725
+    },
+    {
+      "accepted": true,
+      "decision": "TRAIN_NEURAL",
+      "identifiability_status": "legacy_validation_only",
+      "seed": 45,
+      "task": "M5.2_D_unidentifiable",
+      "test_accuracy": 0.675,
+      "validation_accuracy": 0.875
+    }
+  ],
+  "schema_version": "meshconcept-m53-m52-weakness-reproduction-v1",
+  "threshold_attempts": 5,
+  "threshold_failure_count": 1,
+  "unidentifiable_false_acquisition": true
+}

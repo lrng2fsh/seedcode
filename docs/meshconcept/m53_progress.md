@@ -50,8 +50,28 @@
 - Standalone reviewer scorer (`scripts/m53_independent_score.py`) matched evaluator gate
   statuses on synthetic fixture and smoke raw evidence.
 
-## Pending
+## Final formal validation (v3, commit `aa93dd0`)
 
-- Freeze committed implementation/protocol; generate untouched structural-holdout
-  confirmation seeds; run formal CUDA confirmation within 8 GPU-hours / 24 wall hours;
-  archive evidence; final independent decision.
+- Preserved v1 formal run (commit `7073d0c`): top-level summary/report mixed development
+  gate table with confirmation decision and kept development decision-rule label; raw
+  gates/scorer were correct. Fixed in `fbd6919` and preserved under
+  `docs/evidence/meshconcept-m53/failed_runs/formal_v1_reporting_defect/`.
+- Preserved v2 formal run (commit `fbd6919`): confirmation report omitted
+  `decision_source` and mislabelled its own gate scope as development/UNKNOWN; fixed in
+  `aa93dd0` and preserved under
+  `docs/evidence/meshconcept-m53/failed_runs/formal_v2_reporting_label/`.
+- Final v3 freeze: `freeze_manifest.json` SHA-256
+  `2c31aa4071f874685ccaf9d68af4f8640a8972e4007f1fb328d3c51b7f4ddb83`, 206 files verified.
+- Final v3 confirmation seeds: `963996133, 884916416, 1087055637, 952935690, 720053892`
+  (`confirmation_seed_manifest.json` SHA-256 `74b59e93…`), generated after freeze in a
+  separate process, excluding development/prior seeds.
+- Formal CUDA run completed exit 0. Final confirmation gates: **A, B, C, D, F, I, K
+  PASS; E, G, H, J FAIL**; final decision **PIVOT**. Development gates: A/B/C/D/F/G/I/J/K
+  PASS, E/H FAIL; development decision PIVOT.
+- Standalone reviewer scorer matched every gate and decision on both raw evidence splits;
+  zero record-integrity issues; ledgers (2417 entries) and integrity manifests (37,894
+  dev / 18,846 confirmation files) verified.
+- Tests: 11/11 passed in `tests/meshconcept/test_m53_validation.py`; CPU smoke execution
+  check verified on final code. Evidence archived under `docs/evidence/meshconcept-m53/`,
+  with detailed findings and all 13 final questions answered in
+  `docs/meshconcept/m53_independent_validation.md`.

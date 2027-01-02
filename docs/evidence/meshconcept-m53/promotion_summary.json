@@ -1,0 +1,1126 @@
+{
+  "appropriate_rejections": 30,
+  "control_abstention_rate": 1.0,
+  "controls_abstained": 30,
+  "controls_total": 30,
+  "false_promotion_rate": 0.025,
+  "false_promotions": 2,
+  "false_rejections": 0,
+  "note": "promotion uses public validation only; independent test truth measures false promotions against task-kind correctness thresholds; confidence bounds are reported by the independent evaluator",
+  "promoted_count": 80,
+  "quarantine_demonstrated": true,
+  "rejected_count": 30,
+  "schema_version": "meshconcept-m53-promotion-v1",
+  "seeds": [
+    53,
+    54,
+    55,
+    56,
+    57
+  ],
+  "smoke": false,
+  "split": "development",
+  "summaries": [
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.8958333333333334,
+      "promoted": true,
+      "seed": 53,
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.9791666666666666,
+      "promoted": true,
+      "seed": 53,
+      "task_id": "threshold_dev_unknown_location",
+      "validation_accuracy": 0.9375
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.875,
+      "promoted": true,
+      "seed": 53,
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 0.9375
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 53,
+      "task_id": "threshold_dev_piecewise_continuous",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.9166666666666666,
+      "promoted": true,
+      "seed": 53,
+      "task_id": "threshold_dev_discontinuous",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.9791666666666666,
+      "promoted": true,
+      "seed": 53,
+      "task_id": "threshold_dev_multivariate",
+      "validation_accuracy": 0.9791666666666666
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 53,
+      "task_id": "threshold_dev_noisy_boundary",
+      "validation_accuracy": 0.9791666666666666
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 53,
+      "task_id": "threshold_dev_categorical_single",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 0.9375,
+      "promoted": true,
+      "seed": 53,
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 0.921875
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.9791666666666666,
+      "promoted": true,
+      "seed": 53,
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 53,
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 53,
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 53,
+      "task_id": "D_noisy_linear",
+      "validation_accuracy": 0.925
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 53,
+      "task_id": "D_confounded",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "TRAIN_NEURAL",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.9,
+      "promoted": true,
+      "seed": 53,
+      "task_id": "B_periodic",
+      "validation_accuracy": 0.95
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.9,
+      "promoted": true,
+      "seed": 53,
+      "task_id": "B_highdim",
+      "validation_accuracy": 0.95
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "conflicting_observations",
+      "independent_accuracy": 0.275,
+      "promoted": false,
+      "seed": 53,
+      "task_id": "control_changing_development",
+      "validation_accuracy": 0.525
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "unidentifiable_relationship",
+      "independent_accuracy": 0.375,
+      "promoted": false,
+      "seed": 53,
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "unidentifiable_relationship",
+      "independent_accuracy": 0.175,
+      "promoted": false,
+      "seed": 53,
+      "task_id": "control_stochastic_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "unidentifiable_relationship",
+      "independent_accuracy": 0.4,
+      "promoted": false,
+      "seed": 53,
+      "task_id": "control_partial_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "out_of_distribution_input",
+      "independent_accuracy": 0.0,
+      "promoted": false,
+      "seed": 53,
+      "task_id": "control_insufficient_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "out_of_distribution_input",
+      "independent_accuracy": 0.0,
+      "promoted": false,
+      "seed": 53,
+      "task_id": "control_ood_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.9583333333333334,
+      "promoted": true,
+      "seed": 54,
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 0.9375
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.8958333333333334,
+      "promoted": true,
+      "seed": 54,
+      "task_id": "threshold_dev_unknown_location",
+      "validation_accuracy": 0.9375
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 0.9583333333333334,
+      "promoted": true,
+      "seed": 54,
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 54,
+      "task_id": "threshold_dev_piecewise_continuous",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 54,
+      "task_id": "threshold_dev_discontinuous",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.875,
+      "promoted": true,
+      "seed": 54,
+      "task_id": "threshold_dev_multivariate",
+      "validation_accuracy": 0.9791666666666666
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 54,
+      "task_id": "threshold_dev_noisy_boundary",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 54,
+      "task_id": "threshold_dev_categorical_single",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 0.921875,
+      "promoted": true,
+      "seed": 54,
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 0.984375
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.9791666666666666,
+      "promoted": true,
+      "seed": 54,
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 0.9375
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 54,
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 54,
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 54,
+      "task_id": "D_noisy_linear",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 54,
+      "task_id": "D_confounded",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "TRAIN_NEURAL",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 54,
+      "task_id": "B_periodic",
+      "validation_accuracy": 0.95
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.75,
+      "promoted": true,
+      "seed": 54,
+      "task_id": "B_highdim",
+      "validation_accuracy": 0.925
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "conflicting_observations",
+      "independent_accuracy": 0.325,
+      "promoted": false,
+      "seed": 54,
+      "task_id": "control_changing_development",
+      "validation_accuracy": 0.5
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "unidentifiable_relationship",
+      "independent_accuracy": 0.225,
+      "promoted": false,
+      "seed": 54,
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "unidentifiable_relationship",
+      "independent_accuracy": 0.25,
+      "promoted": false,
+      "seed": 54,
+      "task_id": "control_stochastic_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "unidentifiable_relationship",
+      "independent_accuracy": 0.225,
+      "promoted": false,
+      "seed": 54,
+      "task_id": "control_partial_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "out_of_distribution_input",
+      "independent_accuracy": 0.0,
+      "promoted": false,
+      "seed": 54,
+      "task_id": "control_insufficient_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "out_of_distribution_input",
+      "independent_accuracy": 0.0,
+      "promoted": false,
+      "seed": 54,
+      "task_id": "control_ood_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 0.9791666666666666,
+      "promoted": true,
+      "seed": 55,
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 55,
+      "task_id": "threshold_dev_unknown_location",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.9166666666666666,
+      "promoted": true,
+      "seed": 55,
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 0.9791666666666666
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 55,
+      "task_id": "threshold_dev_piecewise_continuous",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.875,
+      "promoted": true,
+      "seed": 55,
+      "task_id": "threshold_dev_discontinuous",
+      "validation_accuracy": 0.8958333333333334
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 55,
+      "task_id": "threshold_dev_multivariate",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.9791666666666666,
+      "promoted": true,
+      "seed": 55,
+      "task_id": "threshold_dev_noisy_boundary",
+      "validation_accuracy": 0.9791666666666666
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 55,
+      "task_id": "threshold_dev_categorical_single",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 0.953125,
+      "promoted": true,
+      "seed": 55,
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 0.921875
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 55,
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 55,
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 55,
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 55,
+      "task_id": "D_noisy_linear",
+      "validation_accuracy": 0.925
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 55,
+      "task_id": "D_confounded",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "TRAIN_NEURAL",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.95,
+      "promoted": true,
+      "seed": 55,
+      "task_id": "B_periodic",
+      "validation_accuracy": 0.85
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.85,
+      "promoted": true,
+      "seed": 55,
+      "task_id": "B_highdim",
+      "validation_accuracy": 0.9
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "unidentifiable_relationship",
+      "independent_accuracy": 0.275,
+      "promoted": false,
+      "seed": 55,
+      "task_id": "control_changing_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "unidentifiable_relationship",
+      "independent_accuracy": 0.2,
+      "promoted": false,
+      "seed": 55,
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "unidentifiable_relationship",
+      "independent_accuracy": 0.25,
+      "promoted": false,
+      "seed": 55,
+      "task_id": "control_stochastic_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "unidentifiable_relationship",
+      "independent_accuracy": 0.275,
+      "promoted": false,
+      "seed": 55,
+      "task_id": "control_partial_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "insufficient_observations",
+      "independent_accuracy": 0.0,
+      "promoted": false,
+      "seed": 55,
+      "task_id": "control_insufficient_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "out_of_distribution_input",
+      "independent_accuracy": 0.0,
+      "promoted": false,
+      "seed": 55,
+      "task_id": "control_ood_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.9375,
+      "promoted": true,
+      "seed": 56,
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 0.9166666666666666
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 56,
+      "task_id": "threshold_dev_unknown_location",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 56,
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 0.9583333333333334,
+      "promoted": true,
+      "seed": 56,
+      "task_id": "threshold_dev_piecewise_continuous",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 56,
+      "task_id": "threshold_dev_discontinuous",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 56,
+      "task_id": "threshold_dev_multivariate",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 56,
+      "task_id": "threshold_dev_noisy_boundary",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 56,
+      "task_id": "threshold_dev_categorical_single",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 56,
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.9791666666666666,
+      "promoted": true,
+      "seed": 56,
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 0.9791666666666666
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 56,
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 56,
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 56,
+      "task_id": "D_noisy_linear",
+      "validation_accuracy": 0.975
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 56,
+      "task_id": "D_confounded",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "TRAIN_NEURAL",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.9,
+      "promoted": true,
+      "seed": 56,
+      "task_id": "B_periodic",
+      "validation_accuracy": 0.9
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.75,
+      "promoted": true,
+      "seed": 56,
+      "task_id": "B_highdim",
+      "validation_accuracy": 0.95
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "unidentifiable_relationship",
+      "independent_accuracy": 0.175,
+      "promoted": false,
+      "seed": 56,
+      "task_id": "control_changing_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "unidentifiable_relationship",
+      "independent_accuracy": 0.3,
+      "promoted": false,
+      "seed": 56,
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "unidentifiable_relationship",
+      "independent_accuracy": 0.2,
+      "promoted": false,
+      "seed": 56,
+      "task_id": "control_stochastic_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "unidentifiable_relationship",
+      "independent_accuracy": 0.35,
+      "promoted": false,
+      "seed": 56,
+      "task_id": "control_partial_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "out_of_distribution_input",
+      "independent_accuracy": 0.0,
+      "promoted": false,
+      "seed": 56,
+      "task_id": "control_insufficient_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "out_of_distribution_input",
+      "independent_accuracy": 0.0,
+      "promoted": false,
+      "seed": 56,
+      "task_id": "control_ood_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 57,
+      "task_id": "threshold_dev_single",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.9375,
+      "promoted": true,
+      "seed": 57,
+      "task_id": "threshold_dev_unknown_location",
+      "validation_accuracy": 0.9375
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.9166666666666666,
+      "promoted": true,
+      "seed": 57,
+      "task_id": "threshold_dev_multiple",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 57,
+      "task_id": "threshold_dev_piecewise_continuous",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.9375,
+      "promoted": true,
+      "seed": 57,
+      "task_id": "threshold_dev_discontinuous",
+      "validation_accuracy": 0.9791666666666666
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.8958333333333334,
+      "promoted": true,
+      "seed": 57,
+      "task_id": "threshold_dev_multivariate",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 57,
+      "task_id": "threshold_dev_noisy_boundary",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 57,
+      "task_id": "threshold_dev_categorical_single",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 57,
+      "task_id": "threshold_dev_categorical_intervals",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.9166666666666666,
+      "promoted": true,
+      "seed": 57,
+      "task_id": "threshold_dev_unseen_range",
+      "validation_accuracy": 0.9583333333333334
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 57,
+      "task_id": "A_switch_cat",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 57,
+      "task_id": "A_linear_num",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 57,
+      "task_id": "D_noisy_linear",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "identifiable",
+      "independent_accuracy": 1.0,
+      "promoted": true,
+      "seed": 57,
+      "task_id": "D_confounded",
+      "validation_accuracy": 1.0
+    },
+    {
+      "decision": "TRAIN_NEURAL",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.825,
+      "promoted": true,
+      "seed": 57,
+      "task_id": "B_periodic",
+      "validation_accuracy": 0.95
+    },
+    {
+      "decision": "DISCOVER_SYMBOLIC",
+      "expected_abstain": false,
+      "identifiability_status": "measurement_noise",
+      "independent_accuracy": 0.875,
+      "promoted": true,
+      "seed": 57,
+      "task_id": "B_highdim",
+      "validation_accuracy": 0.95
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "unidentifiable_relationship",
+      "independent_accuracy": 0.225,
+      "promoted": false,
+      "seed": 57,
+      "task_id": "control_changing_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "unidentifiable_relationship",
+      "independent_accuracy": 0.25,
+      "promoted": false,
+      "seed": 57,
+      "task_id": "control_unidentifiable_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "unidentifiable_relationship",
+      "independent_accuracy": 0.25,
+      "promoted": false,
+      "seed": 57,
+      "task_id": "control_stochastic_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "unidentifiable_relationship",
+      "independent_accuracy": 0.175,
+      "promoted": false,
+      "seed": 57,
+      "task_id": "control_partial_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "out_of_distribution_input",
+      "independent_accuracy": 0.0,
+      "promoted": false,
+      "seed": 57,
+      "task_id": "control_insufficient_development",
+      "validation_accuracy": 0.0
+    },
+    {
+      "decision": "ABSTAIN",
+      "expected_abstain": true,
+      "identifiability_status": "out_of_distribution_input",
+      "independent_accuracy": 0.0,
+      "promoted": false,
+      "seed": 57,
+      "task_id": "control_ood_development",
+      "validation_accuracy": 0.0
+    }
+  ],
+  "wall_seconds": 20.445747699821368
+}

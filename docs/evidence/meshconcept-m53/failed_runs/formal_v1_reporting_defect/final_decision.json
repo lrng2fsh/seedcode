@@ -1,0 +1,42 @@
+{
+  "confirmation_decision": "STOP",
+  "confirmation_gate_status": {
+    "gate_a": true,
+    "gate_b": true,
+    "gate_c": false,
+    "gate_d": true,
+    "gate_e": false,
+    "gate_f": true,
+    "gate_g": false,
+    "gate_h": false,
+    "gate_i": true,
+    "gate_j": false,
+    "gate_k": true
+  },
+  "decision": "STOP",
+  "decision_reasons": [
+    "GATE_C not satisfied",
+    "GATE_E not satisfied",
+    "GATE_G not satisfied",
+    "GATE_H not satisfied",
+    "GATE_J not satisfied",
+    "both autonomous acquisition reliability and reuse benefit failed"
+  ],
+  "decision_source": "post_freeze_confirmation",
+  "development_decision": "PIVOT",
+  "development_gate_status": {
+    "gate_a": true,
+    "gate_b": true,
+    "gate_c": true,
+    "gate_d": true,
+    "gate_e": false,
+    "gate_f": true,
+    "gate_g": true,
+    "gate_h": false,
+    "gate_i": true,
+    "gate_j": true,
+    "gate_k": true
+  },
+  "rule": "conventional_baseline_symbolic_first_fallback_equivalent_or_better",
+  "schema_version": "meshconcept-m53-final-decision-v1"
+}

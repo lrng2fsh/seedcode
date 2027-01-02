@@ -1,0 +1,21 @@
+{
+  "allowed_public_keys": [
+    "context",
+    "dev_rows",
+    "input_names",
+    "input_schema",
+    "kind",
+    "output_name",
+    "output_schema",
+    "task_id",
+    "test_inputs",
+    "tolerance",
+    "train_rows",
+    "validation_rows"
+  ],
+  "checked_tasks": 48,
+  "issues": [],
+  "note": "opaque task identifiers, hidden truth/family/expected behavior stripped; test inputs contain no target values",
+  "passed": true,
+  "schema_version": "meshconcept-m53-benchmark-leakage-v1"
+}

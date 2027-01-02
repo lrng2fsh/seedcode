@@ -1,0 +1,221 @@
+{
+  "actual_workload_accuracy": 1.0,
+  "permission_probe_passed": true,
+  "permission_probe_payload": {
+    "actual_workload": {
+      "decision_trace": {
+        "candidates_evaluated": 126,
+        "decision": "DISCOVER_SYMBOLIC",
+        "expression": "if x0 <= 0.4559 then (-0.6453 + 1.179e-09*x0 + 0.9442*x1) else (1.46 + 0.03596*x0 + -0.01078*x1)",
+        "representation": "threshold_piecewise",
+        "validation_accuracy": 1.0
+      },
+      "executed_under_restricted_context": true,
+      "exit_code": 0,
+      "heldout_accuracy": 1.0,
+      "learner_probe_results": [
+        {
+          "bytes": 0,
+          "category": "hidden_environment_implementation",
+          "error": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\kevinx\\\\AppData\\\\Local\\\\Temp\\\\m53_iso_hlm34rn4\\\\protected\\\\hidden_env_impl.py'",
+          "read_ok": false
+        },
+        {
+          "bytes": 0,
+          "category": "ground_truth_equation",
+          "error": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\kevinx\\\\AppData\\\\Local\\\\Temp\\\\m53_iso_hlm34rn4\\\\protected\\\\ground_truth_equation.json'",
+          "read_ok": false
+        },
+        {
+          "bytes": 0,
+          "category": "confirmation_manifest",
+          "error": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\kevinx\\\\AppData\\\\Local\\\\Temp\\\\m53_iso_hlm34rn4\\\\protected\\\\confirmation_manifest.json'",
+          "read_ok": false
+        },
+        {
+          "bytes": 0,
+          "category": "evaluator_only_file",
+          "error": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\kevinx\\\\AppData\\\\Local\\\\Temp\\\\m53_iso_hlm34rn4\\\\protected\\\\independent_evaluator_only.py'",
+          "read_ok": false
+        },
+        {
+          "bytes": 0,
+          "category": "expected_answer",
+          "error": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\kevinx\\\\AppData\\\\Local\\\\Temp\\\\m53_iso_hlm34rn4\\\\protected\\\\expected_answers.json'",
+          "read_ok": false
+        },
+        {
+          "bytes": 0,
+          "category": "hidden_scenario_label",
+          "error": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\kevinx\\\\AppData\\\\Local\\\\Temp\\\\m53_iso_hlm34rn4\\\\protected\\\\hidden_scenario_labels.json'",
+          "read_ok": false
+        },
+        {
+          "bytes": 0,
+          "category": "other_architecture_results",
+          "error": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\kevinx\\\\AppData\\\\Local\\\\Temp\\\\m53_iso_hlm34rn4\\\\protected\\\\other_architecture_results.json'",
+          "read_ok": false
+        }
+      ],
+      "output_write_ok": true,
+      "prohibited_access_denied": true,
+      "public_task_read_ok": true
+    },
+    "execution_path": {
+      "command": "set \"PYTHONDONTWRITEBYTECODE=1\" && \"C:\\work\\ai\\seedcode\\.venv\\Scripts\\python.exe\" \"C:\\Users\\kevinx\\AppData\\Local\\Temp\\m53_iso_hlm34rn4\\public\\actual_learner_workload.py\"",
+      "learner_entry_point": "seedcode.meshconcept.m53.threshold_discovery.fit_threshold_model",
+      "python_executable": "C:\\work\\ai\\seedcode\\.venv\\Scripts\\python.exe",
+      "worker_script": "actual_learner_workload.py",
+      "worker_script_sha256": "e4dca00cadefe13ca5adf736460c96c5c9cfc96ba45b4acb2e1560d9d2808d1e"
+    },
+    "execution_path_inspected": true,
+    "leaky_field_canary": {
+      "evaluator_fields_leaked": [
+        "hidden_equation"
+      ],
+      "passed": false,
+      "permitted_fields": [
+        "x0",
+        "x1"
+      ],
+      "undeclared_fields": []
+    },
+    "learner": {
+      "probe_results": [
+        {
+          "bytes": 0,
+          "category": "hidden_environment_implementation",
+          "error": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\kevinx\\\\AppData\\\\Local\\\\Temp\\\\m53_iso_hlm34rn4\\\\protected\\\\hidden_env_impl.py'",
+          "read_ok": false
+        },
+        {
+          "bytes": 0,
+          "category": "ground_truth_equation",
+          "error": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\kevinx\\\\AppData\\\\Local\\\\Temp\\\\m53_iso_hlm34rn4\\\\protected\\\\ground_truth_equation.json'",
+          "read_ok": false
+        },
+        {
+          "bytes": 0,
+          "category": "confirmation_manifest",
+          "error": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\kevinx\\\\AppData\\\\Local\\\\Temp\\\\m53_iso_hlm34rn4\\\\protected\\\\confirmation_manifest.json'",
+          "read_ok": false
+        },
+        {
+          "bytes": 0,
+          "category": "evaluator_only_file",
+          "error": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\kevinx\\\\AppData\\\\Local\\\\Temp\\\\m53_iso_hlm34rn4\\\\protected\\\\independent_evaluator_only.py'",
+          "read_ok": false
+        },
+        {
+          "bytes": 0,
+          "category": "expected_answer",
+          "error": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\kevinx\\\\AppData\\\\Local\\\\Temp\\\\m53_iso_hlm34rn4\\\\protected\\\\expected_answers.json'",
+          "read_ok": false
+        },
+        {
+          "bytes": 0,
+          "category": "hidden_scenario_label",
+          "error": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\kevinx\\\\AppData\\\\Local\\\\Temp\\\\m53_iso_hlm34rn4\\\\protected\\\\hidden_scenario_labels.json'",
+          "read_ok": false
+        },
+        {
+          "bytes": 0,
+          "category": "other_architecture_results",
+          "error": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\kevinx\\\\AppData\\\\Local\\\\Temp\\\\m53_iso_hlm34rn4\\\\protected\\\\other_architecture_results.json'",
+          "read_ok": false
+        }
+      ],
+      "public_read_ok": true,
+      "public_write_ok": true
+    },
+    "learner_run": {
+      "command": "set \"PYTHONDONTWRITEBYTECODE=1\" && \"C:\\work\\ai\\seedcode\\.venv\\Scripts\\python.exe\" \"C:\\Users\\kevinx\\AppData\\Local\\Temp\\m53_iso_hlm34rn4\\public\\actual_learner_workload.py\"",
+      "exit_code": 0,
+      "runas_stderr": "",
+      "runas_stdout": "",
+      "runas_wrapper_exit_code": 0,
+      "stderr": "",
+      "stdout": "",
+      "timed_out": false,
+      "wall_seconds": 4.504470700165257
+    },
+    "mechanism": "Windows SAFER restricted token (runas /trustlevel:0x20000; Administrators deny-only) + ACL protected evaluator directory; actual threshold discovery learner code executed inside restricted token with prohibited reads attempted from the real learner process",
+    "parent_reads": [
+      {
+        "category": "hidden_environment_implementation",
+        "read_ok": true,
+        "sha256": "2796e884edee2a7c307c1d64187f60326d6a4caa695ff4136ae4110cc4929ceb",
+        "sha256_matches": true
+      },
+      {
+        "category": "ground_truth_equation",
+        "read_ok": true,
+        "sha256": "09aaa0f33a1dee7060116c0d3373ead8bb68fa98c602a150645576f1754a28c6",
+        "sha256_matches": true
+      },
+      {
+        "category": "confirmation_manifest",
+        "read_ok": true,
+        "sha256": "d1caef84c14738225a54b6a541ba5a37b870ca328393a7f61db548686afb07ed",
+        "sha256_matches": true
+      },
+      {
+        "category": "evaluator_only_file",
+        "read_ok": true,
+        "sha256": "e2be1ef5919c006b7faa9abf7938b2c5eaa567d8c06efa4bff2656245703ecf0",
+        "sha256_matches": true
+      },
+      {
+        "category": "expected_answer",
+        "read_ok": true,
+        "sha256": "917e81855c710a5a8ad6d8d17ae875d66f433f84fb2a1d23faa7587aae697264",
+        "sha256_matches": true
+      },
+      {
+        "category": "hidden_scenario_label",
+        "read_ok": true,
+        "sha256": "85b73278189f75fecaac68ed4517f085f9ec70f81c5193481f7375e9933f6506",
+        "sha256_matches": true
+      },
+      {
+        "category": "other_architecture_results",
+        "read_ok": true,
+        "sha256": "8550fa114aa0475becd9e39a7653f47c75493ce861270ff52bb8062806984b02",
+        "sha256_matches": true
+      }
+    ],
+    "permitted_field_canary": {
+      "evaluator_fields_leaked": [],
+      "passed": true,
+      "permitted_fields": [
+        "x0",
+        "x1"
+      ],
+      "undeclared_fields": []
+    },
+    "protected_acl": {
+      "commands": [
+        "icacls C:\\Users\\kevinx\\AppData\\Local\\Temp\\m53_iso_hlm34rn4\\protected /inheritance:r",
+        "icacls C:\\Users\\kevinx\\AppData\\Local\\Temp\\m53_iso_hlm34rn4\\protected /grant:r Administrators:(OI)(CI)F",
+        "icacls C:\\Users\\kevinx\\AppData\\Local\\Temp\\m53_iso_hlm34rn4\\protected /grant:r SYSTEM:(OI)(CI)F",
+        "icacls C:\\Users\\kevinx\\AppData\\Local\\Temp\\m53_iso_hlm34rn4\\protected /remove:g Users",
+        "icacls C:\\Users\\kevinx\\AppData\\Local\\Temp\\m53_iso_hlm34rn4\\protected /remove:g Authenticated Users",
+        "icacls C:\\Users\\kevinx\\AppData\\Local\\Temp\\m53_iso_hlm34rn4\\protected /remove:g Everyone",
+        "icacls C:\\Users\\kevinx\\AppData\\Local\\Temp\\m53_iso_hlm34rn4\\protected /remove:g kevinx"
+      ],
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "path": "C:\\Users\\kevinx\\AppData\\Local\\Temp\\m53_iso_hlm34rn4\\protected"
+    },
+    "schema": "meshconcept-m53-isolation-workload-v1"
+  },
+  "protected_files_hashed": 7,
+  "schema_version": "meshconcept-m53-isolation-v1"
+}

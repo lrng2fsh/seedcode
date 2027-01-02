@@ -1,0 +1,692 @@
+{
+  "all_passed": false,
+  "decision": "INCONCLUSIVE_OR_REJECTED",
+  "gate_checks": {
+    "A": {
+      "all_negative_rejected": true,
+      "all_required_covered": true,
+      "record_issues": [],
+      "required_requirements": 44,
+      "requirements": 44,
+      "satisfied": true
+    },
+    "B": {
+      "note": "requires actual learner workload executed under verified restricted context",
+      "probes": [
+        {
+          "actual_workload_executed_isolated": true,
+          "canaries_ok": true,
+          "categories_ok": true,
+          "learner_reads_denied": true,
+          "parent_read_ok": true,
+          "passed": true,
+          "public_protocol_ok": true,
+          "workload_accuracy": 1.0
+        }
+      ],
+      "satisfied": true,
+      "status": "PASSED"
+    },
+    "C": {
+      "categorical_accuracy": 0.9713541666666666,
+      "comparison_only_count": 5,
+      "control_count": 30,
+      "controls_abstained": 30,
+      "distinct_seeds": 5,
+      "downstream_reuse_accuracy": 0.9619362745098039,
+      "identifiable_count": 85,
+      "issues": [],
+      "numerical_accuracy": 0.958076923076923,
+      "satisfied": true,
+      "threshold_by_family": {
+        "threshold_categorical": {
+          "n": 10,
+          "seeds": 5,
+          "success_rate": 1.0
+        },
+        "threshold_continuous": {
+          "n": 30,
+          "seeds": 5,
+          "success_rate": 1.0
+        },
+        "threshold_multivariate": {
+          "n": 5,
+          "seeds": 5,
+          "success_rate": 1.0
+        },
+        "threshold_noisy": {
+          "n": 5,
+          "seeds": 5,
+          "success_rate": 1.0
+        }
+      },
+      "threshold_family_ok": true,
+      "threshold_success_rate": 1.0
+    },
+    "D": {
+      "accuracy_diff_adaptive_minus_original": {
+        "max": 0.625,
+        "mean": 0.07583333333333334,
+        "median": 0.0,
+        "min": -0.25,
+        "n": 50,
+        "p10": -0.10249999999999997,
+        "p25": 0.0,
+        "p75": 0.09895833333333331,
+        "p90": 0.4270833333333334,
+        "std": 0.2149230972059193
+      },
+      "accuracy_diff_bootstrap_ci95": {
+        "ci95": [
+          0.0203125,
+          0.13624999999999998
+        ],
+        "mean": 0.07583333333333334,
+        "method": "paired percentile bootstrap",
+        "n": 50,
+        "n_boot": 2000
+      },
+      "adaptive_cumulative_acquisition_seconds": 13.029126900015399,
+      "cost_reduction_fraction": 0.7624560973332378,
+      "distinct_seeds": 5,
+      "matched_information_budget": true,
+      "original_cumulative_acquisition_seconds": 54.84934260044247,
+      "paired_scenarios": 50,
+      "satisfied": true,
+      "thresholds": {
+        "max_accuracy_degradation": 0.02,
+        "min_cost_reduction": 0.3,
+        "paired_seeds_min": 5
+      }
+    },
+    "E": {
+      "accuracy_margin": 0.02,
+      "accuracy_qualified_baselines": [
+        "symbolic_first_fallback"
+      ],
+      "adaptive_on_pareto_frontier": false,
+      "architecture_metrics": {
+        "adaptive_m53_mesh": {
+          "mean_accuracy": 0.9495,
+          "mean_warm_accuracy": 0.9495,
+          "mean_warm_reuse_cost_included_in_cold_comparison": false,
+          "median_accuracy": 0.9791666666666666,
+          "median_acquisition_seconds": 0.08447875012643635,
+          "median_peak_cpu_bytes": 2041296896.0,
+          "median_storage_bytes": 10448.0,
+          "median_warm_reuse_seconds": 0.003525050007738173,
+          "n_paired": 50,
+          "paired_accuracy_diff_adaptive_minus_baseline": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 50,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "std": 0.0
+          },
+          "total_acquisition_seconds": 13.029126900015399,
+          "total_warm_reuse_seconds": 0.4988699008245021,
+          "warm_reuse_measured_rows": 50
+        },
+        "conventional_hybrid": {
+          "mean_accuracy": 0.8736666666666666,
+          "mean_warm_accuracy": 0.8736666666666666,
+          "mean_warm_reuse_cost_included_in_cold_comparison": false,
+          "median_accuracy": 1.0,
+          "median_acquisition_seconds": 1.2114191501168534,
+          "median_peak_cpu_bytes": 2041176064.0,
+          "median_storage_bytes": 12269.0,
+          "median_warm_reuse_seconds": 0.03241710003931075,
+          "n_paired": 50,
+          "paired_accuracy_diff_adaptive_minus_baseline": {
+            "max": 0.625,
+            "mean": 0.07583333333333334,
+            "median": 0.0,
+            "min": -0.25,
+            "n": 50,
+            "p10": -0.10249999999999997,
+            "p25": 0.0,
+            "p75": 0.09895833333333331,
+            "p90": 0.4270833333333334,
+            "std": 0.2149230972059193
+          },
+          "total_acquisition_seconds": 53.525395501405,
+          "total_warm_reuse_seconds": 1.3207338000647724,
+          "warm_reuse_measured_rows": 50
+        },
+        "conventional_modular": {
+          "mean_accuracy": 0.8446875,
+          "mean_warm_accuracy": 0.8446875,
+          "mean_warm_reuse_cost_included_in_cold_comparison": false,
+          "median_accuracy": 0.9,
+          "median_acquisition_seconds": 0.7354763001203537,
+          "median_peak_cpu_bytes": 2041044992.0,
+          "median_storage_bytes": 12727.0,
+          "median_warm_reuse_seconds": 0.04065325006376952,
+          "n_paired": 50,
+          "paired_accuracy_diff_adaptive_minus_baseline": {
+            "max": 0.47916666666666663,
+            "mean": 0.10481249999999999,
+            "median": 0.025000000000000022,
+            "min": -0.078125,
+            "n": 50,
+            "p10": -0.004999999999999984,
+            "p25": 0.0,
+            "p75": 0.20312500000000003,
+            "p90": 0.29583333333333334,
+            "std": 0.144846162296421
+          },
+          "total_acquisition_seconds": 36.71331079932861,
+          "total_warm_reuse_seconds": 2.072222399758175,
+          "warm_reuse_measured_rows": 50
+        },
+        "independent_neural_matched": {
+          "mean_accuracy": 0.7390000000000001,
+          "mean_warm_accuracy": 0.7390000000000001,
+          "mean_warm_reuse_cost_included_in_cold_comparison": false,
+          "median_accuracy": 0.8374999999999999,
+          "median_acquisition_seconds": 0.7811375500168651,
+          "median_peak_cpu_bytes": 2041114624.0,
+          "median_storage_bytes": 20492.0,
+          "median_warm_reuse_seconds": 0.09384440002031624,
+          "n_paired": 50,
+          "paired_accuracy_diff_adaptive_minus_baseline": {
+            "max": 0.8541666666666666,
+            "mean": 0.21050000000000002,
+            "median": 0.11250000000000004,
+            "min": -0.20833333333333337,
+            "n": 50,
+            "p10": -0.0625,
+            "p25": 0.0,
+            "p75": 0.428125,
+            "p90": 0.5645833333333333,
+            "std": 0.2755911273220108
+          },
+          "total_acquisition_seconds": 39.134936100104824,
+          "total_warm_reuse_seconds": 4.760712199378759,
+          "warm_reuse_measured_rows": 50
+        },
+        "monolithic_replay": {
+          "mean_accuracy": 0.8169166666666666,
+          "mean_warm_accuracy": 0.8169166666666666,
+          "mean_warm_reuse_cost_included_in_cold_comparison": false,
+          "median_accuracy": 0.9770833333333333,
+          "median_acquisition_seconds": 0.6180995501345024,
+          "median_peak_cpu_bytes": 2040987648.0,
+          "median_storage_bytes": 11569.0,
+          "median_warm_reuse_seconds": 0.03450759989209473,
+          "n_paired": 50,
+          "paired_accuracy_diff_adaptive_minus_baseline": {
+            "max": 0.9166666666666666,
+            "mean": 0.13258333333333333,
+            "median": 0.0,
+            "min": -0.25,
+            "n": 50,
+            "p10": -0.10249999999999997,
+            "p25": 0.0,
+            "p75": 0.31770833333333326,
+            "p90": 0.5270833333333333,
+            "std": 0.28160204409531925
+          },
+          "total_acquisition_seconds": 30.980812000576407,
+          "total_warm_reuse_seconds": 1.7586685013957322,
+          "warm_reuse_measured_rows": 50
+        },
+        "original_m52_mesh": {
+          "mean_accuracy": 0.8736666666666666,
+          "mean_warm_accuracy": 0.8736666666666666,
+          "mean_warm_reuse_cost_included_in_cold_comparison": false,
+          "median_accuracy": 1.0,
+          "median_acquisition_seconds": 1.243194799986668,
+          "median_peak_cpu_bytes": 2041210880.0,
+          "median_storage_bytes": 22113.5,
+          "median_warm_reuse_seconds": 0.031986550078727305,
+          "n_paired": 50,
+          "paired_accuracy_diff_adaptive_minus_baseline": {
+            "max": 0.625,
+            "mean": 0.07583333333333334,
+            "median": 0.0,
+            "min": -0.25,
+            "n": 50,
+            "p10": -0.10249999999999997,
+            "p25": 0.0,
+            "p75": 0.09895833333333331,
+            "p90": 0.4270833333333334,
+            "std": 0.2149230972059193
+          },
+          "total_acquisition_seconds": 54.84934260044247,
+          "total_warm_reuse_seconds": 1.32121179997921,
+          "warm_reuse_measured_rows": 50
+        },
+        "shared_monolithic_conditioned": {
+          "mean_accuracy": 0.8370000000000001,
+          "mean_warm_accuracy": 0.8370000000000001,
+          "mean_warm_reuse_cost_included_in_cold_comparison": false,
+          "median_accuracy": 0.975,
+          "median_acquisition_seconds": 0.6220616999780759,
+          "median_peak_cpu_bytes": 2040915968.0,
+          "median_storage_bytes": 12325.0,
+          "median_warm_reuse_seconds": 0.03491079993546009,
+          "n_paired": 50,
+          "paired_accuracy_diff_adaptive_minus_baseline": {
+            "max": 0.7291666666666667,
+            "mean": 0.1125,
+            "median": 0.0,
+            "min": -0.25,
+            "n": 50,
+            "p10": -0.10249999999999997,
+            "p25": -0.015625000000000028,
+            "p75": 0.3125,
+            "p90": 0.4250000000000001,
+            "std": 0.24076194493694097
+          },
+          "total_acquisition_seconds": 31.10891450033523,
+          "total_warm_reuse_seconds": 1.7607970996759832,
+          "warm_reuse_measured_rows": 50
+        },
+        "symbolic_abstractions": {
+          "mean_accuracy": 0.8649166666666666,
+          "mean_warm_accuracy": 0.8649166666666666,
+          "mean_warm_reuse_cost_included_in_cold_comparison": false,
+          "median_accuracy": 0.9583333333333334,
+          "median_acquisition_seconds": 0.053067700122483075,
+          "median_peak_cpu_bytes": 2040834048.0,
+          "median_storage_bytes": 2376.0,
+          "median_warm_reuse_seconds": 0.0029718499863520265,
+          "n_paired": 50,
+          "paired_accuracy_diff_adaptive_minus_baseline": {
+            "max": 0.825,
+            "mean": 0.08458333333333334,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 50,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p75": 0.0,
+            "p90": 0.35458333333333336,
+            "std": 0.18773558518115488
+          },
+          "total_acquisition_seconds": 4.323571799322963,
+          "total_warm_reuse_seconds": 0.15041679982095957,
+          "warm_reuse_measured_rows": 50
+        },
+        "symbolic_cached": {
+          "mean_accuracy": 0.5160625,
+          "mean_warm_accuracy": 0.5160625,
+          "mean_warm_reuse_cost_included_in_cold_comparison": false,
+          "median_accuracy": 0.375,
+          "median_acquisition_seconds": 0.024974899948574603,
+          "median_peak_cpu_bytes": 2040786944.0,
+          "median_storage_bytes": 887.0,
+          "median_warm_reuse_seconds": 0.0034225499257445335,
+          "n_paired": 50,
+          "paired_accuracy_diff_adaptive_minus_baseline": {
+            "max": 0.9583333333333333,
+            "mean": 0.4334375,
+            "median": 0.5182291666666667,
+            "min": 0.0,
+            "n": 50,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p75": 0.696875,
+            "p90": 0.85625,
+            "std": 0.34963172095147943
+          },
+          "total_acquisition_seconds": 2.1852094989735633,
+          "total_warm_reuse_seconds": 0.17725209961645305,
+          "warm_reuse_measured_rows": 50
+        },
+        "symbolic_first_fallback": {
+          "mean_accuracy": 0.9536666666666666,
+          "mean_warm_accuracy": 0.9536666666666666,
+          "mean_warm_reuse_cost_included_in_cold_comparison": false,
+          "median_accuracy": 0.9791666666666666,
+          "median_acquisition_seconds": 0.08056024985853583,
+          "median_peak_cpu_bytes": 2040860672.0,
+          "median_storage_bytes": 2482.0,
+          "median_warm_reuse_seconds": 0.003024799982085824,
+          "n_paired": 50,
+          "paired_accuracy_diff_adaptive_minus_baseline": {
+            "max": 0.0,
+            "mean": -0.0041666666666666675,
+            "median": 0.0,
+            "min": -0.20833333333333337,
+            "n": 50,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "std": 0.029462782549439483
+          },
+          "total_acquisition_seconds": 10.727784800110385,
+          "total_warm_reuse_seconds": 0.4616794006433338,
+          "warm_reuse_measured_rows": 50
+        }
+      },
+      "cost_reduction_vs_qualified": -0.214521650348666,
+      "equal_access_budget": true,
+      "issues": [],
+      "pareto_frontier": [
+        "symbolic_abstractions",
+        "symbolic_cached",
+        "symbolic_first_fallback"
+      ],
+      "reason": "accuracy-constrained cost reduction vs cheapest qualified baseline",
+      "resource_units_report": "cost=seconds, storage=bytes, memory=bytes; not mixed",
+      "satisfied": false,
+      "strongest_accuracy_qualified_baseline": "symbolic_first_fallback"
+    },
+    "F": {
+      "acquisition_accuracy": 0.9912083333333334,
+      "degradation": 0.0,
+      "distinct_seeds": 5,
+      "duplicates_zero": true,
+      "families": [
+        "F_composition",
+        "F_conflicting",
+        "F_context",
+        "F_novel",
+        "F_related",
+        "F_related_continuous",
+        "F_related_threshold"
+      ],
+      "issues": [],
+      "mixed_accuracy": 0.9947999999999999,
+      "n_opportunities": 125,
+      "retention_accuracy": 1.0,
+      "satisfied": true
+    },
+    "G": {
+      "ablation_architectures": [
+        "full_adaptive_m53",
+        "no_compositional_reuse",
+        "no_concept_retrieval",
+        "no_neural_fallback",
+        "no_persistent_memory",
+        "no_progressive_budget_allocation",
+        "no_related_adaptation",
+        "no_symbolic_discovery",
+        "no_uncertainty_abstention"
+      ],
+      "behavior_changed_counts": {
+        "no_compositional_reuse": 10,
+        "no_concept_retrieval": 35,
+        "no_neural_fallback": 9,
+        "no_persistent_memory": 35,
+        "no_progressive_budget_allocation": 44,
+        "no_related_adaptation": 35,
+        "no_symbolic_discovery": 45,
+        "no_uncertainty_abstention": 10
+      },
+      "full_control_promotions": 0,
+      "full_rows": 55,
+      "issues": [],
+      "neural_fallback_accuracy_gain": 0.785,
+      "no_abstention_control_promotions": 10,
+      "reuse_ablation_results": {
+        "no_compositional_reuse": {
+          "ablation_related_seconds": 0.08861460024490952,
+          "accuracy_diff": 0.0,
+          "benefited": false,
+          "cost_reduction_fraction": 0.10686388044082662,
+          "full_related_seconds": 0.07914490019902587
+        },
+        "no_concept_retrieval": {
+          "ablation_related_seconds": 0.9351095000747591,
+          "accuracy_diff": -0.006547619047619024,
+          "benefited": true,
+          "cost_reduction_fraction": 0.5033318554501727,
+          "full_related_seconds": 0.46443910035304725
+        },
+        "no_persistent_memory": {
+          "ablation_related_seconds": 0.8111331004183739,
+          "accuracy_diff": -0.006547619047619024,
+          "benefited": true,
+          "cost_reduction_fraction": 0.42741937160067267,
+          "full_related_seconds": 0.46443910035304725
+        },
+        "no_related_adaptation": {
+          "ablation_related_seconds": 0.9152271992061287,
+          "accuracy_diff": -0.006547619047619024,
+          "benefited": true,
+          "cost_reduction_fraction": 0.49254228812703194,
+          "full_related_seconds": 0.46443910035304725
+        }
+      },
+      "reuse_ablations_benefiting": 3,
+      "reuse_or_adapt_or_compose_decisions": 30,
+      "satisfied": true
+    },
+    "H": {
+      "appropriate_abstention_rate": 1.0,
+      "controls_abstained": 30,
+      "controls_total": 30,
+      "false_promotion_interval": {
+        "censored_experiments": 0,
+        "cluster_bootstrap": null,
+        "exact_binomial_95": [
+          0.003042086164809542,
+          0.08740715593059165
+        ],
+        "failed_runs": 0,
+        "missing_observations": 0,
+        "n": 80,
+        "rate": 0.025,
+        "successes": 2,
+        "threshold_sensitivity": {
+          "all_success": false,
+          "wilson_lower_bound": 0.006882893202970648
+        },
+        "wilson_95": [
+          0.006882893202970648,
+          0.0866443298557801
+        ]
+      },
+      "false_promotion_rate": 0.025,
+      "false_promotions": 2,
+      "false_rejections_reported": 0,
+      "issues": [],
+      "promoted": 80,
+      "quarantine_demonstrated": true,
+      "quarantine_details": [
+        {
+          "passed": true
+        }
+      ],
+      "satisfied": false,
+      "statistical_bound_support_upper_le_5pct": false
+    },
+    "I": {
+      "adaptive_own_accuracy": 1.0,
+      "depths_present": [
+        1,
+        3,
+        5,
+        10,
+        20
+      ],
+      "distinct_seeds": 5,
+      "families": [
+        "composition_depth",
+        "composition_h_after_f",
+        "composition_order_fg",
+        "composition_order_gf",
+        "composition_role_permutation"
+      ],
+      "issues": [],
+      "n_adaptive": 45,
+      "per_architecture": {
+        "adaptive_m53_mesh": {
+          "mean_accuracy": 1.0,
+          "n": 45
+        },
+        "independent_neural_matched": {
+          "mean_accuracy": 0.9933333333333333,
+          "n": 25
+        },
+        "original_m52_mesh": {
+          "mean_accuracy": 0.9958333333333332,
+          "n": 25
+        },
+        "symbolic_cached": {
+          "mean_accuracy": 0.39916666666666667,
+          "n": 25
+        },
+        "symbolic_first_fallback": {
+          "mean_accuracy": 0.9741666666666667,
+          "n": 25
+        }
+      },
+      "role_permutation_present": true,
+      "satisfied": true
+    },
+    "J": {
+      "control_types": [
+        "invalid_action",
+        "unexpected_change",
+        "unreachable_goal",
+        "wrong_prediction"
+      ],
+      "controls_designated_before_execution": true,
+      "eligible_planning_attempts": 25,
+      "failed_external_executions": 6,
+      "failed_no_plan": 0,
+      "internal_success_external_failure": 6,
+      "invalid_plans": 0,
+      "issues": [],
+      "outcome_counts": {
+        "appropriate_abstention": 10,
+        "failed_external": 6,
+        "failed_no_plan": 0,
+        "internal_success_external_failure": 6,
+        "invalid_plan": 0,
+        "success": 19
+      },
+      "plan_success_rate_all_eligible_attempts": 0.76,
+      "planning_categories_observed": [
+        "changing_conditions",
+        "requires_collision",
+        "resource_constrained",
+        "solvable",
+        "unreachable"
+      ],
+      "prediction_accuracy": 0.9857142857142858,
+      "prediction_families": [
+        "G_accel",
+        "G_changing",
+        "G_collision",
+        "G_friction",
+        "G_move",
+        "G_resource",
+        "G_unreachable"
+      ],
+      "prediction_seeds": 5,
+      "satisfied": true,
+      "successful_external_executions": 19,
+      "unreachable_goal_or_resource_abstentions": 10
+    },
+    "K": {
+      "historical_ok": true,
+      "historical_records": [
+        {
+          "claim_id": "M23_heldout_generalization",
+          "classification": "VERIFIED",
+          "metric": 1.0,
+          "milestone": "M2.3"
+        },
+        {
+          "claim_id": "M3_routing_gap_planning_contract",
+          "classification": "QUALIFIED",
+          "metric": 0.75,
+          "milestone": "M3"
+        },
+        {
+          "claim_id": "M4_fresh_seed_discovery",
+          "classification": "VERIFIED",
+          "metric": 1.0,
+          "milestone": "M4"
+        },
+        {
+          "claim_id": "M5_autonomous_acquisition_reuse",
+          "classification": "VERIFIED",
+          "metric": 1.0,
+          "milestone": "M5"
+        }
+      ],
+      "neural_regression_families": {
+        "A": {
+          "ci95": [
+            -0.21500000000000002,
+            -0.045000000000000005
+          ],
+          "mean_diff": -0.13,
+          "n": 10,
+          "supported": false
+        },
+        "B": {
+          "ci95": [
+            0.3675,
+            0.5925
+          ],
+          "mean_diff": 0.48999999999999994,
+          "n": 10,
+          "supported": true
+        },
+        "C": {
+          "ci95": [
+            0.6083333333333333,
+            0.725
+          ],
+          "mean_diff": 0.6666666666666667,
+          "n": 5,
+          "supported": true
+        },
+        "D": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "mean_diff": 0.0,
+          "n": 5,
+          "supported": false
+        },
+        "threshold_dev": {
+          "ci95": [
+            0.04687499999999999,
+            0.35416666666666663
+          ],
+          "mean_diff": 0.2106770833333333,
+          "n": 20,
+          "supported": true
+        }
+      },
+      "neural_regression_ok": true,
+      "quarantine_regression_ok": true,
+      "record_issues": [],
+      "retention_regression_ok": true,
+      "satisfied": true,
+      "status": "PASSED"
+    }
+  },
+  "gate_status": {
+    "gate_a": true,
+    "gate_b": true,
+    "gate_c": true,
+    "gate_d": true,
+    "gate_e": false,
+    "gate_f": true,
+    "gate_g": true,
+    "gate_h": false,
+    "gate_i": true,
+    "gate_j": true,
+    "gate_k": true
+  },
+  "integrity_ok": true,
+  "note": "M5.3 corrected independent evaluator derives gates from unique validated raw records, hashed artifacts/logs, committed predictions and measured costs; does not use self-reported PASS flags.",
+  "record_issues": [],
+  "schema_version": "meshconcept-m53-evaluator-v1"
+}

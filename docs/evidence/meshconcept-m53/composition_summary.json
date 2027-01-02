@@ -1,0 +1,3419 @@
+{
+  "adaptive_own_accuracy": 1.0,
+  "note": "adaptive MeshConcept composes stored concepts/reusable abstractions on unseen orderings, role permutation and depths 1/3/5/10/20; baselines are reported separately and are never aggregated into MeshConcept's Gate I score",
+  "per_architecture": {
+    "adaptive_m53_mesh": {
+      "by_family_mean_accuracy": {
+        "composition_depth": 1.0,
+        "composition_h_after_f": 1.0,
+        "composition_order_fg": 1.0,
+        "composition_order_gf": 1.0,
+        "composition_role_permutation": 1.0
+      },
+      "mean_accuracy": 1.0,
+      "n": 45
+    },
+    "independent_neural_matched": {
+      "by_family_mean_accuracy": {
+        "composition_depth": 1.0,
+        "composition_h_after_f": 1.0,
+        "composition_order_fg": 1.0,
+        "composition_order_gf": 1.0,
+        "composition_role_permutation": 0.9666666666666666
+      },
+      "mean_accuracy": 0.9933333333333334,
+      "n": 25
+    },
+    "original_m52_mesh": {
+      "by_family_mean_accuracy": {
+        "composition_depth": 1.0,
+        "composition_h_after_f": 1.0,
+        "composition_order_fg": 1.0,
+        "composition_order_gf": 1.0,
+        "composition_role_permutation": 0.9791666666666666
+      },
+      "mean_accuracy": 0.9958333333333335,
+      "n": 25
+    },
+    "symbolic_cached": {
+      "by_family_mean_accuracy": {
+        "composition_depth": 1.0,
+        "composition_h_after_f": 0.2583333333333333,
+        "composition_order_fg": 0.24583333333333335,
+        "composition_order_gf": 0.24583333333333335,
+        "composition_role_permutation": 0.2458333333333333
+      },
+      "mean_accuracy": 0.3991666666666667,
+      "n": 25
+    },
+    "symbolic_first_fallback": {
+      "by_family_mean_accuracy": {
+        "composition_depth": 1.0,
+        "composition_h_after_f": 0.925,
+        "composition_order_fg": 1.0,
+        "composition_order_gf": 1.0,
+        "composition_role_permutation": 0.9458333333333334
+      },
+      "mean_accuracy": 0.9741666666666667,
+      "n": 25
+    }
+  },
+  "schema_version": "meshconcept-m53-composition-v1",
+  "seeds": [
+    53,
+    54,
+    55,
+    56,
+    57
+  ],
+  "smoke": false,
+  "split": "development",
+  "summaries": [
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.004970100009813905,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "COMPOSE",
+      "depth": null,
+      "family": "composition_order_gf",
+      "model_family": "composed_symbolic",
+      "role_permutation": false,
+      "seed": 53,
+      "stages": [
+        "adapt",
+        "compose"
+      ],
+      "task_id": "comp_dev_order_gf"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.0044692999217659235,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "COMPOSE",
+      "depth": null,
+      "family": "composition_order_fg",
+      "model_family": "composed_symbolic",
+      "role_permutation": false,
+      "seed": 53,
+      "stages": [
+        "adapt",
+        "compose"
+      ],
+      "task_id": "comp_dev_order_fg"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.0033710000570863485,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "COMPOSE",
+      "depth": null,
+      "family": "composition_h_after_f",
+      "model_family": "composed_symbolic",
+      "role_permutation": false,
+      "seed": 53,
+      "stages": [
+        "compose"
+      ],
+      "task_id": "comp_dev_h_after_f"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.0042489999905228615,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "COMPOSE",
+      "depth": null,
+      "family": "composition_role_permutation",
+      "model_family": "composed_symbolic",
+      "role_permutation": true,
+      "seed": 53,
+      "stages": [
+        "compose"
+      ],
+      "task_id": "comp_dev_role_swap"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.0016876999288797379,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "REUSE",
+      "depth": 1,
+      "family": "composition_depth",
+      "model_family": "symbolic_m4",
+      "role_permutation": false,
+      "seed": 53,
+      "stages": [],
+      "task_id": "comp_dev_depth_1"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.004315700149163604,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "ADAPT",
+      "depth": 3,
+      "family": "composition_depth",
+      "model_family": "adapted_symbolic",
+      "role_permutation": false,
+      "seed": 53,
+      "stages": [
+        "adapt"
+      ],
+      "task_id": "comp_dev_depth_3"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.0020053000189363956,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "REUSE",
+      "depth": 5,
+      "family": "composition_depth",
+      "model_family": "symbolic_m4",
+      "role_permutation": false,
+      "seed": 53,
+      "stages": [],
+      "task_id": "comp_dev_depth_5"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.005327200051397085,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "ADAPT",
+      "depth": 10,
+      "family": "composition_depth",
+      "model_family": "adapted_symbolic",
+      "role_permutation": false,
+      "seed": 53,
+      "stages": [
+        "adapt"
+      ],
+      "task_id": "comp_dev_depth_10"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.004833699902519584,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "ADAPT",
+      "depth": 20,
+      "family": "composition_depth",
+      "model_family": "adapted_symbolic",
+      "role_permutation": false,
+      "seed": 53,
+      "stages": [
+        "adapt"
+      ],
+      "task_id": "comp_dev_depth_20"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.20833333333333334,
+      "acquisition_seconds": 0.004831900121644139,
+      "architecture": "symbolic_cached",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_gf",
+      "model_family": "symbolic_cached",
+      "seed": 53,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_gf"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.22916666666666666,
+      "acquisition_seconds": 0.004640799947082996,
+      "architecture": "symbolic_cached",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_fg",
+      "model_family": "symbolic_cached",
+      "seed": 53,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_fg"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.3125,
+      "acquisition_seconds": 0.004475800087675452,
+      "architecture": "symbolic_cached",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_h_after_f",
+      "model_family": "symbolic_cached",
+      "seed": 53,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_h_after_f"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.22916666666666666,
+      "acquisition_seconds": 0.003980600042268634,
+      "architecture": "symbolic_cached",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_role_permutation",
+      "model_family": "symbolic_cached",
+      "seed": 53,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_role_swap"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.006146100116893649,
+      "architecture": "symbolic_cached",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": 5,
+      "family": "composition_depth",
+      "model_family": "symbolic_cached",
+      "seed": 53,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_depth_5"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.008350000018253922,
+      "architecture": "symbolic_first_fallback",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_gf",
+      "model_family": "symbolic_first_fallback",
+      "seed": 53,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_gf"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.006908799987286329,
+      "architecture": "symbolic_first_fallback",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_fg",
+      "model_family": "symbolic_first_fallback",
+      "seed": 53,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_fg"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.8958333333333334,
+      "acquisition_seconds": 0.010418999940156937,
+      "architecture": "symbolic_first_fallback",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_h_after_f",
+      "model_family": "symbolic_first_fallback",
+      "seed": 53,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_h_after_f"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.46553590008988976,
+      "architecture": "symbolic_first_fallback",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_role_permutation",
+      "model_family": "symbolic_first_fallback",
+      "seed": 53,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_role_swap"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.011740799993276596,
+      "architecture": "symbolic_first_fallback",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": 5,
+      "family": "composition_depth",
+      "model_family": "symbolic_first_fallback",
+      "seed": 53,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_depth_5"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.6135891999583691,
+      "architecture": "independent_neural_matched",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_gf",
+      "model_family": "independent_neural_matched",
+      "seed": 53,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_gf"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.6137314001098275,
+      "architecture": "independent_neural_matched",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_fg",
+      "model_family": "independent_neural_matched",
+      "seed": 53,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_fg"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.6138691001106054,
+      "architecture": "independent_neural_matched",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_h_after_f",
+      "model_family": "independent_neural_matched",
+      "seed": 53,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_h_after_f"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9375,
+      "acquisition_seconds": 0.615405400050804,
+      "architecture": "independent_neural_matched",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_role_permutation",
+      "model_family": "independent_neural_matched",
+      "seed": 53,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_role_swap"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.6739881001412868,
+      "architecture": "independent_neural_matched",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": 5,
+      "family": "composition_depth",
+      "model_family": "independent_neural_matched",
+      "seed": 53,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_depth_5"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.48116869991645217,
+      "architecture": "original_m52_mesh",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_gf",
+      "model_family": "original_m52_mesh",
+      "seed": 53,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_gf"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.5194480000063777,
+      "architecture": "original_m52_mesh",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_fg",
+      "model_family": "original_m52_mesh",
+      "seed": 53,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_fg"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.49334729998372495,
+      "architecture": "original_m52_mesh",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_h_after_f",
+      "model_family": "original_m52_mesh",
+      "seed": 53,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_h_after_f"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.49400189984589815,
+      "architecture": "original_m52_mesh",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_role_permutation",
+      "model_family": "original_m52_mesh",
+      "seed": 53,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_role_swap"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.398086000001058,
+      "architecture": "original_m52_mesh",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": 5,
+      "family": "composition_depth",
+      "model_family": "original_m52_mesh",
+      "seed": 53,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_depth_5"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.003966999938711524,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "COMPOSE",
+      "depth": null,
+      "family": "composition_order_gf",
+      "model_family": "composed_symbolic",
+      "role_permutation": false,
+      "seed": 54,
+      "stages": [
+        "adapt",
+        "compose"
+      ],
+      "task_id": "comp_dev_order_gf"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.005846599815413356,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "COMPOSE",
+      "depth": null,
+      "family": "composition_order_fg",
+      "model_family": "composed_symbolic",
+      "role_permutation": false,
+      "seed": 54,
+      "stages": [
+        "adapt",
+        "compose"
+      ],
+      "task_id": "comp_dev_order_fg"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.00323119992390275,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "COMPOSE",
+      "depth": null,
+      "family": "composition_h_after_f",
+      "model_family": "composed_symbolic",
+      "role_permutation": false,
+      "seed": 54,
+      "stages": [
+        "compose"
+      ],
+      "task_id": "comp_dev_h_after_f"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.003439699998125434,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "COMPOSE",
+      "depth": null,
+      "family": "composition_role_permutation",
+      "model_family": "composed_symbolic",
+      "role_permutation": true,
+      "seed": 54,
+      "stages": [
+        "compose"
+      ],
+      "task_id": "comp_dev_role_swap"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.001646100077778101,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "REUSE",
+      "depth": 1,
+      "family": "composition_depth",
+      "model_family": "symbolic_m4",
+      "role_permutation": false,
+      "seed": 54,
+      "stages": [],
+      "task_id": "comp_dev_depth_1"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.0040929000824689865,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "ADAPT",
+      "depth": 3,
+      "family": "composition_depth",
+      "model_family": "adapted_symbolic",
+      "role_permutation": false,
+      "seed": 54,
+      "stages": [
+        "adapt"
+      ],
+      "task_id": "comp_dev_depth_3"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.0018863000441342592,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "REUSE",
+      "depth": 5,
+      "family": "composition_depth",
+      "model_family": "symbolic_m4",
+      "role_permutation": false,
+      "seed": 54,
+      "stages": [],
+      "task_id": "comp_dev_depth_5"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.004149900050833821,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "ADAPT",
+      "depth": 10,
+      "family": "composition_depth",
+      "model_family": "adapted_symbolic",
+      "role_permutation": false,
+      "seed": 54,
+      "stages": [
+        "adapt"
+      ],
+      "task_id": "comp_dev_depth_10"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.00496200006455183,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "ADAPT",
+      "depth": 20,
+      "family": "composition_depth",
+      "model_family": "adapted_symbolic",
+      "role_permutation": false,
+      "seed": 54,
+      "stages": [
+        "adapt"
+      ],
+      "task_id": "comp_dev_depth_20"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.20833333333333334,
+      "acquisition_seconds": 0.004493999993428588,
+      "architecture": "symbolic_cached",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_gf",
+      "model_family": "symbolic_cached",
+      "seed": 54,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_gf"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.22916666666666666,
+      "acquisition_seconds": 0.003321200143545866,
+      "architecture": "symbolic_cached",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_fg",
+      "model_family": "symbolic_cached",
+      "seed": 54,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_fg"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.3333333333333333,
+      "acquisition_seconds": 0.004076299956068397,
+      "architecture": "symbolic_cached",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_h_after_f",
+      "model_family": "symbolic_cached",
+      "seed": 54,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_h_after_f"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.25,
+      "acquisition_seconds": 0.0038798998575657606,
+      "architecture": "symbolic_cached",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_role_permutation",
+      "model_family": "symbolic_cached",
+      "seed": 54,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_role_swap"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.00643279985524714,
+      "architecture": "symbolic_cached",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": 5,
+      "family": "composition_depth",
+      "model_family": "symbolic_cached",
+      "seed": 54,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_depth_5"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.00607040012255311,
+      "architecture": "symbolic_first_fallback",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_gf",
+      "model_family": "symbolic_first_fallback",
+      "seed": 54,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_gf"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.006936199963092804,
+      "architecture": "symbolic_first_fallback",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_fg",
+      "model_family": "symbolic_first_fallback",
+      "seed": 54,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_fg"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.8958333333333334,
+      "acquisition_seconds": 0.010444599902257323,
+      "architecture": "symbolic_first_fallback",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_h_after_f",
+      "model_family": "symbolic_first_fallback",
+      "seed": 54,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_h_after_f"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.875,
+      "acquisition_seconds": 0.01086320006288588,
+      "architecture": "symbolic_first_fallback",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_role_permutation",
+      "model_family": "symbolic_first_fallback",
+      "seed": 54,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_role_swap"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.008382800035178661,
+      "architecture": "symbolic_first_fallback",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": 5,
+      "family": "composition_depth",
+      "model_family": "symbolic_first_fallback",
+      "seed": 54,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_depth_5"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.6171275998931378,
+      "architecture": "independent_neural_matched",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_gf",
+      "model_family": "independent_neural_matched",
+      "seed": 54,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_gf"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.6184714001137763,
+      "architecture": "independent_neural_matched",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_fg",
+      "model_family": "independent_neural_matched",
+      "seed": 54,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_fg"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.619145100004971,
+      "architecture": "independent_neural_matched",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_h_after_f",
+      "model_family": "independent_neural_matched",
+      "seed": 54,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_h_after_f"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.6090597999282181,
+      "architecture": "independent_neural_matched",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_role_permutation",
+      "model_family": "independent_neural_matched",
+      "seed": 54,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_role_swap"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.611381100025028,
+      "architecture": "independent_neural_matched",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": 5,
+      "family": "composition_depth",
+      "model_family": "independent_neural_matched",
+      "seed": 54,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_depth_5"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.4801002999302,
+      "architecture": "original_m52_mesh",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_gf",
+      "model_family": "original_m52_mesh",
+      "seed": 54,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_gf"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.46467489982023835,
+      "architecture": "original_m52_mesh",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_fg",
+      "model_family": "original_m52_mesh",
+      "seed": 54,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_fg"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.47682380001060665,
+      "architecture": "original_m52_mesh",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_h_after_f",
+      "model_family": "original_m52_mesh",
+      "seed": 54,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_h_after_f"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.48450989997945726,
+      "architecture": "original_m52_mesh",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_role_permutation",
+      "model_family": "original_m52_mesh",
+      "seed": 54,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_role_swap"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.40351159987039864,
+      "architecture": "original_m52_mesh",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": 5,
+      "family": "composition_depth",
+      "model_family": "original_m52_mesh",
+      "seed": 54,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_depth_5"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.004606399917975068,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "COMPOSE",
+      "depth": null,
+      "family": "composition_order_gf",
+      "model_family": "composed_symbolic",
+      "role_permutation": false,
+      "seed": 55,
+      "stages": [
+        "adapt",
+        "compose"
+      ],
+      "task_id": "comp_dev_order_gf"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.004799199989065528,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "COMPOSE",
+      "depth": null,
+      "family": "composition_order_fg",
+      "model_family": "composed_symbolic",
+      "role_permutation": false,
+      "seed": 55,
+      "stages": [
+        "adapt",
+        "compose"
+      ],
+      "task_id": "comp_dev_order_fg"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.003531700000166893,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "COMPOSE",
+      "depth": null,
+      "family": "composition_h_after_f",
+      "model_family": "composed_symbolic",
+      "role_permutation": false,
+      "seed": 55,
+      "stages": [
+        "compose"
+      ],
+      "task_id": "comp_dev_h_after_f"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.004735800204798579,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "COMPOSE",
+      "depth": null,
+      "family": "composition_role_permutation",
+      "model_family": "composed_symbolic",
+      "role_permutation": true,
+      "seed": 55,
+      "stages": [
+        "compose"
+      ],
+      "task_id": "comp_dev_role_swap"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.001934099942445755,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "REUSE",
+      "depth": 1,
+      "family": "composition_depth",
+      "model_family": "symbolic_m4",
+      "role_permutation": false,
+      "seed": 55,
+      "stages": [],
+      "task_id": "comp_dev_depth_1"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.0042848000302910805,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "ADAPT",
+      "depth": 3,
+      "family": "composition_depth",
+      "model_family": "adapted_symbolic",
+      "role_permutation": false,
+      "seed": 55,
+      "stages": [
+        "adapt"
+      ],
+      "task_id": "comp_dev_depth_3"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.0022516001481562853,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "REUSE",
+      "depth": 5,
+      "family": "composition_depth",
+      "model_family": "symbolic_m4",
+      "role_permutation": false,
+      "seed": 55,
+      "stages": [],
+      "task_id": "comp_dev_depth_5"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.005010999972000718,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "ADAPT",
+      "depth": 10,
+      "family": "composition_depth",
+      "model_family": "adapted_symbolic",
+      "role_permutation": false,
+      "seed": 55,
+      "stages": [
+        "adapt"
+      ],
+      "task_id": "comp_dev_depth_10"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.005299899959936738,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "ADAPT",
+      "depth": 20,
+      "family": "composition_depth",
+      "model_family": "adapted_symbolic",
+      "role_permutation": false,
+      "seed": 55,
+      "stages": [
+        "adapt"
+      ],
+      "task_id": "comp_dev_depth_20"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.22916666666666666,
+      "acquisition_seconds": 0.007955299923196435,
+      "architecture": "symbolic_cached",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_gf",
+      "model_family": "symbolic_cached",
+      "seed": 55,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_gf"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.2916666666666667,
+      "acquisition_seconds": 0.0037580998614430428,
+      "architecture": "symbolic_cached",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_fg",
+      "model_family": "symbolic_cached",
+      "seed": 55,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_fg"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.22916666666666666,
+      "acquisition_seconds": 0.004279300104826689,
+      "architecture": "symbolic_cached",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_h_after_f",
+      "model_family": "symbolic_cached",
+      "seed": 55,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_h_after_f"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.22916666666666666,
+      "acquisition_seconds": 0.004279199987649918,
+      "architecture": "symbolic_cached",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_role_permutation",
+      "model_family": "symbolic_cached",
+      "seed": 55,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_role_swap"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.005975000094622374,
+      "architecture": "symbolic_cached",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": 5,
+      "family": "composition_depth",
+      "model_family": "symbolic_cached",
+      "seed": 55,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_depth_5"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.006054899888113141,
+      "architecture": "symbolic_first_fallback",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_gf",
+      "model_family": "symbolic_first_fallback",
+      "seed": 55,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_gf"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.006469799904152751,
+      "architecture": "symbolic_first_fallback",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_fg",
+      "model_family": "symbolic_first_fallback",
+      "seed": 55,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_fg"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.8333333333333334,
+      "acquisition_seconds": 0.009291700087487698,
+      "architecture": "symbolic_first_fallback",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_h_after_f",
+      "model_family": "symbolic_first_fallback",
+      "seed": 55,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_h_after_f"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.45069149998016655,
+      "architecture": "symbolic_first_fallback",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_role_permutation",
+      "model_family": "symbolic_first_fallback",
+      "seed": 55,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_role_swap"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.007115700049325824,
+      "architecture": "symbolic_first_fallback",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": 5,
+      "family": "composition_depth",
+      "model_family": "symbolic_first_fallback",
+      "seed": 55,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_depth_5"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.6137258999515325,
+      "architecture": "independent_neural_matched",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_gf",
+      "model_family": "independent_neural_matched",
+      "seed": 55,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_gf"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.6236234998796135,
+      "architecture": "independent_neural_matched",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_fg",
+      "model_family": "independent_neural_matched",
+      "seed": 55,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_fg"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.7799721001647413,
+      "architecture": "independent_neural_matched",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_h_after_f",
+      "model_family": "independent_neural_matched",
+      "seed": 55,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_h_after_f"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.6250066000502557,
+      "architecture": "independent_neural_matched",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_role_permutation",
+      "model_family": "independent_neural_matched",
+      "seed": 55,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_role_swap"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.6013396000489593,
+      "architecture": "independent_neural_matched",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": 5,
+      "family": "composition_depth",
+      "model_family": "independent_neural_matched",
+      "seed": 55,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_depth_5"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.47098009986802936,
+      "architecture": "original_m52_mesh",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_gf",
+      "model_family": "original_m52_mesh",
+      "seed": 55,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_gf"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.4867078000679612,
+      "architecture": "original_m52_mesh",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_fg",
+      "model_family": "original_m52_mesh",
+      "seed": 55,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_fg"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.4891558000817895,
+      "architecture": "original_m52_mesh",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_h_after_f",
+      "model_family": "original_m52_mesh",
+      "seed": 55,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_h_after_f"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.49957440001890063,
+      "architecture": "original_m52_mesh",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_role_permutation",
+      "model_family": "original_m52_mesh",
+      "seed": 55,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_role_swap"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.40275840018875897,
+      "architecture": "original_m52_mesh",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": 5,
+      "family": "composition_depth",
+      "model_family": "original_m52_mesh",
+      "seed": 55,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_depth_5"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.004509699996560812,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "COMPOSE",
+      "depth": null,
+      "family": "composition_order_gf",
+      "model_family": "composed_symbolic",
+      "role_permutation": false,
+      "seed": 56,
+      "stages": [
+        "adapt",
+        "compose"
+      ],
+      "task_id": "comp_dev_order_gf"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.0046172000002115965,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "COMPOSE",
+      "depth": null,
+      "family": "composition_order_fg",
+      "model_family": "composed_symbolic",
+      "role_permutation": false,
+      "seed": 56,
+      "stages": [
+        "adapt",
+        "compose"
+      ],
+      "task_id": "comp_dev_order_fg"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.0030539000872522593,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "COMPOSE",
+      "depth": null,
+      "family": "composition_h_after_f",
+      "model_family": "composed_symbolic",
+      "role_permutation": false,
+      "seed": 56,
+      "stages": [
+        "compose"
+      ],
+      "task_id": "comp_dev_h_after_f"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.0040119001641869545,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "COMPOSE",
+      "depth": null,
+      "family": "composition_role_permutation",
+      "model_family": "composed_symbolic",
+      "role_permutation": true,
+      "seed": 56,
+      "stages": [
+        "compose"
+      ],
+      "task_id": "comp_dev_role_swap"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.0017133001238107681,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "REUSE",
+      "depth": 1,
+      "family": "composition_depth",
+      "model_family": "symbolic_m4",
+      "role_permutation": false,
+      "seed": 56,
+      "stages": [],
+      "task_id": "comp_dev_depth_1"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.004911500029265881,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "ADAPT",
+      "depth": 3,
+      "family": "composition_depth",
+      "model_family": "adapted_symbolic",
+      "role_permutation": false,
+      "seed": 56,
+      "stages": [
+        "adapt"
+      ],
+      "task_id": "comp_dev_depth_3"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.0018724999390542507,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "REUSE",
+      "depth": 5,
+      "family": "composition_depth",
+      "model_family": "symbolic_m4",
+      "role_permutation": false,
+      "seed": 56,
+      "stages": [],
+      "task_id": "comp_dev_depth_5"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.0043289999011904,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "ADAPT",
+      "depth": 10,
+      "family": "composition_depth",
+      "model_family": "adapted_symbolic",
+      "role_permutation": false,
+      "seed": 56,
+      "stages": [
+        "adapt"
+      ],
+      "task_id": "comp_dev_depth_10"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.00465049990452826,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "ADAPT",
+      "depth": 20,
+      "family": "composition_depth",
+      "model_family": "adapted_symbolic",
+      "role_permutation": false,
+      "seed": 56,
+      "stages": [
+        "adapt"
+      ],
+      "task_id": "comp_dev_depth_20"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.3125,
+      "acquisition_seconds": 0.0033150999806821346,
+      "architecture": "symbolic_cached",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_gf",
+      "model_family": "symbolic_cached",
+      "seed": 56,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_gf"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.20833333333333334,
+      "acquisition_seconds": 0.003361700102686882,
+      "architecture": "symbolic_cached",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_fg",
+      "model_family": "symbolic_cached",
+      "seed": 56,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_fg"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.20833333333333334,
+      "acquisition_seconds": 0.00410689995624125,
+      "architecture": "symbolic_cached",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_h_after_f",
+      "model_family": "symbolic_cached",
+      "seed": 56,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_h_after_f"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.3125,
+      "acquisition_seconds": 0.003723100060597062,
+      "architecture": "symbolic_cached",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_role_permutation",
+      "model_family": "symbolic_cached",
+      "seed": 56,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_role_swap"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.007489100098609924,
+      "architecture": "symbolic_cached",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": 5,
+      "family": "composition_depth",
+      "model_family": "symbolic_cached",
+      "seed": 56,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_depth_5"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.0058026001788675785,
+      "architecture": "symbolic_first_fallback",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_gf",
+      "model_family": "symbolic_first_fallback",
+      "seed": 56,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_gf"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.007512900047004223,
+      "architecture": "symbolic_first_fallback",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_fg",
+      "model_family": "symbolic_first_fallback",
+      "seed": 56,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_fg"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.010038299951702356,
+      "architecture": "symbolic_first_fallback",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_h_after_f",
+      "model_family": "symbolic_first_fallback",
+      "seed": 56,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_h_after_f"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.9583333333333334,
+      "acquisition_seconds": 0.010232500033453107,
+      "architecture": "symbolic_first_fallback",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_role_permutation",
+      "model_family": "symbolic_first_fallback",
+      "seed": 56,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_role_swap"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.006864000111818314,
+      "architecture": "symbolic_first_fallback",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": 5,
+      "family": "composition_depth",
+      "model_family": "symbolic_first_fallback",
+      "seed": 56,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_depth_5"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.5993023000191897,
+      "architecture": "independent_neural_matched",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_gf",
+      "model_family": "independent_neural_matched",
+      "seed": 56,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_gf"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.635642500128597,
+      "architecture": "independent_neural_matched",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_fg",
+      "model_family": "independent_neural_matched",
+      "seed": 56,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_fg"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.6081101999152452,
+      "architecture": "independent_neural_matched",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_h_after_f",
+      "model_family": "independent_neural_matched",
+      "seed": 56,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_h_after_f"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.6235984000377357,
+      "architecture": "independent_neural_matched",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_role_permutation",
+      "model_family": "independent_neural_matched",
+      "seed": 56,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_role_swap"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.6086145997978747,
+      "architecture": "independent_neural_matched",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": 5,
+      "family": "composition_depth",
+      "model_family": "independent_neural_matched",
+      "seed": 56,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_depth_5"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.47725880006328225,
+      "architecture": "original_m52_mesh",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_gf",
+      "model_family": "original_m52_mesh",
+      "seed": 56,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_gf"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.4634247999638319,
+      "architecture": "original_m52_mesh",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_fg",
+      "model_family": "original_m52_mesh",
+      "seed": 56,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_fg"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.46959430002607405,
+      "architecture": "original_m52_mesh",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_h_after_f",
+      "model_family": "original_m52_mesh",
+      "seed": 56,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_h_after_f"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.48797200014814734,
+      "architecture": "original_m52_mesh",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_role_permutation",
+      "model_family": "original_m52_mesh",
+      "seed": 56,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_role_swap"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.4040787999983877,
+      "architecture": "original_m52_mesh",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": 5,
+      "family": "composition_depth",
+      "model_family": "original_m52_mesh",
+      "seed": 56,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_depth_5"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.006608299911022186,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "COMPOSE",
+      "depth": null,
+      "family": "composition_order_gf",
+      "model_family": "composed_symbolic",
+      "role_permutation": false,
+      "seed": 57,
+      "stages": [
+        "adapt",
+        "compose"
+      ],
+      "task_id": "comp_dev_order_gf"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.004203899996355176,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "COMPOSE",
+      "depth": null,
+      "family": "composition_order_fg",
+      "model_family": "composed_symbolic",
+      "role_permutation": false,
+      "seed": 57,
+      "stages": [
+        "adapt",
+        "compose"
+      ],
+      "task_id": "comp_dev_order_fg"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.0037129998672753572,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "COMPOSE",
+      "depth": null,
+      "family": "composition_h_after_f",
+      "model_family": "composed_symbolic",
+      "role_permutation": false,
+      "seed": 57,
+      "stages": [
+        "compose"
+      ],
+      "task_id": "comp_dev_h_after_f"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.003345599863678217,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "COMPOSE",
+      "depth": null,
+      "family": "composition_role_permutation",
+      "model_family": "composed_symbolic",
+      "role_permutation": true,
+      "seed": 57,
+      "stages": [
+        "compose"
+      ],
+      "task_id": "comp_dev_role_swap"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.0016741000581532717,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "REUSE",
+      "depth": 1,
+      "family": "composition_depth",
+      "model_family": "symbolic_m4",
+      "role_permutation": false,
+      "seed": 57,
+      "stages": [],
+      "task_id": "comp_dev_depth_1"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.004841600079089403,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "ADAPT",
+      "depth": 3,
+      "family": "composition_depth",
+      "model_family": "adapted_symbolic",
+      "role_permutation": false,
+      "seed": 57,
+      "stages": [
+        "adapt"
+      ],
+      "task_id": "comp_dev_depth_3"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.001966699957847595,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "REUSE",
+      "depth": 5,
+      "family": "composition_depth",
+      "model_family": "symbolic_m4",
+      "role_permutation": false,
+      "seed": 57,
+      "stages": [],
+      "task_id": "comp_dev_depth_5"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.004148900043219328,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "ADAPT",
+      "depth": 10,
+      "family": "composition_depth",
+      "model_family": "adapted_symbolic",
+      "role_permutation": false,
+      "seed": 57,
+      "stages": [
+        "adapt"
+      ],
+      "task_id": "comp_dev_depth_10"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.004566499963402748,
+      "architecture": "adaptive_m53_mesh",
+      "components": [
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00001",
+          "task_id": "comp_dev_f"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00002",
+          "task_id": "comp_dev_g"
+        },
+        {
+          "accepted": true,
+          "decision": "DISCOVER_SYMBOLIC",
+          "model_family": "symbolic_m4",
+          "registry_id": "c_00003",
+          "task_id": "comp_dev_h"
+        }
+      ],
+      "decision": "ADAPT",
+      "depth": 20,
+      "family": "composition_depth",
+      "model_family": "adapted_symbolic",
+      "role_permutation": false,
+      "seed": 57,
+      "stages": [
+        "adapt"
+      ],
+      "task_id": "comp_dev_depth_20"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.2708333333333333,
+      "acquisition_seconds": 0.004441400058567524,
+      "architecture": "symbolic_cached",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_gf",
+      "model_family": "symbolic_cached",
+      "seed": 57,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_gf"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.2708333333333333,
+      "acquisition_seconds": 0.0033160001039505005,
+      "architecture": "symbolic_cached",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_fg",
+      "model_family": "symbolic_cached",
+      "seed": 57,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_fg"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.20833333333333334,
+      "acquisition_seconds": 0.00425649993121624,
+      "architecture": "symbolic_cached",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_h_after_f",
+      "model_family": "symbolic_cached",
+      "seed": 57,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_h_after_f"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.20833333333333334,
+      "acquisition_seconds": 0.0041149999015033245,
+      "architecture": "symbolic_cached",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_role_permutation",
+      "model_family": "symbolic_cached",
+      "seed": 57,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_role_swap"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.005572000052779913,
+      "architecture": "symbolic_cached",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": 5,
+      "family": "composition_depth",
+      "model_family": "symbolic_cached",
+      "seed": 57,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_depth_5"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.005775799974799156,
+      "architecture": "symbolic_first_fallback",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_gf",
+      "model_family": "symbolic_first_fallback",
+      "seed": 57,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_gf"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.008084899978712201,
+      "architecture": "symbolic_first_fallback",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_fg",
+      "model_family": "symbolic_first_fallback",
+      "seed": 57,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_fg"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.010018000146374106,
+      "architecture": "symbolic_first_fallback",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_h_after_f",
+      "model_family": "symbolic_first_fallback",
+      "seed": 57,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_h_after_f"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.8958333333333334,
+      "acquisition_seconds": 0.4591986001469195,
+      "architecture": "symbolic_first_fallback",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_role_permutation",
+      "model_family": "symbolic_first_fallback",
+      "seed": 57,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_role_swap"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.006592799909412861,
+      "architecture": "symbolic_first_fallback",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": 5,
+      "family": "composition_depth",
+      "model_family": "symbolic_first_fallback",
+      "seed": 57,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_depth_5"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.614195599919185,
+      "architecture": "independent_neural_matched",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_gf",
+      "model_family": "independent_neural_matched",
+      "seed": 57,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_gf"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.6097700998652726,
+      "architecture": "independent_neural_matched",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_fg",
+      "model_family": "independent_neural_matched",
+      "seed": 57,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_fg"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.6170101000461727,
+      "architecture": "independent_neural_matched",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_h_after_f",
+      "model_family": "independent_neural_matched",
+      "seed": 57,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_h_after_f"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.8958333333333334,
+      "acquisition_seconds": 0.6131449001841247,
+      "architecture": "independent_neural_matched",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_role_permutation",
+      "model_family": "independent_neural_matched",
+      "seed": 57,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_role_swap"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.612005699891597,
+      "architecture": "independent_neural_matched",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": 5,
+      "family": "composition_depth",
+      "model_family": "independent_neural_matched",
+      "seed": 57,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_depth_5"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.4904651001561433,
+      "architecture": "original_m52_mesh",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_gf",
+      "model_family": "original_m52_mesh",
+      "seed": 57,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_gf"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.547369500156492,
+      "architecture": "original_m52_mesh",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_order_fg",
+      "model_family": "original_m52_mesh",
+      "seed": 57,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_order_fg"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.4872025998774916,
+      "architecture": "original_m52_mesh",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_h_after_f",
+      "model_family": "original_m52_mesh",
+      "seed": 57,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_h_after_f"
+    },
+    {
+      "accepted": true,
+      "accuracy": 0.8958333333333334,
+      "acquisition_seconds": 0.5270225000567734,
+      "architecture": "original_m52_mesh",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": null,
+      "family": "composition_role_permutation",
+      "model_family": "original_m52_mesh",
+      "seed": 57,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_role_swap"
+    },
+    {
+      "accepted": true,
+      "accuracy": 1.0,
+      "acquisition_seconds": 0.4041005000472069,
+      "architecture": "original_m52_mesh",
+      "components": [],
+      "decision": "baseline_fit",
+      "depth": 5,
+      "family": "composition_depth",
+      "model_family": "original_m52_mesh",
+      "seed": 57,
+      "stages": [
+        "component_training"
+      ],
+      "task_id": "comp_dev_depth_5"
+    }
+  ],
+  "wall_seconds": 40.98544880002737
+}

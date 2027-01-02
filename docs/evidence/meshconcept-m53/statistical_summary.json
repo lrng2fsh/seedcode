@@ -1,0 +1,349 @@
+{
+  "gate_d": {
+    "accuracy_diff_adaptive_minus_original": {
+      "max": 1.0,
+      "mean": 0.1155,
+      "median": 0.0,
+      "min": -0.65,
+      "n": 50,
+      "p10": -0.1275,
+      "p25": 0.0,
+      "p75": 0.14583333333333326,
+      "p90": 0.66875,
+      "std": 0.3185564360483803
+    },
+    "accuracy_diff_bootstrap_ci95": {
+      "ci95": [
+        0.03291666666666667,
+        0.2075
+      ],
+      "mean": 0.1155,
+      "method": "paired percentile bootstrap",
+      "n": 50,
+      "n_boot": 2000
+    },
+    "adaptive_cumulative_acquisition_seconds": 12.245537300594151,
+    "cost_reduction_fraction": 0.7952308756462534,
+    "distinct_seeds": 5,
+    "matched_information_budget": true,
+    "original_cumulative_acquisition_seconds": 59.80167830106802,
+    "paired_scenarios": 50,
+    "satisfied": true,
+    "thresholds": {
+      "max_accuracy_degradation": 0.02,
+      "min_cost_reduction": 0.3,
+      "paired_seeds_min": 5
+    }
+  },
+  "gate_e_pareto": {
+    "accuracy_qualified_baselines": [
+      "symbolic_first_fallback"
+    ],
+    "architecture_metrics": {
+      "adaptive_m53_mesh": {
+        "mean_accuracy": 0.9346666666666666,
+        "mean_warm_accuracy": 0.9346666666666666,
+        "mean_warm_reuse_cost_included_in_cold_comparison": false,
+        "median_accuracy": 1.0,
+        "median_acquisition_seconds": 0.0766316499793902,
+        "median_peak_cpu_bytes": 2207039488.0,
+        "median_storage_bytes": 10490.0,
+        "median_warm_reuse_seconds": 0.0036413499619811773,
+        "n_paired": 50,
+        "paired_accuracy_diff_adaptive_minus_baseline": {
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 50,
+          "p10": 0.0,
+          "p25": 0.0,
+          "p75": 0.0,
+          "p90": 0.0,
+          "std": 0.0
+        },
+        "total_acquisition_seconds": 12.245537300594151,
+        "total_warm_reuse_seconds": 0.4315907994750887,
+        "warm_reuse_measured_rows": 50
+      },
+      "conventional_hybrid": {
+        "mean_accuracy": 0.8191666666666667,
+        "mean_warm_accuracy": 0.8191666666666667,
+        "mean_warm_reuse_cost_included_in_cold_comparison": false,
+        "median_accuracy": 0.9770833333333333,
+        "median_acquisition_seconds": 1.3053750998806208,
+        "median_peak_cpu_bytes": 2207039488.0,
+        "median_storage_bytes": 11594.0,
+        "median_warm_reuse_seconds": 0.03409660002216697,
+        "n_paired": 50,
+        "paired_accuracy_diff_adaptive_minus_baseline": {
+          "max": 1.0,
+          "mean": 0.1155,
+          "median": 0.0,
+          "min": -0.65,
+          "n": 50,
+          "p10": -0.1275,
+          "p25": 0.0,
+          "p75": 0.14583333333333326,
+          "p90": 0.66875,
+          "std": 0.3185564360483803
+        },
+        "total_acquisition_seconds": 58.19382579927333,
+        "total_warm_reuse_seconds": 1.3487321995198727,
+        "warm_reuse_measured_rows": 50
+      },
+      "conventional_modular": {
+        "mean_accuracy": 0.8375208333333333,
+        "mean_warm_accuracy": 0.8375208333333333,
+        "mean_warm_reuse_cost_included_in_cold_comparison": false,
+        "median_accuracy": 0.8541666666666666,
+        "median_acquisition_seconds": 0.8059276001295075,
+        "median_peak_cpu_bytes": 2207039488.0,
+        "median_storage_bytes": 12753.5,
+        "median_warm_reuse_seconds": 0.042304250062443316,
+        "n_paired": 50,
+        "paired_accuracy_diff_adaptive_minus_baseline": {
+          "max": 0.5625,
+          "mean": 0.09714583333333333,
+          "median": 0.03750000000000003,
+          "min": -0.65,
+          "n": 50,
+          "p10": -0.0020833333333333294,
+          "p25": 0.0,
+          "p75": 0.1875,
+          "p90": 0.3562500000000001,
+          "std": 0.1987106801352197
+        },
+        "total_acquisition_seconds": 40.24162790062837,
+        "total_warm_reuse_seconds": 2.1516557997092605,
+        "warm_reuse_measured_rows": 50
+      },
+      "independent_neural_matched": {
+        "mean_accuracy": 0.7170833333333333,
+        "mean_warm_accuracy": 0.7170833333333333,
+        "mean_warm_reuse_cost_included_in_cold_comparison": false,
+        "median_accuracy": 0.8125,
+        "median_acquisition_seconds": 0.8357620000606403,
+        "median_peak_cpu_bytes": 2207039488.0,
+        "median_storage_bytes": 20528.0,
+        "median_warm_reuse_seconds": 0.1001838999800384,
+        "n_paired": 50,
+        "paired_accuracy_diff_adaptive_minus_baseline": {
+          "max": 0.9166666666666666,
+          "mean": 0.21758333333333332,
+          "median": 0.03333333333333338,
+          "min": -0.275,
+          "n": 50,
+          "p10": 0.0,
+          "p25": 0.0,
+          "p75": 0.34375,
+          "p90": 0.79375,
+          "std": 0.32098436015968157
+        },
+        "total_acquisition_seconds": 42.20618060044944,
+        "total_warm_reuse_seconds": 5.106460300507024,
+        "warm_reuse_measured_rows": 50
+      },
+      "monolithic_replay": {
+        "mean_accuracy": 0.8019166666666666,
+        "mean_warm_accuracy": 0.8019166666666666,
+        "mean_warm_reuse_cost_included_in_cold_comparison": false,
+        "median_accuracy": 0.9666666666666667,
+        "median_acquisition_seconds": 0.6718598998850212,
+        "median_peak_cpu_bytes": 2207039488.0,
+        "median_storage_bytes": 11581.0,
+        "median_warm_reuse_seconds": 0.03473960002884269,
+        "n_paired": 50,
+        "paired_accuracy_diff_adaptive_minus_baseline": {
+          "max": 1.0,
+          "mean": 0.13275,
+          "median": 0.0,
+          "min": -0.65,
+          "n": 50,
+          "p10": -0.1275,
+          "p25": 0.0,
+          "p75": 0.24479166666666669,
+          "p90": 0.66875,
+          "std": 0.32640222749798486
+        },
+        "total_acquisition_seconds": 36.76687469962053,
+        "total_warm_reuse_seconds": 1.8076523002237082,
+        "warm_reuse_measured_rows": 50
+      },
+      "original_m52_mesh": {
+        "mean_accuracy": 0.8191666666666667,
+        "mean_warm_accuracy": 0.8191666666666667,
+        "mean_warm_reuse_cost_included_in_cold_comparison": false,
+        "median_accuracy": 0.9770833333333333,
+        "median_acquisition_seconds": 1.3384281500475481,
+        "median_peak_cpu_bytes": 2207039488.0,
+        "median_storage_bytes": 22065.5,
+        "median_warm_reuse_seconds": 0.03369544993620366,
+        "n_paired": 50,
+        "paired_accuracy_diff_adaptive_minus_baseline": {
+          "max": 1.0,
+          "mean": 0.1155,
+          "median": 0.0,
+          "min": -0.65,
+          "n": 50,
+          "p10": -0.1275,
+          "p25": 0.0,
+          "p75": 0.14583333333333326,
+          "p90": 0.66875,
+          "std": 0.3185564360483803
+        },
+        "total_acquisition_seconds": 59.80167830106802,
+        "total_warm_reuse_seconds": 1.358443200821057,
+        "warm_reuse_measured_rows": 50
+      },
+      "shared_monolithic_conditioned": {
+        "mean_accuracy": 0.7938333333333334,
+        "mean_warm_accuracy": 0.7938333333333334,
+        "mean_warm_reuse_cost_included_in_cold_comparison": false,
+        "median_accuracy": 0.9624999999999999,
+        "median_acquisition_seconds": 0.6756407499779016,
+        "median_peak_cpu_bytes": 2207039488.0,
+        "median_storage_bytes": 12337.0,
+        "median_warm_reuse_seconds": 0.035160050028935075,
+        "n_paired": 50,
+        "paired_accuracy_diff_adaptive_minus_baseline": {
+          "max": 0.9375,
+          "mean": 0.14083333333333334,
+          "median": 0.0,
+          "min": -0.65,
+          "n": 50,
+          "p10": -0.125,
+          "p25": 0.0,
+          "p75": 0.25,
+          "p90": 0.75,
+          "std": 0.3400482242044215
+        },
+        "total_acquisition_seconds": 34.274772700620815,
+        "total_warm_reuse_seconds": 1.8137053011450917,
+        "warm_reuse_measured_rows": 50
+      },
+      "symbolic_abstractions": {
+        "mean_accuracy": 0.8625,
+        "mean_warm_accuracy": 0.8625,
+        "mean_warm_reuse_cost_included_in_cold_comparison": false,
+        "median_accuracy": 1.0,
+        "median_acquisition_seconds": 0.05757904995698482,
+        "median_peak_cpu_bytes": 2207039488.0,
+        "median_storage_bytes": 2494.0,
+        "median_warm_reuse_seconds": 0.003003350109793246,
+        "n_paired": 50,
+        "paired_accuracy_diff_adaptive_minus_baseline": {
+          "max": 0.5208333333333334,
+          "mean": 0.07216666666666667,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 50,
+          "p10": 0.0,
+          "p25": 0.0,
+          "p75": 0.0,
+          "p90": 0.43875000000000003,
+          "std": 0.16831337862462473
+        },
+        "total_acquisition_seconds": 4.404338899301365,
+        "total_warm_reuse_seconds": 0.157224701019004,
+        "warm_reuse_measured_rows": 50
+      },
+      "symbolic_cached": {
+        "mean_accuracy": 0.48552083333333335,
+        "mean_warm_accuracy": 0.48552083333333335,
+        "mean_warm_reuse_cost_included_in_cold_comparison": false,
+        "median_accuracy": 0.3265625,
+        "median_acquisition_seconds": 0.018088549957610667,
+        "median_peak_cpu_bytes": 2207039488.0,
+        "median_storage_bytes": 882.0,
+        "median_warm_reuse_seconds": 0.0034101499477401376,
+        "n_paired": 50,
+        "paired_accuracy_diff_adaptive_minus_baseline": {
+          "max": 1.0,
+          "mean": 0.44914583333333336,
+          "median": 0.5765625,
+          "min": 0.0,
+          "n": 50,
+          "p10": 0.0,
+          "p25": 0.0,
+          "p75": 0.703125,
+          "p90": 0.8354166666666667,
+          "std": 0.3565939910668635
+        },
+        "total_acquisition_seconds": 2.0973572996445,
+        "total_warm_reuse_seconds": 0.17895530024543405,
+        "warm_reuse_measured_rows": 50
+      },
+      "symbolic_first_fallback": {
+        "mean_accuracy": 0.9346666666666666,
+        "mean_warm_accuracy": 0.9346666666666666,
+        "mean_warm_reuse_cost_included_in_cold_comparison": false,
+        "median_accuracy": 1.0,
+        "median_acquisition_seconds": 0.06378259998746216,
+        "median_peak_cpu_bytes": 2207039488.0,
+        "median_storage_bytes": 2496.0,
+        "median_warm_reuse_seconds": 0.0032676998525857925,
+        "n_paired": 50,
+        "paired_accuracy_diff_adaptive_minus_baseline": {
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 50,
+          "p10": 0.0,
+          "p25": 0.0,
+          "p75": 0.0,
+          "p90": 0.0,
+          "std": 0.0
+        },
+        "total_acquisition_seconds": 9.919200699776411,
+        "total_warm_reuse_seconds": 0.43350670067593455,
+        "warm_reuse_measured_rows": 50
+      }
+    },
+    "pareto_frontier": [
+      "symbolic_abstractions",
+      "symbolic_cached",
+      "symbolic_first_fallback"
+    ]
+  },
+  "gate_h_false_promotion_interval": {
+    "censored_experiments": 0,
+    "cluster_bootstrap": null,
+    "exact_binomial_95": [
+      0.003042086164809542,
+      0.08740715593059165
+    ],
+    "failed_runs": 0,
+    "missing_observations": 0,
+    "n": 80,
+    "rate": 0.025,
+    "successes": 2,
+    "threshold_sensitivity": {
+      "all_success": false,
+      "wilson_lower_bound": 0.006882893202970648
+    },
+    "wilson_95": [
+      0.006882893202970648,
+      0.0866443298557801
+    ]
+  },
+  "gate_status": {
+    "gate_a": true,
+    "gate_b": true,
+    "gate_c": true,
+    "gate_d": true,
+    "gate_e": false,
+    "gate_f": true,
+    "gate_g": false,
+    "gate_h": false,
+    "gate_i": true,
+    "gate_j": false,
+    "gate_k": true
+  },
+  "methods": {
+    "binary": "Wilson 95% + exact binomial 95%",
+    "grouping": "family:scenario:seed paired",
+    "paired": "paired percentile bootstrap 2000 resamples seed 5100"
+  }
+}
