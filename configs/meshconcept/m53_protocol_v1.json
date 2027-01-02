@@ -1,0 +1,105 @@
+{
+  "schema_version": "meshconcept-m53-protocol-v1",
+  "protocol_id": "meshconcept-m53-v1",
+  "seeds": [53, 54, 55, 56, 57],
+  "paired_seeds_min": 5,
+  "benchmark_families": ["A", "B", "C", "D", "E", "F", "G"],
+  "m53_benchmark_components": {
+    "threshold_tasks": ["single", "unknown_location", "multiple", "piecewise_continuous", "discontinuous", "multivariate", "noisy_boundary", "categorical_single", "categorical_intervals", "unseen_range"],
+    "controls": ["changing", "unidentifiable", "stochastic", "partial", "insufficient", "ood"],
+    "structural_holdout_confirmation": true,
+    "opaque_public_task_ids": true
+  },
+  "baselines": [
+    "symbolic_cached", "symbolic_abstractions", "symbolic_first_fallback",
+    "shared_monolithic_conditioned", "monolithic_replay", "conventional_modular",
+    "independent_neural_matched", "conventional_hybrid", "original_m52_mesh",
+    "adaptive_m53_mesh"
+  ],
+  "shared_baseline_budget": {
+    "budget_steps_formal": 260,
+    "hidden_dim_formal": 40,
+    "budget_steps_smoke": 70,
+    "hidden_dim_smoke": 20,
+    "matched_actual_resource_accounting": true,
+    "independent_neural_split_total_updates": true,
+    "modular_experts_split_total_updates": true,
+    "information_access": "public_view only: opaque task_id, schemas, train/dev rows and unlabeled test inputs; no hidden truth/labels/descriptors"
+  },
+  "budgets": {
+    "additional_gpu_hours_max": 8,
+    "research_wall_hours_max": 24,
+    "paid_apis_allowed": false,
+    "cloud_allowed": false,
+    "max_observations_per_task": 512,
+    "max_search_candidates_per_task": 3000,
+    "max_storage_bytes_per_artifact": 50000000
+  },
+  "thresholds": {
+    "gate_b_isolation": {"workload_accuracy_min": 0.80},
+    "gate_c_acquisition": {
+      "categorical_min": 0.85, "numerical_min": 0.80,
+      "downstream_reuse_min": 0.85, "threshold_success_min": 0.90,
+      "min_threshold_families": 2
+    },
+    "gate_d_adaptive": {
+      "min_cost_reduction": 0.30, "max_accuracy_degradation": 0.02,
+      "paired_seeds_min": 5
+    },
+    "gate_e_competitive": {
+      "min_cost_reduction": 0.25, "accuracy_margin": 0.02
+    },
+    "gate_f_continual": {
+      "min_opportunities": 25, "acquisition_min": 0.80,
+      "degradation_max": 0.02, "mixed_min": 0.85
+    },
+    "gate_g_reuse": {
+      "min_cost_reduction": 0.25, "max_accuracy_degradation": 0.02,
+      "min_reuse_ablations_benefiting": 3,
+      "min_neural_accuracy_gain": 0.20
+    },
+    "gate_h_promotion": {
+      "false_promotion_rate_max": 0.05,
+      "confidence_upper_max": 0.05,
+      "min_abstention_rate": 0.95
+    },
+    "gate_i_composition": {
+      "min_accuracy": 0.75, "min_families": 2, "min_rows": 5,
+      "min_seeds": 5, "required_depths": [1, 3, 5, 10, 20],
+      "require_role_permutation": true, "mesh_specific": true
+    },
+    "gate_j_external": {
+      "prediction_accuracy_min": 0.70, "plan_success_min": 0.70,
+      "min_families": 2, "min_seeds": 5,
+      "required_control_types": ["invalid_action", "wrong_prediction", "unreachable_goal", "unexpected_change"]
+    },
+    "gate_k_regression": {
+      "min_neural_advantage": 0.05, "min_neural_families": 2,
+      "historical_required_milestones": ["M2.3", "M3", "M4", "M5"]
+    }
+  },
+  "statistics": {
+    "methods": ["wilson_95", "exact_binomial_95", "paired_bootstrap_2000"],
+    "paired_grouping": ["benchmark_family", "scenario", "seed", "budget_id", "information_access_hash"],
+    "cluster_aware": true
+  },
+  "confirmation": {
+    "fresh_seeds_after_freeze": true,
+    "paired_seeds": 5,
+    "forbidden_development_seeds": [53, 54, 55, 56, 57],
+    "seed_generation": "secrets.randbelow in a separate evaluator process after freeze verification",
+    "structural_holdout_scenarios": true,
+    "freeze_verify_implementation_hashes": true,
+    "freeze_verify_protocol_hash": true
+  },
+  "decision_rule": {
+    "priority": ["BLOCKED", "PROCEED", "STOP", "PIVOT", "REVISE"],
+    "rules": {
+      "BLOCKED": "Gate A or Gate B unsatisfied, or Gate K status BLOCKED",
+      "PROCEED": "all independent gates A-K satisfied",
+      "STOP": "infrastructure/historical nonblocked and both Gate C (acquisition reliability) and Gate G (reuse benefit) unsatisfied",
+      "PIVOT": "infrastructure/historical nonblocked and Gate E unsatisfied because a conventional baseline is accuracy-qualified at equal or lower cumulative acquisition cost (simpler architecture equivalent/superior)",
+      "REVISE": "remaining specific tractable deficiencies"
+    }
+  }
+}
